@@ -2,6 +2,7 @@ import { AI_ENDPOINT, isLiveAiConfigured } from "./ai-config";
 import type { TranslationId } from "./bible-types";
 import { generateMockAnswer, VerseContext } from "./mock-ai";
 import { getSupabase } from "./supabase";
+import type { StudyMethod, StudyStep } from "./study-journal";
 
 export interface AskHistoryItem {
   role: "user" | "assistant";
@@ -95,7 +96,8 @@ export async function askStudyCompanion(req: AskRequest): Promise<AskResult> {
 }
 
 export interface HintRequest {
-  step: "scripture" | "observation" | "application" | "prayer";
+  method: StudyMethod;
+  step: StudyStep;
   reference: string;
   text: string;
   translation: TranslationId;
@@ -129,7 +131,7 @@ export async function getStudyHint(req: HintRequest): Promise<HintResult> {
       method: "POST",
       headers: { "Content-Type": "application/json", ...headers },
       body: JSON.stringify({
-        method: "soap",
+        method: req.method,
         step: req.step,
         verse: { reference: req.reference, text: req.text },
         translation: req.translation,
@@ -152,7 +154,7 @@ export async function getStudyHint(req: HintRequest): Promise<HintResult> {
 }
 
 export interface ReflectRequest {
-  kind: "plan" | "soap";
+  kind: "plan" | StudyMethod;
   reference: string;
   /** The passage, verse numbers included. */
   text: string;

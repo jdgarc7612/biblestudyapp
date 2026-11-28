@@ -10,7 +10,7 @@ import { BackButton } from "../../components/back-button";
 
 const BLUE = "#4A6FA5";
 
-/** Every SOAP study, newest first. Each opens to read back or keep writing. */
+/** Every study, newest first. Each opens to read back or keep writing. */
 export default function JournalScreen() {
   const router = useRouter();
   const entries = useAppStore((s) => s.studyEntries);

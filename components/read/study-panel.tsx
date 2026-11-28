@@ -60,7 +60,7 @@ interface Props {
   onInsights: () => void;
   onAsk: (question?: string) => void;
   onOpen: (target: OpenTarget) => void;
-  /** Starts a SOAP study of this passage, or opens one (by id) written on it before. */
+  /** Starts a study of this passage, or opens one (by id) written on it before. */
   onJournal: (studyId?: string) => void;
   initialTab?: StudyTab;
   initialWord?: number;
@@ -159,13 +159,13 @@ export function StudyPanel(props: Props) {
               <Pressable
                 onPress={() => props.onJournal()}
                 accessibilityRole="button"
-                accessibilityLabel={`Study ${props.reference} with the SOAP journal`}
+                accessibilityLabel={`Study ${props.reference} in your Study journal`}
                 className="flex-row items-center rounded-2xl px-4 py-3 mb-2 bg-brand-blue/10 dark:bg-brand-blue/20 active:opacity-70"
               >
                 <Ionicons name="create-outline" size={18} color={BLUE} />
                 <View className="flex-1 ml-3">
                   <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">Study this passage</Text>
-                  <Text className="text-xs text-gray-500 dark:text-gray-400">Scripture, Observation, Application, Prayer</Text>
+                  <Text className="text-xs text-gray-500 dark:text-gray-400">SOAP, prayerful reading or inductive</Text>
                 </View>
                 <Ionicons name="chevron-forward" size={16} color={BLUE} />
               </Pressable>

@@ -47,3 +47,12 @@ test("the reader's writing can't close or open the message's tags", () => {
   assert.match(msg, /‹\/passage›/);
   assert.match(msg, /<answer to="Who 'is' he\?">/);
 });
+
+test("reflect accepts the prayerful and inductive studies", () => {
+  for (const kind of ["prayerful", "inductive"]) {
+    const r = validateReflect({ kind, passage: { reference: "Psalm 23", text: "1 The LORD is my shepherd" }, answers: [{ prompt: "Read", text: "my shepherd" }] });
+    assert.equal(r.kind, kind);
+    assert.match(buildReflectMessage(r), kind === "prayerful" ? /prayerful reading/ : /inductive study/);
+  }
+  assert.throws(() => validateReflect({ kind: "toString", passage: { reference: "x", text: "x" }, answers: [{ prompt: "a", text: "b" }] }), BadRequest);
+});

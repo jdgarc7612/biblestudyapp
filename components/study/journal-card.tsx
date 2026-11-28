@@ -3,14 +3,14 @@ import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 import { serifFont } from "../../constants/fonts";
-import { listStudies, studyPreview, type StudyListItem } from "../../lib/study-journal";
+import { listStudies, methodInfo, studyPreview, type StudyListItem } from "../../lib/study-journal";
 import { useAppStore } from "../../store/useAppStore";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
 const SHOWN = 3;
 
-/** The Study tab's way into the journal: start a SOAP study, and the latest few. */
+/** The Study tab's way into the journal: start a study, and the latest few. */
 export function JournalCard() {
   const router = useRouter();
   const entries = useAppStore((s) => s.studyEntries);
@@ -26,11 +26,11 @@ export function JournalCard() {
           </View>
           <View className="flex-1">
             <Text className="text-[17px] font-bold text-gray-900 dark:text-white">Study a passage</Text>
-            <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-0.5">SOAP journal · private to you</Text>
+            <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-0.5">Study journal · private to you</Text>
           </View>
         </View>
         <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-600 dark:text-gray-300 mb-4">
-          Read slowly, write what you notice, how it applies, and a prayer.
+          Go through a passage step by step: a quick SOAP study, a slow prayerful reading, or a deeper inductive study.
         </Text>
         <View className="flex-row" style={{ gap: 8 }}>
           <Pressable
@@ -90,7 +90,7 @@ export function StudyRow({ study, first }: { study: StudyListItem; first?: boole
           {study.reference}
           <Text className="text-xs font-normal text-gray-400 dark:text-gray-500">
             {"  "}
-            {study.finishedAt ? date : "In progress"}
+            {methodInfo(study.method).name} · {study.finishedAt ? date : "In progress"}
           </Text>
         </Text>
         {preview ? (
