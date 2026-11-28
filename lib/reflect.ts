@@ -1,6 +1,6 @@
 /**
  * Reflect with AI: one short, Scripture-first response to what a reader wrote in a guided study
- * day or a SOAP study. It runs only when they tap, because it sends their private writing to the
+ * day or a Study journal study. It runs only when they tap, because it sends their private writing to the
  * AI. Plain helpers (no React, no Supabase) so they can be tested.
  */
 

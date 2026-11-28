@@ -7,13 +7,13 @@
  *   -> 200 { answer, remaining? }   (remaining: free questions left today, for signed-in readers)
  *   -> 4xx/5xx { error, code? }     (code "daily_limit" when today's free questions are used up)
  *
- * POST /hint { method: "soap", step, verse: { reference, text }, translation?, draft? }
+ * POST /hint { method: "soap" | "prayerful" | "inductive", step, verse: { reference, text }, translation?, draft? }
  *   A short nudge for one step of a Study journal entry. Needs a signed-in (invited) reader when
  *   accounts are set up. Hints never count toward the daily questions; the app limits how many a
  *   study gets (lib/study-journal.ts).
  *   -> 200 { hint }
  *
- * POST /reflect { kind: "plan" | "soap", passage: { reference, text }, translation?, answers: [{ prompt, text }] }
+ * POST /reflect { kind: "plan" | "soap" | "prayerful" | "inductive", passage: { reference, text }, translation?, answers: [{ prompt, text }] }
  *   Reflect with AI: one short, Scripture-first response to what the reader wrote. Same sign-in
  *   rule as /hint, and never counted toward the daily questions; the app allows 2 per study or
  *   plan day (lib/reflect.ts).
@@ -64,11 +64,22 @@ export interface ValidAsk {
 }
 
 
-const HINT_STEPS = new Set(["scripture", "observation", "application", "prayer"]);
+type HintMethod = "soap" | "prayerful" | "inductive";
+const HINT_STEPS: Record<HintMethod, string[]> = {
+  soap: ["scripture", "observation", "application", "prayer"],
+  prayerful: ["read", "reflect", "respond", "rest"],
+  inductive: ["observe", "interpret", "connect", "apply"],
+};
+const METHOD_NAMES: Record<HintMethod, string> = {
+  soap: "a SOAP study",
+  prayerful: "a prayerful reading",
+  inductive: "an inductive study",
+};
 const MAX_DRAFT_CHARS = 1500;
 
 export interface ValidHint {
-  step: "scripture" | "observation" | "application" | "prayer";
+  method: HintMethod;
+  step: keyof typeof STEP_ASKS;
   verse: { reference: string; text: string };
   translation?: string;
   draft: string;
@@ -81,27 +92,36 @@ export function validateHint(body: {
   translation?: unknown;
   draft?: unknown;
 }): ValidHint {
-  if (str(body.method) !== "soap") throw new BadRequest("Unknown study method.");
+  const method = str(body.method) as HintMethod;
+  if (!Object.hasOwn(HINT_STEPS, method)) throw new BadRequest("Unknown study method.");
   const step = str(body.step);
-  if (!HINT_STEPS.has(step)) throw new BadRequest("Unknown study step.");
+  if (!HINT_STEPS[method].includes(step)) throw new BadRequest("Unknown study step.");
   const reference = body.verse && typeof body.verse === "object" ? str(body.verse.reference).slice(0, 80) : "";
   const text = body.verse && typeof body.verse === "object" ? str(body.verse.text).slice(0, MAX_VERSE_CHARS) : "";
   if (!reference || !text) throw new BadRequest("Please include the passage.");
   const translation = TRANSLATIONS.has(str(body.translation)) ? str(body.translation) : undefined;
-  return { step: step as ValidHint["step"], verse: { reference, text }, translation, draft: str(body.draft).slice(0, MAX_DRAFT_CHARS) };
+  return { method, step: step as ValidHint["step"], verse: { reference, text }, translation, draft: str(body.draft).slice(0, MAX_DRAFT_CHARS) };
 }
 
-const STEP_ASKS: Record<ValidHint["step"], string> = {
+const STEP_ASKS = {
   scripture: "I'm on the Scripture step: reading slowly and copying out the words that stand out.",
   observation: "I'm on the Observation step: noticing what the passage says.",
   application: "I'm on the Application step: working out how it applies to my life today.",
   prayer: "I'm on the Prayer step: writing a prayer in response.",
-};
+  read: "I'm on the Read step: reading slowly and noticing the word or phrase that stops me.",
+  reflect: "I'm on the Reflect step: thinking about what God is showing me in that phrase, in its context.",
+  respond: "I'm on the Respond step: praying the phrase back to God in my own words.",
+  rest: "I'm on the Rest step: being still with God in what the passage says is true, and how to carry it into my day.",
+  observe: "I'm on the Observe step: gathering the facts of what the passage says.",
+  interpret: "I'm on the Interpret step: working out what it meant to its first readers and its main point.",
+  connect: "I'm on the Connect step: finding where else Scripture speaks to this.",
+  apply: "I'm on the Apply step: working out how the main point should change me.",
+} as const;
 
 export function buildHintMessage(hint: ValidHint): string {
   const label = hint.translation ? ` (${hint.translation})` : "";
   const parts = [
-    `I'm doing a SOAP study of ${hint.verse.reference}${label}:\n<passage>\n${hint.verse.text}\n</passage>`,
+    `I'm doing ${METHOD_NAMES[hint.method]} of ${hint.verse.reference}${label}:\n<passage>\n${hint.verse.text}\n</passage>`,
     STEP_ASKS[hint.step],
   ];
   if (hint.draft) parts.push(`What I've written so far:\n<draft>\n${hint.draft}\n</draft>`);

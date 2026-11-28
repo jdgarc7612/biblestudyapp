@@ -41,10 +41,14 @@ import {
   deletedStudy,
   hintsLeft,
   makeStudyId,
-  newSoapEntry,
+  methodInfo,
+  newStudyEntry,
+  stepText,
+  withStepText,
   type Passage,
-  type SoapStep,
   type StudyEntry,
+  type StudyMethod,
+  type StudyStep,
 } from "../lib/study-journal";
 import {
   applyHighlight,
@@ -268,12 +272,12 @@ interface AppState {
   savePlanReflection: (id: string, reflection: Reflection) => boolean;
   /** Keeps a study's AI reflection and counts it. False when none are left. */
   saveStudyReflection: (id: string, reflection: Reflection) => boolean;
-  /** Starts a new SOAP study of a passage and returns its id. */
-  startStudy: (passage: Passage) => string;
+  /** Starts a new study of a passage with a method (SOAP by default) and returns its id. */
+  startStudy: (passage: Passage, method?: StudyMethod) => string;
   /** Saves writing in one step of a study. */
-  saveStudyStep: (id: string, step: SoapStep, text: string) => void;
+  saveStudyStep: (id: string, step: StudyStep, text: string) => void;
   /** Keeps an AI hint on the study and counts it. False when none are left. */
-  recordStudyHint: (id: string, step: SoapStep, hint: string) => boolean;
+  recordStudyHint: (id: string, step: StudyStep, hint: string) => boolean;
   /** Finishes a study. Returns true when this earned today's bonus Ask AI question. */
   finishStudy: (id: string) => boolean;
   /** Deletes a study; only a small mark stays so a sync does not bring it back. */
@@ -641,11 +645,11 @@ export const useAppStore = create<AppState>()(
         return true;
       },
 
-      startStudy: (passage) => {
+      startStudy: (passage, method) => {
         const id = makeStudyId();
-        const entry = newSoapEntry(passage, get().translation);
-        // The passage only; never what's written.
-        track("study_start", entry.reference);
+        const entry = newStudyEntry(passage, get().translation, method ?? "soap");
+        // The passage and method only; never what's written.
+        track("study_start", `${entry.reference} · ${methodInfo(entry.method).name}`);
         set((state) => ({ studyEntries: { ...state.studyEntries, [id]: entry } }));
         return id;
       },
@@ -655,8 +659,8 @@ export const useAppStore = create<AppState>()(
           const entry = state.studyEntries[id];
           if (!entry || entry.deleted) return state;
           const trimmed = text.trim();
-          if (entry[step] === trimmed) return state;
-          return { studyEntries: { ...state.studyEntries, [id]: { ...entry, [step]: trimmed, updatedAt: Date.now() } } };
+          if (stepText(entry, step) === trimmed) return state;
+          return { studyEntries: { ...state.studyEntries, [id]: { ...withStepText(entry, step, trimmed), updatedAt: Date.now() } } };
         }),
 
       recordStudyHint: (id, step, hint) => {
@@ -678,7 +682,7 @@ export const useAppStore = create<AppState>()(
         if (!entry || entry.deleted || !canFinish(entry)) return false;
         const today = localDateString();
         const earned = state.aiStudyBonusDate !== today;
-        if (!entry.finishedAt) track("study_finish", entry.reference);
+        if (!entry.finishedAt) track("study_finish", `${entry.reference} · ${methodInfo(entry.method).name}`);
         set({
           studyEntries: { ...state.studyEntries, [id]: { ...entry, finishedAt: entry.finishedAt ?? Date.now(), updatedAt: Date.now() } },
           aiStudyBonusDate: today,

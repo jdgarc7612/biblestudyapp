@@ -9,6 +9,7 @@ import { isLiveAiConfigured } from "../../lib/ai-config";
 import { track } from "../../lib/activity";
 import { useAccount } from "../../lib/auth/account";
 import { getBook, loadBook, type FoundReference, type TranslationId } from "../../lib/bible";
+import type { StudyMethod } from "../../lib/study-journal";
 import {
   REFLECTIONS_PER_ITEM,
   reflectState,
@@ -34,7 +35,7 @@ export function ReflectBox({
   getPassage,
   onSave,
 }: {
-  kind: "plan" | "soap";
+  kind: "plan" | StudyMethod;
   reference: string;
   translation: TranslationId;
   answers: ReflectAnswer[];
