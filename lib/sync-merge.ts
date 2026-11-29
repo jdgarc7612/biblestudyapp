@@ -20,6 +20,7 @@
  * - Study journal entries are combined by id, newest change wins; deleted ones stay as small marks.
  *   The date a study last earned the bonus Ask AI question takes the later one.
  * - Journal entries and prayers are combined by id the same way, deletions kept as small marks.
+ * - The daily Suggest verses count comes from the copy that used it most recently, higher count on the same day.
  * - Ask AI answers are combined by id, newest change wins, deletions kept as tombstones; then
  *   history is capped (all saved answers, the newest unsaved ones; see lib/ai-answers.ts).
  * - Badges and claimed bonuses are combined.
@@ -82,6 +83,8 @@ export const SYNCED_KEYS = [
   "onboardingBonusesClaimed",
   "aiFreeQuestionsAskedToday",
   "aiFreeQuestionsAskedTodayDate",
+  "verseSuggestDate",
+  "verseSuggestUsed",
 ] as const;
 
 type SyncedKey = (typeof SYNCED_KEYS)[number];
@@ -185,6 +188,9 @@ export function mergeSyncData(local: SyncData, remote: SyncData, accountFirst: b
   const ai = streakWinner(local, remote, "aiFreeQuestionsAskedTodayDate", "aiFreeQuestionsAskedToday");
   merged.aiFreeQuestionsAskedTodayDate = ai.aiFreeQuestionsAskedTodayDate;
   merged.aiFreeQuestionsAskedToday = ai.aiFreeQuestionsAskedToday;
+  const suggest = streakWinner(local, remote, "verseSuggestDate", "verseSuggestUsed");
+  merged.verseSuggestDate = suggest.verseSuggestDate ?? null;
+  merged.verseSuggestUsed = suggest.verseSuggestUsed ?? 0;
 
   merged.updatedAt = Math.max(local.updatedAt, remote.updatedAt);
   return merged;

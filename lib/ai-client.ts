@@ -214,6 +214,63 @@ export async function getReflection(req: ReflectRequest): Promise<ReflectResult>
   }
 }
 
+export type SuggestVersesResult =
+  | { ok: true; suggestions: { reference: string; why: string }[]; live: boolean }
+  | { ok: false; message: string; signedOut?: boolean };
+
+/**
+ * Suggest verses for one journal entry. Sends the entry's text to the AI, so the app calls this
+ * only when the writer taps. Never counts toward the daily questions.
+ */
+export async function suggestVerses(req: { text: string; verse?: string; translation: TranslationId }): Promise<SuggestVersesResult> {
+  if (!isLiveAiConfigured) {
+    await new Promise((r) => setTimeout(r, 600));
+    return {
+      ok: true,
+      live: false,
+      suggestions: [
+        { reference: "Philippians 4:6-7", why: "A sample: with live AI on, you'd see verses picked for what you wrote." },
+        { reference: "Psalm 34:18", why: "A sample: the Lord is near when your heart is heavy." },
+      ],
+    };
+  }
+  const headers = await accountHeaders();
+  if (!headers.Authorization) return { ok: false, message: "Sign in to get verse suggestions.", signedOut: true };
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 30_000);
+  try {
+    const res = await fetch(`${AI_ENDPOINT}/suggest-verses`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...headers },
+      body: JSON.stringify({ text: req.text, verse: req.verse, translation: req.translation }),
+      signal: controller.signal,
+    });
+    const data = (await res.json().catch(() => ({}))) as {
+      suggestions?: { reference?: unknown; why?: unknown }[];
+      error?: string;
+      code?: string;
+    };
+    const suggestions = (Array.isArray(data.suggestions) ? data.suggestions : []).flatMap((s) =>
+      typeof s?.reference === "string" && typeof s?.why === "string" ? [{ reference: s.reference, why: s.why }] : []
+    );
+    if (res.ok && suggestions.length) return { ok: true, suggestions, live: true };
+    return {
+      ok: false,
+      message: data.error ?? "I couldn't suggest verses just now. Please try again.",
+      signedOut: data.code === "signed_out",
+    };
+  } catch {
+    return {
+      ok: false,
+      message: controller.signal.aborted
+        ? "That took too long. Please try again."
+        : "I couldn't reach the study companion. Check your connection and try again.",
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /**
  * Tells the account that a study was finished today, which adds one Ask AI question for the day
  * (supabase/study-bonus.sql). Safe to call more than once a day. Guests keep the bonus on the device.

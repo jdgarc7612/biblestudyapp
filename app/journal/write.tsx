@@ -6,6 +6,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { BackButton } from "../../components/back-button";
 import { BLUE, longDate, usePassageWords } from "../../components/journal/journal-ui";
+import { SuggestVersesButton } from "../../components/journal/verse-suggestions";
 import { PassagePicker } from "../../components/study/passage-picker";
 import { serifFont } from "../../constants/fonts";
 import { useBack } from "../../hooks/use-back";
@@ -151,13 +152,16 @@ export default function WriteEntryScreen() {
                 ) : null}
               </View>
             ) : (
-              <Pressable
-                onPress={() => setPicking(true)}
-                className="flex-row items-center self-start rounded-full px-3 py-1.5 mb-4 bg-brand-blue/10 dark:bg-blue-300/15 active:opacity-70"
-              >
-                <Ionicons name="book-outline" size={13} color={BLUE} />
-                <Text className="text-xs font-semibold text-brand-blue dark:text-blue-300 ml-1.5">Add a verse</Text>
-              </Pressable>
+              <View className="flex-row flex-wrap" style={{ columnGap: 8 }}>
+                <Pressable
+                  onPress={() => setPicking(true)}
+                  className="flex-row items-center self-start rounded-full px-3 py-1.5 mb-4 bg-brand-blue/10 dark:bg-blue-300/15 active:opacity-70"
+                >
+                  <Ionicons name="book-outline" size={13} color={BLUE} />
+                  <Text className="text-xs font-semibold text-brand-blue dark:text-blue-300 ml-1.5">Add a verse</Text>
+                </Pressable>
+                <SuggestVersesButton text={text} current={verse} onPick={setVerse} />
+              </View>
             )}
 
             {/* A question to write from, when Home sends you here after today's reading. */}
