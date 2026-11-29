@@ -3,6 +3,7 @@ import { Ionicons } from "@expo/vector-icons";
 
 import { serifFont } from "../../constants/fonts";
 import { displayQuestion, plainAnswer, type AnswerEntry } from "../../lib/ai-answers";
+import { AI_PURPLE } from "../../constants/ai";
 
 const BLUE = "#4A6FA5";
 
@@ -28,7 +29,7 @@ export function AnswerCard({ entry, onPress }: { entry: AnswerEntry; onPress: ()
           </Text>
         ) : (
           <View className="flex-row items-center">
-            <Ionicons name="sparkles-outline" size={12} color="#C19A6B" />
+            <Ionicons name="sparkles-outline" size={12} color={AI_PURPLE} />
             <Text className="text-xs font-semibold text-brand-earth ml-1">Ask AI</Text>
           </View>
         )}

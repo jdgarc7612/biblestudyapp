@@ -26,6 +26,7 @@ import {
 } from "../../lib/cross-references";
 import { useAppStore } from "../../store/useAppStore";
 import { WordStudy } from "./word-study";
+import { AI_PURPLE } from "../../constants/ai";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -135,12 +136,14 @@ export function StudyPanel(props: Props) {
                 <ActionButton
                   icon="sparkles"
                   label="Insights"
+                  color={AI_PURPLE}
                   onPress={props.onInsights}
                   accessibilityLabel={`Get AI insights on ${props.reference}`}
                 />
                 <ActionButton
                   icon="chatbubble-ellipses"
                   label="Ask AI"
+                  color={AI_PURPLE}
                   onPress={() => props.onAsk()}
                   accessibilityLabel={`Ask AI about ${props.reference}`}
                 />
@@ -358,7 +361,7 @@ function CrossReferences(props: {
         className="flex-row items-center justify-center rounded-2xl py-3 mt-1 active:opacity-70"
         style={{ backgroundColor: `${BLUE}12` }}
       >
-        <Ionicons name="sparkles" size={14} color={BLUE} />
+        <Ionicons name="sparkles" size={14} color={AI_PURPLE} />
         <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">
           Ask how these connect
         </Text>
@@ -455,7 +458,7 @@ function ContextNoteView({
         className="flex-row items-center justify-center rounded-2xl py-3 active:opacity-70"
         style={{ backgroundColor: `${BLUE}12` }}
       >
-        <Ionicons name="sparkles" size={14} color={BLUE} />
+        <Ionicons name="sparkles" size={14} color={AI_PURPLE} />
         <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">Ask more about the setting</Text>
       </Pressable>
     </View>
@@ -537,7 +540,7 @@ function BookIntroView({
           style={{ backgroundColor: `${BLUE}12` }}
           accessibilityLabel={`Ask AI about ${book.name}`}
         >
-          <Ionicons name="sparkles" size={14} color={BLUE} />
+          <Ionicons name="sparkles" size={14} color={AI_PURPLE} />
           <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">Ask</Text>
         </Pressable>
       </View>

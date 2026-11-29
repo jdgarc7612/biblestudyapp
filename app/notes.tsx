@@ -13,6 +13,7 @@ import { listPlanAnswers, readingsLabel } from "../lib/plans";
 import { listSaved } from "../lib/verse-marks";
 import { useAppStore } from "../store/useAppStore";
 import { BackButton } from "../components/back-button";
+import { AI_PURPLE } from "../constants/ai";
 
 const BLUE = "#4A6FA5";
 type Order = "recent" | "bible";
@@ -135,7 +136,7 @@ export default function NotesScreen() {
             accessibilityLabel={`${label}, ${counts[id]}`}
             className={`flex-1 flex-row items-center justify-center rounded-xl py-2 ${tab === id ? "bg-brand-blue/10 dark:bg-blue-300/15" : ""}`}
           >
-            <Ionicons name={icon} size={15} color={tab === id ? BLUE : "#9CA3AF"} />
+            <Ionicons name={icon} size={15} color={id === "answers" ? AI_PURPLE : tab === id ? BLUE : "#9CA3AF"} />
             <Text
               className={`text-sm font-semibold ml-1.5 ${tab === id ? "text-brand-blue dark:text-blue-300" : "text-gray-500 dark:text-gray-400"}`}
             >
@@ -439,7 +440,7 @@ function SavedAnswers({
     return (
       <View className="items-center pt-16 px-6">
         <View className="w-14 h-14 rounded-full bg-brand-blue/10 items-center justify-center mb-4">
-          <Ionicons name="sparkles-outline" size={26} color={BLUE} />
+          <Ionicons name="sparkles-outline" size={26} color={AI_PURPLE} />
         </View>
         <Text className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No saved answers yet</Text>
         <Text className="text-sm text-center text-gray-500 dark:text-gray-400 leading-5">

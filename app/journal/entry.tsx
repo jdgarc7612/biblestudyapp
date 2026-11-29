@@ -49,6 +49,7 @@ import {
 import { useAppStore } from "../../store/useAppStore";
 import { BackButton } from "../../components/back-button";
 import { useBack } from "../../hooks/use-back";
+import { AI_PURPLE } from "../../constants/ai";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -504,7 +505,7 @@ function HintBox({ id, entry, step, draft }: { id: string; entry: StudyEntry; st
           {saved ? (
             <View>
               <View className="flex-row items-center mb-1.5">
-                <Ionicons name="sparkles" size={12} color={EARTH} />
+                <Ionicons name="sparkles" size={12} color={AI_PURPLE} />
                 <Text className="text-xs font-semibold text-gray-500 dark:text-gray-400 ml-1.5">For {entry.reference}</Text>
               </View>
               <FormattedText text={saved} className="text-sm leading-6 text-gray-800 dark:text-gray-100" />
@@ -515,7 +516,7 @@ function HintBox({ id, entry, step, draft }: { id: string; entry: StudyEntry; st
             <Text className="text-xs text-gray-500 dark:text-gray-400">You&apos;ve used this study&apos;s passage hints. The questions above still help.</Text>
           ) : (
             <Pressable onPress={getHint} disabled={loading || !passageText} className="flex-row items-center self-start active:opacity-60">
-              {loading ? <ActivityIndicator size="small" color={EARTH} /> : <Ionicons name="sparkles" size={13} color={EARTH} />}
+              {loading ? <ActivityIndicator size="small" color={AI_PURPLE} /> : <Ionicons name="sparkles" size={13} color={AI_PURPLE} />}
               <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">
                 {loading ? "Thinking…" : "Hint for this passage"}
               </Text>

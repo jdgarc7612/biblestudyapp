@@ -9,6 +9,7 @@ import { FirstLetterRecall } from "./first-letter-recall";
 import { FlashcardRecall } from "./flashcard-recall";
 import { TypingRecall } from "./typing-recall";
 import { WordBankRecall } from "./word-bank-recall";
+import { AI_PURPLE } from "../../constants/ai";
 
 const STEPS = ["Read it", "Fill in the blanks", "First letters", "Say it yourself"] as const;
 
@@ -92,7 +93,7 @@ export function LearnFlow({
               accessibilityLabel="Ask about this verse"
               className="flex-1 flex-row items-center justify-center rounded-2xl border border-brand-blue/30 py-3.5 active:opacity-70"
             >
-              <Ionicons name="sparkles-outline" size={15} color="#4A6FA5" />
+              <Ionicons name="sparkles-outline" size={15} color={AI_PURPLE} />
               <Text className="text-sm font-semibold text-brand-blue ml-1.5">Ask about it</Text>
             </Pressable>
             <Pressable

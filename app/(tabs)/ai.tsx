@@ -25,6 +25,7 @@ import { localDateString } from "../../lib/date";
 import { generateInsightRequestPrompt, VerseContext } from "../../lib/mock-ai";
 import { useAppStore } from "../../store/useAppStore";
 import { BackButton } from "../../components/back-button";
+import { AI_PURPLE } from "../../constants/ai";
 
 const TOPIC_PROMPTS = [
   { label: "Anxiety", prompt: "What does the Bible say about anxiety?" },
@@ -266,7 +267,7 @@ export default function AskAIScreen() {
             keyboardShouldPersistTaps="handled"
           >
             <View className="w-14 h-14 rounded-full bg-brand-blue/10 items-center justify-center mb-5">
-              <Ionicons name="sparkles" size={24} color="#4A6FA5" />
+              <Ionicons name="sparkles" size={24} color={AI_PURPLE} />
             </View>
             <Text className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
               Ask me anything about Scripture

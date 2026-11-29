@@ -8,6 +8,7 @@ module.exports = {
         brand: {
           blue: "#4A6FA5",
           earth: "#C19A6B",
+          ai: "#8B5CF6",
         },
       },
     },
