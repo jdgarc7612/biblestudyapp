@@ -4,6 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 
 import { listEntries, listPrayers } from "../../lib/journal";
 import type { Passage } from "../../lib/study-journal";
+import { serifFont } from "../../constants/fonts";
 import { useAppStore } from "../../store/useAppStore";
 import { BLUE, EARTH, shortDate } from "./journal-ui";
 
@@ -88,8 +89,19 @@ export function JournalNudge({ passage, label = "Add a journal entry", className
   );
 }
 
-/** Home's line into the Journal: the newest entry or open prayers, and a tap to write. */
-export function JournalHomeRow() {
+/**
+ * Home's line into the Journal: the newest entry or open prayers, and a tap to write. Under it,
+ * your newest verse note, so everything you've written sits in one place on Home.
+ */
+export function JournalHomeRow({
+  note,
+  noteCount = 0,
+  onAllNotes,
+}: {
+  note?: { reference: string; text: string; onPress: () => void } | null;
+  noteCount?: number;
+  onAllNotes?: () => void;
+} = {}) {
   const router = useRouter();
   const entries = useAppStore((s) => s.journalEntries);
   const prayers = useAppStore((s) => s.prayerRequests);
@@ -101,7 +113,8 @@ export function JournalHomeRow() {
       ? `Last entry ${shortDate(last.createdAt)}`
       : "What is God showing you today?";
   return (
-    <View className="flex-row items-center rounded-2xl border border-gray-100 dark:border-gray-800 mt-3">
+    <View className="rounded-2xl border border-gray-100 dark:border-gray-800 mt-3">
+    <View className="flex-row items-center">
       <Pressable onPress={() => router.push("/journal")} className="flex-1 flex-row items-center pl-4 py-3.5 active:opacity-70" accessibilityRole="button">
         <View className="w-9 h-9 rounded-full items-center justify-center mr-3" style={{ backgroundColor: `${EARTH}26` }}>
           <Ionicons name="journal-outline" size={16} color="#8A6A44" />
@@ -122,6 +135,37 @@ export function JournalHomeRow() {
         <Ionicons name="add" size={15} color={BLUE} />
         <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300 ml-0.5">Entry</Text>
       </Pressable>
+    </View>
+    {note && (
+      <>
+        <View className="h-px bg-gray-100 dark:bg-gray-800 ml-16" />
+        <View className="flex-row items-center">
+          <Pressable
+            onPress={note.onPress}
+            accessibilityRole="button"
+            accessibilityLabel={`Your note on ${note.reference}`}
+            className="flex-1 flex-row items-center pl-4 py-3 active:opacity-70"
+          >
+            <View className="w-9 h-9 rounded-full items-center justify-center mr-3" style={{ backgroundColor: `${BLUE}1A` }}>
+              <Ionicons name="create-outline" size={16} color={BLUE} />
+            </View>
+            <View className="flex-1">
+              <Text className="text-xs font-semibold text-brand-blue dark:text-blue-300">Note on {note.reference}</Text>
+              <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-800 dark:text-gray-200" numberOfLines={1}>
+                {note.text}
+              </Text>
+            </View>
+          </Pressable>
+          {onAllNotes && (
+            <Pressable onPress={onAllNotes} hitSlop={8} accessibilityRole="link" className="px-4 py-3 active:opacity-60">
+              <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">
+                {noteCount > 1 ? `All ${noteCount}` : "Notes"}
+              </Text>
+            </Pressable>
+          )}
+        </View>
+      </>
+    )}
     </View>
   );
 }

@@ -38,6 +38,7 @@ import {
 import type { Grade } from "../../lib/srs";
 import { suggestGradeFromAccuracy } from "../../lib/verse-diff";
 import { useAppStore } from "../../store/useAppStore";
+import { AI_PURPLE } from "../../constants/ai";
 
 const BLUE = "#4A6FA5";
 
@@ -318,7 +319,7 @@ export default function MemorySessionScreen() {
 
           <View className="flex-row justify-center mt-10" style={{ gap: 24 }}>
             <SecondaryLink icon="book-outline" label="Open in Read" onPress={openInRead} />
-            {method !== "learn" && <SecondaryLink icon="sparkles-outline" label="Ask about this verse" onPress={askAbout} />}
+            {method !== "learn" && <SecondaryLink icon="sparkles-outline" iconColor={AI_PURPLE} label="Ask about this verse" onPress={askAbout} />}
           </View>
         </ScrollView>
       ) : (
@@ -403,10 +404,10 @@ function Segments<T extends string | number>({
   );
 }
 
-function SecondaryLink({ icon, label, onPress }: { icon: keyof typeof Ionicons.glyphMap; label: string; onPress: () => void }) {
+function SecondaryLink({ icon, iconColor = "#9CA3AF", label, onPress }: { icon: keyof typeof Ionicons.glyphMap; iconColor?: string; label: string; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="link" accessibilityLabel={label} hitSlop={8} className="flex-row items-center active:opacity-60">
-      <Ionicons name={icon} size={14} color="#9CA3AF" />
+      <Ionicons name={icon} size={14} color={iconColor} />
       <Text className="text-[13px] font-semibold text-gray-500 dark:text-gray-400 ml-1.5">{label}</Text>
     </Pressable>
   );

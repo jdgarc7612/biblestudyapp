@@ -17,6 +17,7 @@ import {
   type ReflectAnswer,
   type Reflection,
 } from "../../lib/reflect";
+import { AI_PURPLE } from "../../constants/ai";
 
 const EARTH = "#C19A6B";
 
@@ -93,7 +94,7 @@ export function ReflectBox({
   if (state === "empty" && !saved) {
     return (
       <View className="flex-row items-center mt-1 mb-1">
-        <Ionicons name="sparkles-outline" size={13} color="#9CA3AF" />
+        <Ionicons name="sparkles-outline" size={13} color={AI_PURPLE} />
         <Text className="text-xs text-gray-500 dark:text-gray-400 ml-1.5 flex-1">
           Write an answer, then you can reflect on it with AI.
         </Text>
@@ -109,7 +110,7 @@ export function ReflectBox({
       accessibilityHint="Sends what you wrote and the passage to the AI for a short response"
       className="flex-row items-center justify-center rounded-2xl py-3 bg-brand-earth/15 active:opacity-70"
     >
-      {loading ? <ActivityIndicator size="small" color={EARTH} /> : <Ionicons name="sparkles" size={15} color={EARTH} />}
+      {loading ? <ActivityIndicator size="small" color={AI_PURPLE} /> : <Ionicons name="sparkles" size={15} color={AI_PURPLE} />}
       <Text className="text-[15px] font-semibold text-gray-900 dark:text-white ml-2">{loading ? "Reflecting…" : label}</Text>
     </Pressable>
   );
@@ -119,7 +120,7 @@ export function ReflectBox({
       {saved && (
         <View className="rounded-2xl bg-brand-earth/10 border border-brand-earth/25 px-4 py-3.5 mb-2.5">
           <View className="flex-row items-center mb-2">
-            <Ionicons name="sparkles" size={13} color={EARTH} />
+            <Ionicons name="sparkles" size={13} color={AI_PURPLE} />
             <Text className="text-xs font-semibold uppercase tracking-wide text-brand-earth ml-1.5 flex-1">
               Reflection on {reference}
             </Text>

@@ -64,6 +64,7 @@ import {
   TEXT_SIZES,
   verseAtScroll,
 } from "../../../../lib/reading-prefs";
+import { AI_PURPLE } from "../../../../constants/ai";
 
 const READ_ENGAGEMENT_SECONDS = 20;
 const BLUE = "#4A6FA5";
@@ -813,7 +814,7 @@ function ChapterReader({
                     }
                     className="text-xs"
                   >
-                    {" "}<Ionicons name="sparkles" size={11} color={EARTH} />
+                    {" "}<Ionicons name="sparkles" size={11} color={AI_PURPLE} />
                   </Text>
                 ) : null}{" "}
               </Text>
@@ -924,7 +925,7 @@ function ChapterReader({
             <BarAction
               icon="chatbubble-ellipses-outline"
               label="Ask AI"
-              color={BLUE}
+              color={AI_PURPLE}
               onPress={() => goToAI()}
               accessibilityLabel={`Ask AI about ${verseReference}`}
             />

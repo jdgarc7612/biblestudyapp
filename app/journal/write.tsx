@@ -35,7 +35,7 @@ function passageParam(params: { book?: string; chapter?: string; start?: string;
 export default function WriteEntryScreen() {
   const router = useRouter();
   const back = useBack("/journal");
-  const params = useLocalSearchParams<{ id?: string; book?: string; chapter?: string; start?: string; end?: string }>();
+  const params = useLocalSearchParams<{ id?: string; book?: string; chapter?: string; start?: string; end?: string; prompt?: string }>();
   const existing = useAppStore((s) => (params.id ? s.journalEntries[params.id] : undefined));
   const translation = useAppStore((s) => s.translation);
   const saveJournalEntry = useAppStore((s) => s.saveJournalEntry);
@@ -159,6 +159,13 @@ export default function WriteEntryScreen() {
                 <Text className="text-xs font-semibold text-brand-blue dark:text-blue-300 ml-1.5">Add a verse</Text>
               </Pressable>
             )}
+
+            {/* A question to write from, when Home sends you here after today's reading. */}
+            {!existing && params.prompt ? (
+              <Text style={{ fontFamily: serifFont }} className="text-[17px] leading-7 text-gray-800 dark:text-gray-100 mb-3">
+                {params.prompt}
+              </Text>
+            ) : null}
 
             {!text.trim() && (
               <View className="flex-row flex-wrap mb-2.5" style={{ gap: 6 }}>

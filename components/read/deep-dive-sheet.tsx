@@ -5,6 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { serifFont } from "../../constants/fonts";
 import { useDeepDive, type DeepDiveChapter, type DeepDiveContextItem } from "../../data/study/deep-dive";
 import { languageOf, useLexiconEntry } from "../../lib/original-language";
+import { AI_PURPLE } from "../../constants/ai";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -227,7 +228,7 @@ function StudyBody({
           accessibilityRole="button"
           accessibilityLabel="Personalize with AI"
         >
-          <Ionicons name="sparkles" size={15} color={BLUE} />
+          <Ionicons name="sparkles" size={15} color={AI_PURPLE} />
           <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">Personalize with AI</Text>
         </Pressable>
       </View>

@@ -19,6 +19,7 @@ import {
   type OriginalWord,
 } from "../../lib/original-language";
 import type { OpenTarget } from "./study-panel";
+import { AI_PURPLE } from "../../constants/ai";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -264,7 +265,7 @@ function WordCard({
         className="flex-row items-center justify-center rounded-2xl py-3 mt-1 active:opacity-70"
         style={{ backgroundColor: `${BLUE}14` }}
       >
-        <Ionicons name="sparkles" size={14} color={BLUE} />
+        <Ionicons name="sparkles" size={14} color={AI_PURPLE} />
         <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">
           Ask what this word adds
         </Text>

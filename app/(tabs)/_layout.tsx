@@ -2,6 +2,7 @@ import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { Platform } from "react-native";
 
+import { AI_PURPLE } from "../../constants/ai";
 import { markTabPress } from "../../hooks/use-back";
 import { useColorScheme } from "../../hooks/use-color-scheme";
 
@@ -68,8 +69,9 @@ export default function TabLayout() {
         name="ai"
         options={{
           title: "Ask AI",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="sparkles" size={size} color={color} />
+          // AI is purple everywhere in the app, the tab included.
+          tabBarIcon: ({ size }) => (
+            <Ionicons name="sparkles" size={size} color={AI_PURPLE} />
           ),
         }}
       />

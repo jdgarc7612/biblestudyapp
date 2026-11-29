@@ -22,6 +22,7 @@ import {
 import { planReflectionId } from "../../../../lib/reflect";
 import { useAppStore } from "../../../../store/useAppStore";
 import { BackButton } from "../../../../components/back-button";
+import { AI_PURPLE } from "../../../../constants/ai";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -225,7 +226,7 @@ export default function PlanScreen() {
                             hitSlop={6}
                             className="flex-row items-center self-start mt-1.5 active:opacity-60"
                           >
-                            <Ionicons name="sparkles" size={12} color={EARTH} />
+                            <Ionicons name="sparkles" size={12} color={AI_PURPLE} />
                             <Text className="text-xs font-semibold text-brand-blue dark:text-blue-300 ml-1">
                               Talk it through
                             </Text>
