@@ -32,6 +32,7 @@ import {
   setAnswerSaved,
   type AiAnswer,
 } from "../lib/ai-answers";
+import { verseSuggestionsLeft } from "../lib/verse-suggest";
 import { REFLECTIONS_PER_ITEM, type PlanReflection, type Reflection } from "../lib/reflect";
 import storage from "../lib/storage";
 import { clampTextSize, DEFAULT_TEXT_SIZE, getReadingTheme, type ReadingThemeId } from "../lib/reading-prefs";
@@ -184,6 +185,9 @@ interface AppState {
   studyEntries: Record<string, StudyEntry>;
   /** Local date a study was last finished, which adds a bonus Ask AI question that day. */
   aiStudyBonusDate: string | null;
+  /** Suggest verses on journal entries: the day of the last tap and how many that day (lib/verse-suggest.ts). */
+  verseSuggestDate: string | null;
+  verseSuggestUsed: number;
   /** Local date an extra Ask AI question was bought in the Rewards Shop (one a day). */
   aiShopBonusDate: string | null;
 
@@ -302,6 +306,8 @@ interface AppState {
   startStudy: (passage: Passage, method?: StudyMethod) => string;
   /** Saves writing in one step of a study. */
   saveStudyStep: (id: string, step: StudyStep, text: string) => void;
+  /** Counts one Suggest verses tap for today. False when none are left (lib/verse-suggest.ts). */
+  recordVerseSuggestion: () => boolean;
   /** Keeps an AI hint on the study and counts it. False when none are left. */
   recordStudyHint: (id: string, step: StudyStep, hint: string) => boolean;
   /** Finishes a study. Returns true when this earned today's bonus Ask AI question. */
@@ -401,6 +407,8 @@ export const useAppStore = create<AppState>()(
 
       studyEntries: {},
       aiStudyBonusDate: null,
+      verseSuggestDate: null,
+      verseSuggestUsed: 0,
       aiShopBonusDate: null,
 
       journalEntries: {},
@@ -691,6 +699,15 @@ export const useAppStore = create<AppState>()(
           if (stepText(entry, step) === trimmed) return state;
           return { studyEntries: { ...state.studyEntries, [id]: { ...withStepText(entry, step, trimmed), updatedAt: Date.now() } } };
         }),
+
+      recordVerseSuggestion: () => {
+        const state = get();
+        const today = localDateString();
+        if (verseSuggestionsLeft(state.verseSuggestDate, state.verseSuggestUsed, today) <= 0) return false;
+        // Counted only: the entry's text is never tracked.
+        set({ verseSuggestDate: today, verseSuggestUsed: (state.verseSuggestDate === today ? state.verseSuggestUsed : 0) + 1 });
+        return true;
+      },
 
       recordStudyHint: (id, step, hint) => {
         const entry = get().studyEntries[id];

@@ -19,13 +19,20 @@
  *   plan day (lib/reflect.ts).
  *   -> 200 { reflection }
  *
+ * POST /suggest-verses { text, verse?, translation? }
+ *   Suggest verses for one journal entry, sent only when the reader taps. Same sign-in rule as
+ *   /hint, never counted toward the daily questions; the app allows 3 a day (lib/verse-suggest.ts).
+ *   The entry's text is not logged.
+ *   -> 200 { suggestions: [{ reference, why }] }
+ *
  * The Anthropic API key lives only here, as the ANTHROPIC_API_KEY secret.
  */
 import Anthropic from "@anthropic-ai/sdk";
 
 import { type AccountQuota, accountDay, inviteGateOn, makeAccountQuota } from "./quota";
-import { HINT_PROMPT, REFLECT_PROMPT, SYSTEM_PROMPT } from "./prompt";
+import { HINT_PROMPT, REFLECT_PROMPT, SUGGEST_PROMPT, SYSTEM_PROMPT } from "./prompt";
 import { BadRequest, buildReflectMessage, validateReflect, type ValidReflect } from "./reflect";
+import { buildSuggestMessage, parseSuggestions, validateSuggest, type ValidSuggest } from "./suggest";
 
 export interface Env {
   ANTHROPIC_API_KEY: string;
@@ -217,7 +224,7 @@ export default {
     if (request.method === "GET" && url.pathname === "/") {
       return json({ ok: true, service: "deepword-ai" }, 200, cors);
     }
-    if (request.method !== "POST" || !["/ask", "/hint", "/reflect"].includes(url.pathname)) {
+    if (request.method !== "POST" || !["/ask", "/hint", "/reflect", "/suggest-verses"].includes(url.pathname)) {
       return json({ error: "Not found." }, 404, cors);
     }
     // Browsers must come from an allowed site. (The phone apps send no Origin header.)
@@ -238,6 +245,7 @@ export default {
 
     if (url.pathname === "/hint") return handleHint(request, env, cors);
     if (url.pathname === "/reflect") return handleReflect(request, env, cors);
+    if (url.pathname === "/suggest-verses") return handleSuggest(request, env, cors);
 
     let ask: ValidAsk;
     try {
@@ -437,4 +445,39 @@ export function reflectRequest(reflect: ValidReflect, model: string): Anthropic.
     system: [{ type: "text", text: REFLECT_PROMPT, cache_control: { type: "ephemeral" } }],
     messages: [{ role: "user", content: buildReflectMessage(reflect) }],
   };
+}
+
+/** Suggest verses for one journal entry. Never counted toward the daily questions; never logged. */
+async function handleSuggest(request: Request, env: Env, cors: Record<string, string>): Promise<Response> {
+  let suggest: ValidSuggest;
+  try {
+    suggest = validateSuggest((await request.json()) as Parameters<typeof validateSuggest>[0]);
+  } catch (err) {
+    const message = err instanceof BadRequest ? err.message : "That request couldn't be read.";
+    return json({ error: message }, 400, cors);
+  }
+  const notReader = await requireReader(request, env, cors, "get verse suggestions");
+  if (notReader) return notReader;
+
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 2, timeout: 30_000 });
+  try {
+    const response = await client.messages.create({
+      model: env.MODEL || DEFAULT_MODEL,
+      max_tokens: 500,
+      output_config: { effort: "low" },
+      system: [{ type: "text", text: SUGGEST_PROMPT, cache_control: { type: "ephemeral" } }],
+      messages: [{ role: "user", content: buildSuggestMessage(suggest) }],
+    });
+    const text = response.content.flatMap((block) => (block.type === "text" ? [block.text] : [])).join("\n");
+    const suggestions = response.stop_reason === "refusal" ? [] : parseSuggestions(text);
+    if (!suggestions.length) return json({ error: "No verses came back. Please try again." }, 502, cors);
+    return json({ suggestions }, 200, cors);
+  } catch (err) {
+    if (err instanceof Anthropic.RateLimitError) {
+      return json({ error: "The study companion is busy right now. Please try again shortly." }, 429, cors);
+    }
+    // Only the status: the entry is private, so nothing from the request is logged.
+    console.error("Suggest error", err instanceof Anthropic.APIError ? err.status : "failed");
+    return json({ error: "Something went wrong. Please try again." }, 502, cors);
+  }
 }
