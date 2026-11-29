@@ -1,6 +1,7 @@
 import { Link, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { AppState, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { JournalHomeRow } from "../../components/journal/journal-card";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -299,6 +300,8 @@ export default function HomeScreen() {
             <Ionicons name="chevron-forward" size={16} color="#9CA3AF" />
           </Pressable>
         )}
+
+        <JournalHomeRow />
 
         <PickUp
           lastRead={lastRead}

@@ -19,6 +19,7 @@
  * - Guided study progress is combined by plan, and answers by question; the more recently changed copy wins.
  * - Study journal entries are combined by id, newest change wins; deleted ones stay as small marks.
  *   The date a study last earned the bonus Ask AI question takes the later one.
+ * - Journal entries and prayers are combined by id the same way, deletions kept as small marks.
  * - Ask AI answers are combined by id, newest change wins, deletions kept as tombstones; then
  *   history is capped (all saved answers, the newest unsaved ones; see lib/ai-answers.ts).
  * - Badges and claimed bonuses are combined.
@@ -65,6 +66,8 @@ export const SYNCED_KEYS = [
   "studyEntries",
   "aiStudyBonusDate",
   "aiShopBonusDate",
+  "journalEntries",
+  "prayerRequests",
   "ownedReadingThemes",
   "aiAnswers",
   "currentReadStreak",
@@ -154,6 +157,8 @@ export function mergeSyncData(local: SyncData, remote: SyncData, accountFirst: b
   merged.planAnswers = answers;
   merged.planReflections = mergeByUpdatedAt(local.planReflections, remote.planReflections);
   merged.studyEntries = mergeByUpdatedAt(local.studyEntries, remote.studyEntries);
+  merged.journalEntries = mergeByUpdatedAt(local.journalEntries, remote.journalEntries);
+  merged.prayerRequests = mergeByUpdatedAt(local.prayerRequests, remote.prayerRequests);
   const bonusDates = [local.aiStudyBonusDate, remote.aiStudyBonusDate].filter((d): d is string => !!d).sort();
   merged.aiStudyBonusDate = bonusDates[bonusDates.length - 1] ?? null;
   const shopDates = [local.aiShopBonusDate, remote.aiShopBonusDate].filter((d): d is string => !!d).sort();

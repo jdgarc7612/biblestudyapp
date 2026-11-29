@@ -65,6 +65,8 @@ export default function RootLayout() {
           <Stack.Screen name="answers/[id]" />
           <Stack.Screen name="journal/index" />
           <Stack.Screen name="journal/entry" />
+          <Stack.Screen name="journal/write" />
+          <Stack.Screen name="journal/prayer" />
           <Stack.Screen name="shop" />
           <Stack.Screen name="memory/index" />
           <Stack.Screen name="memory/challenge" />

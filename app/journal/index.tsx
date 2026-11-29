@@ -1,44 +1,255 @@
-import { useRouter } from "expo-router";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useEffect, useMemo, useState } from "react";
+import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { StudyRow } from "../../components/study/journal-card";
-import { listStudies } from "../../lib/study-journal";
-import { useAppStore } from "../../store/useAppStore";
 import { BackButton } from "../../components/back-button";
+import { BLUE, EARTH, shortDate, TimelineRow } from "../../components/journal/journal-ui";
+import { serifFont } from "../../constants/fonts";
+import {
+  groupByMonth,
+  journalTimeline,
+  listPrayers,
+  prayedForLabel,
+  searchTimeline,
+  type JournalFilter,
+  type PrayerItem,
+} from "../../lib/journal";
+import { useAppStore } from "../../store/useAppStore";
 
-const BLUE = "#4A6FA5";
+const FILTERS: { id: JournalFilter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "entries", label: "Entries" },
+  { id: "prayers", label: "Prayers" },
+  { id: "studies", label: "Studies" },
+];
 
-/** Every study, newest first. Each opens to read back or keep writing. */
+const isFilter = (v: unknown): v is JournalFilter => FILTERS.some((f) => f.id === v);
+
+/**
+ * The Journal: what you've written, prayed and studied, newest first. Private to you.
+ * `show` opens it on one kind ("entries", "prayers" or "studies").
+ */
 export default function JournalScreen() {
   const router = useRouter();
-  const entries = useAppStore((s) => s.studyEntries);
-  const studies = listStudies(entries);
+  const { show } = useLocalSearchParams<{ show?: string }>();
+  const [filter, setFilter] = useState<JournalFilter>(isFilter(show) ? show : "all");
+  useEffect(() => {
+    if (isFilter(show)) setFilter(show);
+  }, [show]);
+  const [query, setQuery] = useState("");
+
+  const entries = useAppStore((s) => s.journalEntries);
+  const prayers = useAppStore((s) => s.prayerRequests);
+  const studies = useAppStore((s) => s.studyEntries);
+
+  const everything = useMemo(() => journalTimeline(entries, prayers, studies), [entries, prayers, studies]);
+  const items = useMemo(
+    () => searchTimeline(journalTimeline(entries, prayers, studies, filter), query),
+    [entries, prayers, studies, filter, query]
+  );
+  const months = groupByMonth(items);
+  const { open, answered } = listPrayers(prayers);
+  const searching = query.trim().length > 0;
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
       <View className="flex-row items-center px-5 py-3 border-b border-gray-100 dark:border-gray-800">
-        <BackButton fallback="/study" className="p-1 mr-2" />
-        <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1">Your studies</Text>
-        <Pressable onPress={() => router.push("/journal/entry")} hitSlop={8} className="flex-row items-center active:opacity-60">
-          <Ionicons name="add" size={18} color={BLUE} />
-          <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">New</Text>
-        </Pressable>
+        <BackButton fallback="/profile" className="p-1 mr-2" />
+        <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1">Journal</Text>
+        <View className="flex-row items-center">
+          <Ionicons name="lock-closed" size={12} color="#9CA3AF" />
+          <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 ml-1">Private to you</Text>
+        </View>
       </View>
-      <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }}>
-        {studies.length === 0 ? (
-          <Text className="text-[15px] text-gray-500 dark:text-gray-400 text-center mt-10">
-            No studies yet. Start one from the Study tab, or tap a verse while reading and choose Study.
-          </Text>
+      <ScrollView
+        contentContainerStyle={{ padding: 20, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View className="flex-row mb-5" style={{ gap: 8 }}>
+          <Pressable
+            onPress={() => router.push("/journal/write")}
+            className="flex-1 flex-row items-center justify-center rounded-2xl py-3 active:opacity-80"
+            style={{ backgroundColor: BLUE }}
+          >
+            <Ionicons name="create-outline" size={17} color="#FFFFFF" />
+            <Text className="text-[15px] font-semibold text-white ml-2">Write</Text>
+          </Pressable>
+          <Pressable
+            onPress={() => router.push("/journal/prayer")}
+            className="flex-1 flex-row items-center justify-center rounded-2xl py-3 active:opacity-80"
+            style={{ backgroundColor: `${EARTH}26` }}
+          >
+            <Ionicons name="heart-outline" size={17} color="#8A6A44" />
+            <Text className="text-[15px] font-semibold ml-2" style={{ color: "#8A6A44" }}>
+              Add a prayer
+            </Text>
+          </Pressable>
+        </View>
+
+        {everything.length === 0 && open.length === 0 ? (
+          <EmptyJournal />
         ) : (
-          <View className="rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden">
-            {studies.map((s, i) => (
-              <StudyRow key={s.id} study={s} first={i === 0} />
-            ))}
-          </View>
+          <>
+            {everything.length >= 4 && (
+              <View className="flex-row items-center rounded-2xl bg-gray-100 dark:bg-gray-800 px-3.5 mb-3">
+                <Ionicons name="search" size={15} color="#9CA3AF" />
+                <TextInput
+                  value={query}
+                  onChangeText={setQuery}
+                  placeholder="Search your journal"
+                  placeholderTextColor="#9CA3AF"
+                  className="flex-1 py-2.5 ml-2 text-[15px] text-gray-900 dark:text-white"
+                  accessibilityLabel="Search your journal"
+                  returnKeyType="search"
+                />
+                {searching && (
+                  <Pressable onPress={() => setQuery("")} hitSlop={8} accessibilityLabel="Clear search">
+                    <Ionicons name="close-circle" size={16} color="#9CA3AF" />
+                  </Pressable>
+                )}
+              </View>
+            )}
+
+            <View className="flex-row mb-5" style={{ gap: 6 }} accessibilityRole="tablist">
+              {FILTERS.map((f) => {
+                const on = f.id === filter;
+                return (
+                  <Pressable
+                    key={f.id}
+                    onPress={() => setFilter(f.id)}
+                    accessibilityRole="tab"
+                    accessibilityState={{ selected: on }}
+                    className={`rounded-full px-3.5 py-1.5 ${on ? "" : "border border-gray-200 dark:border-gray-700"}`}
+                    style={on ? { backgroundColor: BLUE } : undefined}
+                  >
+                    <Text className={`text-[13px] font-semibold ${on ? "text-white" : "text-gray-600 dark:text-gray-300"}`}>{f.label}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+
+            {filter === "prayers" && !searching ? (
+              <PrayerList open={open} answered={answered} />
+            ) : months.length === 0 ? (
+              <Text className="text-[15px] text-gray-500 dark:text-gray-400 text-center mt-6">
+                {searching
+                  ? "Nothing in your journal matches that."
+                  : filter === "entries"
+                    ? "No entries yet. Tap Write to start one."
+                    : "Finished studies show up here. Start one from the Study tab."}
+              </Text>
+            ) : (
+              months.map((m) => (
+                <View key={m.label} className="mb-5">
+                  <Text className="text-xs font-semibold uppercase tracking-wide text-brand-earth mb-2">{m.label}</Text>
+                  <View className="rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden">
+                    {m.items.map((item, i) => (
+                      <TimelineRow key={`${item.kind}-${item.id}`} item={item} first={i === 0} />
+                    ))}
+                  </View>
+                </View>
+              ))
+            )}
+          </>
         )}
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+function EmptyJournal() {
+  return (
+    <View className="rounded-3xl bg-brand-blue/5 dark:bg-brand-blue/15 px-5 py-6">
+      <Text style={{ fontFamily: serifFont }} className="text-[22px] leading-8 text-gray-900 dark:text-white mb-2">
+        A quiet place for what God is doing
+      </Text>
+      <Text className="text-[15px] leading-6 text-gray-600 dark:text-gray-300">
+        Write what you&apos;re learning and what&apos;s on your heart, keep a list of what you&apos;re praying for, and mark
+        prayers answered when they are. Studies you finish show up here too. Only you can see it.
+      </Text>
+    </View>
+  );
+}
+
+/** Prayers still being prayed, then the answered ones: the part of a journal most worth looking back on. */
+function PrayerList({ open, answered }: { open: PrayerItem[]; answered: PrayerItem[] }) {
+  const router = useRouter();
+  const setPrayerAnswered = useAppStore((s) => s.setPrayerAnswered);
+  if (open.length === 0 && answered.length === 0) {
+    return (
+      <Text className="text-[15px] text-gray-500 dark:text-gray-400 text-center mt-6">
+        No prayers yet. Add what you&apos;re praying for, and mark it answered when it is.
+      </Text>
+    );
+  }
+  const openPrayer = (id: string) => router.push({ pathname: "/journal/prayer", params: { id } });
+  return (
+    <>
+      {open.length > 0 && (
+        <View className="mb-6">
+          <Text className="text-xs font-semibold uppercase tracking-wide text-brand-earth mb-2">Praying for · {open.length}</Text>
+          <View className="rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden">
+            {open.map((p, i) => (
+              <View key={p.id} className={`flex-row items-center px-4 py-3.5 ${i === 0 ? "" : "border-t border-gray-100 dark:border-gray-800"}`}>
+                <Pressable onPress={() => openPrayer(p.id)} className="flex-1 active:opacity-70" accessibilityRole="button">
+                  <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-800 dark:text-gray-200" numberOfLines={2}>
+                    {p.text}
+                  </Text>
+                  <Text className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 mt-0.5">Added {shortDate(p.createdAt)}</Text>
+                </Pressable>
+                <Pressable
+                  onPress={() => setPrayerAnswered(p.id, {})}
+                  accessibilityLabel={`Mark answered: ${p.text}`}
+                  hitSlop={6}
+                  className="flex-row items-center rounded-full px-3 py-1.5 ml-3 border active:opacity-60"
+                  style={{ borderColor: `${EARTH}66` }}
+                >
+                  <Ionicons name="checkmark" size={13} color="#8A6A44" />
+                  <Text className="text-xs font-semibold ml-1" style={{ color: "#8A6A44" }}>
+                    Answered
+                  </Text>
+                </Pressable>
+              </View>
+            ))}
+          </View>
+        </View>
+      )}
+      {answered.length > 0 && (
+        <View>
+          <Text className="text-xs font-semibold uppercase tracking-wide text-brand-earth mb-2">
+            Answered · {answered.length}
+          </Text>
+          <View className="rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden">
+            {answered.map((p, i) => (
+              <Pressable
+                key={p.id}
+                onPress={() => openPrayer(p.id)}
+                accessibilityRole="button"
+                className={`flex-row px-4 py-3.5 active:opacity-70 ${i === 0 ? "" : "border-t border-gray-100 dark:border-gray-800"}`}
+              >
+                <View className="w-6 h-6 rounded-full items-center justify-center mr-3 mt-0.5" style={{ backgroundColor: EARTH }}>
+                  <Ionicons name="checkmark" size={13} color="#FFFFFF" />
+                </View>
+                <View className="flex-1">
+                  <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-800 dark:text-gray-200" numberOfLines={2}>
+                    {p.text}
+                  </Text>
+                  {p.answerNote ? (
+                    <Text className="text-[13px] leading-5 text-gray-600 dark:text-gray-300 mt-0.5" numberOfLines={2}>
+                      {p.answerNote}
+                    </Text>
+                  ) : null}
+                  <Text className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 mt-1">
+                    Answered {shortDate(p.answeredAt ?? p.updatedAt)} · {prayedForLabel(p)}
+                  </Text>
+                </View>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+      )}
+    </>
   );
 }
