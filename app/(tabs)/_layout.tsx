@@ -69,9 +69,9 @@ export default function TabLayout() {
         name="ai"
         options={{
           title: "Ask AI",
-          // AI is purple everywhere in the app, the tab included.
-          tabBarIcon: ({ size }) => (
-            <Ionicons name="sparkles" size={size} color={AI_PURPLE} />
+          // Gray like the other tabs until selected, then AI purple.
+          tabBarIcon: ({ color, size, focused }) => (
+            <Ionicons name="sparkles" size={size} color={focused ? AI_PURPLE : color} />
           ),
         }}
       />
