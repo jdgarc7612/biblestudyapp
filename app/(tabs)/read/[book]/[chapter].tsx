@@ -15,6 +15,8 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
+import { WHOLE_CHAPTER } from "../../../../lib/study-journal";
+import { JournalNudge } from "../../../../components/journal/journal-card";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -824,9 +826,16 @@ function ChapterReader({
         </View>
         )}
         {!chapterData.loading && !chapterData.error && (
-          <Text className="text-[11px] text-gray-300 dark:text-gray-600 mt-8">
-            {translation} · Public domain
-          </Text>
+          <>
+            <JournalNudge
+              passage={{ book: bookId, chapter: chapterNum, start: 1, end: WHOLE_CHAPTER }}
+              label={`Journal about ${book.short} ${chapterNum}`}
+              className="mt-10"
+            />
+            <Text className="text-[11px] text-gray-300 dark:text-gray-600 mt-8">
+              {translation} · Public domain
+            </Text>
+          </>
         )}
       </ScrollView>
       </Animated.View>

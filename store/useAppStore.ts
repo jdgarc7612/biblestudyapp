@@ -51,6 +51,17 @@ import {
   type StudyStep,
 } from "../lib/study-journal";
 import {
+  deletedEntry,
+  deletedPrayer,
+  makeJournalId,
+  newJournalEntry,
+  newPrayer,
+  withAnswer,
+  type JournalEntry,
+  type JournalVerse,
+  type PrayerRequest,
+} from "../lib/journal";
+import {
   applyHighlight,
   type HighlightColor,
   type SavedVerse,
@@ -176,6 +187,10 @@ interface AppState {
   /** Local date an extra Ask AI question was bought in the Rewards Shop (one a day). */
   aiShopBonusDate: string | null;
 
+  /** Journal (lib/journal.ts): free entries and prayers. Private, synced, never logged or sent to AI. */
+  journalEntries: Record<string, JournalEntry>;
+  prayerRequests: Record<string, PrayerRequest>;
+
   // Read streak
   currentReadStreak: number;
   longestReadStreak: number;
@@ -258,6 +273,17 @@ interface AppState {
   /** Adds a verse or range to Saved. Never touches the Memory deck. */
   saveVerse: (id: string, entry: Pick<SavedVerse, "reference" | "translation" | "text">) => void;
   unsaveVerse: (id: string) => void;
+  /**
+   * Saves a journal entry's writing and verse; with no id, makes a new one (only if there's
+   * something written). Returns the entry's id, or null when nothing was made.
+   */
+  saveJournalEntry: (id: string | null, text: string, verse?: JournalVerse | null) => string | null;
+  deleteJournalEntry: (id: string) => void;
+  /** Saves a prayer's words; with no id, adds a new one. Returns its id, or null if empty. */
+  savePrayer: (id: string | null, text: string) => string | null;
+  /** Marks a prayer answered (with a note on how) or, with null, back to still praying. */
+  setPrayerAnswered: (id: string, answered: { note?: string } | null) => void;
+  deletePrayer: (id: string) => void;
   /** Makes a plan the active one, starting it fresh if it's new or already finished. */
   startPlan: (id: string, totalDays: number) => void;
   /** Starts a plan over from day 1. */
@@ -376,6 +402,9 @@ export const useAppStore = create<AppState>()(
       studyEntries: {},
       aiStudyBonusDate: null,
       aiShopBonusDate: null,
+
+      journalEntries: {},
+      prayerRequests: {},
 
       deletedCardIds: [],
       syncedUserId: null,
@@ -732,6 +761,61 @@ export const useAppStore = create<AppState>()(
           const existing = state.savedVerses[id];
           if (!existing || existing.removed) return state;
           return { savedVerses: { ...state.savedVerses, [id]: { ...existing, removed: true, updatedAt: Date.now() } } };
+        }),
+
+      // Journal: nothing here is tracked, so no journal text or verse ever reaches activity.
+      saveJournalEntry: (id, text, verse) => {
+        const trimmed = text.trim();
+        const existing = id ? get().journalEntries[id] : undefined;
+        if (!existing || existing.deleted) {
+          if (!trimmed) return null;
+          const newId = makeJournalId("entry");
+          set((state) => ({ journalEntries: { ...state.journalEntries, [newId]: newJournalEntry(trimmed, verse ?? undefined) } }));
+          return newId;
+        }
+        const sameVerse = verse === undefined || JSON.stringify(verse ?? null) === JSON.stringify(existing.verse ?? null);
+        if (existing.text === trimmed && sameVerse) return id;
+        const next: JournalEntry = { ...existing, text: trimmed, updatedAt: Date.now() };
+        if (verse === null) delete next.verse;
+        else if (verse) next.verse = verse;
+        set((state) => ({ journalEntries: { ...state.journalEntries, [id!]: next } }));
+        return id;
+      },
+
+      deleteJournalEntry: (id) =>
+        set((state) => {
+          const entry = state.journalEntries[id];
+          if (!entry || entry.deleted) return state;
+          return { journalEntries: { ...state.journalEntries, [id]: deletedEntry(entry, Date.now()) } };
+        }),
+
+      savePrayer: (id, text) => {
+        const trimmed = text.trim();
+        const existing = id ? get().prayerRequests[id] : undefined;
+        if (!existing || existing.deleted) {
+          if (!trimmed) return null;
+          const newId = makeJournalId("prayer");
+          set((state) => ({ prayerRequests: { ...state.prayerRequests, [newId]: newPrayer(trimmed) } }));
+          return newId;
+        }
+        if (!trimmed || existing.text === trimmed) return id;
+        set((state) => ({ prayerRequests: { ...state.prayerRequests, [id!]: { ...existing, text: trimmed, updatedAt: Date.now() } } }));
+        return id;
+      },
+
+      setPrayerAnswered: (id, answered) =>
+        set((state) => {
+          const prayer = state.prayerRequests[id];
+          if (!prayer || prayer.deleted) return state;
+          const now = Date.now();
+          return { prayerRequests: { ...state.prayerRequests, [id]: withAnswer(prayer, answered ? { at: now, note: answered.note } : null, now) } };
+        }),
+
+      deletePrayer: (id) =>
+        set((state) => {
+          const prayer = state.prayerRequests[id];
+          if (!prayer || prayer.deleted) return state;
+          return { prayerRequests: { ...state.prayerRequests, [id]: deletedPrayer(prayer, Date.now()) } };
         }),
 
       logReadEngagement: () => {

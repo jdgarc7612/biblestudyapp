@@ -26,7 +26,7 @@ export function JournalCard() {
           </View>
           <View className="flex-1">
             <Text className="text-[17px] font-bold text-gray-900 dark:text-white">Study a passage</Text>
-            <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-0.5">Study journal · private to you</Text>
+            <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-0.5">Guided study · saved to your Journal</Text>
           </View>
         </View>
         <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-600 dark:text-gray-300 mb-4">
@@ -58,7 +58,7 @@ export function JournalCard() {
             <StudyRow key={s.id} study={s} />
           ))}
           {studies.length > SHOWN && (
-            <Pressable onPress={() => router.push("/journal")} className="border-t border-gray-100 dark:border-gray-800 py-3 items-center active:opacity-60">
+            <Pressable onPress={() => router.push({ pathname: "/journal", params: { show: "studies" } })} className="border-t border-gray-100 dark:border-gray-800 py-3 items-center active:opacity-60">
               <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">See all {studies.length} studies</Text>
             </Pressable>
           )}

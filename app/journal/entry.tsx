@@ -18,6 +18,7 @@ import { FormattedText } from "../../components/ai/formatted-text";
 import { ReadingText } from "../../components/plans/reading-text";
 import { SettingCard } from "../../components/read/setting-card";
 import { PassagePicker } from "../../components/study/passage-picker";
+import { JournalNudge } from "../../components/journal/journal-card";
 import { loadPassageText, ReflectBox } from "../../components/study/reflect-box";
 import { serifFont } from "../../constants/fonts";
 import { claimStudyBonus, getStudyHint } from "../../lib/ai-client";
@@ -107,7 +108,7 @@ export default function StudyEntryScreen() {
         <View className="flex-1 items-center justify-center px-8">
           <Text className="text-[15px] text-gray-500 dark:text-gray-400 text-center mb-4">This study isn&apos;t here any more.</Text>
           <Pressable onPress={() => router.replace("/journal")} className="rounded-2xl px-5 py-3 active:opacity-80" style={{ backgroundColor: BLUE }}>
-            <Text className="text-[15px] font-semibold text-white">See your studies</Text>
+            <Text className="text-[15px] font-semibold text-white">Open your Journal</Text>
           </Pressable>
         </View>
       ) : view.kind === "pick" ? (
@@ -611,6 +612,12 @@ function Summary({
           onSave={(r) => saveStudyReflection(id, r)}
         />
       </View>
+
+      <JournalNudge
+        passage={{ book: entry.book, chapter: entry.chapter, start: entry.start, end: entry.end }}
+        label="Add a journal entry about this"
+        className="mt-5"
+      />
 
       <View className="flex-row mt-4" style={{ gap: 8 }}>
         <Pressable onPress={onDone} className="flex-1 items-center rounded-2xl py-3 active:opacity-80" style={{ backgroundColor: BLUE }}>

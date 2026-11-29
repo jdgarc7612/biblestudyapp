@@ -37,7 +37,7 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "If you use Omeora without an account",
     body: [
-      "Your reading progress, notes, guided study answers, study journal entries, memory verses, streaks and Ask AI conversations are saved only on your device (or in your browser). We can't see them. Clearing the app's data or your browser's site data erases them.",
+      "Your reading progress, notes, guided study answers, study journal entries, journal entries and prayers, memory verses, streaks and Ask AI conversations are saved only on your device (or in your browser). We can't see them. Clearing the app's data or your browser's site data erases them.",
     ],
   },
   {
@@ -45,7 +45,7 @@ export const PRIVACY: LegalSection[] = [
     body: [
       "We keep your email address (or the account details Apple or Google share when you sign in with them) so you can sign in.",
       "We keep a copy of your study so it follows you to any device:",
-      "• your notes, guided study answers and study journal entries",
+      "• your notes, guided study answers, study journal entries, and your journal entries and prayers",
       "• your memory verses and review schedule",
       "• your reading and guided study progress, streaks, badges and tokens",
       "• your settings, such as your first name and preferred translation",
@@ -57,7 +57,7 @@ export const PRIVACY: LegalSection[] = [
     heading: "How you use Omeora (during the test)",
     body: [
       "While Omeora is in its private test, we record which screens and features you use when you're signed in, such as opening a chapter, a Setting card or Go Deeper, asking AI, or finishing a memory review, with the time, the book and chapter, and your device type. We use it only to see what's helpful and improve the app.",
-      "We never record the text of your notes, your Ask AI questions or answers, your guided study answers or your study journal this way. Only Josh can see this activity, and it's deleted with your account.",
+      "We never record the text of your notes, your Ask AI questions or answers, your guided study answers, your study journal, or your journal entries and prayers this way. Only Josh can see this activity, and it's deleted with your account.",
     ],
   },
   {

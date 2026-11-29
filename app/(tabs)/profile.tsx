@@ -1,6 +1,7 @@
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { JournalProfileCard } from "../../components/journal/journal-card";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -287,6 +288,8 @@ export default function ProfileScreen() {
             freezes={memoryStreakFreezesAvailable}
           />
         </View>
+
+        <JournalProfileCard />
 
         <Pressable
           onPress={() => router.push("/shop")}
