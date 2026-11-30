@@ -7,7 +7,7 @@ import { writeClipboard } from "./clipboard";
  * Where the web app lives, for links that open on any device. On the web the page's own address
  * is used instead, so a move to a new domain carries over by itself.
  */
-const PUBLISHED_WEB_APP = "https://jdgarc7612.github.io/biblestudyapp";
+const PUBLISHED_WEB_APP = "https://app.omeora.com";
 
 export function webAppUrl(path: string): string {
   if (Platform.OS === "web" && typeof window !== "undefined" && window.location) {

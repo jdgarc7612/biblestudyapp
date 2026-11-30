@@ -46,8 +46,9 @@ People sign in by typing a 6-digit code from an email; there are no passwords to
 
 **Authentication → URL Configuration:**
 
-- **Site URL:** `https://jdgarc7612.github.io/biblestudyapp/`
+- **Site URL:** `https://app.omeora.com/`
 - **Redirect URLs** (add each one):
+  - `https://app.omeora.com/**`
   - `https://jdgarc7612.github.io/biblestudyapp/**`
   - `http://localhost:8081/**`
   - `biblestudyapp://**`
