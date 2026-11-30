@@ -1,0 +1,320 @@
+{
+ "0": {
+  "text": "You want to understand the Bible, not just read it.",
+  "heard": "You want to understand the Bible, not just read it. O 'Mara!",
+  "ok": true,
+  "words": [
+   {
+    "w": "You",
+    "s": 0.0,
+    "e": 0.48
+   },
+   {
+    "w": "want",
+    "s": 0.48,
+    "e": 0.78
+   },
+   {
+    "w": "to",
+    "s": 0.78,
+    "e": 1.02
+   },
+   {
+    "w": "understand",
+    "s": 1.02,
+    "e": 1.64
+   },
+   {
+    "w": "the",
+    "s": 1.64,
+    "e": 1.9
+   },
+   {
+    "w": "Bible,",
+    "s": 1.9,
+    "e": 2.2
+   },
+   {
+    "w": "not",
+    "s": 2.62,
+    "e": 2.8
+   },
+   {
+    "w": "just",
+    "s": 2.8,
+    "e": 3.12
+   },
+   {
+    "w": "read",
+    "s": 3.12,
+    "e": 3.42
+   },
+   {
+    "w": "it.",
+    "s": 3.42,
+    "e": 3.9
+   },
+   {
+    "w": "O",
+    "s": 4.26,
+    "e": 4.36
+   },
+   {
+    "w": "'Mara!",
+    "s": 4.36,
+    "e": 4.76
+   }
+  ]
+ },
+ "1": {
+  "text": "Omeora walks with you through every chapter: the setting, the original words, and the questions you didn't know to ask.",
+  "heard": "Not slow, never rushed, no drawn out words. O 'Meara walks with you through every chapter, the setting, the original words, and the questions you didn't know to ask.",
+  "ok": false,
+  "words": [
+   {
+    "w": "Not",
+    "s": 0.0,
+    "e": 0.52
+   },
+   {
+    "w": "slow,",
+    "s": 0.52,
+    "e": 1.04
+   },
+   {
+    "w": "never",
+    "s": 1.62,
+    "e": 1.76
+   },
+   {
+    "w": "rushed,",
+    "s": 1.76,
+    "e": 2.26
+   },
+   {
+    "w": "no",
+    "s": 2.78,
+    "e": 2.96
+   },
+   {
+    "w": "drawn",
+    "s": 2.96,
+    "e": 3.32
+   },
+   {
+    "w": "out",
+    "s": 3.32,
+    "e": 3.56
+   },
+   {
+    "w": "words.",
+    "s": 3.56,
+    "e": 4.08
+   },
+   {
+    "w": "O",
+    "s": 4.88,
+    "e": 4.9
+   },
+   {
+    "w": "'Meara",
+    "s": 4.9,
+    "e": 5.4
+   },
+   {
+    "w": "walks",
+    "s": 5.4,
+    "e": 5.86
+   },
+   {
+    "w": "with",
+    "s": 5.86,
+    "e": 6.2
+   },
+   {
+    "w": "you",
+    "s": 6.2,
+    "e": 6.46
+   },
+   {
+    "w": "through",
+    "s": 6.46,
+    "e": 6.68
+   },
+   {
+    "w": "every",
+    "s": 6.68,
+    "e": 7.18
+   },
+   {
+    "w": "chapter,",
+    "s": 7.18,
+    "e": 7.6
+   },
+   {
+    "w": "the",
+    "s": 8.18,
+    "e": 8.2
+   },
+   {
+    "w": "setting,",
+    "s": 8.2,
+    "e": 8.58
+   },
+   {
+    "w": "the",
+    "s": 9.02,
+    "e": 9.06
+   },
+   {
+    "w": "original",
+    "s": 9.06,
+    "e": 9.38
+   },
+   {
+    "w": "words,",
+    "s": 9.38,
+    "e": 9.82
+   },
+   {
+    "w": "and",
+    "s": 10.34,
+    "e": 10.46
+   },
+   {
+    "w": "the",
+    "s": 10.46,
+    "e": 10.6
+   },
+   {
+    "w": "questions",
+    "s": 10.6,
+    "e": 10.94
+   },
+   {
+    "w": "you",
+    "s": 10.94,
+    "e": 11.34
+   },
+   {
+    "w": "didn't",
+    "s": 11.34,
+    "e": 11.76
+   },
+   {
+    "w": "know",
+    "s": 11.76,
+    "e": 11.96
+   },
+   {
+    "w": "to",
+    "s": 11.96,
+    "e": 12.16
+   },
+   {
+    "w": "ask.",
+    "s": 12.16,
+    "e": 12.5
+   }
+  ]
+ },
+ "2": {
+  "text": "And when you're stuck, just ask.",
+  "heard": "And when you're stuck, just ask.",
+  "ok": true,
+  "words": [
+   {
+    "w": "And",
+    "s": 0.0,
+    "e": 0.4
+   },
+   {
+    "w": "when",
+    "s": 0.4,
+    "e": 0.56
+   },
+   {
+    "w": "you're",
+    "s": 0.56,
+    "e": 0.8
+   },
+   {
+    "w": "stuck,",
+    "s": 0.8,
+    "e": 1.14
+   },
+   {
+    "w": "just",
+    "s": 1.64,
+    "e": 1.84
+   },
+   {
+    "w": "ask.",
+    "s": 1.84,
+    "e": 2.24
+   }
+  ]
+ },
+ "3": {
+  "text": "Omeora. Coming soon.",
+  "heard": "Not slow, never rushed, no drawn -out words. Omeira, coming soon.",
+  "ok": false,
+  "words": [
+   {
+    "w": "Not",
+    "s": 0.0,
+    "e": 0.56
+   },
+   {
+    "w": "slow,",
+    "s": 0.56,
+    "e": 1.08
+   },
+   {
+    "w": "never",
+    "s": 1.62,
+    "e": 1.96
+   },
+   {
+    "w": "rushed,",
+    "s": 1.96,
+    "e": 2.48
+   },
+   {
+    "w": "no",
+    "s": 3.06,
+    "e": 3.26
+   },
+   {
+    "w": "drawn",
+    "s": 3.26,
+    "e": 3.6
+   },
+   {
+    "w": "-out",
+    "s": 3.6,
+    "e": 3.86
+   },
+   {
+    "w": "words.",
+    "s": 3.86,
+    "e": 4.46
+   },
+   {
+    "w": "Omeira,",
+    "s": 5.76,
+    "e": 6.4
+   },
+   {
+    "w": "coming",
+    "s": 7.08,
+    "e": 7.8
+   },
+   {
+    "w": "soon.",
+    "s": 7.8,
+    "e": 8.3
+   }
+  ]
+ }
+}
