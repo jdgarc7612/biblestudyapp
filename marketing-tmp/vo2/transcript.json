@@ -1,0 +1,1017 @@
+{
+ "chirp_end": {
+  "heard": "Omaeora, your Bible study companion.",
+  "words": [
+   {
+    "w": "Omaeora,",
+    "s": 0.0,
+    "e": 0.74
+   },
+   {
+    "w": "your",
+    "s": 1.52,
+    "e": 1.66
+   },
+   {
+    "w": "Bible",
+    "s": 1.66,
+    "e": 1.9
+   },
+   {
+    "w": "study",
+    "s": 1.9,
+    "e": 2.2
+   },
+   {
+    "w": "companion.",
+    "s": 2.2,
+    "e": 2.56
+   }
+  ]
+ },
+ "chirp_l1": {
+  "heard": "Om\u00e9ora walks with you through every chapter, the setting, the original words, and the questions you didn't know to ask.",
+  "words": [
+   {
+    "w": "Om\u00e9ora",
+    "s": 0.0,
+    "e": 0.48
+   },
+   {
+    "w": "walks",
+    "s": 0.48,
+    "e": 0.76
+   },
+   {
+    "w": "with",
+    "s": 0.76,
+    "e": 0.96
+   },
+   {
+    "w": "you",
+    "s": 0.96,
+    "e": 1.14
+   },
+   {
+    "w": "through",
+    "s": 1.14,
+    "e": 1.28
+   },
+   {
+    "w": "every",
+    "s": 1.28,
+    "e": 1.7
+   },
+   {
+    "w": "chapter,",
+    "s": 1.7,
+    "e": 2.0
+   },
+   {
+    "w": "the",
+    "s": 2.68,
+    "e": 2.74
+   },
+   {
+    "w": "setting,",
+    "s": 2.74,
+    "e": 3.06
+   },
+   {
+    "w": "the",
+    "s": 3.52,
+    "e": 3.54
+   },
+   {
+    "w": "original",
+    "s": 3.54,
+    "e": 3.84
+   },
+   {
+    "w": "words,",
+    "s": 3.84,
+    "e": 4.22
+   },
+   {
+    "w": "and",
+    "s": 4.66,
+    "e": 4.78
+   },
+   {
+    "w": "the",
+    "s": 4.78,
+    "e": 4.9
+   },
+   {
+    "w": "questions",
+    "s": 4.9,
+    "e": 5.24
+   },
+   {
+    "w": "you",
+    "s": 5.24,
+    "e": 5.54
+   },
+   {
+    "w": "didn't",
+    "s": 5.54,
+    "e": 5.9
+   },
+   {
+    "w": "know",
+    "s": 5.9,
+    "e": 6.06
+   },
+   {
+    "w": "to",
+    "s": 6.06,
+    "e": 6.22
+   },
+   {
+    "w": "ask.",
+    "s": 6.22,
+    "e": 6.48
+   }
+  ]
+ },
+ "end_A1": {
+  "heard": "O May Ora, your Bible study companion.",
+  "words": [
+   {
+    "w": "O",
+    "s": 0.0,
+    "e": 0.46
+   },
+   {
+    "w": "May",
+    "s": 0.46,
+    "e": 0.84
+   },
+   {
+    "w": "Ora,",
+    "s": 0.84,
+    "e": 1.52
+   },
+   {
+    "w": "your",
+    "s": 2.08,
+    "e": 2.3
+   },
+   {
+    "w": "Bible",
+    "s": 2.3,
+    "e": 2.7
+   },
+   {
+    "w": "study",
+    "s": 2.7,
+    "e": 3.12
+   },
+   {
+    "w": "companion.",
+    "s": 3.12,
+    "e": 3.64
+   }
+  ]
+ },
+ "end_A2": {
+  "heard": "O my aura, your Bible study companion.",
+  "words": [
+   {
+    "w": "O",
+    "s": 0.0,
+    "e": 0.44
+   },
+   {
+    "w": "my",
+    "s": 0.44,
+    "e": 0.78
+   },
+   {
+    "w": "aura,",
+    "s": 0.78,
+    "e": 1.34
+   },
+   {
+    "w": "your",
+    "s": 2.02,
+    "e": 2.2
+   },
+   {
+    "w": "Bible",
+    "s": 2.2,
+    "e": 2.58
+   },
+   {
+    "w": "study",
+    "s": 2.58,
+    "e": 3.02
+   },
+   {
+    "w": "companion.",
+    "s": 3.02,
+    "e": 3.52
+   }
+  ]
+ },
+ "end_B1": {
+  "heard": "O May Ora, your Bible study companion.",
+  "words": [
+   {
+    "w": "O",
+    "s": 0.0,
+    "e": 0.48
+   },
+   {
+    "w": "May",
+    "s": 0.48,
+    "e": 0.98
+   },
+   {
+    "w": "Ora,",
+    "s": 0.98,
+    "e": 1.66
+   },
+   {
+    "w": "your",
+    "s": 2.26,
+    "e": 2.46
+   },
+   {
+    "w": "Bible",
+    "s": 2.46,
+    "e": 2.88
+   },
+   {
+    "w": "study",
+    "s": 2.88,
+    "e": 3.42
+   },
+   {
+    "w": "companion.",
+    "s": 3.42,
+    "e": 3.94
+   }
+  ]
+ },
+ "end_B2": {
+  "heard": "Omae Ora, your Bible study companion.",
+  "words": [
+   {
+    "w": "Omae",
+    "s": 0.0,
+    "e": 0.94
+   },
+   {
+    "w": "Ora,",
+    "s": 0.94,
+    "e": 1.44
+   },
+   {
+    "w": "your",
+    "s": 2.1,
+    "e": 2.22
+   },
+   {
+    "w": "Bible",
+    "s": 2.22,
+    "e": 2.66
+   },
+   {
+    "w": "study",
+    "s": 2.66,
+    "e": 3.1
+   },
+   {
+    "w": "companion.",
+    "s": 3.1,
+    "e": 3.68
+   }
+  ]
+ },
+ "end_C1": {
+  "heard": "O 'Myra, your Bible study companion.",
+  "words": [
+   {
+    "w": "O",
+    "s": 0.0,
+    "e": 0.44
+   },
+   {
+    "w": "'Myra,",
+    "s": 0.44,
+    "e": 1.04
+   },
+   {
+    "w": "your",
+    "s": 1.7,
+    "e": 2.08
+   },
+   {
+    "w": "Bible",
+    "s": 2.08,
+    "e": 2.5
+   },
+   {
+    "w": "study",
+    "s": 2.5,
+    "e": 2.98
+   },
+   {
+    "w": "companion.",
+    "s": 2.98,
+    "e": 3.52
+   }
+  ]
+ },
+ "end_C2": {
+  "heard": "Oh, my aura, your Bible study companion.",
+  "words": [
+   {
+    "w": "Oh,",
+    "s": 0.0,
+    "e": 0.44
+   },
+   {
+    "w": "my",
+    "s": 0.6,
+    "e": 0.74
+   },
+   {
+    "w": "aura,",
+    "s": 0.74,
+    "e": 1.16
+   },
+   {
+    "w": "your",
+    "s": 2.02,
+    "e": 2.22
+   },
+   {
+    "w": "Bible",
+    "s": 2.22,
+    "e": 2.62
+   },
+   {
+    "w": "study",
+    "s": 2.62,
+    "e": 3.1
+   },
+   {
+    "w": "companion.",
+    "s": 3.1,
+    "e": 3.62
+   }
+  ]
+ },
+ "l1_A1": {
+  "heard": "Omaeora walks with you through every chapter, the setting, the original words, and the questions you didn't know to ask.",
+  "words": [
+   {
+    "w": "Omaeora",
+    "s": 0.0,
+    "e": 1.02
+   },
+   {
+    "w": "walks",
+    "s": 1.02,
+    "e": 1.64
+   },
+   {
+    "w": "with",
+    "s": 1.64,
+    "e": 1.98
+   },
+   {
+    "w": "you",
+    "s": 1.98,
+    "e": 2.32
+   },
+   {
+    "w": "through",
+    "s": 2.32,
+    "e": 2.66
+   },
+   {
+    "w": "every",
+    "s": 2.66,
+    "e": 3.3
+   },
+   {
+    "w": "chapter,",
+    "s": 3.3,
+    "e": 3.7
+   },
+   {
+    "w": "the",
+    "s": 4.56,
+    "e": 4.6
+   },
+   {
+    "w": "setting,",
+    "s": 4.6,
+    "e": 5.02
+   },
+   {
+    "w": "the",
+    "s": 5.64,
+    "e": 5.68
+   },
+   {
+    "w": "original",
+    "s": 5.68,
+    "e": 6.12
+   },
+   {
+    "w": "words,",
+    "s": 6.12,
+    "e": 6.6
+   },
+   {
+    "w": "and",
+    "s": 7.16,
+    "e": 7.32
+   },
+   {
+    "w": "the",
+    "s": 7.32,
+    "e": 7.5
+   },
+   {
+    "w": "questions",
+    "s": 7.5,
+    "e": 8.0
+   },
+   {
+    "w": "you",
+    "s": 8.0,
+    "e": 8.48
+   },
+   {
+    "w": "didn't",
+    "s": 8.48,
+    "e": 9.02
+   },
+   {
+    "w": "know",
+    "s": 9.02,
+    "e": 9.24
+   },
+   {
+    "w": "to",
+    "s": 9.24,
+    "e": 9.52
+   },
+   {
+    "w": "ask.",
+    "s": 9.52,
+    "e": 9.86
+   }
+  ]
+ },
+ "l1_A2": {
+  "heard": "Omaeora walks with you through every chapter, the setting, the original words, and the questions you didn't know to ask.",
+  "words": [
+   {
+    "w": "Omaeora",
+    "s": 0.0,
+    "e": 0.94
+   },
+   {
+    "w": "walks",
+    "s": 0.94,
+    "e": 1.62
+   },
+   {
+    "w": "with",
+    "s": 1.62,
+    "e": 1.98
+   },
+   {
+    "w": "you",
+    "s": 1.98,
+    "e": 2.26
+   },
+   {
+    "w": "through",
+    "s": 2.26,
+    "e": 2.54
+   },
+   {
+    "w": "every",
+    "s": 2.54,
+    "e": 3.18
+   },
+   {
+    "w": "chapter,",
+    "s": 3.18,
+    "e": 3.54
+   },
+   {
+    "w": "the",
+    "s": 4.48,
+    "e": 4.52
+   },
+   {
+    "w": "setting,",
+    "s": 4.52,
+    "e": 4.94
+   },
+   {
+    "w": "the",
+    "s": 5.52,
+    "e": 5.56
+   },
+   {
+    "w": "original",
+    "s": 5.56,
+    "e": 6.0
+   },
+   {
+    "w": "words,",
+    "s": 6.0,
+    "e": 6.42
+   },
+   {
+    "w": "and",
+    "s": 7.0,
+    "e": 7.16
+   },
+   {
+    "w": "the",
+    "s": 7.16,
+    "e": 7.3
+   },
+   {
+    "w": "questions",
+    "s": 7.3,
+    "e": 7.78
+   },
+   {
+    "w": "you",
+    "s": 7.78,
+    "e": 8.26
+   },
+   {
+    "w": "didn't",
+    "s": 8.26,
+    "e": 8.76
+   },
+   {
+    "w": "know",
+    "s": 8.76,
+    "e": 8.98
+   },
+   {
+    "w": "to",
+    "s": 8.98,
+    "e": 9.18
+   },
+   {
+    "w": "ask.",
+    "s": 9.18,
+    "e": 9.52
+   }
+  ]
+ },
+ "l1_B1": {
+  "heard": "Omaeora walks with you through every chapter, the setting, the original words, and the questions you didn't know to ask.",
+  "words": [
+   {
+    "w": "Omaeora",
+    "s": 0.0,
+    "e": 1.06
+   },
+   {
+    "w": "walks",
+    "s": 1.06,
+    "e": 1.7
+   },
+   {
+    "w": "with",
+    "s": 1.7,
+    "e": 2.08
+   },
+   {
+    "w": "you",
+    "s": 2.08,
+    "e": 2.38
+   },
+   {
+    "w": "through",
+    "s": 2.38,
+    "e": 2.64
+   },
+   {
+    "w": "every",
+    "s": 2.64,
+    "e": 3.18
+   },
+   {
+    "w": "chapter,",
+    "s": 3.18,
+    "e": 3.72
+   },
+   {
+    "w": "the",
+    "s": 4.48,
+    "e": 4.52
+   },
+   {
+    "w": "setting,",
+    "s": 4.52,
+    "e": 4.94
+   },
+   {
+    "w": "the",
+    "s": 5.5,
+    "e": 5.52
+   },
+   {
+    "w": "original",
+    "s": 5.52,
+    "e": 5.98
+   },
+   {
+    "w": "words,",
+    "s": 5.98,
+    "e": 6.44
+   },
+   {
+    "w": "and",
+    "s": 7.0,
+    "e": 7.14
+   },
+   {
+    "w": "the",
+    "s": 7.14,
+    "e": 7.3
+   },
+   {
+    "w": "questions",
+    "s": 7.3,
+    "e": 7.76
+   },
+   {
+    "w": "you",
+    "s": 7.76,
+    "e": 8.14
+   },
+   {
+    "w": "didn't",
+    "s": 8.14,
+    "e": 8.56
+   },
+   {
+    "w": "know",
+    "s": 8.56,
+    "e": 8.72
+   },
+   {
+    "w": "to",
+    "s": 8.72,
+    "e": 8.88
+   },
+   {
+    "w": "ask.",
+    "s": 8.88,
+    "e": 9.24
+   }
+  ]
+ },
+ "l1_B2": {
+  "heard": "Omayo Ara walks with you through every chapter, the setting, the original words, and the questions you didn't know to ask.",
+  "words": [
+   {
+    "w": "Omayo",
+    "s": 0.0,
+    "e": 0.94
+   },
+   {
+    "w": "Ara",
+    "s": 0.94,
+    "e": 1.22
+   },
+   {
+    "w": "walks",
+    "s": 1.22,
+    "e": 1.9
+   },
+   {
+    "w": "with",
+    "s": 1.9,
+    "e": 2.24
+   },
+   {
+    "w": "you",
+    "s": 2.24,
+    "e": 2.52
+   },
+   {
+    "w": "through",
+    "s": 2.52,
+    "e": 2.82
+   },
+   {
+    "w": "every",
+    "s": 2.82,
+    "e": 3.4
+   },
+   {
+    "w": "chapter,",
+    "s": 3.4,
+    "e": 3.8
+   },
+   {
+    "w": "the",
+    "s": 4.72,
+    "e": 4.76
+   },
+   {
+    "w": "setting,",
+    "s": 4.76,
+    "e": 5.18
+   },
+   {
+    "w": "the",
+    "s": 5.8,
+    "e": 5.82
+   },
+   {
+    "w": "original",
+    "s": 5.82,
+    "e": 6.28
+   },
+   {
+    "w": "words,",
+    "s": 6.28,
+    "e": 6.78
+   },
+   {
+    "w": "and",
+    "s": 7.38,
+    "e": 7.5
+   },
+   {
+    "w": "the",
+    "s": 7.5,
+    "e": 7.68
+   },
+   {
+    "w": "questions",
+    "s": 7.68,
+    "e": 8.22
+   },
+   {
+    "w": "you",
+    "s": 8.22,
+    "e": 8.74
+   },
+   {
+    "w": "didn't",
+    "s": 8.74,
+    "e": 9.22
+   },
+   {
+    "w": "know",
+    "s": 9.22,
+    "e": 9.44
+   },
+   {
+    "w": "to",
+    "s": 9.44,
+    "e": 9.66
+   },
+   {
+    "w": "ask.",
+    "s": 9.66,
+    "e": 10.06
+   }
+  ]
+ },
+ "l1_C1": {
+  "heard": "Omaya walks with you through every chapter, the setting, the original words, and the questions you didn't know to ask.",
+  "words": [
+   {
+    "w": "Omaya",
+    "s": 0.0,
+    "e": 0.84
+   },
+   {
+    "w": "walks",
+    "s": 0.84,
+    "e": 1.14
+   },
+   {
+    "w": "with",
+    "s": 1.14,
+    "e": 1.56
+   },
+   {
+    "w": "you",
+    "s": 1.56,
+    "e": 1.92
+   },
+   {
+    "w": "through",
+    "s": 1.92,
+    "e": 2.3
+   },
+   {
+    "w": "every",
+    "s": 2.3,
+    "e": 2.94
+   },
+   {
+    "w": "chapter,",
+    "s": 2.94,
+    "e": 3.36
+   },
+   {
+    "w": "the",
+    "s": 4.12,
+    "e": 4.16
+   },
+   {
+    "w": "setting,",
+    "s": 4.16,
+    "e": 4.56
+   },
+   {
+    "w": "the",
+    "s": 5.14,
+    "e": 5.16
+   },
+   {
+    "w": "original",
+    "s": 5.16,
+    "e": 5.56
+   },
+   {
+    "w": "words,",
+    "s": 5.56,
+    "e": 6.06
+   },
+   {
+    "w": "and",
+    "s": 6.6,
+    "e": 6.7
+   },
+   {
+    "w": "the",
+    "s": 6.7,
+    "e": 6.86
+   },
+   {
+    "w": "questions",
+    "s": 6.86,
+    "e": 7.34
+   },
+   {
+    "w": "you",
+    "s": 7.34,
+    "e": 7.84
+   },
+   {
+    "w": "didn't",
+    "s": 7.84,
+    "e": 8.18
+   },
+   {
+    "w": "know",
+    "s": 8.18,
+    "e": 8.38
+   },
+   {
+    "w": "to",
+    "s": 8.38,
+    "e": 8.58
+   },
+   {
+    "w": "ask.",
+    "s": 8.58,
+    "e": 8.92
+   }
+  ]
+ },
+ "l1_C2": {
+  "heard": "Omayo -Ra walks with you through every chapter, the setting, the original words, and the questions you didn't know to ask.",
+  "words": [
+   {
+    "w": "Omayo",
+    "s": 0.0,
+    "e": 0.9
+   },
+   {
+    "w": "-Ra",
+    "s": 0.9,
+    "e": 1.14
+   },
+   {
+    "w": "walks",
+    "s": 1.14,
+    "e": 1.78
+   },
+   {
+    "w": "with",
+    "s": 1.78,
+    "e": 2.08
+   },
+   {
+    "w": "you",
+    "s": 2.08,
+    "e": 2.38
+   },
+   {
+    "w": "through",
+    "s": 2.38,
+    "e": 2.68
+   },
+   {
+    "w": "every",
+    "s": 2.68,
+    "e": 3.32
+   },
+   {
+    "w": "chapter,",
+    "s": 3.32,
+    "e": 3.72
+   },
+   {
+    "w": "the",
+    "s": 4.6,
+    "e": 4.62
+   },
+   {
+    "w": "setting,",
+    "s": 4.62,
+    "e": 5.04
+   },
+   {
+    "w": "the",
+    "s": 5.62,
+    "e": 5.66
+   },
+   {
+    "w": "original",
+    "s": 5.66,
+    "e": 6.12
+   },
+   {
+    "w": "words,",
+    "s": 6.12,
+    "e": 6.54
+   },
+   {
+    "w": "and",
+    "s": 7.08,
+    "e": 7.14
+   },
+   {
+    "w": "the",
+    "s": 7.14,
+    "e": 7.28
+   },
+   {
+    "w": "questions",
+    "s": 7.28,
+    "e": 7.76
+   },
+   {
+    "w": "you",
+    "s": 7.76,
+    "e": 8.22
+   },
+   {
+    "w": "didn't",
+    "s": 8.22,
+    "e": 8.72
+   },
+   {
+    "w": "know",
+    "s": 8.72,
+    "e": 8.92
+   },
+   {
+    "w": "to",
+    "s": 8.92,
+    "e": 9.16
+   },
+   {
+    "w": "ask.",
+    "s": 9.16,
+    "e": 9.48
+   }
+  ]
+ },
+ "ref_name": {
+  "heard": "Omeora",
+  "words": [
+   {
+    "w": "Omeora",
+    "s": 0.0,
+    "e": 0.46
+   }
+  ]
+ }
+}
