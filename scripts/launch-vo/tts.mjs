@@ -24,7 +24,7 @@ const { token, project } = await saToken(process.env.GOOGLE_APPLICATION_CREDENTI
 const AUTH = { Authorization: `Bearer ${token}`, 'x-goog-user-project': project };
 
 export const LINES = JSON.parse(readFileSync(new URL('./lines.json', import.meta.url), 'utf8'));
-const PROMPT = 'You are narrating a short, reverent launch trailer for a Bible study app. Read warmly and sincerely, quietly confident, at a natural, flowing pace: not slow, never rushed, no drawn-out words. Say the name Omeora as "oh-meh-OR-ah", with the stress on OR.';
+const PROMPT = 'Narrate warmly and reverently, with quiet confidence, at a natural pace.';
 const RATE = 24000;
 const OUT = 'marketing-tmp/vo';
 mkdirSync(OUT, { recursive: true });

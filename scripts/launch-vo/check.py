@@ -3,7 +3,7 @@ import json, re, sys, glob
 from faster_whisper import WhisperModel
 lines = json.load(open('scripts/launch-vo/lines.json'))
 m = WhisperModel('small.en', device='cpu', compute_type='int8')
-norm = lambda s: [w for w in re.sub(r"[^a-z' ]", ' ', s.lower()).split() if w not in ('omeora',)]
+norm = lambda s: [w for w in re.sub(r"[^a-z' ]", ' ', s.lower()).split() if w not in ('omeora','oh','meh','ora')]
 out, bad = {}, []
 for i, text in enumerate(lines):
     segs, _ = m.transcribe(f'marketing-tmp/vo/line{i}.wav', word_timestamps=True, language='en')
