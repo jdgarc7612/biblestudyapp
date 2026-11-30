@@ -1,0 +1,235 @@
+{
+ "0": {
+  "text": "You want to understand the Bible, not just read it.",
+  "heard": "You want to understand the Bible, not just read it.",
+  "ok": true,
+  "words": [
+   {
+    "w": "You",
+    "s": 0.0,
+    "e": 0.42
+   },
+   {
+    "w": "want",
+    "s": 0.42,
+    "e": 0.7
+   },
+   {
+    "w": "to",
+    "s": 0.7,
+    "e": 0.98
+   },
+   {
+    "w": "understand",
+    "s": 0.98,
+    "e": 1.64
+   },
+   {
+    "w": "the",
+    "s": 1.64,
+    "e": 2.16
+   },
+   {
+    "w": "Bible,",
+    "s": 2.16,
+    "e": 2.48
+   },
+   {
+    "w": "not",
+    "s": 2.98,
+    "e": 3.3
+   },
+   {
+    "w": "just",
+    "s": 3.3,
+    "e": 3.72
+   },
+   {
+    "w": "read",
+    "s": 3.72,
+    "e": 4.08
+   },
+   {
+    "w": "it.",
+    "s": 4.08,
+    "e": 4.28
+   }
+  ]
+ },
+ "1": {
+  "text": "Oh-meh-ora walks with you through every chapter: the setting, the original words, and the questions you didn't know to ask.",
+  "heard": "Omea Ra walks with you through every chapter, the setting, the original words, and the questions you didn't know to ask.",
+  "ok": true,
+  "words": [
+   {
+    "w": "Omea",
+    "s": 0.0,
+    "e": 0.88
+   },
+   {
+    "w": "Ra",
+    "s": 0.88,
+    "e": 1.12
+   },
+   {
+    "w": "walks",
+    "s": 1.12,
+    "e": 1.7
+   },
+   {
+    "w": "with",
+    "s": 1.7,
+    "e": 2.04
+   },
+   {
+    "w": "you",
+    "s": 2.04,
+    "e": 2.34
+   },
+   {
+    "w": "through",
+    "s": 2.34,
+    "e": 2.66
+   },
+   {
+    "w": "every",
+    "s": 2.66,
+    "e": 3.34
+   },
+   {
+    "w": "chapter,",
+    "s": 3.34,
+    "e": 3.86
+   },
+   {
+    "w": "the",
+    "s": 4.62,
+    "e": 4.68
+   },
+   {
+    "w": "setting,",
+    "s": 4.68,
+    "e": 5.12
+   },
+   {
+    "w": "the",
+    "s": 5.7,
+    "e": 5.72
+   },
+   {
+    "w": "original",
+    "s": 5.72,
+    "e": 6.18
+   },
+   {
+    "w": "words,",
+    "s": 6.18,
+    "e": 6.66
+   },
+   {
+    "w": "and",
+    "s": 7.2,
+    "e": 7.34
+   },
+   {
+    "w": "the",
+    "s": 7.34,
+    "e": 7.56
+   },
+   {
+    "w": "questions",
+    "s": 7.56,
+    "e": 8.0
+   },
+   {
+    "w": "you",
+    "s": 8.0,
+    "e": 8.46
+   },
+   {
+    "w": "didn't",
+    "s": 8.46,
+    "e": 8.92
+   },
+   {
+    "w": "know",
+    "s": 8.92,
+    "e": 9.14
+   },
+   {
+    "w": "to",
+    "s": 9.14,
+    "e": 9.4
+   },
+   {
+    "w": "ask.",
+    "s": 9.4,
+    "e": 9.76
+   }
+  ]
+ },
+ "2": {
+  "text": "And when you're stuck, just ask.",
+  "heard": "And when you're stuck, just ask.",
+  "ok": true,
+  "words": [
+   {
+    "w": "And",
+    "s": 0.0,
+    "e": 0.38
+   },
+   {
+    "w": "when",
+    "s": 0.38,
+    "e": 0.54
+   },
+   {
+    "w": "you're",
+    "s": 0.54,
+    "e": 0.8
+   },
+   {
+    "w": "stuck,",
+    "s": 0.8,
+    "e": 1.14
+   },
+   {
+    "w": "just",
+    "s": 1.74,
+    "e": 1.96
+   },
+   {
+    "w": "ask.",
+    "s": 1.96,
+    "e": 2.4
+   }
+  ]
+ },
+ "3": {
+  "text": "Oh-meh-ora. Coming soon.",
+  "heard": "Omei Ora Coming soon.",
+  "ok": true,
+  "words": [
+   {
+    "w": "Omei",
+    "s": 0.0,
+    "e": 1.3
+   },
+   {
+    "w": "Ora",
+    "s": 1.3,
+    "e": 1.64
+   },
+   {
+    "w": "Coming",
+    "s": 1.64,
+    "e": 2.82
+   },
+   {
+    "w": "soon.",
+    "s": 2.82,
+    "e": 3.3
+   }
+  ]
+ }
+}
