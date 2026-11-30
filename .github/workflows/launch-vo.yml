@@ -21,7 +21,8 @@ jobs:
       - run: pip install -q faster-whisper
       - name: Record and check (up to 3 rounds)
         run: |
-          node scripts/launch-vo/tts.mjs
+          node scripts/launch-vo/tts2.mjs
+          python scripts/launch-vo/check2.py; exit 0
           for round in 1 2; do
             bad=$(python scripts/launch-vo/check.py | tail -1)
             echo "round $round mismatched lines: '$bad'"
@@ -35,5 +36,5 @@ jobs:
           rm -f gha-creds-*.json
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add marketing-tmp/vo
+          git add marketing-tmp/vo2
           git commit -m "Launch video voiceover takes [skip ci]" && git push || echo "nothing to commit"

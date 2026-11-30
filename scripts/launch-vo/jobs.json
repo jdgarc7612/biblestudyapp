@@ -1,0 +1,77 @@
+[
+ {
+  "id": "l1_A1",
+  "engine": "gemini",
+  "text": "Oh-may-ORA walks with you through every chapter: the setting, the original words, and the questions you didn't know to ask."
+ },
+ {
+  "id": "end_A1",
+  "engine": "gemini",
+  "text": "Oh-may-ORA. Your Bible study companion."
+ },
+ {
+  "id": "l1_A2",
+  "engine": "gemini",
+  "text": "Oh-may-ORA walks with you through every chapter: the setting, the original words, and the questions you didn't know to ask."
+ },
+ {
+  "id": "end_A2",
+  "engine": "gemini",
+  "text": "Oh-may-ORA. Your Bible study companion."
+ },
+ {
+  "id": "l1_B1",
+  "engine": "gemini",
+  "text": "Oh-may-OR-ah walks with you through every chapter: the setting, the original words, and the questions you didn't know to ask."
+ },
+ {
+  "id": "end_B1",
+  "engine": "gemini",
+  "text": "Oh-may-OR-ah. Your Bible study companion."
+ },
+ {
+  "id": "l1_B2",
+  "engine": "gemini",
+  "text": "Oh-may-OR-ah walks with you through every chapter: the setting, the original words, and the questions you didn't know to ask."
+ },
+ {
+  "id": "end_B2",
+  "engine": "gemini",
+  "text": "Oh-may-OR-ah. Your Bible study companion."
+ },
+ {
+  "id": "l1_C1",
+  "engine": "gemini",
+  "text": "Omay-ORah walks with you through every chapter: the setting, the original words, and the questions you didn't know to ask."
+ },
+ {
+  "id": "end_C1",
+  "engine": "gemini",
+  "text": "Omay-ORah. Your Bible study companion."
+ },
+ {
+  "id": "l1_C2",
+  "engine": "gemini",
+  "text": "Omay-ORah walks with you through every chapter: the setting, the original words, and the questions you didn't know to ask."
+ },
+ {
+  "id": "end_C2",
+  "engine": "gemini",
+  "text": "Omay-ORah. Your Bible study companion."
+ },
+ {
+  "id": "ref_name",
+  "engine": "chirp",
+  "text": "Omeora."
+ },
+ {
+  "id": "chirp_l1",
+  "engine": "chirp",
+  "text": "Omeora walks with you through every chapter: the setting, the original words, and the questions you didn't know to ask."
+ },
+ {
+  "id": "chirp_end",
+  "engine": "chirp",
+  "text": "Omeora. Your Bible study companion."
+ }
+]
