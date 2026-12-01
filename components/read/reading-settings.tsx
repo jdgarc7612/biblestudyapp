@@ -1,9 +1,10 @@
-import { Modal, Pressable, Switch, Text, View } from "react-native";
+import { Modal, Pressable, ScrollView, Switch, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 
 import { serifFont } from "../../constants/fonts";
 import { boldStartSegments, READING_THEMES, readingThemeColors, TEXT_SIZES } from "../../lib/reading-prefs";
+import { AppearancePicker } from "../appearance-picker";
 import { useAppStore } from "../../store/useAppStore";
 
 const BLUE = "#4A6FA5";
@@ -40,8 +41,9 @@ export function ReadingSettingsSheet({
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable className="flex-1 justify-end" style={{ backgroundColor: "#00000066" }} onPress={onClose}>
-        <Pressable className="bg-white dark:bg-gray-900 rounded-t-3xl px-6 pt-5" style={{ paddingBottom: 36 }}>
+        <Pressable className="bg-white dark:bg-gray-900 rounded-t-3xl pt-5" style={{ maxHeight: "92%" }}>
           <View className="self-center w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700 mb-5" />
+          <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 36 }} showsVerticalScrollIndicator={false}>
           <Text className="text-lg font-bold text-gray-900 dark:text-white mb-4">Reading</Text>
 
           {/* Live preview in the chosen size and theme. */}
@@ -123,7 +125,14 @@ export function ReadingSettingsSheet({
           </View>
 
           <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">
-            Theme
+            Appearance
+          </Text>
+          <View className="mb-5">
+            <AppearancePicker />
+          </View>
+
+          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">
+            Reading theme
           </Text>
           <View className="flex-row" style={{ gap: 8 }}>
             {READING_THEMES.map((theme) => {
@@ -187,6 +196,7 @@ export function ReadingSettingsSheet({
             onChange={setQuickCheck}
             dark={dark}
           />
+          </ScrollView>
         </Pressable>
       </Pressable>
     </Modal>

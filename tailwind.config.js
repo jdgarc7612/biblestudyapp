@@ -2,6 +2,8 @@
 module.exports = {
   content: ["./app/**/*.{js,jsx,ts,tsx}", "./components/**/*.{js,jsx,ts,tsx}"],
   presets: [require("nativewind/preset")],
+  // Light or dark follows the Appearance choice in the app (lib/appearance.ts), not only the phone.
+  darkMode: "class",
   theme: {
     extend: {
       colors: {

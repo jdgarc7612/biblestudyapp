@@ -37,6 +37,7 @@ import { verseSuggestionsLeft } from "../lib/verse-suggest";
 import { REFLECTIONS_PER_ITEM, type PlanReflection, type Reflection } from "../lib/reflect";
 import storage from "../lib/storage";
 import { clampTextSize, DEFAULT_TEXT_SIZE, getReadingTheme, type ReadingThemeId } from "../lib/reading-prefs";
+import { DEFAULT_APPEARANCE, normalizeAppearance, type Appearance } from "../lib/appearance";
 import type { HomeGoal } from "../lib/home-goal";
 import {
   canFinish,
@@ -168,6 +169,8 @@ interface AppState {
   readerBoldStart: boolean;
   /** Offer a quick check at the end of each chapter in Read (lib/quick-check.ts). This device only. */
   chapterQuickCheck: boolean;
+  /** Dark, light or Auto (lib/appearance.ts). This device only. */
+  appearance: Appearance;
   /** The reading theme in use (lib/reading-prefs.ts). Synced. */
   readingTheme: ReadingThemeId;
   /** Reading themes bought in the Rewards Shop. Synced. */
@@ -273,6 +276,7 @@ interface AppState {
   setReaderTextSize: (index: number) => void;
   setReaderBoldStart: (on: boolean) => void;
   setChapterQuickCheck: (on: boolean) => void;
+  setAppearance: (appearance: Appearance) => void;
   setReadingTheme: (id: ReadingThemeId) => void;
   setHomeGoal: (goal: HomeGoal | "skipped") => void;
   /** Buys a reading theme with tokens and starts using it. False if it can't be bought. */
@@ -389,6 +393,7 @@ export const useAppStore = create<AppState>()(
       readerTextSize: DEFAULT_TEXT_SIZE,
       readerBoldStart: false,
       chapterQuickCheck: true,
+      appearance: DEFAULT_APPEARANCE,
       readingTheme: "default",
       ownedReadingThemes: [],
       homeGoal: null,
@@ -600,6 +605,7 @@ export const useAppStore = create<AppState>()(
       setReaderTextSize: (index) => set({ readerTextSize: clampTextSize(index) }),
       setReaderBoldStart: (on) => set({ readerBoldStart: on }),
       setChapterQuickCheck: (on) => set({ chapterQuickCheck: on }),
+      setAppearance: (appearance) => set({ appearance: normalizeAppearance(appearance) }),
       setReadingTheme: (id) => {
         const theme = getReadingTheme(id);
         if (theme.cost > 0 && !get().ownedReadingThemes.includes(theme.id)) return;
@@ -979,6 +985,8 @@ export const useAppStore = create<AppState>()(
         for (const [key, value] of Object.entries(fresh)) {
           if (typeof value !== "function") (data as Record<string, unknown>)[key] = value;
         }
+        // Light or dark belongs to the device, not the account, so it stays after signing out.
+        delete (data as Record<string, unknown>).appearance;
         set(data);
       },
       };
