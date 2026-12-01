@@ -55,8 +55,10 @@ import {
 import { useAppStore } from "../../../../store/useAppStore";
 import { BackButton } from "../../../../components/back-button";
 import { ReadingSettingsSheet } from "../../../../components/read/reading-settings";
+import { ChapterQuickCheck } from "../../../../components/read/quick-check";
 import { useColorScheme } from "../../../../hooks/use-color-scheme";
 import {
+  boldStartSegments,
   markReadingResumed,
   readingThemeColors,
   scrollForVerse,
@@ -81,6 +83,7 @@ export async function generateStaticParams(): Promise<{ book: string; chapter: s
 
 // Native animations where they exist; the web runs them in JS.
 const NATIVE_DRIVER = Platform.OS !== "web";
+const BOLD_START = { fontWeight: "700" } as const;
 
 /**
  * Which way the last chapter change went, so the next chapter slides in from that side. Set just
@@ -163,6 +166,7 @@ function ChapterReader({
   const ownedReadingThemes = useAppStore((state) => state.ownedReadingThemes);
   const themeColors = readingThemeColors(readingTheme, ownedReadingThemes, dark);
   const textSize = TEXT_SIZES[readerTextSize] ?? TEXT_SIZES[2];
+  const boldStart = useAppStore((state) => state.readerBoldStart);
   const [readingOpen, setReadingOpen] = useState(false);
   const book = getBook(bookId)!;
   const translation = useAppStore((state) => state.translation);
@@ -171,6 +175,11 @@ function ChapterReader({
   // BSB section headings, shown above the same verse in every translation (lib/headings.ts).
   const headingEntries = useChapterHeadings(bookId, chapterNum);
   const chapterVerses = chapterData.verses;
+  // Bold start (Aa sheet): each verse split once into plain and bold pieces.
+  const boldPieces = useMemo(
+    () => (boldStart ? new Map(chapterVerses.map((v) => [v.verse, boldStartSegments(v.text)])) : null),
+    [boldStart, chapterVerses]
+  );
   const sections = useMemo(() => {
     const placed = placeHeadings(headingEntries, chapterVerses.map((v) => v.verse));
     const out: { headings: ChapterHeading[]; verses: typeof chapterVerses }[] = [];
@@ -330,6 +339,14 @@ function ChapterReader({
     scrolledRef.current = true;
     const y = scrollForVerse(target, textTopRef.current, textHeight, lastVerse);
     if (y > 80) setTimeout(() => scrollRef.current?.scrollTo({ y, animated: !resumeVerse || !!initialSelection }), 50);
+  };
+  // From the quick check: select a verse and bring it into view.
+  const seeVerse = (verse: number) => {
+    setSelection({ anchor: verse, focus: verse });
+    const verses = chapterData.verses;
+    if (!textHeightRef.current || verses.length === 0) return;
+    const y = scrollForVerse(verse, textTopRef.current, textHeightRef.current, verses[verses.length - 1].verse);
+    scrollRef.current?.scrollTo({ y, animated: true });
   };
   const prevTextSize = useRef(readerTextSize);
   if (prevTextSize.current !== readerTextSize) {
@@ -785,7 +802,15 @@ function ChapterReader({
                 >
                   {v.verse}{" "}
                 </Text>
-                {v.text}
+                {boldPieces?.get(v.verse)?.map((piece, i) =>
+                  i % 2 ? (
+                    <Text key={i} style={BOLD_START}>
+                      {piece}
+                    </Text>
+                  ) : (
+                    piece
+                  )
+                ) ?? v.text}
                 {highlight && inMemory && !inSelection ? (
                   <Text accessibilityLabel="In Memory" className="text-xs">
                     {" "}<Ionicons name="albums" size={11} color={EARTH} />
@@ -828,6 +853,17 @@ function ChapterReader({
         )}
         {!chapterData.loading && !chapterData.error && (
           <>
+            <ChapterQuickCheck
+              key={`${bookId}-${chapterNum}`}
+              bookId={bookId}
+              bookName={book.id === "psalms" ? "Psalm" : book.name}
+              chapter={chapterNum}
+              verses={chapterVerses}
+              dark={dark}
+              themeColors={themeColors}
+              onSeeVerse={seeVerse}
+              onGrow={() => scrollRef.current?.scrollToEnd({ animated: true })}
+            />
             <JournalNudge
               passage={{ book: bookId, chapter: chapterNum, start: 1, end: WHOLE_CHAPTER }}
               label={`Journal about ${book.short} ${chapterNum}`}
