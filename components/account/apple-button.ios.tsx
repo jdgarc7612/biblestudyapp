@@ -1,5 +1,5 @@
 import * as AppleAuthentication from "expo-apple-authentication";
-import { useColorScheme } from "react-native";
+import { useColorScheme } from "../../hooks/use-color-scheme";
 
 /** On iPhone, Apple's own button. */
 export function AppleButton({ onPress, disabled }: { onPress: () => void; disabled?: boolean }) {

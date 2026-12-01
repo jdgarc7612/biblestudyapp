@@ -5,6 +5,7 @@ import { JournalProfileCard } from "../../components/journal/journal-card";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { AppearancePicker } from "../../components/appearance-picker";
 import { TranslationSheet } from "../../components/read/translation-picker";
 import { deleteAccount, signOut, useAccount } from "../../lib/auth/account";
 import { useBetaGate } from "../../lib/auth/beta-gate";
@@ -376,6 +377,14 @@ export default function ProfileScreen() {
               value={translationName}
               onPress={() => setTranslationOpen(true)}
             />
+            <Divider />
+            <View className="px-4 pt-3.5 pb-4">
+              <View className="flex-row items-center mb-3">
+                <Ionicons name="contrast-outline" size={18} color="#4A6FA5" />
+                <Text className="flex-1 text-base ml-3 text-gray-900 dark:text-white">Appearance</Text>
+              </View>
+              <AppearancePicker />
+            </View>
           </View>
 
           {isTestOrganizer && (

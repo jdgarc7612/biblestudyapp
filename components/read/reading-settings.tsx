@@ -3,6 +3,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 
 import { serifFont } from "../../constants/fonts";
+import { AppearancePicker } from "../appearance-picker";
 import { READING_THEMES, readingThemeColors, TEXT_SIZES } from "../../lib/reading-prefs";
 import { useAppStore } from "../../store/useAppStore";
 
@@ -107,7 +108,14 @@ export function ReadingSettingsSheet({
           </View>
 
           <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">
-            Theme
+            Appearance
+          </Text>
+          <View className="mb-5">
+            <AppearancePicker />
+          </View>
+
+          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">
+            Reading theme
           </Text>
           <View className="flex-row" style={{ gap: 8 }}>
             {READING_THEMES.map((theme) => {
