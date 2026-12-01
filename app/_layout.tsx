@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import "../global.css";
 
 import { ConsentBanner } from "../components/consent-banner";
+import { useAppearanceSync } from "../hooks/use-appearance-sync";
 import { recordPlace } from "../hooks/use-back";
 import { useGateView } from "../hooks/use-gate-view";
 import { trackScreen } from "../lib/activity";
@@ -19,6 +20,7 @@ export default function RootLayout() {
   const gate = useGateView();
   const open = gate === "open";
   useMemoryReminders();
+  useAppearanceSync();
 
   useEffect(() => {
     initAnalytics();
