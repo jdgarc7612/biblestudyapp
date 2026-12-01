@@ -12,7 +12,7 @@
 export const LEGAL_DRAFT = false;
 export const LEGAL_UPDATED = "December 1, 2026";
 /** Temporary until the app has its own address. */
-export const CONTACT_EMAIL = "cornerstoneandink@gmail.com";
+export const CONTACT_EMAIL = "hello@omeora.com";
 /** Who runs Omeora. */
 export const OPERATOR = "Josh Garcia";
 
