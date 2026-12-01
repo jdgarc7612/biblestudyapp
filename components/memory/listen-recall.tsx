@@ -3,6 +3,7 @@ import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 import { serifFont } from "../../constants/fonts";
+import { analyticsEvent } from "../../lib/analytics";
 import { speechChunks } from "../../lib/memory-reference";
 import { useSpeechSupport } from "../../hooks/use-speech-support";
 import { playChunks, type Playback, type SpeechFailure } from "../../lib/speech";
@@ -100,7 +101,12 @@ export function ListenRecall({
         {available ? (
           <>
             <Pressable
-              onPress={() => (playing ? pause() : status === "paused" ? resume() : start(0))}
+              onPress={() => {
+                if (playing) return pause();
+                if (status === "paused") return resume();
+                analyticsEvent("listen_play");
+                start(0);
+              }}
               accessibilityRole="button"
               accessibilityLabel={`${playing ? "Pause" : status === "paused" ? "Resume" : "Play"} ${reference}`}
               className="w-[72px] h-[72px] rounded-full items-center justify-center active:opacity-80"
@@ -169,6 +175,7 @@ export function ListenRecall({
               <Pressable
                 onPress={() => {
                   setTryAnyway(true);
+                  analyticsEvent("listen_play");
                   start(0);
                 }}
                 accessibilityRole="button"
