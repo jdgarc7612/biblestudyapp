@@ -1,7 +1,8 @@
 // Omeora branded email layout. Table-based with inline styles so it holds up in
 // Gmail, Apple Mail and Outlook. Light cream design with navy text and gold
-// accents. The logo is a transparent PNG with a faint light edge, so it still
-// reads if a mail app forces dark mode.
+// accents. The logo sits on its own navy rounded badge baked into the image,
+// because Gmail recolors the page in dark mode but never the image, so a
+// one-color logo breaks in one of the two modes.
 
 export const LOGO_URL = "https://app.omeora.com/email/omeora-logo.png";
 
@@ -65,7 +66,7 @@ export function layout(o: Layout): string {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
 <tr><td bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.line};border-radius:22px;padding:32px 28px 28px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-<tr><td style="padding:0 0 28px;"><a href="https://omeora.com" style="text-decoration:none;"><img src="${LOGO_URL}" width="220" height="42" alt="omeora, Bible study companion" style="display:block;border:0;width:220px;height:42px;color:${C.text};font:600 22px ${SERIF};"></a></td></tr>
+<tr><td style="padding:0 0 28px;"><a href="https://omeora.com" style="text-decoration:none;"><img src="${LOGO_URL}" width="218" height="60" alt="omeora, Bible study companion" style="display:block;border:0;width:218px;height:60px;color:${C.text};font:600 22px ${SERIF};"></a></td></tr>
 <tr><td style="padding:0 0 16px;"><h1 style="margin:0;font:600 28px/1.2 ${SERIF};color:${C.text};">${esc(o.heading)}</h1></td></tr>
 <tr><td>${o.bodyHtml}</td></tr>
 ${button}
