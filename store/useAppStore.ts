@@ -36,7 +36,15 @@ import {
 import { verseSuggestionsLeft } from "../lib/verse-suggest";
 import { REFLECTIONS_PER_ITEM, type PlanReflection, type Reflection } from "../lib/reflect";
 import storage from "../lib/storage";
-import { clampTextSize, DEFAULT_TEXT_SIZE, getReadingTheme, type ReadingThemeId } from "../lib/reading-prefs";
+import {
+  clampTextSize,
+  DEFAULT_READING_FONT,
+  DEFAULT_TEXT_SIZE,
+  getReadingFont,
+  getReadingTheme,
+  type ReadingFontId,
+  type ReadingThemeId,
+} from "../lib/reading-prefs";
 import { DEFAULT_APPEARANCE, normalizeAppearance, type Appearance } from "../lib/appearance";
 import type { HomeGoal } from "../lib/home-goal";
 import {
@@ -167,6 +175,8 @@ interface AppState {
   readerTextSize: number;
   /** Bold the first letters of each word in Read (lib/reading-prefs.ts boldStartSegments). This device only. */
   readerBoldStart: boolean;
+  /** Bible text font in Read (lib/reading-prefs.ts READING_FONTS). This device only. */
+  readerFont: ReadingFontId;
   /** Offer a quick check at the end of each chapter in Read (lib/quick-check.ts). This device only. */
   chapterQuickCheck: boolean;
   /** Dark, light or Auto (lib/appearance.ts). This device only. */
@@ -275,6 +285,7 @@ interface AppState {
   setLastRead: (location: ReadingLocation) => void;
   setReaderTextSize: (index: number) => void;
   setReaderBoldStart: (on: boolean) => void;
+  setReaderFont: (id: ReadingFontId) => void;
   setChapterQuickCheck: (on: boolean) => void;
   setAppearance: (appearance: Appearance) => void;
   setReadingTheme: (id: ReadingThemeId) => void;
@@ -392,6 +403,7 @@ export const useAppStore = create<AppState>()(
       lastRead: null,
       readerTextSize: DEFAULT_TEXT_SIZE,
       readerBoldStart: false,
+      readerFont: DEFAULT_READING_FONT,
       chapterQuickCheck: true,
       appearance: DEFAULT_APPEARANCE,
       readingTheme: "default",
@@ -604,6 +616,7 @@ export const useAppStore = create<AppState>()(
       setLastRead: (location) => set({ lastRead: location }),
       setReaderTextSize: (index) => set({ readerTextSize: clampTextSize(index) }),
       setReaderBoldStart: (on) => set({ readerBoldStart: on }),
+      setReaderFont: (id) => set({ readerFont: getReadingFont(id).id }),
       setChapterQuickCheck: (on) => set({ chapterQuickCheck: on }),
       setAppearance: (appearance) => set({ appearance: normalizeAppearance(appearance) }),
       setReadingTheme: (id) => {

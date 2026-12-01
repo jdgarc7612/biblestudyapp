@@ -28,6 +28,7 @@ import { hasDeepDive } from "../../../../data/study/deep-dive";
 import { TranslationPill } from "../../../../components/read/translation-picker";
 import { contextNoteForChapter } from "../../../../data/study/context-notes";
 import { serifFont } from "../../../../constants/fonts";
+import { useReadingFont } from "../../../../lib/reading-font";
 import {
   BOOKS,
   chapterTitle,
@@ -83,8 +84,6 @@ export async function generateStaticParams(): Promise<{ book: string; chapter: s
 
 // Native animations where they exist; the web runs them in JS.
 const NATIVE_DRIVER = Platform.OS !== "web";
-const BOLD_START = { fontWeight: "700" } as const;
-
 /**
  * Which way the last chapter change went, so the next chapter slides in from that side. Set just
  * before paging and read once by the chapter that opens.
@@ -167,6 +166,7 @@ function ChapterReader({
   const themeColors = readingThemeColors(readingTheme, ownedReadingThemes, dark);
   const textSize = TEXT_SIZES[readerTextSize] ?? TEXT_SIZES[2];
   const boldStart = useAppStore((state) => state.readerBoldStart);
+  const readingFont = useReadingFont();
   const [readingOpen, setReadingOpen] = useState(false);
   const book = getBook(bookId)!;
   const translation = useAppStore((state) => state.translation);
@@ -766,7 +766,7 @@ function ChapterReader({
                 ))}
         <Text
           style={{
-            fontFamily: serifFont,
+            fontFamily: readingFont.fontFamily,
             fontSize: textSize.fontSize,
             lineHeight: textSize.lineHeight,
             ...(themeColors ? { color: themeColors.text } : null),
@@ -804,7 +804,7 @@ function ChapterReader({
                 </Text>
                 {boldPieces?.get(v.verse)?.map((piece, i) =>
                   i % 2 ? (
-                    <Text key={i} style={BOLD_START}>
+                    <Text key={i} style={readingFont.boldStyle}>
                       {piece}
                     </Text>
                   ) : (

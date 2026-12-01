@@ -1,9 +1,10 @@
-import { Modal, Pressable, ScrollView, Switch, Text, View } from "react-native";
+import { ActivityIndicator, Modal, Pressable, ScrollView, Switch, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 
 import { serifFont } from "../../constants/fonts";
-import { boldStartSegments, READING_THEMES, readingThemeColors, TEXT_SIZES } from "../../lib/reading-prefs";
+import { useReadingFont } from "../../lib/reading-font";
+import { boldStartSegments, READING_FONTS, READING_THEMES, readingThemeColors, TEXT_SIZES } from "../../lib/reading-prefs";
 import { AppearancePicker } from "../appearance-picker";
 import { useAppStore } from "../../store/useAppStore";
 
@@ -12,7 +13,7 @@ const EARTH = "#C19A6B";
 
 const PREVIEW = "In the beginning was the Word, and the Word was with God, and the Word was God.";
 
-/** The Aa sheet in Read: Bible text size, your reading themes, and the optional reading aids. */
+/** The Aa sheet in Read: Bible text size and font, your reading themes, and the optional reading aids. */
 export function ReadingSettingsSheet({
   visible,
   onClose,
@@ -30,6 +31,9 @@ export function ReadingSettingsSheet({
   const setReadingTheme = useAppStore((state) => state.setReadingTheme);
   const boldStart = useAppStore((state) => state.readerBoldStart);
   const setBoldStart = useAppStore((state) => state.setReaderBoldStart);
+  const readerFont = useAppStore((state) => state.readerFont);
+  const setReaderFont = useAppStore((state) => state.setReaderFont);
+  const readingFont = useReadingFont();
   const quickCheck = useAppStore((state) => state.chapterQuickCheck);
   const setQuickCheck = useAppStore((state) => state.setChapterQuickCheck);
 
@@ -53,7 +57,7 @@ export function ReadingSettingsSheet({
           >
             <Text
               numberOfLines={3}
-              style={{ fontFamily: serifFont, fontSize: size.fontSize, lineHeight: size.lineHeight, color: colors?.text }}
+              style={{ fontFamily: readingFont.fontFamily, fontSize: size.fontSize, lineHeight: size.lineHeight, color: colors?.text }}
               className={colors ? "" : "text-gray-900 dark:text-gray-100"}
             >
               <Text style={{ fontSize: Math.round(size.fontSize * 0.67), fontWeight: "700", color: colors?.accent ?? EARTH }}>
@@ -62,7 +66,7 @@ export function ReadingSettingsSheet({
               {boldStart
                 ? boldStartSegments(PREVIEW).map((piece, i) =>
                     i % 2 ? (
-                      <Text key={i} style={{ fontWeight: "700" }}>
+                      <Text key={i} style={readingFont.boldStyle}>
                         {piece}
                       </Text>
                     ) : (
@@ -71,6 +75,9 @@ export function ReadingSettingsSheet({
                   )
                 : PREVIEW}
             </Text>
+            {readingFont.loading ? (
+              <ActivityIndicator size="small" color={colors?.accent ?? BLUE} style={{ position: "absolute", top: 10, right: 12 }} />
+            ) : null}
           </View>
 
           <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">
@@ -122,6 +129,29 @@ export function ReadingSettingsSheet({
             >
               <Text style={{ fontFamily: serifFont, fontSize: 24 }} className="text-gray-700 dark:text-gray-200">A</Text>
             </Pressable>
+          </View>
+
+          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">
+            Font
+          </Text>
+          <View className="flex-row flex-wrap mb-5" style={{ gap: 8 }}>
+            {READING_FONTS.map((font) => {
+              const active = font.id === readerFont;
+              return (
+                <Pressable
+                  key={font.id}
+                  onPress={() => setReaderFont(font.id)}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${font.name} font, ${font.note}`}
+                  accessibilityState={{ selected: active }}
+                  className="rounded-2xl bg-gray-50 dark:bg-gray-800 px-3.5 py-2.5 active:opacity-70"
+                  style={{ flexBasis: "47%", flexGrow: 1, borderWidth: 1.5, borderColor: active ? BLUE : "transparent" }}
+                >
+                  <Text className="text-[15px] font-semibold text-gray-900 dark:text-gray-100">{font.name}</Text>
+                  <Text className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">{font.note}</Text>
+                </Pressable>
+              );
+            })}
           </View>
 
           <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">
