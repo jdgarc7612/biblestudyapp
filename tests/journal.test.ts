@@ -12,7 +12,10 @@ import {
   newPrayer,
   prayedForLabel,
   searchTimeline,
+  isPrayerCategory,
+  prayerCategoryLabel,
   withAnswer,
+  withCategory,
 } from "../lib/journal";
 import { newStudyEntry } from "../lib/study-journal";
 import { mergeSyncData, type SyncData } from "../lib/sync-merge";
@@ -98,4 +101,31 @@ test("sync: journal entries and prayers merge by id, deletions win over older co
   delete old.prayerRequests;
   const fromOld = mergeSyncData(local, old as typeof remote, true);
   assert.equal(Object.keys(fromOld.journalEntries).length, 2);
+});
+
+test("prayers can be filed under a category, filtered by it, and older ones stay under All", () => {
+  const old = newPrayer("Patience", NOV_2);
+  assert.equal("category" in old, false);
+  const mom = newPrayer("Mom's surgery", NOV_2 + 1000, "people");
+  assert.equal(mom.category, "people");
+  const world = withAnswer(newPrayer("Rain for the farmers", NOV_2 + 2000, "world"), { at: DEC_1 }, DEC_1);
+  const prayers = { old, mom, world };
+
+  const all = listPrayers(prayers, "all");
+  assert.deepEqual(all.open.map((p) => p.id), ["mom", "old"]);
+  assert.deepEqual(all.answered.map((p) => p.id), ["world"]);
+  assert.deepEqual(listPrayers(prayers, "people").open.map((p) => p.id), ["mom"]);
+  assert.deepEqual(listPrayers(prayers, "world").answered.map((p) => p.id), ["world"]);
+  assert.equal(listPrayers(prayers, "church").open.length, 0);
+
+  const moved = withCategory(old, "my-life", NOV_28);
+  assert.equal(moved.category, "my-life");
+  assert.equal(moved.updatedAt, NOV_28);
+  assert.equal("category" in withCategory(moved, null, DEC_1), false);
+  assert.equal(deletedPrayer(mom, NOV_28).category, undefined);
+
+  assert.equal(isPrayerCategory("thanks"), true);
+  assert.equal(isPrayerCategory("work"), false);
+  assert.equal(prayerCategoryLabel("world"), "The world");
+  assert.equal(prayerCategoryLabel(undefined), undefined);
 });
