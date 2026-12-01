@@ -4,7 +4,9 @@ import assert from "node:assert/strict";
 import {
   clampTextSize,
   DEFAULT_TEXT_SIZE,
+  getReadingFont,
   getReadingTheme,
+  READING_FONTS,
   readingThemeColors,
   scrollForVerse,
   swipeDirection,
@@ -62,4 +64,17 @@ test("sync keeps every bought theme and the newest shop day", () => {
   const merged = mergeSyncData(local, remote, false);
   assert.deepEqual([...merged.ownedReadingThemes].sort(), ["dusk", "parchment"]);
   assert.equal(merged.aiShopBonusDate, "2026-11-27");
+});
+
+test("reading fonts: Georgia by default, unknown ids fall back to it", () => {
+  assert.equal(getReadingFont(undefined).id, "georgia");
+  assert.equal(getReadingFont("comic-sans").id, "georgia");
+  assert.equal(getReadingFont("literata").name, "Literata");
+});
+
+test("reading fonts: every downloaded font has its own bold face for bold start", () => {
+  for (const font of READING_FONTS) {
+    assert.equal(!!font.regular, !!font.bold, font.id);
+    if (font.regular) assert.notEqual(font.regular, font.bold, font.id);
+  }
 });

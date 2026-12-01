@@ -84,6 +84,38 @@ export const TEXT_SIZES = [
 
 export const DEFAULT_TEXT_SIZE = 2;
 
+export type ReadingFontId = "georgia" | "literata" | "inter" | "atkinson";
+
+export interface ReadingFont {
+  id: ReadingFontId;
+  name: string;
+  note: string;
+  /** Font family names as lib/reading-font.ts loads them. Null for Georgia, which the device has. */
+  regular: string | null;
+  /** The weight bold start uses. SemiBold for the loaded fonts, which reads calmer than full bold. */
+  bold: string | null;
+}
+
+/** Bible text fonts in the Aa sheet. Only the one in use is downloaded (lib/reading-font.ts). */
+export const READING_FONTS: ReadingFont[] = [
+  { id: "georgia", name: "Georgia", note: "Classic", regular: null, bold: null },
+  { id: "literata", name: "Literata", note: "Book serif", regular: "Literata_400Regular", bold: "Literata_600SemiBold" },
+  { id: "inter", name: "Inter", note: "Clean", regular: "Inter_400Regular", bold: "Inter_600SemiBold" },
+  {
+    id: "atkinson",
+    name: "Atkinson",
+    note: "Easiest to read",
+    regular: "AtkinsonHyperlegibleNext_400Regular",
+    bold: "AtkinsonHyperlegibleNext_600SemiBold",
+  },
+];
+
+export const DEFAULT_READING_FONT: ReadingFontId = "georgia";
+
+export function getReadingFont(id: string | null | undefined): ReadingFont {
+  return READING_FONTS.find((f) => f.id === id) ?? READING_FONTS[0];
+}
+
 export function clampTextSize(index: number | null | undefined): number {
   if (typeof index !== "number" || !Number.isFinite(index)) return DEFAULT_TEXT_SIZE;
   return Math.min(TEXT_SIZES.length - 1, Math.max(0, Math.round(index)));
