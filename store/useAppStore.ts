@@ -58,9 +58,11 @@ import {
   makeJournalId,
   newJournalEntry,
   newPrayer,
+  withCategory,
   withAnswer,
   type JournalEntry,
   type JournalVerse,
+  type PrayerCategory,
   type PrayerRequest,
 } from "../lib/journal";
 import {
@@ -285,7 +287,9 @@ interface AppState {
   saveJournalEntry: (id: string | null, text: string, verse?: JournalVerse | null) => string | null;
   deleteJournalEntry: (id: string) => void;
   /** Saves a prayer's words; with no id, adds a new one. Returns its id, or null if empty. */
-  savePrayer: (id: string | null, text: string) => string | null;
+  savePrayer: (id: string | null, text: string, category?: PrayerCategory | null) => string | null;
+  /** Files a prayer under a category or, with null, under none. */
+  setPrayerCategory: (id: string, category: PrayerCategory | null) => void;
   /** Marks a prayer answered (with a note on how) or, with null, back to still praying. */
   setPrayerAnswered: (id: string, answered: { note?: string } | null) => void;
   deletePrayer: (id: string) => void;
@@ -812,13 +816,13 @@ export const useAppStore = create<AppState>()(
           return { journalEntries: { ...state.journalEntries, [id]: deletedEntry(entry, Date.now()) } };
         }),
 
-      savePrayer: (id, text) => {
+      savePrayer: (id, text, category) => {
         const trimmed = text.trim();
         const existing = id ? get().prayerRequests[id] : undefined;
         if (!existing || existing.deleted) {
           if (!trimmed) return null;
           const newId = makeJournalId("prayer");
-          set((state) => ({ prayerRequests: { ...state.prayerRequests, [newId]: newPrayer(trimmed) } }));
+          set((state) => ({ prayerRequests: { ...state.prayerRequests, [newId]: newPrayer(trimmed, Date.now(), category) } }));
           return newId;
         }
         if (!trimmed || existing.text === trimmed) return id;
@@ -832,6 +836,13 @@ export const useAppStore = create<AppState>()(
           if (!prayer || prayer.deleted) return state;
           const now = Date.now();
           return { prayerRequests: { ...state.prayerRequests, [id]: withAnswer(prayer, answered ? { at: now, note: answered.note } : null, now) } };
+        }),
+
+      setPrayerCategory: (id, category) =>
+        set((state) => {
+          const prayer = state.prayerRequests[id];
+          if (!prayer || prayer.deleted || (prayer.category ?? null) === category) return state;
+          return { prayerRequests: { ...state.prayerRequests, [id]: withCategory(prayer, category, Date.now()) } };
         }),
 
       deletePrayer: (id) =>

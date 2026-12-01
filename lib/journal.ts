@@ -33,8 +33,30 @@ export interface PrayerRequest {
   answeredAt: number | null;
   /** How God answered, in the person's words (optional). */
   answerNote?: string;
+  /** What it's for (optional). Prayers added before categories have none and show under All. */
+  category?: PrayerCategory;
   visibility: "private";
   deleted?: boolean;
+}
+
+/** The kinds of things people pray for: one tap when adding a prayer, and a filter on the list. */
+export const PRAYER_CATEGORIES = [
+  { id: "people", label: "People", icon: "people-outline" },
+  { id: "my-life", label: "My life", icon: "person-outline" },
+  { id: "church", label: "Church", icon: "home-outline" },
+  { id: "world", label: "The world", icon: "earth-outline" },
+  { id: "thanks", label: "Thanks", icon: "sunny-outline" },
+] as const;
+
+export type PrayerCategory = (typeof PRAYER_CATEGORIES)[number]["id"];
+
+export function isPrayerCategory(v: unknown): v is PrayerCategory {
+  return PRAYER_CATEGORIES.some((c) => c.id === v);
+}
+
+/** The category's name, or undefined when it has none (or one this version doesn't know). */
+export function prayerCategoryLabel(category: unknown): string | undefined {
+  return PRAYER_CATEGORIES.find((c) => c.id === category)?.label;
 }
 
 export function makeJournalId(kind: "entry" | "prayer", now: number = Date.now()): string {
@@ -45,8 +67,14 @@ export function newJournalEntry(text: string, verse?: JournalVerse, now: number 
   return { text: text.trim(), ...(verse ? { verse } : {}), createdAt: now, updatedAt: now, visibility: "private" };
 }
 
-export function newPrayer(text: string, now: number = Date.now()): PrayerRequest {
-  return { text: text.trim(), createdAt: now, updatedAt: now, answeredAt: null, visibility: "private" };
+export function newPrayer(text: string, now: number = Date.now(), category?: PrayerCategory | null): PrayerRequest {
+  return { text: text.trim(), createdAt: now, updatedAt: now, answeredAt: null, ...(category ? { category } : {}), visibility: "private" };
+}
+
+/** The prayer filed under a category or, with null, under none. */
+export function withCategory(prayer: PrayerRequest, category: PrayerCategory | null, now: number): PrayerRequest {
+  const { category: _drop, ...rest } = prayer;
+  return { ...rest, ...(category ? { category } : {}), updatedAt: now };
 }
 
 /** Marks an entry deleted: its writing and verse are dropped and only a small mark stays. */
@@ -83,10 +111,16 @@ export function listEntries(entries: Record<string, JournalEntry> | undefined): 
     .sort((a, b) => b.createdAt - a.createdAt);
 }
 
-/** Prayers still being prayed, newest first, and answered ones, most recently answered first. */
-export function listPrayers(prayers: Record<string, PrayerRequest> | undefined): { open: PrayerItem[]; answered: PrayerItem[] } {
+/**
+ * Prayers still being prayed, newest first, and answered ones, most recently answered first.
+ * With a category, only the prayers filed under it.
+ */
+export function listPrayers(
+  prayers: Record<string, PrayerRequest> | undefined,
+  category?: PrayerCategory | "all"
+): { open: PrayerItem[]; answered: PrayerItem[] } {
   const all = Object.entries(prayers ?? {})
-    .filter(([, p]) => p && !p.deleted)
+    .filter(([, p]) => p && !p.deleted && (!category || category === "all" || p.category === category))
     .map(([id, p]) => ({ ...p, id }));
   return {
     open: all.filter((p) => !p.answeredAt).sort((a, b) => b.createdAt - a.createdAt),

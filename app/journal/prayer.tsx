@@ -5,29 +5,32 @@ import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { BackButton } from "../../components/back-button";
-import { BLUE, EARTH, QuotedVerse, shortDate } from "../../components/journal/journal-ui";
+import { BLUE, DEEP_EARTH, EARTH, PrayerCategoryPicker, QuotedVerse, shortDate } from "../../components/journal/journal-ui";
 import { serifFont } from "../../constants/fonts";
 import { useBack } from "../../hooks/use-back";
-import { prayedForLabel } from "../../lib/journal";
+import { isPrayerCategory, prayedForLabel, type PrayerCategory } from "../../lib/journal";
 import { useAppStore } from "../../store/useAppStore";
 
-const DEEP_EARTH = "#8A6A44";
-
-/** Adds a prayer, or opens one to edit it, mark it answered, or move it back to praying. */
+/**
+ * Adds a prayer, or opens one to edit it, file it under a category, mark it answered, or move it
+ * back to praying. `category` starts a new prayer filed under that category.
+ */
 export default function PrayerScreen() {
   const router = useRouter();
   const back = useBack("/journal?show=prayers");
-  const { id } = useLocalSearchParams<{ id?: string }>();
+  const { id, category: startCategory } = useLocalSearchParams<{ id?: string; category?: string }>();
   const prayer = useAppStore((s) => (id ? s.prayerRequests[id] : undefined));
   const translation = useAppStore((s) => s.translation);
   const savePrayer = useAppStore((s) => s.savePrayer);
   const setPrayerAnswered = useAppStore((s) => s.setPrayerAnswered);
   const deletePrayer = useAppStore((s) => s.deletePrayer);
+  const setPrayerCategory = useAppStore((s) => s.setPrayerCategory);
 
   const [text, setText] = useState(prayer?.text ?? "");
   const [answering, setAnswering] = useState(false);
   const [note, setNote] = useState(prayer?.answerNote ?? "");
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [newCategory, setNewCategory] = useState<PrayerCategory | null>(isPrayerCategory(startCategory) ? startCategory : null);
 
   const isNew = !id;
   const missing = !!id && (!prayer || prayer.deleted);
@@ -91,11 +94,21 @@ export default function PrayerScreen() {
               />
             </View>
 
+            <Text className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-2">
+              What&apos;s it for? <Text className="font-normal text-gray-400 dark:text-gray-500">(optional)</Text>
+            </Text>
+            <View className="mb-5">
+              <PrayerCategoryPicker
+                value={isNew ? newCategory : isPrayerCategory(prayer?.category) ? prayer!.category : null}
+                onChange={(c) => (isNew ? setNewCategory(c) : setPrayerCategory(id!, c))}
+              />
+            </View>
+
             {isNew ? (
               <>
                 <Pressable
                   onPress={() => {
-                    if (savePrayer(null, text)) back.goBack();
+                    if (savePrayer(null, text, newCategory)) back.goBack();
                   }}
                   disabled={!text.trim()}
                   accessibilityState={{ disabled: !text.trim() }}

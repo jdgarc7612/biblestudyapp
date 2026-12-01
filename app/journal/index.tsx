@@ -5,15 +5,17 @@ import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { BackButton } from "../../components/back-button";
-import { BLUE, EARTH, shortDate, TimelineRow } from "../../components/journal/journal-ui";
+import { BLUE, DEEP_EARTH, EARTH, PrayerCategoryFilter, shortDate, TimelineRow } from "../../components/journal/journal-ui";
 import { serifFont } from "../../constants/fonts";
 import {
   groupByMonth,
   journalTimeline,
   listPrayers,
   prayedForLabel,
+  prayerCategoryLabel,
   searchTimeline,
   type JournalFilter,
+  type PrayerCategory,
   type PrayerItem,
 } from "../../lib/journal";
 import { useAppStore } from "../../store/useAppStore";
@@ -39,6 +41,7 @@ export default function JournalScreen() {
     if (isFilter(show)) setFilter(show);
   }, [show]);
   const [query, setQuery] = useState("");
+  const [prayerCategory, setPrayerCategory] = useState<PrayerCategory | "all">("all");
 
   const entries = useAppStore((s) => s.journalEntries);
   const prayers = useAppStore((s) => s.prayerRequests);
@@ -51,7 +54,9 @@ export default function JournalScreen() {
   );
   const months = groupByMonth(items);
   const { open, answered } = listPrayers(prayers);
+  const shown = useMemo(() => listPrayers(prayers, prayerCategory), [prayers, prayerCategory]);
   const searching = query.trim().length > 0;
+  const showingPrayers = filter === "prayers" && !searching;
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
@@ -77,12 +82,18 @@ export default function JournalScreen() {
             <Text className="text-[15px] font-semibold text-white ml-2">Write</Text>
           </Pressable>
           <Pressable
-            onPress={() => router.push("/journal/prayer")}
+            onPress={() =>
+              router.push(
+                showingPrayers && prayerCategory !== "all"
+                  ? { pathname: "/journal/prayer", params: { category: prayerCategory } }
+                  : "/journal/prayer"
+              )
+            }
             className="flex-1 flex-row items-center justify-center rounded-2xl py-3 active:opacity-80"
             style={{ backgroundColor: `${EARTH}26` }}
           >
-            <Ionicons name="heart-outline" size={17} color="#8A6A44" />
-            <Text className="text-[15px] font-semibold ml-2" style={{ color: "#8A6A44" }}>
+            <Ionicons name="heart-outline" size={17} color={DEEP_EARTH} />
+            <Text className="text-[15px] font-semibold ml-2" style={{ color: DEEP_EARTH }}>
               Add a prayer
             </Text>
           </Pressable>
@@ -112,7 +123,7 @@ export default function JournalScreen() {
               </View>
             )}
 
-            <View className="flex-row mb-5" style={{ gap: 6 }} accessibilityRole="tablist">
+            <View className={`flex-row ${showingPrayers ? "mb-3" : "mb-5"}`} style={{ gap: 6 }} accessibilityRole="tablist">
               {FILTERS.map((f) => {
                 const on = f.id === filter;
                 return (
@@ -130,8 +141,11 @@ export default function JournalScreen() {
               })}
             </View>
 
-            {filter === "prayers" && !searching ? (
-              <PrayerList open={open} answered={answered} />
+            {showingPrayers ? (
+              <>
+                {open.length + answered.length > 0 && <PrayerCategoryFilter value={prayerCategory} onChange={setPrayerCategory} />}
+                <PrayerList open={shown.open} answered={shown.answered} category={prayerCategory} />
+              </>
             ) : months.length === 0 ? (
               <Text className="text-[15px] text-gray-500 dark:text-gray-400 text-center mt-6">
                 {searching
@@ -174,9 +188,27 @@ function EmptyJournal() {
 }
 
 /** Prayers still being prayed, then the answered ones: the part of a journal most worth looking back on. */
-function PrayerList({ open, answered }: { open: PrayerItem[]; answered: PrayerItem[] }) {
+function PrayerList({ open, answered, category }: { open: PrayerItem[]; answered: PrayerItem[]; category: PrayerCategory | "all" }) {
   const router = useRouter();
   const setPrayerAnswered = useAppStore((s) => s.setPrayerAnswered);
+  if (open.length === 0 && answered.length === 0 && category !== "all") {
+    return (
+      <View className="items-center mt-6">
+        <Text className="text-[15px] text-gray-500 dark:text-gray-400 text-center mb-3">
+          Nothing under {prayerCategoryLabel(category)} yet.
+        </Text>
+        <Pressable
+          onPress={() => router.push({ pathname: "/journal/prayer", params: { category } })}
+          hitSlop={6}
+          className="active:opacity-60"
+        >
+          <Text className="text-sm font-semibold" style={{ color: DEEP_EARTH }}>
+            Add a prayer for {prayerCategoryLabel(category)?.toLowerCase()}
+          </Text>
+        </Pressable>
+      </View>
+    );
+  }
   if (open.length === 0 && answered.length === 0) {
     return (
       <Text className="text-[15px] text-gray-500 dark:text-gray-400 text-center mt-6">
@@ -197,7 +229,10 @@ function PrayerList({ open, answered }: { open: PrayerItem[]; answered: PrayerIt
                   <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-800 dark:text-gray-200" numberOfLines={2}>
                     {p.text}
                   </Text>
-                  <Text className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 mt-0.5">Added {shortDate(p.createdAt)}</Text>
+                  <Text className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 mt-0.5">
+                    Added {shortDate(p.createdAt)}
+                    {category === "all" && prayerCategoryLabel(p.category) ? ` · ${prayerCategoryLabel(p.category)}` : ""}
+                  </Text>
                 </Pressable>
                 <Pressable
                   onPress={() => setPrayerAnswered(p.id, {})}
@@ -243,6 +278,7 @@ function PrayerList({ open, answered }: { open: PrayerItem[]; answered: PrayerIt
                   ) : null}
                   <Text className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 mt-1">
                     Answered {shortDate(p.answeredAt ?? p.updatedAt)} · {prayedForLabel(p)}
+                    {category === "all" && prayerCategoryLabel(p.category) ? ` · ${prayerCategoryLabel(p.category)}` : ""}
                   </Text>
                 </View>
               </Pressable>
