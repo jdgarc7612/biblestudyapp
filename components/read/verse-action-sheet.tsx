@@ -1,6 +1,7 @@
 /**
  * The Read tab's expanded verse sheet: what opens when the selection bar is dragged up or its
- * handle is tapped. Highlight, Compare versions, Save, Copy and Share. The thin bar underneath
+ * handle is tapped. Highlight, Compare versions, Save, Copy and Share, then "Your activity" on the
+ * verses when there is any (scrolled into view when a verse's mark opened the sheet). The thin bar underneath
  * (Memorize, Note, Ask AI, Study) stays as it is.
  */
 import { useEffect, useRef, useState } from "react";
@@ -11,6 +12,8 @@ import { serifFont } from "../../constants/fonts";
 import { track } from "../../lib/activity";
 import { TRANSLATIONS, useChapter, type TranslationId } from "../../lib/bible";
 import { HIGHLIGHT_COLORS, highlightSwatch, type HighlightColor } from "../../lib/verse-marks";
+import type { VerseActivityItem } from "../../lib/verse-activity";
+import { VerseActivity } from "./verse-activity";
 
 const BLUE = "#4A6FA5";
 const COMPARE_ORDER: TranslationId[] = ["BSB", "WEB", "KJV"];
@@ -35,6 +38,10 @@ export function VerseActionSheet({
   onCopy,
   onShare,
   onReadIn,
+  activity,
+  activitySummary,
+  onOpenActivity,
+  focus = null,
 }: {
   reference: string;
   previewText: string;
@@ -55,8 +62,19 @@ export function VerseActionSheet({
   onCopy: () => void;
   onShare: () => void;
   onReadIn: (translation: TranslationId) => void;
+  /** What the reader has done on these verses already (lib/verse-activity.ts). */
+  activity: VerseActivityItem[];
+  activitySummary: string;
+  onOpenActivity: (item: VerseActivityItem) => void;
+  /** Set when a verse's mark opened the sheet: that kind of activity comes first, in view. */
+  focus?: VerseActivityItem["kind"] | null;
 }) {
   const [mode, setMode] = useState<"actions" | "compare">("actions");
+  const scrollRef = useRef<ScrollView>(null);
+  const scrolledFor = useRef<string | null>(null);
+  useEffect(() => {
+    if (!focus) scrolledFor.current = null;
+  }, [focus]);
   const appear = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     Animated.timing(appear, { toValue: 1, duration: 220, useNativeDriver: Platform.OS !== "web" }).start();
@@ -73,7 +91,7 @@ export function VerseActionSheet({
         transform: [{ translateY: appear.interpolate({ inputRange: [0, 1], outputRange: [14, 0] }) }],
       }}
     >
-      <ScrollView style={{ maxHeight }} contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 18 }} bounces={false}>
+      <ScrollView ref={scrollRef} style={{ maxHeight }} contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 18 }} bounces={false}>
         {mode === "compare" ? (
           <CompareVersions
             reference={reference}
@@ -199,6 +217,20 @@ export function VerseActionSheet({
             </View>
           ) : null}
         </View>
+
+        {mode === "actions" ? (
+          <View
+            onLayout={(e) => {
+              // Opened from a verse's mark: bring "Your activity" into view.
+              if (!focus || scrolledFor.current === reference) return;
+              scrolledFor.current = reference;
+              const y = e.nativeEvent.layout.y;
+              setTimeout(() => scrollRef.current?.scrollTo({ y: Math.max(0, y - 8), animated: true }), 60);
+            }}
+          >
+            <VerseActivity items={activity} summary={activitySummary} reference={reference} focus={focus} onOpen={onOpenActivity} />
+          </View>
+        ) : null}
       </ScrollView>
     </Animated.View>
   );
