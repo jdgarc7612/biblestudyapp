@@ -160,7 +160,7 @@ export const TERMS: LegalSection[] = [
   {
     heading: "Bible text and sources",
     body: [
-      "The Berean Standard Bible, World English Bible and King James Version are in the public domain. Original-language data comes from the Berean interlinear (public domain) and STEPBible lexicons (CC BY 4.0). Cross-references come from OpenBible.info (CC BY).",
+      "The Berean Standard Bible, World English Bible and King James Version are in the public domain. Original-language data comes from the Berean interlinear (public domain) and STEPBible lexicons (CC BY 4.0). Cross-references come from OpenBible.info (CC BY). Place locations come from OpenBible.info's Bible Geocoding Data (CC BY 4.0), and maps are drawn from Natural Earth (public domain).",
     ],
   },
   {
