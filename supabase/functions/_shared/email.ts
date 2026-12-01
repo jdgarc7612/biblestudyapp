@@ -1,18 +1,20 @@
 // Omeora branded email layout. Table-based with inline styles so it holds up in
-// Gmail, Apple Mail and Outlook. The design is dark on purpose; the color-scheme
-// meta tells clients it is already dark so they don't try to re-color it.
+// Gmail, Apple Mail and Outlook. Light cream design with navy text and gold
+// accents. The logo is a transparent PNG with a faint light edge, so it still
+// reads if a mail app forces dark mode.
 
 export const LOGO_URL = "https://app.omeora.com/email/omeora-logo.png";
 
 const C = {
-  bg: "#11161F",
-  card: "#1B2335",
-  line: "#2A3347",
-  text: "#F3EEE4",
-  muted: "#B4AFA6",
-  soft: "#8D8A85",
-  gold: "#C9A26E",
-  gold2: "#F8E7C4",
+  bg: "#F3EEE4",
+  card: "#FFFDF9",
+  line: "#E6DFD2",
+  text: "#1B2335",
+  muted: "#4F5566",
+  soft: "#8A8578",
+  gold: "#A8834E",
+  gold2: "#3A3F4D",
+  button: "#C9A26E",
   onGold: "#18140D",
 };
 const SERIF = "Georgia,'Times New Roman',serif";
@@ -38,7 +40,7 @@ export function p(text: string): string {
 export function layout(o: Layout): string {
   const button = o.button
     ? `<tr><td style="padding:8px 0 4px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
-<td bgcolor="${C.gold}" style="border-radius:999px;background:${C.gold};">
+<td bgcolor="${C.button}" style="border-radius:999px;background:${C.button};">
 <a href="${esc(o.button.url)}" style="display:inline-block;padding:14px 26px;font:600 15px/1 ${SANS};color:${C.onGold};text-decoration:none;border-radius:999px;">${esc(o.button.label)}</a>
 </td></tr></table></td></tr>`
     : "";
@@ -52,16 +54,16 @@ export function layout(o: Layout): string {
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark">
+<meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">
 <title>${esc(o.heading)}</title>
-<style>:root{color-scheme:dark;supported-color-schemes:dark}body{margin:0;padding:0}a{color:${C.gold}}</style>
+<style>:root{color-scheme:light;supported-color-schemes:light}body{margin:0;padding:0}a{color:${C.gold}}</style>
 </head>
 <body bgcolor="${C.bg}" style="margin:0;padding:0;background:${C.bg};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${esc(o.preheader)}&#8199;&#65279;&#847;&#8199;&#65279;&#847;&#8199;&#65279;&#847;</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.bg}" style="background:${C.bg};">
 <tr><td align="center" style="padding:32px 16px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
-<tr><td bgcolor="${C.card}" style="background:${C.card};border-radius:22px;padding:32px 28px 28px;">
+<tr><td bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.line};border-radius:22px;padding:32px 28px 28px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 <tr><td style="padding:0 0 28px;"><a href="https://omeora.com" style="text-decoration:none;"><img src="${LOGO_URL}" width="220" height="42" alt="omeora, Bible study companion" style="display:block;border:0;width:220px;height:42px;color:${C.text};font:600 22px ${SERIF};"></a></td></tr>
 <tr><td style="padding:0 0 16px;"><h1 style="margin:0;font:600 28px/1.2 ${SERIF};color:${C.text};">${esc(o.heading)}</h1></td></tr>
@@ -131,7 +133,7 @@ export function signInCodeEmail(token = "{{ .Token }}"): { subject: string; html
         p("Enter this code in Omeora to sign in.") +
         `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 20px;"><tr>
 <td bgcolor="${C.bg}" style="background:${C.bg};border:1px solid ${C.line};border-radius:14px;padding:14px 22px;">
-<span style="font:600 30px/1 ${SANS};letter-spacing:.3em;color:${C.gold2};">${token}</span>
+<span style="font:600 30px/1 ${SANS};letter-spacing:.3em;color:${C.text};">${token}</span>
 </td></tr></table>` +
         p("The code works once and expires soon."),
       footer: "If you didn't try to sign in, you can ignore this email. Your account is safe.",
