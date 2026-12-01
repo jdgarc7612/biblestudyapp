@@ -7,7 +7,9 @@
  * code or anything else in a link's query or hash never reaches Google. Paths that carry an
  * id (an answer, a memory collection) are sent as their pattern.
  *
- * It only runs on app.omeora.com, so local builds and previews don't count as visits.
+ * It only runs on app.omeora.com, so local builds and previews don't count as visits. Visitors in
+ * European time zones see a cookie banner (components/consent-banner.tsx) first, and the choice
+ * is kept in an omeora_consent cookie shared with omeora.com.
  */
 import { normalizeScreen } from "./activity-events";
 
@@ -25,6 +27,54 @@ declare global {
 }
 
 let ready = false;
+let loaded = false;
+
+/** Regions where Google treats analytics as off until someone says yes (EEA, UK, Switzerland). */
+const CONSENT_REGIONS = [
+  "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT",
+  "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH",
+];
+
+export type ConsentChoice = "granted" | "denied";
+export interface ConsentState {
+  /** True while the cookie banner should show. */
+  open: boolean;
+  choice: ConsentChoice | null;
+}
+
+const CONSENT_COOKIE = "omeora_consent";
+let consent: ConsentState = { open: false, choice: null };
+const listeners = new Set<() => void>();
+function setConsentState(next: ConsentState) {
+  consent = next;
+  listeners.forEach((l) => l());
+}
+export function getConsentState(): ConsentState {
+  return consent;
+}
+export function subscribeConsent(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+/** People in European time zones are asked before Google Analytics runs. */
+export function asksForConsent(timeZone: string): boolean {
+  return /^(Europe|Arctic)\//.test(timeZone) || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$/.test(timeZone);
+}
+
+function readChoice(): ConsentChoice | null {
+  const m = document.cookie.match(/(?:^|; )omeora_consent=(granted|denied)/);
+  return m ? (m[1] as ConsentChoice) : null;
+}
+
+function loadScript() {
+  if (loaded) return;
+  loaded = true;
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+  document.head.appendChild(script);
+}
 
 /** The path GA sees: no query or hash, and ids replaced by the route's pattern. */
 export function analyticsPath(pathname: string): string {
@@ -33,7 +83,11 @@ export function analyticsPath(pathname: string): string {
   return (pathname || "/").split(/[?#]/)[0].replace(/\/+$/, "") || "/";
 }
 
-/** Loads gtag.js once. Page views are sent by hand on each route change (see pageView). */
+/**
+ * Sets up gtag with Consent Mode v2 (ads storage always off; analytics off by default in the
+ * EEA, UK and Switzerland). gtag.js itself loads only once it may run: right away for most
+ * people, and after Accept for anyone the banner asks. Page views are sent by hand (pageView).
+ */
 export function initAnalytics() {
   if (ready || typeof window === "undefined" || typeof document === "undefined") return;
   if (window.location.hostname !== HOST) return;
@@ -45,20 +99,56 @@ export function initAnalytics() {
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer!.push(arguments);
   };
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-  document.head.appendChild(script);
+  const gtag = window.gtag;
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "granted",
+  });
+  gtag("consent", "default", { analytics_storage: "denied", region: CONSENT_REGIONS });
+
+  let timeZone = "";
+  try {
+    timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+  } catch {
+    // Unknown time zone: treated as not asked; Google's region default still applies.
+  }
+  const ask = asksForConsent(timeZone);
+  const choice = readChoice();
+  if (choice) gtag("consent", "update", { analytics_storage: choice });
 
   const path = analyticsPath(window.location.pathname);
-  window.gtag("js", new Date());
-  window.gtag("config", GA_ID, {
+  gtag("js", new Date());
+  gtag("config", GA_ID, {
     send_page_view: false,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
     page_location: window.location.origin + path,
     page_referrer: cleanReferrer(),
   });
+  if (choice === "granted" || (!ask && choice !== "denied")) loadScript();
+  setConsentState({ open: ask && !choice, choice });
+}
+
+/** Saves Accept or Decline for omeora.com and app.omeora.com, for a year. */
+export function setConsent(choice: ConsentChoice) {
+  if (!ready || !window.gtag) return;
+  document.cookie = `${CONSENT_COOKIE}=${choice}; Max-Age=31536000; Path=/; SameSite=Lax; Domain=omeora.com; Secure`;
+  window.gtag("consent", "update", { analytics_storage: choice });
+  if (choice === "granted") loadScript();
+  setConsentState({ open: false, choice });
+}
+
+/** Opens the banner again so someone can change their choice. */
+export function openConsentSettings() {
+  if (!ready) return;
+  setConsentState({ ...consent, open: true });
+}
+
+/** Whether this build measures traffic at all (only the live web app does). */
+export function analyticsActive(): boolean {
+  return ready;
 }
 
 function cleanReferrer(): string {
@@ -75,7 +165,7 @@ let lastPath = "";
 
 /** One page view per route change. */
 export function pageView(pathname: string) {
-  if (!ready || !window.gtag) return;
+  if (!ready || !window.gtag || consent.choice === "denied") return;
   const path = analyticsPath(pathname);
   if (path === lastPath) return;
   lastPath = path;
@@ -87,6 +177,6 @@ export function pageView(pathname: string) {
 
 /** A named event. Params must be things the app built (a method, a count), never typed text. */
 export function analyticsEvent(name: AnalyticsEvent, params?: Record<string, string | number>) {
-  if (!ready || !window.gtag) return;
+  if (!ready || !window.gtag || consent.choice === "denied") return;
   window.gtag("event", name, params ?? {});
 }

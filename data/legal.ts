@@ -68,6 +68,14 @@ export const PRIVACY: LegalSection[] = [
     ],
   },
   {
+    heading: "Cookies",
+    body: [
+      "Some cookies and browser storage are needed for Omeora to work: keeping you signed in, saving your study on your device when you don't have an account, and remembering your cookie choice (a cookie called omeora_consent, kept for a year).",
+      "Google Analytics sets its own cookies (named _ga) on omeora.com and the web app to tell visits apart. If you're in the EU, the EEA, the UK or Switzerland, we ask first, and Google Analytics only runs if you choose Accept. Everywhere else it's on unless you turn it off.",
+      "You can change your choice anytime with Cookie settings at the bottom of omeora.com or Change your cookie choice at the end of this page, or block cookies in your browser.",
+    ],
+  },
+  {
     heading: "Ask AI",
     body: [
       "When you ask a question, we send it, the verse you're asking about (if any) and the last few messages of that conversation to Anthropic, the company that makes the Claude AI model, so it can write an answer. When you ask for a hint in a study, we send the passage and what you've written on that step. When you tap Reflect with AI, we send the passage and the answers you wrote for that study or plan day. When you tap Suggest verses on a journal entry, we send that entry's text and the verse it's tied to, if any. Nothing else from your journal is sent. Requests pass through our server, which doesn't keep a copy.",

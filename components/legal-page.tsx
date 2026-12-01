@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -6,7 +7,15 @@ import { LEGAL_DRAFT, LEGAL_UPDATED, OPERATOR, type LegalSection } from "../data
 import { BackButton } from "./back-button";
 
 /** A calm, readable page for the Privacy Policy and Terms of Use. */
-export function LegalPage({ title, sections }: { title: string; sections: LegalSection[] }) {
+export function LegalPage({
+  title,
+  sections,
+  children,
+}: {
+  title: string;
+  sections: LegalSection[];
+  children?: ReactNode;
+}) {
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900">
@@ -48,6 +57,7 @@ export function LegalPage({ title, sections }: { title: string; sections: LegalS
             )}
           </View>
         ))}
+        {children}
       </ScrollView>
     </SafeAreaView>
   );

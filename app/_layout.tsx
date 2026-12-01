@@ -3,6 +3,7 @@ import Head from "expo-router/head";
 import { useEffect } from "react";
 import "../global.css";
 
+import { ConsentBanner } from "../components/consent-banner";
 import { recordPlace } from "../hooks/use-back";
 import { useGateView } from "../hooks/use-gate-view";
 import { trackScreen } from "../lib/activity";
@@ -84,6 +85,7 @@ export default function RootLayout() {
         <Stack.Screen name="terms" />
         <Stack.Screen name="auth-callback" />
       </Stack>
+      <ConsentBanner />
     </>
   );
 }
