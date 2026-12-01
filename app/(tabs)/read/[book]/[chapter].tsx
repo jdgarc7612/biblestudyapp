@@ -1,5 +1,5 @@
 import { Link, Redirect, useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ActivityIndicator,
   Animated,
@@ -39,6 +39,7 @@ import {
   verseRangeId,
 } from "../../../../lib/bible";
 import { chapterAnswerMarks } from "../../../../lib/ai-answers";
+import { activitySummary, verseActivity, type VerseActivityItem } from "../../../../lib/verse-activity";
 import { placeHeadings, useChapterHeadings, type ChapterHeading } from "../../../../lib/headings";
 import { localDateString } from "../../../../lib/date";
 import { selectionNoteStatus } from "../../../../lib/notes";
@@ -376,10 +377,18 @@ function ChapterReader({
   // Ask AI answers about verses here (lib/ai-answers.ts): a small mark after the last verse asked about.
   const aiAnswers = useAppStore((state) => state.aiAnswers);
   const answerMarks = useMemo(() => chapterAnswerMarks(aiAnswers, bookId, chapterNum), [aiAnswers, bookId, chapterNum]);
-  const openAnswers = (verse: number, ids: string[]) =>
-    ids.length === 1
-      ? router.push({ pathname: "/answers/[id]", params: { id: ids[0] } })
-      : router.push({ pathname: "/answers", params: { book: bookId, chapter: String(chapterNum), verse: String(verse) } });
+  // A tap on any of a verse's marks (Ask AI, note, bookmark) selects it and opens the sheet on
+  // "Your activity" there.
+  const [activityFocus, setActivityFocus] = useState<VerseActivityItem["kind"] | null>(null);
+  const openVerseActivity = (verse: number, kind: VerseActivityItem["kind"] | null = null) => {
+    setSelection({ anchor: verse, focus: verse });
+    setActivityFocus(kind);
+    setActionsOpen(true);
+  };
+  // Opening the sheet any other way lists activity newest first, from the top.
+  useEffect(() => {
+    if (!actionsOpen) setActivityFocus(null);
+  }, [actionsOpen]);
 
   const bookmarkEnds = useMemo(
     () =>
@@ -530,6 +539,38 @@ function ChapterReader({
 
   const rangeStart = selection ? Math.min(selection.anchor, selection.focus) : null;
   const rangeEnd = selection ? Math.max(selection.anchor, selection.focus) : null;
+
+  // Everything already done on the selected verses, for "Your activity" in the sheet.
+  const journalEntries = useAppStore((state) => state.journalEntries);
+  const studyEntries = useAppStore((state) => state.studyEntries);
+  const activity = useMemo(
+    () =>
+      rangeStart === null || rangeEnd === null
+        ? []
+        : verseActivity({ aiAnswers, verseNotes, journalEntries, studyEntries, memoryDeck }, bookId, chapterNum, rangeStart, rangeEnd),
+    [aiAnswers, verseNotes, journalEntries, studyEntries, memoryDeck, bookId, chapterNum, rangeStart, rangeEnd]
+  );
+  // Whole-chapter journal entries and studies are listed but don't flag every verse.
+  const hasVerseActivity = activity.some((item) => !item.wholeChapter);
+  const openActivity = (item: VerseActivityItem) => {
+    switch (item.kind) {
+      case "answer":
+        router.push({ pathname: "/answers/[id]", params: { id: item.id } });
+        break;
+      case "note":
+        openStudyPanel("note");
+        break;
+      case "journal":
+        router.push({ pathname: "/journal/write", params: { id: item.id } });
+        break;
+      case "study":
+        router.push({ pathname: "/journal/entry", params: { id: item.id } });
+        break;
+      case "memory":
+        router.push("/memory");
+        break;
+    }
+  };
 
   const selectedVerses =
     rangeStart !== null && rangeEnd !== null
@@ -813,35 +854,29 @@ function ChapterReader({
                   )
                 ) ?? v.text}
                 {highlight && inMemory && !inSelection ? (
-                  <Text accessibilityLabel="In Memory" className="text-xs">
-                    {" "}<Ionicons name="albums" size={11} color={EARTH} />
-                  </Text>
+                  <VerseMark label="In Memory. Show your activity on this verse" onPress={() => openVerseActivity(v.verse, "memory")}>
+                    <Ionicons name="albums" size={11} color={EARTH} />
+                  </VerseMark>
                 ) : null}
                 {noted ? (
-                  <Text accessibilityLabel="You have a note here" className="text-xs text-brand-blue">
-                    {" "}✎
-                  </Text>
+                  <VerseMark label="You have a note here. Show your activity on this verse" onPress={() => openVerseActivity(v.verse, "note")}>
+                    <Text className="text-brand-blue">✎</Text>
+                  </VerseMark>
                 ) : null}
                 {bookmarked ? (
-                  <Text accessibilityLabel="Saved" className="text-xs">
-                    {" "}<Ionicons name="bookmark" size={11} color={BLUE} />
-                  </Text>
+                  <VerseMark label="Saved. Show your activity on this verse" onPress={() => openVerseActivity(v.verse)}>
+                    <Ionicons name="bookmark" size={11} color={BLUE} />
+                  </VerseMark>
                 ) : null}
                 {answerIds ? (
-                  <Text
-                    onPress={(ev) => {
-                      // Don't also select the verse underneath (web passes the click up).
-                      ev?.stopPropagation?.();
-                      openAnswers(v.verse, answerIds);
-                    }}
-                    accessibilityRole="button"
-                    accessibilityLabel={
-                      answerIds.length === 1 ? "Open your Ask AI answer on this verse" : `Open your ${answerIds.length} Ask AI answers on this verse`
+                  <VerseMark
+                    label={
+                      answerIds.length === 1 ? "Show your Ask AI answer on this verse" : `Show your ${answerIds.length} Ask AI answers on this verse`
                     }
-                    className="text-xs"
+                    onPress={() => openVerseActivity(v.verse, "answer")}
                   >
-                    {" "}<Ionicons name="sparkles" size={11} color={AI_PURPLE} />
-                  </Text>
+                    <Ionicons name="sparkles" size={11} color={AI_PURPLE} />
+                  </VerseMark>
                 ) : null}{" "}
               </Text>
             );
@@ -899,7 +934,11 @@ function ChapterReader({
             className="items-center pt-2 pb-0.5 active:opacity-60"
             accessibilityRole="button"
             accessibilityLabel={
-              actionsOpen ? `Hide extra actions for ${verseReference}` : `Show more actions for ${verseReference}`
+              actionsOpen
+                ? `Hide extra actions for ${verseReference}`
+                : hasVerseActivity
+                  ? `Show more actions and your activity on ${verseReference}`
+                  : `Show more actions for ${verseReference}`
             }
             accessibilityState={{ expanded: actionsOpen }}
           >
@@ -911,6 +950,12 @@ function ChapterReader({
               <Text className="text-[10px] font-semibold text-gray-400 dark:text-gray-500 ml-0.5">
                 {actionsOpen ? "Less" : "More"}
               </Text>
+              {!actionsOpen && hasVerseActivity ? (
+                <>
+                  <View className="rounded-full bg-brand-blue ml-1.5 mr-1" style={{ width: 5, height: 5 }} />
+                  <Text className="text-[10px] font-semibold text-brand-blue dark:text-blue-300">Your activity</Text>
+                </>
+              ) : null}
             </View>
           </Pressable>
         <View className="flex-row items-center px-4 pt-1 pb-3">
@@ -996,6 +1041,10 @@ function ChapterReader({
             onCopy={copySelection}
             onShare={shareSelection}
             onReadIn={setTranslation}
+            activity={activity}
+            activitySummary={activitySummary(activity)}
+            onOpenActivity={openActivity}
+            focus={activityFocus}
           />
         ) : null}
         </View>
@@ -1186,6 +1235,29 @@ function SectionHeading({ heading, tight = false }: { heading: ChapterHeading; t
       }
     >
       {heading.text}
+    </Text>
+  );
+}
+
+/**
+ * A small mark after a verse (Ask AI, note, bookmark, Memory). It sits inline in the verse's text,
+ * so on the web its padding widens the tap target without moving the lines around it.
+ */
+function VerseMark({ label, onPress, children }: { label: string; onPress: () => void; children: ReactNode }) {
+  return (
+    <Text
+      onPress={(ev) => {
+        // Don't also select (or unselect) the verse underneath: the web passes the click up.
+        ev?.stopPropagation?.();
+        onPress();
+      }}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      className="text-xs"
+      style={Platform.OS === "web" ? ({ paddingHorizontal: 4, paddingVertical: 6, cursor: "pointer" } as object) : undefined}
+    >
+      {" "}
+      {children}
     </Text>
   );
 }
