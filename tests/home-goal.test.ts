@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { GOAL_OPTIONS, goalHeading, goalPlanCard, isHomeGoal, PLAN_WHY } from "../lib/home-goal";
+import { GOAL_OPTIONS, GOAL_PLANS, goalHeading, goalPlanCard, isHomeGoal, PLAN_WHY } from "../lib/home-goal";
 import { STUDY_PLANS } from "../data/study/plans";
 
 const finished = (id: string, updatedAt = 1) => {
@@ -56,11 +56,10 @@ test("a study left part way comes back before the finished card", () => {
 });
 
 test("with every study done, the finished card has no next", () => {
-  const card = goalPlanCard("grow", null, {
-    "psalms-of-comfort": finished("psalms-of-comfort", 1),
-    "sermon-on-the-mount": finished("sermon-on-the-mount", 2),
-  });
+  const ids = GOAL_PLANS.grow!;
+  const progress = Object.fromEntries(ids.map((id, i) => [id, finished(id, i + 1)]));
+  const card = goalPlanCard("grow", null, progress);
   assert.equal(card?.kind, "finished");
-  assert.equal(card?.plan.id, "sermon-on-the-mount");
+  assert.equal(card?.plan.id, ids[ids.length - 1]);
   assert.deepEqual(card?.kind === "finished" && card.next, []);
 });
