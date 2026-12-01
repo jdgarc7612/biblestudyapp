@@ -6,6 +6,7 @@ import "../global.css";
 import { recordPlace } from "../hooks/use-back";
 import { useGateView } from "../hooks/use-gate-view";
 import { trackScreen } from "../lib/activity";
+import { initAnalytics, pageView } from "../lib/analytics";
 import { useMemoryReminders } from "../hooks/use-memory-reminders";
 import { initAccount } from "../lib/auth/account";
 import { initBetaGate } from "../lib/auth/beta-gate";
@@ -19,6 +20,7 @@ export default function RootLayout() {
   useMemoryReminders();
 
   useEffect(() => {
+    initAnalytics();
     initAccount();
     initBetaGate();
   }, []);
@@ -27,6 +29,7 @@ export default function RootLayout() {
   useEffect(() => {
     noteScreen(pathname);
     trackScreen(pathname);
+    pageView(pathname);
   }, [pathname]);
 
   // The way back (lib/nav-trail.ts): every screen someone lands on goes on the trail.

@@ -2,6 +2,7 @@ import { create } from "zustand";
 
 import { useAppStore } from "../../store/useAppStore";
 import { flushActivity, setActivityUser } from "../activity";
+import { analyticsEvent } from "../analytics";
 import { friendlySignInError } from "../beta";
 import { getSupabase } from "../supabase";
 import { flushSync, setSyncUser, startSync } from "../sync";
@@ -39,6 +40,29 @@ function fillInName(meta: Record<string, unknown> | undefined) {
   if (fromProvider && store.displayName === "You") store.setDisplayName(fromProvider);
 }
 
+const reportedSignIns = new Set<string>();
+
+/**
+ * Tells Google Analytics (web only) about a fresh sign-in: sign_up for a new account, login
+ * otherwise. Only the sign-in method is sent, never the email or account id. Supabase repeats
+ * SIGNED_IN when a tab comes back into focus, so only a sign-in from the last few minutes counts.
+ */
+function reportSignIn(u: {
+  id: string;
+  created_at?: string;
+  email_confirmed_at?: string;
+  last_sign_in_at?: string;
+  app_metadata?: { provider?: string };
+}) {
+  if (reportedSignIns.has(u.id) || !u.last_sign_in_at) return;
+  const signedInAt = Date.parse(u.last_sign_in_at);
+  if (!Number.isFinite(signedInAt) || Date.now() - signedInAt > 5 * 60_000) return;
+  reportedSignIns.add(u.id);
+  const firstAt = Date.parse(u.email_confirmed_at ?? u.created_at ?? "");
+  const isNew = Number.isFinite(firstAt) && Math.abs(signedInAt - firstAt) < 2 * 60_000;
+  analyticsEvent(isNew ? "sign_up" : "login", { method: u.app_metadata?.provider ?? "email" });
+}
+
 /** Restores any saved sign-in and keeps sync pointed at the signed-in account. Call once. */
 export function initAccount() {
   if (initialized) return;
@@ -49,8 +73,9 @@ export function initAccount() {
     return;
   }
   startSync();
-  supabase.auth.onAuthStateChange((_event, session) => {
+  supabase.auth.onAuthStateChange((event, session) => {
     const u = session?.user;
+    if (event === "SIGNED_IN" && u) reportSignIn(u);
     useAccount.setState({
       ready: true,
       user: u ? { id: u.id, email: u.email ?? null, provider: u.app_metadata?.provider ?? null } : null,

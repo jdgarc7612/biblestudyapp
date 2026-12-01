@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 import { track } from "../lib/activity";
+import { analyticsEvent } from "../lib/analytics";
 import { AI_DAILY_QUESTION_LIMIT } from "../lib/ai-config";
 import { DEFAULT_TRANSLATION, TranslationId } from "../lib/bible-types";
 import { localDateString } from "../lib/date";
@@ -440,6 +441,7 @@ export const useAppStore = create<AppState>()(
         if (result.added) {
           get().claimOnboardingBonus("firstCard");
           track("memorize_add", card.id);
+          analyticsEvent("verse_memorized", { verses: 1 });
         }
         return result.added;
       },
@@ -457,6 +459,7 @@ export const useAppStore = create<AppState>()(
         if (added > 0) {
           get().claimOnboardingBonus("firstCard");
           track("memorize_add", `${added} verses`);
+          analyticsEvent("verse_memorized", { verses: added });
         }
         return added;
       },
@@ -488,7 +491,10 @@ export const useAppStore = create<AppState>()(
       setMemoryMethod: (method) => set({ memoryMethod: method }),
 
       markMemoryReviewDone: () => {
-        if (get().memoryReviewDoneDate !== localDateString()) track("memory_review_done");
+        if (get().memoryReviewDoneDate !== localDateString()) {
+          track("memory_review_done");
+          analyticsEvent("memory_practice_complete");
+        }
         set({ memoryReviewDoneDate: localDateString() });
       },
       dismissMemoryNudge: () => set({ memoryNudgeDismissedDate: localDateString() }),

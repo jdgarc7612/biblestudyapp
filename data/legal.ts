@@ -10,7 +10,7 @@
  */
 
 export const LEGAL_DRAFT = false;
-export const LEGAL_UPDATED = "November 25, 2026";
+export const LEGAL_UPDATED = "December 1, 2026";
 /** Temporary until the app has its own address. */
 export const CONTACT_EMAIL = "cornerstoneandink@gmail.com";
 /** Who runs Omeora. */
@@ -31,7 +31,7 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "The short version",
     body: [
-      "Omeora is a Bible study app. We collect as little as we can, we never sell your information, and there are no ads or third-party trackers. If you don't make an account, your study stays on your device.",
+      "Omeora is a Bible study app. We collect as little as we can, we never sell your information, and there are no ads. We use Google Analytics to count visits and see which screens get used, without your name, email or anything you write. If you don't make an account, your study stays on your device.",
     ],
   },
   {
@@ -61,6 +61,13 @@ export const PRIVACY: LegalSection[] = [
     ],
   },
   {
+    heading: "Google Analytics",
+    body: [
+      "On the web app and on omeora.com, we use Google Analytics to understand traffic: how many people visit, which pages and screens they open, and a few actions like signing up, adding a memory verse, finishing a memory review or playing a verse aloud. Google sees your IP address and browser details, as it does for any site it measures.",
+      "We send only the page address, never your email, name, account, notes, prayers, journal or AI conversations. We've turned off Google's advertising features, we don't use it for ads, and we don't sell this data. The iPhone and Android apps don't use it. You can block it with your browser's privacy settings or an ad blocker, and the app works the same.",
+    ],
+  },
+  {
     heading: "Ask AI",
     body: [
       "When you ask a question, we send it, the verse you're asking about (if any) and the last few messages of that conversation to Anthropic, the company that makes the Claude AI model, so it can write an answer. When you ask for a hint in a study, we send the passage and what you've written on that step. When you tap Reflect with AI, we send the passage and the answers you wrote for that study or plan day. When you tap Suggest verses on a journal entry, we send that entry's text and the verse it's tied to, if any. Nothing else from your journal is sent. Requests pass through our server, which doesn't keep a copy.",
@@ -80,6 +87,7 @@ export const PRIVACY: LegalSection[] = [
       "• Cloudflare runs our Ask AI server. It sees your IP address, which we use only to slow down floods of requests.",
       "• Anthropic writes Ask AI answers, study hints, reflections and verse suggestions.",
       "• GitHub hosts the Omeora website.",
+      "• Google Analytics counts visits and page views on the website and web app.",
       "• Apple and Google, only if you choose to sign in with them.",
       "Each of them handles data under its own privacy policy. We don't share your information with anyone else, and we never sell it.",
     ],
