@@ -37,6 +37,7 @@ import { verseSuggestionsLeft } from "../lib/verse-suggest";
 import { REFLECTIONS_PER_ITEM, type PlanReflection, type Reflection } from "../lib/reflect";
 import storage from "../lib/storage";
 import { clampTextSize, DEFAULT_TEXT_SIZE, getReadingTheme, type ReadingThemeId } from "../lib/reading-prefs";
+import type { HomeGoal } from "../lib/home-goal";
 import {
   canFinish,
   dailyQuestionLimit,
@@ -167,6 +168,8 @@ interface AppState {
   readingTheme: ReadingThemeId;
   /** Reading themes bought in the Rewards Shop. Synced. */
   ownedReadingThemes: ReadingThemeId[];
+  /** What brings them here (lib/home-goal.ts): sets the main card on Home. Synced. Null until asked. */
+  homeGoal: HomeGoal | "skipped" | null;
 
   // Study notes, keyed by verse range id ("john-3-16-17").
   verseNotes: Record<string, VerseNote>;
@@ -265,6 +268,7 @@ interface AppState {
   setLastRead: (location: ReadingLocation) => void;
   setReaderTextSize: (index: number) => void;
   setReadingTheme: (id: ReadingThemeId) => void;
+  setHomeGoal: (goal: HomeGoal | "skipped") => void;
   /** Buys a reading theme with tokens and starts using it. False if it can't be bought. */
   purchaseReadingTheme: (id: ReadingThemeId) => boolean;
   /**
@@ -379,6 +383,7 @@ export const useAppStore = create<AppState>()(
       readerTextSize: DEFAULT_TEXT_SIZE,
       readingTheme: "default",
       ownedReadingThemes: [],
+      homeGoal: null,
 
       currentReadStreak: 0,
       longestReadStreak: 0,
@@ -589,6 +594,10 @@ export const useAppStore = create<AppState>()(
         const theme = getReadingTheme(id);
         if (theme.cost > 0 && !get().ownedReadingThemes.includes(theme.id)) return;
         set({ readingTheme: theme.id });
+      },
+      setHomeGoal: (goal) => {
+        track("home_goal", goal);
+        set({ homeGoal: goal });
       },
       purchaseReadingTheme: (id) => {
         const theme = getReadingTheme(id);

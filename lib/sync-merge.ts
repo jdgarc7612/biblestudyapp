@@ -43,6 +43,7 @@ const SCALAR_KEYS = [
   "translation",
   "lastRead",
   "readingTheme",
+  "homeGoal",
   "lastStudy",
   "activePlanId",
   "tokensEarnedToday",
@@ -106,6 +107,7 @@ export function mergeSyncData(local: SyncData, remote: SyncData, accountFirst: b
   for (const key of SCALAR_KEYS) (merged as Record<string, unknown>)[key] = newer[key];
   merged.memoryMethod = newer.memoryMethod ?? local.memoryMethod ?? "smart";
   merged.readingTheme = newer.readingTheme ?? local.readingTheme ?? "default";
+  merged.homeGoal = newer.homeGoal ?? local.homeGoal ?? null;
 
   const deleted = union(local.deletedCardIds, remote.deletedCardIds).slice(-500);
   const cards = new Map<string, MemoryCard>();

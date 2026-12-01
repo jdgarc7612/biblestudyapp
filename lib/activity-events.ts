@@ -37,6 +37,7 @@ export const ACTIVITY_EVENTS = {
   feedback_sent: "Sent feedback",
   shop_question: "Bought an extra Ask AI question",
   shop_theme: "Bought a reading theme",
+  home_goal: "Picked a Home goal",
 } as const;
 
 export type ActivityEvent = keyof typeof ACTIVITY_EVENTS;
