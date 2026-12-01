@@ -61,6 +61,7 @@ export default function RootLayout() {
         </Stack.Protected>
         <Stack.Protected guard={open}>
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="goal" />
           <Stack.Screen name="feedback" options={{ presentation: "modal" }} />
           <Stack.Screen name="invite-testers" />
           <Stack.Screen name="testers" />

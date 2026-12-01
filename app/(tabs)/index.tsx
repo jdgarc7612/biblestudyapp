@@ -1,43 +1,32 @@
-import { Link, useRouter } from "expo-router";
-import { useEffect, useState } from "react";
-import { AppState, Pressable, ScrollView, Text, TextInput, View } from "react-native";
-import { JournalHomeRow, writeParams } from "../../components/journal/journal-card";
 import { Ionicons } from "@expo/vector-icons";
+import { Link, useRouter } from "expo-router";
+import { useEffect, useState, type ReactNode } from "react";
+import { AppState, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { BackButton } from "../../components/back-button";
+import { writeParams } from "../../components/journal/journal-card";
 import { AI_PURPLE } from "../../constants/ai";
 import { serifFont } from "../../constants/fonts";
-import { useDeepDive } from "../../data/study/deep-dive";
-import { getBookIntro } from "../../data/study/book-intros";
-import { chapterTitle, formatReference, getBook, useChapter, verseRangeId } from "../../lib/bible";
-import { useCrossReferences, useCrossReferenceText, type CrossReference } from "../../lib/cross-references";
+import { useAccount } from "../../lib/auth/account";
+import { chapterTitle, getBook } from "../../lib/bible";
 import { localDateString } from "../../lib/date";
-import { listNotes, notesCovering } from "../../lib/notes";
+import {
+  FIRST_BOOK,
+  goalHeading,
+  goalPlanCard,
+  isHomeGoal,
+  PLAN_WHY,
+  type HomeGoal,
+} from "../../lib/home-goal";
+import { listPrayers } from "../../lib/journal";
+import { buildReviewQueue, deckSummary } from "../../lib/memory";
 import { finishedADayOn, getPlan, nextDay, readingsLabel, type StudyPlan } from "../../lib/plans";
-import { passageQuestions, type PassageQuestion } from "../../lib/passage-questions";
-import { isDue, reviewNudgeCount } from "../../lib/memory";
 import { getVerseOfTheDay } from "../../lib/verse-of-the-day";
 import { useAppStore } from "../../store/useAppStore";
-import { BackButton } from "../../components/back-button";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
-
-type Study = "1" | "book" | "note";
-
-interface Passage {
-  book: string;
-  chapter: number;
-  start: number;
-  end: number;
-  reference: string;
-}
-
-/** A plan day's first reading as a passage (a whole chapter runs to its last verse). */
-function dayPassage(day: StudyPlan["days"][number]): Passage {
-  const r = day.readings[0];
-  return { book: r.book, chapter: r.chapter, start: r.start ?? 1, end: r.end ?? 999, reference: readingsLabel(day.readings) };
-}
 
 function getGreeting() {
   const hour = new Date().getHours();
@@ -46,33 +35,48 @@ function getGreeting() {
   return "Good evening";
 }
 
-/** The text of a passage in the reader's translation (from the bundled Bible). */
-function usePassageText(p: Passage | null) {
-  const translation = useAppStore((s) => s.translation);
-  const chapter = useChapter(translation, p?.book ?? "genesis", p?.chapter ?? 1);
-  if (!p) return "";
-  return chapter.verses
-    .filter((v) => v.verse >= p.start && v.verse <= p.end)
-    .map((v) => v.text)
-    .join(" ");
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+/** True once this device's saved data is loaded and, if signed in, the account's copy is merged in. */
+function useSettled() {
+  const [hydrated, setHydrated] = useState(() => useAppStore.persist.hasHydrated());
+  useEffect(() => {
+    if (useAppStore.persist.hasHydrated()) setHydrated(true);
+    return useAppStore.persist.onFinishHydration(() => setHydrated(true));
+  }, []);
+  const accountReady = useAccount((s) => s.ready);
+  const userId = useAccount((s) => s.user?.id ?? null);
+  const syncedUserId = useAppStore((s) => s.syncedUserId);
+  return hydrated && accountReady && (!userId || syncedUserId === userId);
 }
 
+type Tile = "reading" | "study" | "memory" | "journal";
+
+/**
+ * Home: one main card for the goal they picked ("What brings you here?"), today's verse, three
+ * small doors to their other habits, and Ask AI pinned at the bottom.
+ */
 export default function HomeScreen() {
   const router = useRouter();
   const currentReadStreak = useAppStore((s) => s.currentReadStreak);
   const currentMemoryStreak = useAppStore((s) => s.currentMemoryStreak);
   const tokenBalance = useAppStore((s) => s.tokenBalance);
   const translation = useAppStore((s) => s.translation);
-  const lastStudy = useAppStore((s) => s.lastStudy);
   const lastRead = useAppStore((s) => s.lastRead);
   const memoryDeck = useAppStore((s) => s.memoryDeck);
-  const addToMemoryDeck = useAppStore((s) => s.addToMemoryDeck);
-  const reviewDoneDate = useAppStore((s) => s.memoryReviewDoneDate);
-  const nudgeDismissedDate = useAppStore((s) => s.memoryNudgeDismissedDate);
-  const dismissMemoryNudge = useAppStore((s) => s.dismissMemoryNudge);
-  const verseNotes = useAppStore((s) => s.verseNotes);
-  const activePlan = getPlan(useAppStore((s) => s.activePlanId));
-  const planProgress = useAppStore((s) => (activePlan ? s.planProgress[activePlan.id] : undefined));
+  const prayerRequests = useAppStore((s) => s.prayerRequests);
+  const journalEntries = useAppStore((s) => s.journalEntries);
+  const activePlanId = useAppStore((s) => s.activePlanId);
+  const planProgress = useAppStore((s) => s.planProgress);
+  const homeGoal = useAppStore((s) => s.homeGoal);
+  const goal: HomeGoal | null = isHomeGoal(homeGoal) ? homeGoal : null;
+
+  // The first time someone reaches Home, ask what brings them here. Waits for the account's
+  // copy, so a goal picked on another device isn't asked for again.
+  const settled = useSettled();
+  useEffect(() => {
+    if (settled && homeGoal === null) router.push("/goal");
+  }, [settled, homeGoal, router]);
 
   // Re-check the date when the app comes back to the foreground, so the verse
   // turns over at midnight even if the app was left open.
@@ -84,289 +88,267 @@ export default function HomeScreen() {
     return () => sub.remove();
   }, []);
   const daily = getVerseOfTheDay(new Date(`${dateKey}T12:00:00`));
-  const dailyPassage: Passage = { ...daily };
-
-  // Home follows a guided study first, then the reader's own study; today's verse is the way in until then.
-  const planDayNumber = activePlan ? nextDay(activePlan, planProgress) : null;
-  const planDay = activePlan && planDayNumber ? activePlan.days[planDayNumber - 1] : null;
-  const planDoneToday = finishedADayOn(planProgress, dateKey);
-  // Once today's plan day is done, Home turns to that day's passage (not tomorrow's) and the next step.
-  const doneDayNumber =
-    planDay && planDoneToday && planProgress
-      ? Math.max(0, ...Object.entries(planProgress.done).filter(([, d]) => d === dateKey).map(([n]) => Number(n)))
-      : 0;
-  const doneDay = activePlan && doneDayNumber ? activePlan.days[doneDayNumber - 1] : null;
-  const planStudy: Passage | null = doneDay ? dayPassage(doneDay) : planDay ? dayPassage(planDay) : null;
-  const studyBook = lastStudy ? getBook(lastStudy.book) : undefined;
-  const ownStudy: Passage | null =
-    planStudy ??
-    (lastStudy && studyBook
-      ? { ...lastStudy, reference: formatReference(studyBook.name, lastStudy.chapter, lastStudy.start, lastStudy.end) }
-      : null);
-  const focus = ownStudy ?? dailyPassage;
-  const ownText = usePassageText(ownStudy);
-  const focusText = ownStudy ? ownText : daily.text[translation];
-  const openPlan = () =>
-    activePlan &&
-      router.push({
-        pathname: "/study/plans/[id]",
-        params: { id: activePlan.id, ...(planDayNumber ? { day: String(planDayNumber) } : {}) },
-      });
-  const sameAsDaily =
-    !!ownStudy && ownStudy.book === daily.book && ownStudy.chapter === daily.chapter && ownStudy.start === daily.start;
-
-  const allNotes = listNotes(verseNotes);
-  const journalEntries = useAppStore((s) => s.journalEntries);
-  const journaledToday = Object.values(journalEntries).some(
-    (e) =>
-      !e.deleted &&
-      e.verse?.book === focus.book &&
-      e.verse.chapter === focus.chapter &&
-      localDateString(new Date(e.createdAt)) === dateKey,
-  );
-
-  // Ask suggestions about the passage on Home, from its chapter's bundled study (no AI call).
-  const study = useDeepDive(focus.book, focus.chapter);
-  const focusQuestions = passageQuestions(focus, study);
-  const focusNotes = notesCovering(verseNotes, focus.book, focus.chapter, focus.start, focus.end);
-
-  const [expanded, setExpanded] = useState(false);
-
   const today = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
 
-  const open = (p: { book: string; chapter: number; start: number; end?: number }, study?: Study) =>
+  const activePlan = getPlan(activePlanId);
+  const queue = buildReviewQueue(memoryDeck);
+  const praying = listPrayers(prayerRequests).open.length;
+
+  const openChapter = (book: string, chapter: number) => {
+    // Back to the verse you stopped on when it's the chapter you were reading.
+    const verse = lastRead?.book === book && lastRead.chapter === chapter ? lastRead.verse : undefined;
     router.push({
       pathname: "/read/[book]/[chapter]",
-      params: {
-        book: p.book,
-        chapter: String(p.chapter),
-        v: String(p.start),
-        ...(p.end && p.end !== p.start ? { e: String(p.end) } : {}),
-        ...(study ? { study } : {}),
-      },
+      params: { book, chapter: String(chapter), ...(verse && verse > 1 ? { at: String(verse) } : {}) },
     });
+  };
+  const openPlan = (plan: StudyPlan, day?: number | null) =>
+    router.push({ pathname: "/study/plans/[id]", params: { id: plan.id, ...(day ? { day: String(day) } : {}) } });
 
-  const ask = (question: string) =>
-    router.push({
-      pathname: "/ai",
-      params: { verseRef: focus.reference, verseText: focusText, translation, question },
-    });
+  // The main card: the goal decides it. Read and memorize keep to their goal; the study goals
+  // follow a guided study. Without a goal, a study you're following, else your reading.
+  const heading = goal ? goalHeading(goal) : "Your next step";
+  const planCard = goal === "read" || goal === "memorize" ? null : goalPlanCard(goal, activePlanId, planProgress);
+  const hero: "read" | "memory" | "plan" =
+    goal === "memorize" ? "memory" : planCard ? "plan" : "read";
+  const tiles: Tile[] =
+    hero === "read" ? ["study", "memory", "journal"] : hero === "memory" ? ["reading", "study", "journal"] : ["reading", "memory", "journal"];
+
+  let card: ReactNode;
+  if (planCard?.kind === "finished") {
+    card = (
+      <FinishedCard
+        heading={heading}
+        plan={planCard.plan}
+        next={planCard.next}
+        onOpen={(p) => openPlan(p)}
+        onBrowse={() => router.push("/study")}
+      />
+    );
+  } else if (planCard) {
+    const plan = planCard.plan;
+    const progress = planProgress[plan.id];
+    const done = progress ? Object.keys(progress.done).length : 0;
+    const next = nextDay(plan, progress) ?? plan.days.length;
+    const doneToday = finishedADayOn(progress, dateKey);
+    const bar = done / plan.days.length;
+    if (doneToday) {
+      // Today's day is done: the next step is writing about it, until tomorrow's day opens.
+      const doneDayNumber = Math.max(
+        ...Object.entries(progress!.done).filter(([, d]) => d === dateKey).map(([n]) => Number(n)),
+      );
+      const doneDay = plan.days[doneDayNumber - 1];
+      const r = doneDay.readings[0];
+      const passage = { book: r.book, chapter: r.chapter, start: r.start ?? 1, end: r.end ?? 999 };
+      const journaled = Object.values(journalEntries).some(
+        (e) =>
+          !e.deleted &&
+          e.verse?.book === passage.book &&
+          e.verse.chapter === passage.chapter &&
+          localDateString(new Date(e.createdAt)) === dateKey,
+      );
+      const prompt = doneDay.questions[0];
+      card = (
+        <MainCard
+          heading={heading}
+          onChange={() => router.push("/goal")}
+          goalSet={!!goal}
+          title="Done for today"
+          what={
+            journaled
+              ? `You wrote about ${readingsLabel(doneDay.readings)}. Day ${next} opens tomorrow.`
+              : `Day ${next} opens tomorrow. If you have a minute, write a few lines about ${readingsLabel(doneDay.readings)}.`
+          }
+          progress={`Day ${doneDayNumber} of ${plan.days.length} · ${plan.title}`}
+          bar={bar}
+          cta={journaled ? "Open your journal" : "Write about it"}
+          onCta={() =>
+            journaled
+              ? router.push("/journal")
+              : router.push({
+                  pathname: "/journal/write",
+                  params: { ...writeParams(passage), ...(prompt ? { prompt } : {}) },
+                })
+          }
+          why="Putting what you read into your own words is what helps it stay with you."
+        />
+      );
+    } else {
+      const day = plan.days[next - 1];
+      const ref = readingsLabel(day.readings);
+      const questions = plural(day.questions.length, "question");
+      const what =
+        goal === "grow"
+          ? `Read ${ref} slowly, then pray it back to God with ${questions} to reflect on.`
+          : goal === "new"
+            ? `A short reading, ${ref}, with ${questions} to think about.`
+            : `Read ${ref}, then ${questions} on what it shows.`;
+      card = (
+        <MainCard
+          heading={heading}
+          onChange={() => router.push("/goal")}
+          goalSet={!!goal}
+          title={`${ref}: ${day.title}`}
+          what={what}
+          progress={`Day ${next} of ${plan.days.length} · ${plan.title}`}
+          bar={done ? bar : 0.04}
+          cta={done ? "Start today's study" : "Start Day 1"}
+          onCta={() => openPlan(plan, next)}
+          why={PLAN_WHY[plan.id] ?? plan.summary}
+        />
+      );
+    }
+  } else if (hero === "memory") {
+    const summary = deckSummary(memoryDeck);
+    const learned = summary.secure;
+    const progress = memoryDeck.length ? `${learned} of ${memoryDeck.length} learned` : "6 verses · The gospel";
+    card = memoryDeck.length === 0 ? (
+      <MainCard
+        heading={heading}
+        onChange={() => router.push("/goal")}
+        goalSet
+        title="Start with the gospel"
+        what="Six verses on God's love, our need, and grace through faith. Learn one at a time, a few minutes a day."
+        progress={progress}
+        bar={0.04}
+        cta="See the verses"
+        onCta={() => router.push({ pathname: "/memory/collection/[id]", params: { id: "pack-gospel" } })}
+        why="Short reviews bring each verse back just before you'd forget it, which is what makes it stick."
+      />
+    ) : queue.length ? (
+      <MainCard
+        heading={heading}
+        onChange={() => router.push("/goal")}
+        goalSet
+        title={`${plural(queue.length, "verse")} to practice`}
+        what="A few minutes, and then you're done for today."
+        progress={progress}
+        bar={learned / memoryDeck.length}
+        cta="Practice now"
+        onCta={() => router.push("/memory/review")}
+        why="Each verse comes back just before you'd forget it, which is what makes it stick."
+      />
+    ) : (
+      <MainCard
+        heading={heading}
+        onChange={() => router.push("/goal")}
+        goalSet
+        title="All caught up today"
+        what="Nothing to practice until tomorrow. If you'd like, add another verse to learn."
+        progress={progress}
+        bar={learned / memoryDeck.length}
+        cta="Add a verse"
+        onCta={() => router.push("/memory")}
+        why="Short daily practice is what moves a verse from learning to known by heart."
+      />
+    );
+  } else {
+    const book = getBook(lastRead?.book ?? FIRST_BOOK)!;
+    const chapter = lastRead?.chapter ?? 1;
+    const title = chapterTitle(book.name, chapter);
+    card = (
+      <MainCard
+        heading={heading}
+        onChange={() => router.push("/goal")}
+        goalSet={!!goal}
+        title={title}
+        what={
+          lastRead
+            ? "Pick up where you stopped. Tap any verse if you want more on it."
+            : "One chapter today, about five minutes. Tap any verse if you want more on it."
+        }
+        progress={`Chapter ${chapter} of ${book.chapters} · ${book.name}`}
+        bar={chapter / book.chapters}
+        cta={lastRead ? `Continue ${title}` : `Read ${title}`}
+        onCta={() => openChapter(book.id, chapter)}
+        why={
+          lastRead
+            ? "It's where you stopped reading, so you can pick right back up."
+            : "Mark is the shortest Gospel, so it's a good first whole book to finish."
+        }
+      />
+    );
+  }
+
+  // The other habits, each saying what's waiting there.
+  const lastReadBook = lastRead ? getBook(lastRead.book) : undefined;
+  const activeNext = activePlan ? nextDay(activePlan, planProgress[activePlan.id]) : null;
+  const tileProps: Record<Tile, TileProps> = {
+    reading: {
+      icon: "book",
+      color: BLUE,
+      title: "Keep reading",
+      sub: lastRead && lastReadBook ? `Back to ${chapterTitle(lastReadBook.name, lastRead.chapter)}` : "Start Mark",
+      onPress: () => (lastRead ? openChapter(lastRead.book, lastRead.chapter) : openChapter(FIRST_BOOK, 1)),
+    },
+    study: {
+      icon: "map",
+      color: EARTH,
+      title: "Guided study",
+      sub: activePlan && activeNext ? `Day ${activeNext} of ${activePlan.days.length}` : "Pick a study",
+      onPress: () => (activePlan ? openPlan(activePlan, activeNext) : router.push("/study")),
+    },
+    memory: {
+      icon: "albums",
+      color: EARTH,
+      title: "Memory verses",
+      sub: queue.length ? `${queue.length} to practice` : memoryDeck.length ? "All caught up" : "Learn a first verse",
+      onPress: () => (queue.length ? router.push("/memory/review") : router.push("/memory")),
+    },
+    journal: {
+      icon: "journal",
+      color: BLUE,
+      title: "Prayer journal",
+      sub: praying ? `${praying} praying for` : "Write a prayer",
+      onPress: () => router.push("/journal"),
+    },
+  };
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
-      <ScrollView
-        className="flex-1"
-        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 32 }}
-        showsVerticalScrollIndicator={false}
-      >
-        <BackButton onlyAfterLink className="self-start -ml-1 mb-3" />
-        <View className="flex-row items-start justify-between mb-5">
-          <View className="flex-1">
-            <Text className="text-sm font-medium text-gray-400 dark:text-gray-500">{today}</Text>
-            <Text className="text-3xl font-bold text-gray-900 dark:text-white mt-1">{getGreeting()}</Text>
-          </View>
-          <Link href="/profile" asChild>
-            <Pressable
-              className="flex-row items-center rounded-full bg-gray-50 dark:bg-gray-800 px-3 py-1.5 mt-1 active:opacity-70"
-              style={{ gap: 10 }}
-              accessibilityLabel={`Reading streak ${currentReadStreak} days, memory streak ${currentMemoryStreak} days, ${tokenBalance} tokens`}
-            >
-              <Stat icon="book" color={BLUE} value={currentReadStreak} />
-              <Stat icon="flame" color={EARTH} value={currentMemoryStreak} />
-              <Stat icon="sparkles" color={BLUE} value={tokenBalance} />
-            </Pressable>
-          </Link>
-        </View>
-
-        <ReviewNudge
-          count={reviewNudgeCount(memoryDeck, reviewDoneDate, nudgeDismissedDate, new Date())}
-          onReview={() => router.push("/memory/review")}
-          onDismiss={dismissMemoryNudge}
-        />
-
-        <AskBar
-          onAsk={(q) => router.push({ pathname: "/ai", params: { question: q } })}
-          about={focusQuestions.length ? focus.reference : null}
-          questions={focusQuestions}
-          onAskAbout={ask}
-        />
-
-        {doneDay ? (
-          <>
-            {/* Today's plan day is done: a quiet line, then the next step on today's passage. */}
-            <Pressable
-              onPress={openPlan}
-              accessibilityRole="button"
-              accessibilityLabel={`Day ${doneDayNumber} of ${activePlan!.title} done. Day ${planDayNumber} tomorrow. See your plan`}
-              className="flex-row items-center rounded-2xl border border-gray-100 dark:border-gray-800 px-4 py-3 mb-3 active:opacity-70"
-            >
-              <View className="w-9 h-9 rounded-full bg-brand-earth/15 items-center justify-center mr-3">
-                <Ionicons name="checkmark" size={18} color={EARTH} />
-              </View>
-              <View className="flex-1 mr-2">
-                <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">
-                  Done for today · Day {planDayNumber} tomorrow
-                </Text>
-                <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5" numberOfLines={1}>
-                  {activePlan!.title}
-                </Text>
-              </View>
-              <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 mr-0.5">See plan</Text>
-              <Ionicons name="chevron-forward" size={15} color={BLUE} />
-            </Pressable>
-
-            <View className="rounded-3xl bg-brand-blue/10 dark:bg-brand-blue/20 border border-brand-blue/20 px-5 pt-5 pb-4">
-              <View className="flex-row items-center mb-3">
-                <Ionicons name="journal-outline" size={14} color={EARTH} />
-                <Text className="text-xs font-semibold tracking-wide uppercase text-brand-earth ml-1.5">
-                  {journaledToday ? "You journaled on today's reading" : "Next step · Journal on today's reading"}
-                </Text>
-              </View>
-              <Text className="text-lg font-bold text-gray-900 dark:text-white">{focus.reference}</Text>
-              <Text className="text-sm text-gray-500 dark:text-gray-400 mb-2">{doneDay.title}</Text>
-              {!journaledToday && doneDay.questions[0] ? (
-                <Text style={{ fontFamily: serifFont }} className="text-[17px] leading-7 text-gray-800 dark:text-gray-100 mb-4">
-                  {doneDay.questions[0]}
-                </Text>
-              ) : (
-                <View className="mb-2" />
-              )}
-              <View className="flex-row" style={{ gap: 8 }}>
-                <Pressable
-                  onPress={() =>
-                    journaledToday
-                      ? router.push("/journal")
-                      : router.push({
-                          pathname: "/journal/write",
-                          params: { ...writeParams(focus), ...(doneDay.questions[0] ? { prompt: doneDay.questions[0] } : {}) },
-                        })
-                  }
-                  className="flex-1 flex-row items-center justify-center rounded-2xl py-3 active:opacity-80"
-                  style={{ backgroundColor: BLUE }}
-                >
-                  <Ionicons name={journaledToday ? "journal-outline" : "create-outline"} size={16} color="#FFFFFF" />
-                  <Text className="text-[15px] font-semibold text-white ml-2">
-                    {journaledToday ? "Open your journal" : "Write about it"}
-                  </Text>
-                </Pressable>
-                <Pressable
-                  onPress={() => setExpanded((e) => !e)}
-                  accessibilityRole="button"
-                  accessibilityState={{ expanded }}
-                  className="flex-row items-center justify-center rounded-2xl px-4 py-3 bg-white/70 dark:bg-gray-900/40 active:opacity-70"
-                >
-                  <Text className="text-[15px] font-semibold text-brand-blue dark:text-blue-300 mr-1">
-                    {expanded ? "Less" : "Go deeper"}
-                  </Text>
-                  <Ionicons name={expanded ? "chevron-up" : "chevron-down"} size={15} color={BLUE} />
-                </Pressable>
-              </View>
-              {expanded && (
-                <GoDeeper
-                  passage={focus}
-                  onOpen={open}
-                  onAsk={(q) => router.push({ pathname: "/ai", params: { question: `About ${focus.reference}: ${q}` } })}
-                  questions={doneDay.questions}
-                  questionsLabel="Reflect on today's reading"
-                />
-              )}
+      <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : undefined}>
+        <ScrollView
+          className="flex-1"
+          contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 24 }}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+        >
+          <BackButton onlyAfterLink className="self-start -ml-1 mb-3" />
+          <View className="flex-row items-start justify-between mb-5">
+            <View className="flex-1">
+              <Text className="text-sm font-medium text-gray-400 dark:text-gray-500">{today}</Text>
+              <Text className="text-3xl font-bold text-gray-900 dark:text-white mt-1">{getGreeting()}</Text>
             </View>
-          </>
-        ) : (
-        /* The one big card: the passage you're studying (or today's verse), with more on request. */
-        <View className="rounded-3xl bg-brand-blue/10 dark:bg-brand-blue/20 border border-brand-blue/20 px-5 pt-5 pb-4">
-          <View className="flex-row items-center justify-between mb-3">
-            <View className="flex-row items-center">
-              <Ionicons name={planDay ? "map" : ownStudy ? "school" : "sunny"} size={14} color={EARTH} />
-              <Text className="text-xs font-semibold tracking-wide uppercase text-brand-earth ml-1.5">
-                {planDay
-                  ? planDoneToday
-                    ? `Done for today · Day ${planDayNumber} tomorrow`
-                    : `Guided study · Day ${planDayNumber} of ${activePlan!.days.length}`
-                  : ownStudy
-                    ? "Your study"
-                    : "Today's verse"}
-              </Text>
-            </View>
-            {focusNotes.length > 0 && (
+            <Link href="/profile" asChild>
               <Pressable
-                onPress={() => open(focusNotes[0], "note")}
-                className="flex-row items-center active:opacity-60"
-                hitSlop={8}
+                className="flex-row items-center rounded-full bg-gray-50 dark:bg-gray-800 px-3 py-1.5 mt-1 active:opacity-70"
+                style={{ gap: 10 }}
+                accessibilityLabel={`Reading streak ${currentReadStreak} days, memory streak ${currentMemoryStreak} days, ${tokenBalance} tokens`}
               >
-                <Ionicons name="create-outline" size={13} color={BLUE} />
-                <Text className="text-xs font-semibold text-brand-blue dark:text-blue-300 ml-1">
-                  {focusNotes.length === 1 ? "Your note" : `${focusNotes.length} notes`}
-                </Text>
+                <Stat icon="book" color={BLUE} value={currentReadStreak} />
+                <Stat icon="flame" color={EARTH} value={currentMemoryStreak} />
+                <Stat icon="sparkles" color={BLUE} value={tokenBalance} />
               </Pressable>
-            )}
-          </View>
-          <Text className="text-lg font-bold text-gray-900 dark:text-white mb-1.5">{focus.reference}</Text>
-          {planDay && (
-            <Pressable onPress={openPlan} className="-mt-1 mb-2 active:opacity-60" hitSlop={6}>
-              <Text className="text-sm text-gray-500 dark:text-gray-400">
-                {planDay.title} · {activePlan!.title}
-              </Text>
-            </Pressable>
-          )}
-          <Text
-            style={{ fontFamily: serifFont }}
-            className="text-[17px] leading-7 text-gray-800 dark:text-gray-100 mb-4"
-            numberOfLines={!ownStudy || (expanded && !planDay) ? undefined : 3}
-          >
-            {focusText ? `“${focusText}”` : " "}
-          </Text>
-
-          <View className="flex-row" style={{ gap: 8 }}>
-            <Pressable
-              onPress={() => (planDay ? openPlan() : open(focus, "1"))}
-              className="flex-1 flex-row items-center justify-center rounded-2xl py-3 active:opacity-80"
-              style={{ backgroundColor: BLUE }}
-            >
-              <Ionicons name={planDay ? "book-outline" : "school-outline"} size={16} color="#FFFFFF" />
-              <Text className="text-[15px] font-semibold text-white ml-2">
-                {planDay
-                  ? planDoneToday
-                    ? "See your plan"
-                    : "Today's reading"
-                  : ownStudy
-                    ? "Keep studying"
-                    : "Study this verse"}
-              </Text>
-            </Pressable>
-            <Pressable
-              onPress={() => setExpanded((e) => !e)}
-              accessibilityRole="button"
-              accessibilityState={{ expanded }}
-              className="flex-row items-center justify-center rounded-2xl px-4 py-3 bg-white/70 dark:bg-gray-900/40 active:opacity-70"
-            >
-              <Text className="text-[15px] font-semibold text-brand-blue dark:text-blue-300 mr-1">
-                {expanded ? "Less" : "Go deeper"}
-              </Text>
-              <Ionicons name={expanded ? "chevron-up" : "chevron-down"} size={15} color={BLUE} />
-            </Pressable>
+            </Link>
           </View>
 
-          {expanded &&
-            (planDay ? (
-              <GoDeeper
-                passage={focus}
-                onOpen={open}
-                onAsk={(q) => router.push({ pathname: "/ai", params: { question: `About ${focus.reference}: ${q}` } })}
-                questions={planDay.questions}
-                questionsLabel="Reflect on today's reading"
-              />
-            ) : (
-              <GoDeeper passage={focus} onOpen={open} onAsk={ask} />
-            ))}
-        </View>
-        )}
+          {card}
 
-        {/* Today's verse stays one tap away once Home is following your own study. */}
-        {ownStudy && !sameAsDaily && (
+          {/* Today's verse: the one passage of Scripture on Home. */}
           <Pressable
-            onPress={() => open(dailyPassage, "1")}
-            accessibilityLabel={`Today's verse, ${daily.reference}`}
+            onPress={() =>
+              router.push({
+                pathname: "/read/[book]/[chapter]",
+                params: {
+                  book: daily.book,
+                  chapter: String(daily.chapter),
+                  v: String(daily.start),
+                  ...(daily.end !== daily.start ? { e: String(daily.end) } : {}),
+                  study: "1",
+                },
+              })
+            }
+            accessibilityLabel={`Today's verse, ${daily.reference}. Study it`}
             className="flex-row items-center rounded-2xl border border-gray-100 dark:border-gray-800 px-4 py-3.5 mt-3 active:opacity-70"
           >
             <View className="w-9 h-9 rounded-full bg-brand-earth/15 items-center justify-center mr-3">
@@ -376,111 +358,26 @@ export default function HomeScreen() {
               <Text className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">
                 Today&apos;s verse · {daily.reference}
               </Text>
-              <Text
-                style={{ fontFamily: serifFont }}
-                className="text-[15px] leading-6 text-gray-800 dark:text-gray-200 mt-0.5"
-              >
+              <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-800 dark:text-gray-200 mt-0.5">
                 {daily.text[translation]}
               </Text>
             </View>
             <Ionicons name="chevron-forward" size={16} color="#9CA3AF" />
           </Pressable>
-        )}
 
-        {/* Guided studies: one tap to browse plans until you're following one. */}
-        {!activePlan && (
-          <Pressable
-            onPress={() => router.push("/study")}
-            className="flex-row items-center rounded-2xl border border-gray-100 dark:border-gray-800 px-4 py-3.5 mt-3 active:opacity-70"
-          >
-            <View className="w-9 h-9 rounded-full bg-brand-blue/10 items-center justify-center mr-3">
-              <Ionicons name="map-outline" size={16} color={BLUE} />
-            </View>
-            <View className="flex-1">
-              <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">Start a guided study</Text>
-              <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                A few minutes a day through John, Romans, the Psalms and more
-              </Text>
-            </View>
-            <Ionicons name="chevron-forward" size={16} color="#9CA3AF" />
-          </Pressable>
-        )}
+          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mt-6 mb-2.5">
+            Your other habits
+          </Text>
+          <View className="flex-row" style={{ gap: 8 }}>
+            {tiles.map((t) => (
+              <HabitTile key={t} {...tileProps[t]} />
+            ))}
+          </View>
+        </ScrollView>
 
-        {/* The Journal row also carries your newest verse note, so your writing lives in one place. */}
-        <JournalHomeRow
-          note={allNotes[0] ? { reference: allNotes[0].reference, text: allNotes[0].text, onPress: () => open(allNotes[0], "note") } : null}
-          noteCount={allNotes.length}
-          onAllNotes={() => router.push("/notes")}
-        />
-
-        <PickUp
-          lastRead={lastRead}
-          // One reading thread: while a plan reads through a book, the plan is your place in it.
-          showReading={!(activePlan && planStudy && lastRead?.book === planStudy.book)}
-          dueCount={memoryDeck.filter((c) => isDue(c)).length}
-          deckSize={memoryDeck.length}
-          suggestion={focusText && !planDay ? { reference: focus.reference, text: focusText } : null}
-          onRead={(book, chapter) => {
-            // Back to the verse you stopped on when it's the chapter you were reading.
-            const verse = lastRead?.book === book && lastRead.chapter === chapter ? lastRead.verse : undefined;
-            router.push({
-              pathname: "/read/[book]/[chapter]",
-              params: { book, chapter: String(chapter), ...(verse && verse > 1 ? { at: String(verse) } : {}) },
-            });
-          }}
-          onRecap={(title) =>
-            router.push({
-              pathname: "/ai",
-              params: { question: `Give me a short recap of ${title} so I can pick up where I left off.` },
-            })
-          }
-          onMemory={() => router.push({ pathname: "/study", params: { tab: "memory" } })}
-          onAddSuggestion={() =>
-            addToMemoryDeck({
-              id: verseRangeId(focus.book, focus.chapter, focus.start, focus.end),
-              verseReference: focus.reference,
-              verseText: focusText,
-              translation,
-            })
-          }
-        />
-      </ScrollView>
+        <AskBar onAsk={(q) => router.push({ pathname: "/ai", params: { question: q } })} />
+      </KeyboardAvoidingView>
     </SafeAreaView>
-  );
-}
-
-/**
- * Once a day, while memory verses are due and Review hasn't been finished today. It goes away
- * after Review (even if a missed verse comes back later) or when put away for the day.
- */
-function ReviewNudge({ count, onReview, onDismiss }: { count: number; onReview: () => void; onDismiss: () => void }) {
-  if (count === 0) return null;
-  const verses = `${count} memory ${count === 1 ? "verse is" : "verses are"}`;
-  return (
-    <View
-      className="flex-row items-center rounded-2xl bg-brand-earth/10 dark:bg-brand-earth/15 border border-brand-earth/25 pl-4 pr-2 py-3 mb-4"
-      accessibilityRole="summary"
-    >
-      <View className="w-9 h-9 rounded-full items-center justify-center mr-3" style={{ backgroundColor: EARTH }}>
-        <Ionicons name="albums" size={16} color="#FFFFFF" />
-      </View>
-      <Pressable onPress={onReview} accessibilityRole="button" accessibilityLabel={`${verses} ready for review. Start review`} className="flex-1 active:opacity-70">
-        <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">{verses} ready</Text>
-        <Text className="text-xs text-gray-600 dark:text-gray-300 mt-0.5">A few minutes keeps them fresh</Text>
-      </Pressable>
-      <Pressable
-        onPress={onReview}
-        accessibilityRole="button"
-        accessibilityLabel="Start review"
-        className="rounded-full px-4 py-2 ml-2 active:opacity-80"
-        style={{ backgroundColor: BLUE }}
-      >
-        <Text className="text-sm font-semibold text-white">Review</Text>
-      </Pressable>
-      <Pressable onPress={onDismiss} accessibilityRole="button" accessibilityLabel="Not today. Hide this reminder until tomorrow" hitSlop={8} className="p-2 ml-1 active:opacity-60">
-        <Ionicons name="close" size={16} color="#9CA3AF" />
-      </Pressable>
-    </View>
   );
 }
 
@@ -493,314 +390,186 @@ function Stat({ icon, color, value }: { icon: keyof typeof Ionicons.glyphMap; co
   );
 }
 
-const EXAMPLE_QUESTIONS = ["What is grace?", "Who wrote Hebrews?", "Why did Jesus speak in parables?"];
+function CardShell({ children }: { children: ReactNode }) {
+  return (
+    <View className="rounded-3xl bg-brand-blue/10 dark:bg-brand-blue/20 border border-brand-blue/20 px-5 pt-5 pb-4">
+      {children}
+    </View>
+  );
+}
 
-/** Ask the study companion anything, straight from Home. */
-function AskBar({
-  onAsk,
-  about,
-  questions,
-  onAskAbout,
-}: {
-  onAsk: (question: string) => void;
-  /** The passage the suggestions are about, or null for the general ones. */
-  about: string | null;
-  questions: PassageQuestion[];
-  /** Asks a suggestion with the passage attached. */
-  onAskAbout: (question: string) => void;
+function CardHeading({ heading, goalSet, onChange }: { heading: string; goalSet: boolean; onChange: () => void }) {
+  return (
+    <View className="flex-row items-center justify-between">
+      <Text className="flex-1 text-[11px] font-bold tracking-wider uppercase text-brand-earth" numberOfLines={1}>
+        {heading}
+      </Text>
+      <Pressable onPress={onChange} hitSlop={10} accessibilityRole="button" className="ml-3 active:opacity-60">
+        <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">
+          {goalSet ? "Change" : "Set a goal"}
+        </Text>
+      </Pressable>
+    </View>
+  );
+}
+
+/** The one main card: what to do today for their goal, how far along they are, and why. */
+function MainCard(props: {
+  heading: string;
+  goalSet: boolean;
+  onChange: () => void;
+  title: string;
+  what: string;
+  progress: string;
+  bar: number;
+  cta: string;
+  onCta: () => void;
+  why: string;
 }) {
+  const pct = `${Math.round(Math.min(1, Math.max(0.04, props.bar)) * 100)}%` as const;
+  return (
+    <CardShell>
+      <CardHeading heading={props.heading} goalSet={props.goalSet} onChange={props.onChange} />
+      <Text className="text-xl font-bold text-gray-900 dark:text-white mt-2">{props.title}</Text>
+      <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300 mt-1.5">{props.what}</Text>
+      <View className="flex-row items-center mt-3.5" style={{ gap: 10 }}>
+        <View className="flex-1 h-1.5 rounded-full bg-brand-blue/20 overflow-hidden">
+          <View className="h-1.5 rounded-full" style={{ width: pct, backgroundColor: EARTH }} />
+        </View>
+        <Text className="text-xs font-semibold text-gray-500 dark:text-gray-400" numberOfLines={1}>
+          {props.progress}
+        </Text>
+      </View>
+      <Pressable
+        onPress={props.onCta}
+        accessibilityRole="button"
+        className="mt-3.5 h-12 rounded-2xl items-center justify-center active:opacity-80"
+        style={{ backgroundColor: BLUE }}
+      >
+        <Text className="text-[15px] font-semibold text-white">{props.cta}</Text>
+      </Pressable>
+      <Text className="text-xs leading-[17px] text-gray-500 dark:text-gray-400 mt-3 pt-3 border-t border-brand-blue/15">
+        <Text className="font-bold text-gray-700 dark:text-gray-300">Why this: </Text>
+        {props.why}
+      </Text>
+    </CardShell>
+  );
+}
+
+/** A guided study for their goal is finished: what fits the same goal next. */
+function FinishedCard({
+  heading,
+  plan,
+  next,
+  onOpen,
+  onBrowse,
+}: {
+  heading: string;
+  plan: StudyPlan;
+  next: StudyPlan[];
+  onOpen: (plan: StudyPlan) => void;
+  onBrowse: () => void;
+}) {
+  return (
+    <CardShell>
+      <Text className="text-[11px] font-bold tracking-wider uppercase text-brand-earth" numberOfLines={1}>
+        {heading}
+      </Text>
+      <Text className="text-xl font-bold text-gray-900 dark:text-white mt-2">You finished {plan.title}</Text>
+      <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300 mt-1.5">
+        {next.length
+          ? `${plural(plan.days.length, "day")} done. Here's what fits your goal next.`
+          : `${plural(plan.days.length, "day")} done. You've finished every guided study for this goal.`}
+      </Text>
+      {next.map((p, i) => (
+        <Pressable
+          key={p.id}
+          onPress={() => onOpen(p)}
+          accessibilityRole="button"
+          accessibilityLabel={`${p.title}, ${plural(p.days.length, "day")}`}
+          className={`flex-row items-center rounded-2xl px-3.5 py-3 active:opacity-80 ${
+            i === 0 ? "mt-3.5 bg-white/70 dark:bg-gray-900/40" : "mt-2 bg-white/40 dark:bg-gray-900/20"
+          }`}
+          style={i === 0 ? { borderWidth: 1, borderColor: BLUE } : undefined}
+        >
+          <View className="flex-1">
+            <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">{p.title}</Text>
+            <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5" numberOfLines={1}>
+              {plural(p.days.length, "day")} · {p.tag}
+            </Text>
+          </View>
+          <Ionicons name="chevron-forward" size={16} color="#9CA3AF" />
+        </Pressable>
+      ))}
+      <Pressable onPress={onBrowse} accessibilityRole="button" className="mt-2.5 h-10 items-center justify-center active:opacity-60">
+        <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">See all guided studies</Text>
+      </Pressable>
+    </CardShell>
+  );
+}
+
+interface TileProps {
+  icon: keyof typeof Ionicons.glyphMap;
+  color: string;
+  title: string;
+  sub: string;
+  onPress: () => void;
+}
+
+function HabitTile({ icon, color, title, sub, onPress }: TileProps) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${title}. ${sub}`}
+      className="flex-1 rounded-2xl border border-gray-100 dark:border-gray-800 px-3 py-3 active:opacity-70"
+    >
+      <View className="w-8 h-8 rounded-full items-center justify-center" style={{ backgroundColor: `${color}26` }}>
+        <Ionicons name={icon} size={15} color={color} />
+      </View>
+      <Text className="text-[13px] font-semibold text-gray-900 dark:text-white mt-2" numberOfLines={1}>
+        {title}
+      </Text>
+      <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5" numberOfLines={2}>
+        {sub}
+      </Text>
+    </Pressable>
+  );
+}
+
+/** Ask the study companion anything, pinned above the tab bar so it's always in reach. */
+function AskBar({ onAsk }: { onAsk: (question: string) => void }) {
   const [text, setText] = useState("");
-  const submit = (q: string) => {
-    const trimmed = q.trim();
+  const submit = () => {
+    const trimmed = text.trim();
     if (!trimmed) return;
     setText("");
     onAsk(trimmed);
   };
   return (
-    <View className="mb-4">
-      <View
-        className="flex-row items-center rounded-2xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 pl-4 pr-1.5"
-        style={{ shadowColor: "#1F2937", shadowOpacity: 0.06, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 }}
-      >
+    <View className="px-5 pt-2 pb-3 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800">
+      <View className="flex-row items-center rounded-2xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 pl-4 pr-1.5">
         <Ionicons name="sparkles" size={17} color={AI_PURPLE} />
         <TextInput
           value={text}
           onChangeText={setText}
-          onSubmitEditing={() => submit(text)}
+          onSubmitEditing={submit}
           placeholder="Ask anything about the Bible…"
           placeholderTextColor="#9CA3AF"
           returnKeyType="send"
           accessibilityLabel="Ask a question about the Bible"
-          className="flex-1 py-3.5 ml-2.5 text-base text-gray-900 dark:text-gray-100"
+          className="flex-1 py-3 ml-2.5 text-base text-gray-900 dark:text-gray-100"
         />
         <Pressable
-          onPress={() => submit(text)}
+          onPress={submit}
           disabled={!text.trim()}
           accessibilityLabel="Ask"
           className="w-9 h-9 rounded-xl items-center justify-center active:opacity-80"
-          style={{ backgroundColor: text.trim() ? BLUE : "#E5E7EB" }}
+          style={{ backgroundColor: text.trim() ? AI_PURPLE : "#9CA3AF33" }}
         >
           <Ionicons name="arrow-up" size={18} color={text.trim() ? "#FFFFFF" : "#9CA3AF"} />
         </Pressable>
       </View>
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        className="mt-2.5 -mx-5"
-        contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}
-      >
-        {about ? (
-          <>
-            <View className="justify-center">
-              <Text className="text-[12px] font-semibold text-gray-400 dark:text-gray-500">{about}</Text>
-            </View>
-            {questions.map((q) => (
-              <Pressable
-                key={q.label}
-                onPress={() => onAskAbout(q.question)}
-                accessibilityLabel={`Ask: ${q.question}`}
-                className="rounded-full bg-gray-50 dark:bg-gray-800 px-3.5 py-1.5 active:opacity-70"
-              >
-                <Text className="text-[13px] text-gray-600 dark:text-gray-300">{q.label}</Text>
-              </Pressable>
-            ))}
-          </>
-        ) : (
-          EXAMPLE_QUESTIONS.map((q) => (
-            <Pressable
-              key={q}
-              onPress={() => submit(q)}
-              className="rounded-full bg-gray-50 dark:bg-gray-800 px-3.5 py-1.5 active:opacity-70"
-            >
-              <Text className="text-[13px] text-gray-600 dark:text-gray-300">{q}</Text>
-            </Pressable>
-          ))
-        )}
-      </ScrollView>
     </View>
-  );
-}
-
-/** Where to pick back up: the chapter you were reading, and your memory verses. */
-function PickUp({
-  lastRead,
-  showReading,
-  dueCount,
-  deckSize,
-  suggestion,
-  onRead,
-  onRecap,
-  onMemory,
-  onAddSuggestion,
-}: {
-  lastRead: { book: string; chapter: number } | null;
-  /** False while a guided study already carries your reading, so Home shows one thread. */
-  showReading: boolean;
-  dueCount: number;
-  deckSize: number;
-  suggestion: { reference: string; text: string } | null;
-  onRead: (book: string, chapter: number) => void;
-  onRecap: (title: string) => void;
-  onMemory: () => void;
-  onAddSuggestion: () => void;
-}) {
-  const readBook = lastRead ? getBook(lastRead.book) : undefined;
-  const title = lastRead && readBook ? chapterTitle(readBook.name, lastRead.chapter) : null;
-  const theme = lastRead ? getBookIntro(lastRead.book)?.theme : undefined;
-
-  return (
-    <View className="mt-6">
-      <Text className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2.5">
-        {title || !showReading ? "Pick up where you left off" : "Get started"}
-      </Text>
-      <View className="rounded-2xl border border-gray-100 dark:border-gray-800">
-        {/* Reading */}
-        {showReading && (
-        <>
-        <Pressable
-          onPress={() => (lastRead ? onRead(lastRead.book, lastRead.chapter) : onRead("john", 1))}
-          className="flex-row items-center px-4 py-3.5 active:opacity-70"
-        >
-          <View className="w-9 h-9 rounded-full bg-brand-blue/10 items-center justify-center mr-3">
-            <Ionicons name="book" size={16} color={BLUE} />
-          </View>
-          <View className="flex-1 mr-2">
-            <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">
-              {title ? `Continue ${title}` : "Start with the Gospel of John"}
-            </Text>
-            <Text className="text-sm text-gray-500 dark:text-gray-400" numberOfLines={1}>
-              {title ? theme ?? "Back to your place" : "A good first book: the life of Jesus"}
-            </Text>
-          </View>
-          {title ? (
-            <Pressable
-              onPress={() => onRecap(title)}
-              hitSlop={6}
-              accessibilityLabel={`Recap ${title}`}
-              className="flex-row items-center rounded-full bg-brand-ai/15 px-3 py-1.5 active:opacity-70"
-            >
-              <Ionicons name="sparkles" size={12} color={AI_PURPLE} />
-              <Text className="text-xs font-semibold text-brand-ai ml-1">Recap</Text>
-            </Pressable>
-          ) : (
-            <Ionicons name="chevron-forward" size={16} color="#9CA3AF" />
-          )}
-        </Pressable>
-
-        <View className="h-px bg-gray-100 dark:bg-gray-800 ml-16" />
-        </>
-        )}
-
-        {/* Memory verses */}
-        <Pressable onPress={onMemory} className="flex-row items-center px-4 py-3.5 active:opacity-70">
-          <View className="w-9 h-9 rounded-full bg-brand-earth/15 items-center justify-center mr-3">
-            <Ionicons name="albums" size={16} color={EARTH} />
-          </View>
-          <View className="flex-1 mr-2">
-            <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">
-              {dueCount
-                ? `Review ${dueCount} memory ${dueCount === 1 ? "verse" : "verses"}`
-                : deckSize
-                  ? "Memory verses: all caught up"
-                  : "Memorize your first verse"}
-            </Text>
-            <Text className="text-sm text-gray-500 dark:text-gray-400" numberOfLines={1}>
-              {dueCount
-                ? "Due today"
-                : deckSize
-                  ? `${deckSize} in your deck`
-                  : suggestion
-                    ? `Start with ${suggestion.reference}`
-                    : "Pick a verse in the Reader"}
-            </Text>
-          </View>
-          {!deckSize && suggestion ? (
-            <Pressable
-              onPress={onAddSuggestion}
-              hitSlop={6}
-              accessibilityLabel={`Add ${suggestion.reference} to your memory verses`}
-              className="flex-row items-center rounded-full px-3 py-1.5 active:opacity-80"
-              style={{ backgroundColor: BLUE }}
-            >
-              <Ionicons name="add" size={13} color="#FFFFFF" />
-              <Text className="text-xs font-semibold text-white ml-0.5">Add</Text>
-            </Pressable>
-          ) : (
-            <Ionicons name="chevron-forward" size={16} color="#9CA3AF" />
-          )}
-        </Pressable>
-      </View>
-    </View>
-  );
-}
-
-/** What opens under "Go deeper": linked passages, questions and the book's background. */
-function GoDeeper({
-  passage,
-  onOpen,
-  onAsk,
-  questions: givenQuestions,
-  questionsLabel = "Questions to explore",
-}: {
-  passage: Passage;
-  onOpen: (p: { book: string; chapter: number; start: number; end?: number }, study?: Study) => void;
-  onAsk: (question: string) => void;
-  /** A guided study's own questions, in place of the general ones. */
-  questions?: string[];
-  questionsLabel?: string;
-}) {
-  const { refs } = useCrossReferences(passage.book, passage.chapter, passage.start, passage.end);
-  const book = getBook(passage.book)!;
-  const intro = getBookIntro(passage.book);
-  // A whole-chapter reading opens the study panel on its first verse.
-  const anchor = passage.end >= 999 ? { ...passage, end: passage.start } : passage;
-  const questions = givenQuestions ?? [
-    `What did ${passage.reference} mean to its first readers?`,
-    `How does ${passage.reference} point to Jesus?`,
-    `How can I live out ${passage.reference} this week?`,
-  ];
-
-  return (
-    <View className="mt-5 pt-4 border-t border-brand-blue/15">
-      {refs.length > 0 && (
-        <>
-          <DeeperLabel>Connected passages</DeeperLabel>
-          <View style={{ gap: 6 }} className="mb-4">
-            {refs.slice(0, 3).map((r) => (
-              <ConnectedRow
-                key={r.label}
-                reference={r}
-                onPress={() => onOpen({ book: r.book.id, chapter: r.chapter, start: r.verse, end: r.endChapter === r.chapter ? r.endVerse : undefined })}
-              />
-            ))}
-            {refs.length > 3 && passage.end < 999 && (
-              <Pressable onPress={() => onOpen(anchor, "1")} className="py-1 active:opacity-60">
-                <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">
-                  See all {refs.length} →
-                </Text>
-              </Pressable>
-            )}
-          </View>
-        </>
-      )}
-
-      <DeeperLabel>{questionsLabel}</DeeperLabel>
-      <View style={{ gap: 6 }} className="mb-4">
-        {questions.map((q) => (
-          <Pressable
-            key={q}
-            onPress={() => onAsk(q)}
-            className="flex-row items-center rounded-xl bg-white/70 dark:bg-gray-900/40 px-3 py-2.5 active:opacity-70"
-          >
-            <Ionicons name="sparkles" size={13} color={AI_PURPLE} />
-            <Text className="flex-1 text-sm text-gray-800 dark:text-gray-100 ml-2 leading-5">{q}</Text>
-          </Pressable>
-        ))}
-      </View>
-
-      {intro && (
-        <Pressable
-          onPress={() => onOpen(anchor, "book")}
-          className="flex-row items-center rounded-xl bg-white/70 dark:bg-gray-900/40 px-3 py-2.5 active:opacity-70"
-        >
-          <Ionicons name="library-outline" size={15} color={BLUE} />
-          <View className="flex-1 ml-2">
-            <Text className="text-sm font-semibold text-gray-900 dark:text-white">About {book.name}</Text>
-            <Text className="text-xs text-gray-500 dark:text-gray-400" numberOfLines={1}>
-              {intro.theme}
-            </Text>
-          </View>
-          <Ionicons name="chevron-forward" size={15} color="#9CA3AF" />
-        </Pressable>
-      )}
-    </View>
-  );
-}
-
-function DeeperLabel({ children }: { children: string }) {
-  return (
-    <Text className="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">
-      {children}
-    </Text>
-  );
-}
-
-function ConnectedRow({ reference, onPress }: { reference: CrossReference; onPress: () => void }) {
-  const translation = useAppStore((s) => s.translation);
-  const text = useCrossReferenceText(reference, translation);
-  return (
-    <Pressable
-      onPress={onPress}
-      className="rounded-xl bg-white/70 dark:bg-gray-900/40 px-3 py-2.5 active:opacity-70"
-    >
-      <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">{reference.label}</Text>
-      <Text
-        style={{ fontFamily: serifFont }}
-        className="text-sm leading-5 text-gray-700 dark:text-gray-300"
-        numberOfLines={1}
-      >
-        {text ?? " "}
-      </Text>
-    </Pressable>
   );
 }
