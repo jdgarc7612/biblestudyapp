@@ -4,6 +4,7 @@ import { LayoutAnimation, Pressable, ScrollView, Text, TextInput, View } from "r
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { PlanHero } from "../../../../components/plans/plan-cover";
 import { PlanProgressBar } from "../../../../components/plans/progress-bar";
 import { ReadingText } from "../../../../components/plans/reading-text";
 import { loadPassageText, ReflectBox } from "../../../../components/study/reflect-box";
@@ -23,6 +24,7 @@ import { planReflectionId } from "../../../../lib/reflect";
 import { useAppStore } from "../../../../store/useAppStore";
 import { BackButton } from "../../../../components/back-button";
 import { AI_PURPLE } from "../../../../constants/ai";
+import { PLAN_ABOUT } from "../../../../data/study/plan-about";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -32,7 +34,10 @@ export async function generateStaticParams(): Promise<{ id: string }[]> {
   return STUDY_PLANS.map((p) => ({ id: p.id }));
 }
 
-/** One guided study: its days, today's reading and questions, and marking days done. */
+/**
+ * One guided study. Before you start it reads like an info page (cover, what to expect, save for
+ * later, preview day 1); after, it's the day list with today's reading and questions.
+ */
 export default function PlanScreen() {
   const router = useRouter();
   /** `day` opens that day (from My notes). */
@@ -44,6 +49,10 @@ export default function PlanScreen() {
   const restartPlan = useAppStore((s) => s.restartPlan);
   const setPlanDayDone = useAppStore((s) => s.setPlanDayDone);
   const leavePlan = useAppStore((s) => s.leavePlan);
+  const isSaved = useAppStore((s) => (id ? !!s.savedPlans[id]?.saved : false));
+  const toggleSavedPlan = useAppStore((s) => s.toggleSavedPlan);
+  const scrollRef = useRef<ScrollView>(null);
+  const daysY = useRef(0);
 
   const next = plan ? nextDay(plan, progress) : null;
   const today = localDateString();
@@ -69,6 +78,18 @@ export default function PlanScreen() {
     setPlanDayDone(plan.id, day, done, total);
   };
 
+  const preview = () => {
+    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+    setOpenDay(1);
+    setTimeout(() => scrollRef.current?.scrollTo({ y: Math.max(0, daysY.current - 12), animated: true }), 60);
+  };
+
+  /** Not started yet: the page reads as the study's info page. */
+  const fresh = doneCount === 0 && !following && !finished;
+  const about = PLAN_ABOUT[plan.id] ?? [plan.summary];
+  const manyChapters = plan.days.some((d) => d.readings.length > 1);
+  const questionCount = plan.days[0]?.questions.length ?? 2;
+
   const ask = (label: string, question: string) =>
     router.push({ pathname: "/ai", params: { question: `About ${label}: ${question}` } });
 
@@ -82,21 +103,17 @@ export default function PlanScreen() {
       </View>
 
       <ScrollView
-        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 20, paddingBottom: 48 }}
+        ref={scrollRef}
+        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 20, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }}
         keyboardShouldPersistTaps="handled"
       >
-        <View className="flex-row items-center mb-3">
-          <View className="w-10 h-10 rounded-full bg-brand-earth/15 items-center justify-center mr-3">
-            <Ionicons name={plan.icon} size={18} color={EARTH} />
-          </View>
-          <Text className="text-xs font-semibold uppercase tracking-wide text-brand-earth">
-            {plan.tag} · {total} days
-          </Text>
+        <PlanHero plan={plan} eyebrow={`${total}-DAY STUDY`} />
+        <View className="flex-row items-center mt-3">
+          <Text className="text-sm text-gray-500 dark:text-gray-400">{total} days</Text>
+          <Text className="text-sm text-gray-400 dark:text-gray-500 mx-2">·</Text>
+          <Text className="text-sm font-medium text-brand-earth">{plan.tag}</Text>
         </View>
-        <Text style={{ fontFamily: serifFont }} className="text-[28px] leading-9 text-gray-900 dark:text-white mb-2">
-          {plan.title}
-        </Text>
-        <Text className="text-[15px] leading-6 text-gray-600 dark:text-gray-300">{plan.summary}</Text>
+        {!fresh && <Text className="text-[15px] leading-6 text-gray-600 dark:text-gray-300 mt-3">{plan.summary}</Text>}
 
         {doneCount > 0 && (
           <View className="mt-5">
@@ -147,13 +164,58 @@ export default function PlanScreen() {
             >
               <Ionicons name="play" size={15} color="#FFFFFF" />
               <Text className="text-[15px] font-semibold text-white ml-2">
-                {doneCount > 0 ? `Continue at day ${next}` : "Start this plan"}
+                {doneCount > 0 ? `Continue at day ${next}` : "Start this study"}
               </Text>
             </Pressable>
           )
         )}
 
-        <View className="mt-7" style={{ gap: 10 }}>
+        {fresh && (
+          <>
+            <View className="flex-row mt-2.5" style={{ gap: 10 }}>
+              <Pressable
+                onPress={() => toggleSavedPlan(plan.id)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: isSaved }}
+                className="flex-1 flex-row items-center justify-center rounded-2xl py-3 bg-gray-100 dark:bg-gray-800 active:opacity-70"
+              >
+                <Ionicons name={isSaved ? "bookmark" : "bookmark-outline"} size={15} color={isSaved ? EARTH : "#6B7280"} />
+                <Text className="text-sm font-semibold text-gray-800 dark:text-gray-100 ml-1.5">
+                  {isSaved ? "Saved" : "Save for later"}
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={preview}
+                accessibilityRole="button"
+                className="flex-1 flex-row items-center justify-center rounded-2xl py-3 bg-gray-100 dark:bg-gray-800 active:opacity-70"
+              >
+                <Ionicons name="eye-outline" size={15} color="#6B7280" />
+                <Text className="text-sm font-semibold text-gray-800 dark:text-gray-100 ml-1.5">Preview Day 1</Text>
+              </Pressable>
+            </View>
+
+            <Text className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-2">What to expect</Text>
+            <View style={{ gap: 10 }}>
+              {about.map((para) => (
+                <Text key={para} style={{ fontFamily: serifFont }} className="text-[16px] leading-7 text-gray-700 dark:text-gray-300">
+                  {para}
+                </Text>
+              ))}
+            </View>
+
+            <Text className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-3">Each day</Text>
+            <View style={{ gap: 12 }}>
+              <EachDayRow icon="book-outline" text={manyChapters ? "Read the day's passage, sometimes a few chapters" : "Read one passage"} />
+              <EachDayRow icon="chatbubble-ellipses-outline" text={`Think through ${questionCount === 2 ? "two" : questionCount} questions, and write your answers if you like`} />
+              <EachDayRow icon="sparkles" ai text="Reflect with Omeora when you want to go further" />
+              <EachDayRow icon="calendar-outline" text="A new day opens each day, so it fits into a daily habit" />
+            </View>
+
+            <Text className="text-lg font-semibold text-gray-900 dark:text-white mt-8 -mb-3">The {total} days</Text>
+          </>
+        )}
+
+        <View className="mt-7" style={{ gap: 10 }} onLayout={(e) => (daysY.current = e.nativeEvent.layout.y)}>
           {plan.days.map((day, i) => {
             const n = i + 1;
             const doneOn = progress?.done[n];
@@ -331,6 +393,20 @@ function DayReflect({ planId, day, dayInfo, label }: { planId: string; day: numb
       getPassage={() => loadPassageText(translation, dayInfo.readings)}
       onSave={(r) => savePlanReflection(id, r)}
     />
+  );
+}
+
+function EachDayRow({ icon, text, ai }: { icon: keyof typeof Ionicons.glyphMap; text: string; ai?: boolean }) {
+  return (
+    <View className="flex-row items-center">
+      <View
+        className={`w-10 h-10 rounded-xl items-center justify-center mr-3.5 ${ai ? "" : "bg-brand-earth/15"}`}
+        style={ai ? { backgroundColor: `${AI_PURPLE}22` } : undefined}
+      >
+        <Ionicons name={icon} size={18} color={ai ? AI_PURPLE : EARTH} />
+      </View>
+      <Text className="flex-1 text-[15px] leading-5 text-gray-800 dark:text-gray-100">{text}</Text>
+    </View>
   );
 }
 

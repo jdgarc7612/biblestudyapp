@@ -44,3 +44,4 @@ app-example
 
 # Python
 __pycache__/
+scripts/study-covers/out/

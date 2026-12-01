@@ -30,6 +30,7 @@ export const ACTIVITY_EVENTS = {
   memory_challenge: "Started or joined a challenge",
   plan_start: "Started a guided study",
   plan_day_done: "Finished a study day",
+  plan_save: "Saved a guided study for later",
   plan_answer: "Answered a reflection question",
   study_start: "Started a study",
   study_hint: "Asked for a study hint",

@@ -65,6 +65,7 @@ export const SYNCED_KEYS = [
   "planProgress",
   "planAnswers",
   "planReflections",
+  "savedPlans",
   "studyEntries",
   "aiStudyBonusDate",
   "aiShopBonusDate",
@@ -161,6 +162,7 @@ export function mergeSyncData(local: SyncData, remote: SyncData, accountFirst: b
   }
   merged.planAnswers = answers;
   merged.planReflections = mergeByUpdatedAt(local.planReflections, remote.planReflections);
+  merged.savedPlans = mergeByUpdatedAt(local.savedPlans, remote.savedPlans);
   merged.studyEntries = mergeByUpdatedAt(local.studyEntries, remote.studyEntries);
   merged.journalEntries = mergeByUpdatedAt(local.journalEntries, remote.journalEntries);
   merged.prayerRequests = mergeByUpdatedAt(local.prayerRequests, remote.prayerRequests);

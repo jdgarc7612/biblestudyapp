@@ -203,6 +203,8 @@ interface AppState {
   planAnswers: Record<string, PlanAnswer>;
   /** Reflect with AI on a plan day's answers, keyed "plan-id/day" (lib/reflect.ts). */
   planReflections: Record<string, PlanReflection>;
+  /** Studies saved for later from their info page, keyed by plan id. Unsaving keeps a dated record so it syncs. */
+  savedPlans: Record<string, { saved: boolean; updatedAt: number }>;
 
   /** Study journal entries (lib/study-journal.ts), keyed "study-...". Private, synced. */
   studyEntries: Record<string, StudyEntry>;
@@ -326,6 +328,8 @@ interface AppState {
   setPlanDayDone: (id: string, day: number, done: boolean, totalDays: number) => void;
   /** Stops following the active plan on Home; its progress is kept. */
   leavePlan: () => void;
+  /** Saves a study for later, or takes it off the saved list. */
+  toggleSavedPlan: (id: string) => void;
   /** Saves (or, with empty text, deletes) an answer to a reflection question. */
   savePlanAnswer: (id: string, text: string) => void;
   /** Keeps a plan day's AI reflection and counts it. False when none are left. */
@@ -439,6 +443,7 @@ export const useAppStore = create<AppState>()(
       planProgress: {},
       planAnswers: {},
       planReflections: {},
+      savedPlans: {},
 
       studyEntries: {},
       aiStudyBonusDate: null,
@@ -689,6 +694,12 @@ export const useAppStore = create<AppState>()(
       },
 
       leavePlan: () => set({ activePlanId: null }),
+
+      toggleSavedPlan: (id) => {
+        const saved = !get().savedPlans[id]?.saved;
+        if (saved) track("plan_save", id);
+        set((state) => ({ savedPlans: { ...state.savedPlans, [id]: { saved, updatedAt: Date.now() } } }));
+      },
 
       savePlanAnswer: (id, text) =>
         set((state) => {

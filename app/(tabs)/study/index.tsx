@@ -4,6 +4,7 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { PlanCover, PlanHero } from "../../../components/plans/plan-cover";
 import { PlanProgressBar } from "../../../components/plans/progress-bar";
 import { JournalCard } from "../../../components/study/journal-card";
 import { MemoryPanel } from "../../../components/study/memory-panel";
@@ -33,6 +34,7 @@ export default function StudyScreen() {
 
   const activePlanId = useAppStore((s) => s.activePlanId);
   const planProgress = useAppStore((s) => s.planProgress);
+  const savedPlans = useAppStore((s) => s.savedPlans);
   const memoryDeck = useAppStore((s) => s.memoryDeck);
   const reviewDoneDate = useAppStore((s) => s.memoryReviewDoneDate);
   const active = getPlan(activePlanId);
@@ -43,9 +45,14 @@ export default function StudyScreen() {
   const openPlan = (plan: StudyPlan, day?: number | null) =>
     router.push({ pathname: "/study/plans/[id]", params: { id: plan.id, ...(day ? { day: String(day) } : {}) } });
 
-  // Plans you've started (besides the one you're following), then the rest.
-  const started = STUDY_PLANS.filter((p) => p.id !== active?.id && doneDays(planProgress[p.id]).length > 0);
-  const fresh = STUDY_PLANS.filter((p) => p.id !== active?.id && doneDays(planProgress[p.id]).length === 0);
+  // Plans you've started (besides the one you're following), the ones saved for later, then the rest.
+  const isStarted = (p: StudyPlan) => doneDays(planProgress[p.id]).length > 0;
+  const others = STUDY_PLANS.filter((p) => p.id !== active?.id);
+  const started = others.filter(isStarted);
+  const saved = others
+    .filter((p) => !isStarted(p) && savedPlans[p.id]?.saved)
+    .sort((a, b) => (savedPlans[b.id]?.updatedAt ?? 0) - (savedPlans[a.id]?.updatedAt ?? 0));
+  const fresh = others.filter((p) => !isStarted(p) && !savedPlans[p.id]?.saved);
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
@@ -103,26 +110,40 @@ export default function StudyScreen() {
             {active && (
               <>
                 <SectionLabel>{"You're following"}</SectionLabel>
-                <PlanCard plan={active} progressDone={doneDays(planProgress[active.id]).length} next={nextDay(active, planProgress[active.id])} highlight onPress={() => openPlan(active)} />
+                <FollowingCard plan={active} progressDone={doneDays(planProgress[active.id]).length} next={nextDay(active, planProgress[active.id])} onPress={() => openPlan(active)} />
+              </>
+            )}
+            {saved.length > 0 && (
+              <>
+                <SectionLabel top={!!active}>Saved for later</SectionLabel>
+                <View style={{ gap: 14 }}>
+                  {saved.map((p) => (
+                    <PlanCard key={p.id} plan={p} progressDone={0} next={1} onPress={() => openPlan(p)} />
+                  ))}
+                </View>
               </>
             )}
             {started.length > 0 && (
               <>
-                <SectionLabel top>Started</SectionLabel>
-                <View style={{ gap: 12 }}>
+                <SectionLabel top={!!active || saved.length > 0}>Started</SectionLabel>
+                <View style={{ gap: 14 }}>
                   {started.map((p) => (
                     <PlanCard key={p.id} plan={p} progressDone={doneDays(planProgress[p.id]).length} next={nextDay(p, planProgress[p.id])} onPress={() => openPlan(p)} />
                   ))}
                 </View>
               </>
             )}
-            <SectionLabel top={!!active || started.length > 0}>{active ? "More plans" : "Pick a plan"}</SectionLabel>
-            {!active && (
+            {fresh.length > 0 && (
+              <SectionLabel top={!!active || saved.length > 0 || started.length > 0}>
+                {active || saved.length > 0 || started.length > 0 ? "More plans" : "Pick a plan"}
+              </SectionLabel>
+            )}
+            {!active && fresh.length > 0 && (
               <Text style={{ fontFamily: serifFont }} className="text-[16px] leading-7 text-gray-600 dark:text-gray-300 mb-4">
                 A short reading each day, with a couple of questions to sit with. One new day opens each day.
               </Text>
             )}
-            <View style={{ gap: 12 }}>
+            <View style={{ gap: 14 }}>
               {fresh.map((p) => (
                 <PlanCard key={p.id} plan={p} progressDone={0} next={1} onPress={() => openPlan(p)} />
               ))}
@@ -285,17 +306,43 @@ function SectionLabel({ children, top }: { children: string; top?: boolean }) {
   );
 }
 
-function PlanCard({
+/** The study you're following: its cover, wide, with how far along you are. */
+function FollowingCard({
   plan,
   progressDone,
   next,
-  highlight,
   onPress,
 }: {
   plan: StudyPlan;
   progressDone: number;
   next: number | null;
-  highlight?: boolean;
+  onPress: () => void;
+}) {
+  const total = plan.days.length;
+  const eyebrow = next === null ? "FINISHED" : progressDone > 0 ? `DAY ${next} OF ${total}` : `${total}-DAY STUDY`;
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={`${plan.title}. ${eyebrow.toLowerCase()}`} className="active:opacity-90">
+      <PlanHero plan={plan} eyebrow={eyebrow} titleSize={24}>
+        {progressDone > 0 && (
+          <View className="h-1 rounded-full overflow-hidden mt-2" style={{ backgroundColor: "rgba(255,255,255,0.22)" }}>
+            <View className="h-full rounded-full" style={{ width: `${Math.min(100, (progressDone / total) * 100)}%`, backgroundColor: "#F8E7C4" }} />
+          </View>
+        )}
+      </PlanHero>
+    </Pressable>
+  );
+}
+
+/** One study in the list: its cover, how long it is or how far you are, and who it suits. */
+function PlanCard({
+  plan,
+  progressDone,
+  next,
+  onPress,
+}: {
+  plan: StudyPlan;
+  progressDone: number;
+  next: number | null;
   onPress: () => void;
 }) {
   const total = plan.days.length;
@@ -303,24 +350,20 @@ function PlanCard({
   return (
     <Pressable
       onPress={onPress}
-      className={`rounded-3xl px-5 py-4 active:opacity-80 ${
-        highlight ? "bg-gray-50 dark:bg-gray-800 border border-gray-100 dark:border-gray-700" : "border border-gray-100 dark:border-gray-800"
-      }`}
+      accessibilityRole="button"
+      accessibilityLabel={`${plan.title}. ${status}. ${plan.tag}`}
+      className="flex-row items-center active:opacity-80"
     >
-      <View className="flex-row items-center mb-2">
-        <View className="w-9 h-9 rounded-full bg-brand-earth/15 items-center justify-center mr-3">
-          <Ionicons name={plan.icon} size={16} color={EARTH} />
-        </View>
-        <View className="flex-1">
-          <Text className="text-[17px] font-bold text-gray-900 dark:text-white">{plan.title}</Text>
-          <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 mt-0.5">
-            {plan.tag} · {status}
-          </Text>
-        </View>
-        <Ionicons name="chevron-forward" size={16} color="#9CA3AF" />
+      <PlanCover plan={plan} rounded={14} style={{ width: 88, height: 88, marginRight: 14 }} />
+      <View className="flex-1">
+        <Text className="text-[13px] text-gray-500 dark:text-gray-400">{status}</Text>
+        <Text className="text-[16px] leading-5 font-semibold text-gray-900 dark:text-white mt-0.5" numberOfLines={2}>
+          {plan.title}
+        </Text>
+        <Text className="text-xs font-medium text-brand-earth mt-1">{plan.tag}</Text>
+        {progressDone > 0 && <PlanProgressBar value={progressDone} max={total} className="mt-2" />}
       </View>
-      <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300">{plan.summary}</Text>
-      {progressDone > 0 && <PlanProgressBar value={progressDone} max={total} />}
+      <Ionicons name="chevron-forward" size={16} color="#9CA3AF" style={{ marginLeft: 8 }} />
     </Pressable>
   );
 }
