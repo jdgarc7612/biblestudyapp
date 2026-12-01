@@ -13,6 +13,8 @@ export const ACTIVITY_EVENTS = {
   chapter_open: "Read a chapter",
   setting_card: "Opened a Setting card",
   go_deeper: "Opened Go Deeper",
+  places_open: "Opened Places and map",
+  place_card: "Opened a place card",
   study_panel: "Opened the Study panel",
   word_study: "Tapped a Hebrew or Greek word",
   ask_ai: "Asked AI",

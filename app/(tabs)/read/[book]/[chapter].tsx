@@ -727,6 +727,7 @@ function ChapterReader({
             note={contextNote}
             bookId={bookId}
             onWord={studyWord}
+            places
             onGoDeeper={
               deepDiveAvailable
                 ? () => {
