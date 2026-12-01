@@ -133,3 +133,29 @@ export function shouldResumeReading(): boolean {
 export function markReadingResumed(): void {
   readingResumed = true;
 }
+
+/**
+ * Bold start: the first letters of each word in bold, to give the eye an anchor as it moves along
+ * (an optional reading aid, off by default). Returns plain and bold pieces in turn: even indexes
+ * plain, odd indexes bold, so the reader can wrap only the odd ones.
+ */
+export function boldStartSegments(text: string): string[] {
+  const segments: string[] = [];
+  let plain = "";
+  let last = 0;
+  for (const match of text.matchAll(/[\p{L}\p{N}][\p{L}\p{N}’']*/gu)) {
+    const word = match[0];
+    const start = match.index ?? 0;
+    const letters = word.replace(/[’']/g, "").length;
+    const bold = letters <= 3 ? 1 : Math.ceil(letters * 0.45);
+    // Count letters, not apostrophes, when deciding where the bold part ends.
+    let cut = 0;
+    for (let seen = 0; cut < word.length && seen < bold; cut++) if (!/[’']/.test(word[cut])) seen++;
+    plain += text.slice(last, start);
+    segments.push(plain, word.slice(0, cut));
+    plain = word.slice(cut);
+    last = start + word.length;
+  }
+  segments.push(plain + text.slice(last));
+  return segments;
+}

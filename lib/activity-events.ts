@@ -38,6 +38,7 @@ export const ACTIVITY_EVENTS = {
   shop_question: "Bought an extra Ask AI question",
   shop_theme: "Bought a reading theme",
   home_goal: "Picked a Home goal",
+  quick_check: "Finished a chapter quick check",
 } as const;
 
 export type ActivityEvent = keyof typeof ACTIVITY_EVENTS;

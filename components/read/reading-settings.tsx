@@ -1,16 +1,18 @@
-import { Modal, Pressable, Text, View } from "react-native";
+import { Modal, Pressable, ScrollView, Switch, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 
 import { serifFont } from "../../constants/fonts";
+import { boldStartSegments, READING_THEMES, readingThemeColors, TEXT_SIZES } from "../../lib/reading-prefs";
 import { AppearancePicker } from "../appearance-picker";
-import { READING_THEMES, readingThemeColors, TEXT_SIZES } from "../../lib/reading-prefs";
 import { useAppStore } from "../../store/useAppStore";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
 
-/** The Aa sheet in Read: Bible text size, and which of your reading themes to use. */
+const PREVIEW = "In the beginning was the Word, and the Word was with God, and the Word was God.";
+
+/** The Aa sheet in Read: Bible text size, your reading themes, and the optional reading aids. */
 export function ReadingSettingsSheet({
   visible,
   onClose,
@@ -26,6 +28,10 @@ export function ReadingSettingsSheet({
   const readingTheme = useAppStore((state) => state.readingTheme);
   const owned = useAppStore((state) => state.ownedReadingThemes);
   const setReadingTheme = useAppStore((state) => state.setReadingTheme);
+  const boldStart = useAppStore((state) => state.readerBoldStart);
+  const setBoldStart = useAppStore((state) => state.setReaderBoldStart);
+  const quickCheck = useAppStore((state) => state.chapterQuickCheck);
+  const setQuickCheck = useAppStore((state) => state.setChapterQuickCheck);
 
   const size = TEXT_SIZES[textSize] ?? TEXT_SIZES[2];
   const colors = readingThemeColors(readingTheme, owned, dark);
@@ -35,8 +41,9 @@ export function ReadingSettingsSheet({
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable className="flex-1 justify-end" style={{ backgroundColor: "#00000066" }} onPress={onClose}>
-        <Pressable className="bg-white dark:bg-gray-900 rounded-t-3xl px-6 pt-5" style={{ paddingBottom: 36 }}>
+        <Pressable className="bg-white dark:bg-gray-900 rounded-t-3xl pt-5" style={{ maxHeight: "92%" }}>
           <View className="self-center w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700 mb-5" />
+          <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 36 }} showsVerticalScrollIndicator={false}>
           <Text className="text-lg font-bold text-gray-900 dark:text-white mb-4">Reading</Text>
 
           {/* Live preview in the chosen size and theme. */}
@@ -52,7 +59,17 @@ export function ReadingSettingsSheet({
               <Text style={{ fontSize: Math.round(size.fontSize * 0.67), fontWeight: "700", color: colors?.accent ?? EARTH }}>
                 1{" "}
               </Text>
-              In the beginning was the Word, and the Word was with God, and the Word was God.
+              {boldStart
+                ? boldStartSegments(PREVIEW).map((piece, i) =>
+                    i % 2 ? (
+                      <Text key={i} style={{ fontWeight: "700" }}>
+                        {piece}
+                      </Text>
+                    ) : (
+                      piece
+                    )
+                  )
+                : PREVIEW}
             </Text>
           </View>
 
@@ -161,8 +178,66 @@ export function ReadingSettingsSheet({
               );
             })}
           </View>
+
+          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mt-5 mb-1">
+            Reading aids
+          </Text>
+          <AidRow
+            title="Bold start"
+            detail="Bolds the first letters of each word to guide your eyes"
+            value={boldStart}
+            onChange={setBoldStart}
+            dark={dark}
+          />
+          <AidRow
+            title="Quick check"
+            detail="A few simple questions at the end of each chapter"
+            value={quickCheck}
+            onChange={setQuickCheck}
+            dark={dark}
+          />
+          </ScrollView>
         </Pressable>
       </Pressable>
     </Modal>
+  );
+}
+
+function AidRow({
+  title,
+  detail,
+  value,
+  onChange,
+  dark,
+}: {
+  title: string;
+  detail: string;
+  value: boolean;
+  onChange: (on: boolean) => void;
+  dark: boolean;
+}) {
+  return (
+    <Pressable
+      onPress={() => onChange(!value)}
+      accessibilityRole="switch"
+      accessibilityLabel={title}
+      accessibilityHint={detail}
+      accessibilityState={{ checked: value }}
+      className="flex-row items-center py-2.5 active:opacity-70"
+    >
+      <View className="flex-1 pr-3">
+        <Text className="text-[15px] font-semibold text-gray-900 dark:text-gray-100">{title}</Text>
+        <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{detail}</Text>
+      </View>
+      <Switch
+        value={value}
+        onValueChange={onChange}
+        trackColor={{ false: dark ? "#374151" : "#D1D5DB", true: BLUE }}
+        thumbColor="#FFFFFF"
+        {...({ activeThumbColor: "#FFFFFF" } as object)}
+        importantForAccessibility="no-hide-descendants"
+        accessibilityElementsHidden
+      />
+    </Pressable>
   );
 }

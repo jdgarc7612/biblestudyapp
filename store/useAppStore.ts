@@ -165,6 +165,10 @@ interface AppState {
   lastRead: ReadingLocation | null;
   /** Bible text size in Read (lib/reading-prefs.ts TEXT_SIZES index). This device only. */
   readerTextSize: number;
+  /** Bold the first letters of each word in Read (lib/reading-prefs.ts boldStartSegments). This device only. */
+  readerBoldStart: boolean;
+  /** Offer a quick check at the end of each chapter in Read (lib/quick-check.ts). This device only. */
+  chapterQuickCheck: boolean;
   /** Dark, light or Auto (lib/appearance.ts). This device only. */
   appearance: Appearance;
   /** The reading theme in use (lib/reading-prefs.ts). Synced. */
@@ -270,6 +274,8 @@ interface AppState {
   setTranslation: (translation: TranslationId) => void;
   setLastRead: (location: ReadingLocation) => void;
   setReaderTextSize: (index: number) => void;
+  setReaderBoldStart: (on: boolean) => void;
+  setChapterQuickCheck: (on: boolean) => void;
   setAppearance: (appearance: Appearance) => void;
   setReadingTheme: (id: ReadingThemeId) => void;
   setHomeGoal: (goal: HomeGoal | "skipped") => void;
@@ -385,6 +391,8 @@ export const useAppStore = create<AppState>()(
       translation: DEFAULT_TRANSLATION,
       lastRead: null,
       readerTextSize: DEFAULT_TEXT_SIZE,
+      readerBoldStart: false,
+      chapterQuickCheck: true,
       appearance: DEFAULT_APPEARANCE,
       readingTheme: "default",
       ownedReadingThemes: [],
@@ -595,6 +603,8 @@ export const useAppStore = create<AppState>()(
 
       setLastRead: (location) => set({ lastRead: location }),
       setReaderTextSize: (index) => set({ readerTextSize: clampTextSize(index) }),
+      setReaderBoldStart: (on) => set({ readerBoldStart: on }),
+      setChapterQuickCheck: (on) => set({ chapterQuickCheck: on }),
       setAppearance: (appearance) => set({ appearance: normalizeAppearance(appearance) }),
       setReadingTheme: (id) => {
         const theme = getReadingTheme(id);
