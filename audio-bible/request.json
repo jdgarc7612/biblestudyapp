@@ -1,5 +1,5 @@
 {
-  "books": ["ruth"],
+  "books": ["diagnose"],
   "parallel": 1,
-  "commit_audio": true
+  "commit_audio": false
 }

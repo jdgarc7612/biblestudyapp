@@ -52,7 +52,11 @@ jobs:
       - name: Record and check
         run: |
           mkdir -p out/report
-          python -u scripts/audio-bible/record.py --book "${{ matrix.book }}" --out out 2>&1 | tee "out/report/${{ matrix.book }}.log"
+          if [ "${{ matrix.book }}" = "diagnose" ]; then
+            python -u scripts/audio-bible/diagnose.py 2>&1 | tee out/report/diagnose.log
+          else
+            python -u scripts/audio-bible/record.py --book "${{ matrix.book }}" --out out 2>&1 | tee "out/report/${{ matrix.book }}.log"
+          fi
       - if: always()
         run: rm -f gha-creds-*.json
       - if: success()
