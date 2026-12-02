@@ -25,6 +25,8 @@ import {
   type BaseMap,
   type ChapterPlace,
   type MapId,
+  type MapLayout,
+  type MapText,
 } from "../../data/study/places";
 
 const BLUE = "#4A6FA5";
@@ -93,8 +95,7 @@ export function PlacesRow({ bookId, chapter }: { bookId: string; chapter: number
                 base={maps[map]}
                 map={map}
                 view={view}
-                pins={lay.pins}
-                labels={lay.labels}
+                lay={lay}
                 dark={dark}
                 label={`Map of the places in this chapter: ${items.map((i) => i.place.n).join(", ")}`}
               />
@@ -171,8 +172,7 @@ function MapFrame({
   base,
   map,
   view,
-  pins,
-  labels,
+  lay,
   dark,
   label,
   aspect = ASPECT,
@@ -180,8 +180,7 @@ function MapFrame({
   base: BaseMap;
   map: MapId;
   view: ReturnType<typeof viewFor>;
-  pins: ReturnType<typeof layout>["pins"];
-  labels: ReturnType<typeof layout>["labels"];
+  lay: MapLayout;
   dark: boolean;
   label: string;
   aspect?: number;
@@ -203,28 +202,24 @@ function MapFrame({
       <Image source={{ uri }} style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }} contentFit="fill" />
       <View style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0, pointerEvents: "none" }}>
         {width > 0
-          ? labels.map((l) => (
-              <Text
-                key={l.id}
-                numberOfLines={1}
+          ? lay.dots.map((d, i) => (
+              <View
+                key={`dot${i}`}
                 style={{
                   position: "absolute",
-                  left: l.fx * width - 70,
-                  top: l.fy * height - 7,
-                  width: 140,
-                  textAlign: "center",
-                  fontSize: 9,
-                  letterSpacing: 0.8,
-                  fontWeight: "600",
-                  color: colors.label,
+                  left: d.fx * width - 3,
+                  top: d.fy * height - 3,
+                  width: 6,
+                  height: 6,
+                  borderRadius: 3,
+                  backgroundColor: colors.town,
                 }}
-              >
-                {l.name.toUpperCase()}
-              </Text>
+              />
             ))
           : null}
+        {width > 0 ? lay.texts.map((t, i) => <MapName key={`${i}:${t.text}`} t={t} width={width} height={height} colors={colors} />) : null}
         {width > 0
-          ? pins.map((p) => (
+          ? lay.pins.map((p) => (
               <View
                 key={p.num}
                 style={{
@@ -247,6 +242,45 @@ function MapFrame({
           : null}
       </View>
     </View>
+  );
+}
+
+const NAME_STYLE: Record<MapText["kind"], { fontSize: number; fontWeight: "400" | "500" | "600" | "700"; italic?: boolean; spacing?: number }> = {
+  pin: { fontSize: 11, fontWeight: "700" },
+  town: { fontSize: 10, fontWeight: "500" },
+  water: { fontSize: 10, fontWeight: "500", italic: true },
+  region: { fontSize: 9, fontWeight: "600", spacing: 0.8 },
+};
+
+/** One name on the map, hung from its point; a soft halo keeps it readable over coastlines and rivers. */
+function MapName({ t, width, height, colors }: { t: MapText; width: number; height: number; colors: (typeof MAP_COLORS)["light"] }) {
+  const st = NAME_STYLE[t.kind];
+  const x = t.fx * width + t.dx;
+  const BOX = 220;
+  const pos =
+    t.align === "left" ? { left: x } : t.align === "right" ? { right: width - x } : { left: x - BOX / 2, width: BOX };
+  const color = t.kind === "pin" ? colors.name : t.kind === "water" ? colors.water : t.kind === "town" ? colors.town : colors.label;
+  return (
+    <Text
+      numberOfLines={1}
+      style={{
+        position: "absolute",
+        top: t.fy * height + t.dy - 7,
+        ...pos,
+        lineHeight: 14,
+        fontSize: st.fontSize,
+        fontWeight: st.fontWeight,
+        fontStyle: st.italic ? "italic" : "normal",
+        letterSpacing: st.spacing ?? 0,
+        textAlign: t.align,
+        color,
+        textShadowColor: t.kind === "region" ? "transparent" : colors.halo,
+        textShadowRadius: 3,
+        textShadowOffset: { width: 0, height: 0 },
+      }}
+    >
+      {t.text}
+    </Text>
   );
 }
 
@@ -345,8 +379,7 @@ function PlaceSheet({
                     base={base[close.map]}
                     map={close.map}
                     view={close.view}
-                    pins={close.lay.pins}
-                    labels={close.lay.labels}
+                    lay={close.lay}
                     dark={dark}
                     aspect={2}
                     label={`Map showing ${place.n}`}
