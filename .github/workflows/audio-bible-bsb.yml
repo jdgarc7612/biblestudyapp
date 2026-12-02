@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: audio-bible-bsb
   cancel-in-progress: false
@@ -48,6 +49,18 @@ jobs:
       - run: |
           pip install -q faster-whisper num2words google-auth requests numpy
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - name: Restore progress from an earlier stopped run
+        if: matrix.book != 'diagnose'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=work-${{ matrix.book }}&per_page=1" \
+                --jq '[.artifacts[] | select(.expired | not)][0].archive_download_url // empty')
+          if [ -n "$url" ]; then
+            mkdir -p "out/work/${{ matrix.book }}"
+            gh api "$url" > work.zip && unzip -q work.zip -d "out/work/${{ matrix.book }}" && rm work.zip
+            echo "restored $(ls out/work/${{ matrix.book }} | wc -l) files"
+          fi
       - uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.GOOGLE_TTS_SA_KEY }}
@@ -59,7 +72,7 @@ jobs:
           if [ "${{ matrix.book }}" = "diagnose" ]; then
             python -u scripts/audio-bible/diagnose.py 2>&1 | tee out/report/diagnose.log
           else
-            python -u scripts/audio-bible/record.py --book "${{ matrix.book }}" --out out --rpm "${{ needs.plan.outputs.rpm }}" 2>&1 | tee "out/report/${{ matrix.book }}.log"
+            python -u scripts/audio-bible/record.py --book "${{ matrix.book }}" --out out --rpm "${{ needs.plan.outputs.rpm }}" --deadline 315 2>&1 | tee "out/report/${{ matrix.book }}.log"
           fi
       - if: always()
         run: rm -f gha-creds-*.json
@@ -70,6 +83,14 @@ jobs:
           path: out/audio/bsb/${{ matrix.book }}
           retention-days: 90
           compression-level: 0
+      - if: (failure() || cancelled()) && matrix.book != 'diagnose'
+        uses: actions/upload-artifact@v4
+        with:
+          name: work-${{ matrix.book }}
+          path: out/work/${{ matrix.book }}
+          retention-days: 14
+          compression-level: 1
+          if-no-files-found: ignore
       - if: always()
         uses: actions/upload-artifact@v4
         with:

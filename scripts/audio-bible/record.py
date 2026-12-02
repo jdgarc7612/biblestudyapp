@@ -207,7 +207,7 @@ class TTS:
         self.input_chars = 0
         self.requests = 0
         self.timeouts = self.throttled = self.errors = 0
-        self.gap = 0.0          # seconds between request starts (set from --rpm)
+        self.gap = self.min_gap = 0.0  # seconds between request starts (set from --rpm)
         self.next_start = 0.0
 
     def pace(self):
@@ -273,6 +273,7 @@ class TTS:
                 if content:
                     a = pcm(base64.b64decode(content))
                     with self.lock:
+                        self.gap = max(self.min_gap, self.gap * 0.98)
                         self.billed_seconds += len(a) / RATE
                         self.input_chars += len(text) + len(PROMPT)
                         self.requests += 1
@@ -280,6 +281,8 @@ class TTS:
             elif r.status_code == 429:
                 with self.lock:
                     self.throttled += 1
+                    # Google is throttling: slow this job down, then creep back up.
+                    self.gap = min(30.0, max(self.gap, self.min_gap, 0.5) * 1.5)
                 time.sleep(min(60, 5 * 2 ** min(attempt, 4)) + random.random() * 3); continue
             elif r.status_code not in (500, 502, 503, 504):
                 raise RuntimeError(f'TTS HTTP {r.status_code}: {r.text[:300]}')
@@ -301,6 +304,8 @@ def main():
     ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--whisper', default='small.en')
     ap.add_argument('--rpm', type=float, default=30, help='max TTS requests per minute for this job')
+    ap.add_argument('--deadline', type=float, default=0,
+                    help='minutes after which to stop, save progress and exit 3 (0 = none)')
     args = ap.parse_args()
 
     meta = {b['id']: b for b in json.loads((ROOT / 'data/bible/books.json').read_text())}[args.book]
@@ -328,12 +333,46 @@ def main():
     from faster_whisper import WhisperModel
     whisper = WhisperModel(args.whisper, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
     tts = TTS(os.environ['GOOGLE_APPLICATION_CREDENTIALS'])
-    tts.gap = 60.0 / args.rpm
-    tts.probe()
+    tts.gap = tts.min_gap = 60.0 / args.rpm
+    t_start = time.time()
 
-    best = {}      # key -> (score, reasons, heard, path, takes)
+    # Progress from an earlier run of this book (restored by the workflow) is
+    # kept, so a stopped book picks up where it left off instead of paying again.
+    best = {}      # key -> (score, reasons, heard, path, take)
     takes = Counter()
     retakes = 0
+    state_file = work / 'state.json'
+    if state_file.exists():
+        st = json.loads(state_file.read_text())
+        for k, (score, reasons, heard, name, take) in st['best'].items():
+            key = tuple(int(x) for x in k.split(':'))
+            if (work / name).exists():
+                best[key] = (score, reasons, heard, work / name, take)
+        takes.update({tuple(int(x) for x in k.split(':')): n for k, n in st['takes'].items()})
+        retakes = st.get('retakes', 0)
+        for f in ('billed_seconds', 'input_chars', 'requests', 'timeouts', 'throttled', 'errors'):
+            setattr(tts, f, st['tts'].get(f, 0))
+        print(f'resuming: {len(best)} verses already recorded, about ${tts.cost():.2f} spent before', flush=True)
+
+    def save_state():
+        tmp = state_file.with_suffix('.tmp')
+        tmp.write_text(json.dumps({
+            'best': {f'{k[0]}:{k[1]}': [b[0], b[1], b[2], b[3].name, b[4]] for k, b in best.items()},
+            'takes': {f'{k[0]}:{k[1]}': n for k, n in takes.items()}, 'retakes': retakes,
+            'tts': {f: getattr(tts, f) for f in ('billed_seconds', 'input_chars', 'requests',
+                                                 'timeouts', 'throttled', 'errors')}}))
+        tmp.replace(state_file)
+
+    def stop(msg, code=3):
+        save_state()
+        print(f'{meta["name"]}: stopped, progress saved ({len(best)} of {len(items)} verses). {msg}', flush=True)
+        os._exit(code)
+
+    def unfinished(it):
+        b = best.get(it[:2])
+        return b is None or (b[1] and takes[it[:2]] <= MAX_RETAKES)
+
+    tts.probe()
     pool = cf.ThreadPoolExecutor(args.workers)
     pending = {}
 
@@ -341,15 +380,28 @@ def main():
         takes[item[:2]] += 1
         pending[pool.submit(tts.say, item[2])] = (item, takes[item[:2]])
 
-    queue = list(reversed(items))
-    done_clips = 0
+    queue = [it for it in reversed(items) if unfinished(it)]
+    done_clips = len(items) - len(queue)
+    last_stat = time.time()
     while pending or queue:
+        if args.deadline and time.time() - t_start > args.deadline * 60 and queue:
+            queue = []  # out of time: finish what is in flight, then save and stop
         while queue and len(pending) < args.workers * 3:
             submit(queue.pop())
+        if not pending:
+            break
         fut = next(cf.as_completed(list(pending)))
         item, take = pending.pop(fut)
         ch, v, text = item
-        audio = fut.result()
+        try:
+            audio = fut.result()
+        except Exception as e:
+            stop(f'TTS error: {e}')
+        if time.time() - last_stat > 300:
+            last_stat = time.time()
+            print(f'  [{(time.time() - t_start) / 60:.0f} min] {done_clips}/{len(items)} done; '
+                  f'{tts.requests} ok, {tts.throttled} throttled, {tts.timeouts} timeouts, {tts.errors} errors; '
+                  f'pace {60 / max(tts.gap, 1e-6):.1f}/min', flush=True)
         path = work / f'{ch:03d}-{v:03d}-take{take}.wav'
         write_wav(path, audio)
         # Timestamps on: without them Whisper sometimes stops before a quotation.
@@ -369,10 +421,14 @@ def main():
             done_clips += 1
             if done_clips % 100 == 0:
                 print(f'  {done_clips}/{len(items)} clips done, about ${tts.cost():.2f} so far', flush=True)
+            if done_clips % 25 == 0:
+                save_state()
         if tts.cost() > budget:
-            pool.shutdown(cancel_futures=True)
-            sys.exit(f'Stopped: spend for {meta["name"]} passed its cap of ${budget:.2f}')
+            stop(f'Spend passed its cap of ${budget:.2f}', 2)
     pool.shutdown()
+    save_state()
+    if any(unfinished(it) for it in items):
+        stop('Ran out of time; the next run carries on from here.')
 
     # build chapters
     timings = {'book': args.book, 'name': meta['name'], 'translation': 'BSB', 'voice': f'{MODEL} {VOICE}',
