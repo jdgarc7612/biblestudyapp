@@ -41,7 +41,7 @@ function load(family: string): Promise<void> {
 const GEORGIA_BOLD: TextStyle = { fontWeight: "700" };
 
 /**
- * The Bible text font from the Aa sheet, ready to spread into a Text style. Until the chosen font
+ * The Bible text font from Reader settings, ready to spread into a Text style. Until the chosen font
  * has downloaded (a moment, once), text shows in Georgia so nothing waits on it.
  */
 export function useReadingFont(): { fontFamily: string; boldStyle: TextStyle; loading: boolean } {

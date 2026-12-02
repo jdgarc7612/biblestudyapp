@@ -1,5 +1,5 @@
 /**
- * Light or dark: the whole app's look, picked in Profile or the Aa sheet in Read. Dark is the
+ * Light or dark: the whole app's look, picked in Profile or Reader settings (the gear in Read). Dark is the
  * default, and "Auto" follows the phone. This device only, since phones and computers differ.
  */
 

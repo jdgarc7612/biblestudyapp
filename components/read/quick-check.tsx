@@ -19,7 +19,7 @@ type Stage = "intro" | "asking" | "done" | "hidden";
 
 /**
  * The quick check at the end of a chapter: a few questions built from the chapter itself (no AI),
- * offered, never required. "Not now" hides it for this chapter; the Aa sheet turns it off.
+ * offered, never required. "Not now" hides it for this chapter; Reader settings turns it off.
  */
 export function ChapterQuickCheck({
   bookId,
@@ -166,7 +166,7 @@ export function ChapterQuickCheck({
               setStage("hidden");
             }}
             accessibilityRole="button"
-            accessibilityHint="You can turn quick checks back on in the Aa reading settings"
+            accessibilityHint="You can turn quick checks back on in Reader settings, the gear in Read"
             hitSlop={8}
             className="active:opacity-60"
           >

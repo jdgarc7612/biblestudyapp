@@ -7,7 +7,7 @@ import { useColorScheme } from "../hooks/use-color-scheme";
 
 const BLUE = "#4A6FA5";
 
-/** Dark / Light / Auto, as one segmented control. Used in Profile and the Aa sheet in Read. */
+/** Dark / Light / Auto, as one segmented control. Used in Profile and Reader settings (the gear in Read). */
 export function AppearancePicker() {
   const appearance = useAppStore((state) => state.appearance);
   const setAppearance = useAppStore((state) => state.setAppearance);

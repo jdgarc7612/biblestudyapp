@@ -253,7 +253,7 @@ export default function ShopScreen() {
 
         <SectionTitle>Reading themes</SectionTitle>
         <Text className="text-xs text-gray-400 dark:text-gray-500 -mt-1 mb-3">
-          Colors for the page in Read, in light and dark mode. Switch any time with Aa in Read.
+          Colors for the page in Read, in light and dark mode. Switch any time in Reader settings, the gear in Read.
         </Text>
         <View style={{ gap: 8 }} className="mb-8">
           {READING_THEMES.map((theme) => {
