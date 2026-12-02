@@ -24,6 +24,7 @@ export default function AnswerScreen() {
   const answer = useAppStore((s) => (id ? s.aiAnswers[id] : undefined));
   const setSaved = useAppStore((s) => s.setAiAnswerSaved);
   const deleteAnswer = useAppStore((s) => s.deleteAiAnswer);
+  const savedTranslation = useAppStore((s) => s.translation);
   const addToNote = useAddAnswerToNote();
   const openPassage = useOpenAnswerPassage();
   const [status, setStatus] = useState<string | null>(null);
@@ -135,6 +136,7 @@ export default function AnswerScreen() {
           className="text-base text-gray-800 dark:text-gray-200"
           style={{ lineHeight: 25 }}
           onReferencePress={openReference}
+          translation={answer.translation ?? savedTranslation}
         />
 
         <View className="flex-row flex-wrap mt-8" style={{ gap: 8 }}>
