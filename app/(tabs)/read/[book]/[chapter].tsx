@@ -70,8 +70,8 @@ import {
   verseAtScroll,
 } from "../../../../lib/reading-prefs";
 import { AI_PURPLE } from "../../../../constants/ai";
+import { READ_ENGAGEMENT_SECONDS } from "../../../../lib/rewards";
 
-const READ_ENGAGEMENT_SECONDS = 20;
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
 

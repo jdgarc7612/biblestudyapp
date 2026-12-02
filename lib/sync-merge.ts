@@ -12,7 +12,8 @@
  *   side are brought up to the FSRS shape first. Removed cards are remembered so a sync never
  *   brings them back. The person's own memory lists are combined by id, newest edit wins.
  * - The date Review was last finished takes the later one; the reminder setting takes the newer edit.
- * - Each streak comes from the copy that logged a day most recently; best streaks take the higher.
+ * - Each streak comes from the copy that logged a day most recently, joined to the other copy's
+ *   run when the two runs touch (see combineStreaks); best streaks take the higher.
  * - Study notes are combined by verse; for a note on both, the more recently edited one wins.
  * - Highlights and saved verses are combined by verse range the same way; removals are kept as
  *   tombstones so they win over an older copy.
@@ -31,6 +32,7 @@
 import { mergeAnswers } from "./ai-answers";
 import { migrateCard, mergeLists, pickNewerCard, type MemoryCard } from "./memory";
 import { mergeChallenges } from "./memory-challenge";
+import { combineStreaks } from "./rewards";
 import { mergeByUpdatedAt } from "./verse-marks";
 import type { useAppStore } from "../store/useAppStore";
 
@@ -175,16 +177,22 @@ export function mergeSyncData(local: SyncData, remote: SyncData, accountFirst: b
   merged.aiAnswers = mergeAnswers(local.aiAnswers, remote.aiAnswers);
 
   const read = streakWinner(local, remote, "lastReadDate", "currentReadStreak");
-  merged.currentReadStreak = read.currentReadStreak;
+  merged.currentReadStreak = combineStreaks(
+    { current: local.currentReadStreak, lastDate: local.lastReadDate },
+    { current: remote.currentReadStreak, lastDate: remote.lastReadDate }
+  );
   merged.lastReadDate = read.lastReadDate;
   merged.readStreakFreezesAvailable = read.readStreakFreezesAvailable;
-  merged.longestReadStreak = Math.max(local.longestReadStreak ?? 0, remote.longestReadStreak ?? 0);
+  merged.longestReadStreak = Math.max(local.longestReadStreak ?? 0, remote.longestReadStreak ?? 0, merged.currentReadStreak);
 
   const memory = streakWinner(local, remote, "lastMemoryCompletionDate", "currentMemoryStreak");
-  merged.currentMemoryStreak = memory.currentMemoryStreak;
+  merged.currentMemoryStreak = combineStreaks(
+    { current: local.currentMemoryStreak, lastDate: local.lastMemoryCompletionDate },
+    { current: remote.currentMemoryStreak, lastDate: remote.lastMemoryCompletionDate }
+  );
   merged.lastMemoryCompletionDate = memory.lastMemoryCompletionDate;
   merged.memoryStreakFreezesAvailable = memory.memoryStreakFreezesAvailable;
-  merged.longestMemoryStreak = Math.max(local.longestMemoryStreak ?? 0, remote.longestMemoryStreak ?? 0);
+  merged.longestMemoryStreak = Math.max(local.longestMemoryStreak ?? 0, remote.longestMemoryStreak ?? 0, merged.currentMemoryStreak);
 
   merged.milestonesAchieved = union(local.milestonesAchieved, remote.milestonesAchieved);
   merged.onboardingBonusesClaimed = union(local.onboardingBonusesClaimed, remote.onboardingBonusesClaimed);

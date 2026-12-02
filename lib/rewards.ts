@@ -2,6 +2,9 @@ import { daysBetweenLocalDates } from "./date";
 
 export type StreakKind = "read" | "memory";
 
+/** Seconds a chapter or passage stays open before it counts as read for the day. */
+export const READ_ENGAGEMENT_SECONDS = 20;
+
 export const DAILY_SESSION_TOKENS = 5;
 export const PERFECT_RECALL_BONUS = 5;
 export const ONBOARDING_BONUS = 10;
@@ -65,4 +68,24 @@ export function updateStreakForToday(fields: StreakFields, today: string): Strea
     isNewDay: true,
     freezeConsumed,
   };
+}
+
+/**
+ * The streak to keep when two copies (two devices, or a device and the account) disagree.
+ * The copy that logged a day most recently is the base. If the other copy's run of days ends
+ * right before (or inside) that copy's run, the two runs are one unbroken streak, so they add up:
+ * a fresh browser that logs today at 1 doesn't wipe out the 11 days the account had through yesterday.
+ */
+export function combineStreaks(
+  a: { current: number; lastDate: string | null },
+  b: { current: number; lastDate: string | null }
+): number {
+  const da = a.lastDate ?? "";
+  const db = b.lastDate ?? "";
+  if (da === db) return Math.max(a.current ?? 0, b.current ?? 0);
+  const [later, earlier] = da > db ? [a, b] : [b, a];
+  const base = later.current ?? 0;
+  if (!earlier.lastDate || !later.lastDate || base < 1) return base;
+  const gap = daysBetweenLocalDates(earlier.lastDate, later.lastDate);
+  return gap <= base ? Math.max(base, (earlier.current ?? 0) + gap) : base;
 }
