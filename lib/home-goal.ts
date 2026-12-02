@@ -71,7 +71,7 @@ export function goalHeading(goal: HomeGoal): string {
 export const GOAL_PLANS: Partial<Record<HomeGoal, string[]>> = {
   understand: ["meet-jesus-john", "sermon-on-the-mount", "romans-7-days", "james-faith-works", "genesis-beginnings"],
   grow: ["psalms-of-comfort", "learning-to-pray", "peace-anxious-hearts", "forgiven-forgiving", "sermon-on-the-mount"],
-  new: ["first-steps", "meet-jesus-john", "big-story", "who-god-says"],
+  new: ["first-steps", "big-questions", "meet-jesus-john", "big-story", "who-god-says"],
 };
 
 /** Why a study is on the main card, one line under it. */
@@ -89,6 +89,7 @@ export const PLAN_WHY: Record<string, string> = {
   "peace-anxious-hearts": "For when worry won't let go: seven passages that point you back to the God who cares for you.",
   "forgiven-forgiving": "How much God has forgiven you, and how that grace makes forgiving others possible.",
   "who-god-says": "What God says is true of you in Christ, one passage a day.",
+  "big-questions": "Real-life questions, like is God real or am I enough, each answered from Scripture. Any follow-up, ask right from the day.",
 };
 
 /** The book someone with the "read more" goal starts in: Mark, the shortest Gospel. */
