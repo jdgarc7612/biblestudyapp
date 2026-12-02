@@ -3,6 +3,7 @@ import { create } from "zustand";
 import { useAppStore } from "../../store/useAppStore";
 import { flushActivity, setActivityUser } from "../activity";
 import { analyticsEvent } from "../analytics";
+import { setSocialUser, startTogetherWatch } from "../friends";
 import { friendlySignInError } from "../beta";
 import { getSupabase } from "../supabase";
 import { flushSync, setSyncUser, startSync } from "../sync";
@@ -17,9 +18,11 @@ interface AccountState {
   /** False until the saved sign-in (if any) has been checked. */
   ready: boolean;
   user: AccountUser | null;
+  /** True right after a brand-new account's first sign-in (sign-in then offers a username). */
+  justSignedUp: boolean;
 }
 
-export const useAccount = create<AccountState>(() => ({ ready: false, user: null }));
+export const useAccount = create<AccountState>(() => ({ ready: false, user: null, justSignedUp: false }));
 
 let initialized = false;
 let pendingGivenName: string | undefined;
@@ -61,6 +64,7 @@ function reportSignIn(u: {
   const firstAt = Date.parse(u.email_confirmed_at ?? u.created_at ?? "");
   const isNew = Number.isFinite(firstAt) && Math.abs(signedInAt - firstAt) < 2 * 60_000;
   analyticsEvent(isNew ? "sign_up" : "login", { method: u.app_metadata?.provider ?? "email" });
+  if (isNew) useAccount.setState({ justSignedUp: true });
 }
 
 /** Restores any saved sign-in and keeps sync pointed at the signed-in account. Call once. */
@@ -73,6 +77,7 @@ export function initAccount() {
     return;
   }
   startSync();
+  startTogetherWatch();
   supabase.auth.onAuthStateChange((event, session) => {
     const u = session?.user;
     if (event === "SIGNED_IN" && u) reportSignIn(u);
@@ -83,6 +88,7 @@ export function initAccount() {
     // Supabase asks that no other Supabase call runs inside this callback, so defer the sync.
     setTimeout(() => {
       setActivityUser(u?.id ?? null);
+      setSocialUser(u?.id ?? null);
       void setSyncUser(u?.id ?? null).then(() => {
         if (u) fillInName(u.user_metadata);
       });

@@ -4,6 +4,7 @@ import { LayoutAnimation, Pressable, ScrollView, Text, TextInput, View } from "r
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { GroupAnswers, TogetherCard, useStudyingTogether } from "../../../../components/friends/together";
 import { PlanHero } from "../../../../components/plans/plan-cover";
 import { PlanProgressBar } from "../../../../components/plans/progress-bar";
 import { ReadingText } from "../../../../components/plans/reading-text";
@@ -58,6 +59,7 @@ export default function PlanScreen() {
   const today = localDateString();
   const nextOpen = !!plan && next !== null && isDayOpen(plan, progress, next, today);
   const [openDay, setOpenDay] = useState<number | null>(dayParam ? Number(dayParam) : nextOpen ? next : null);
+  const together = useStudyingTogether(id ?? "");
 
   if (!plan) return <Redirect href="/study" />;
 
@@ -171,6 +173,8 @@ export default function PlanScreen() {
           )
         )}
 
+        {!fresh && <TogetherCard plan={plan} />}
+
         {fresh && (
           <>
             <View className="flex-row mt-2.5" style={{ gap: 10 }}>
@@ -194,6 +198,7 @@ export default function PlanScreen() {
                 <Text className="text-sm font-semibold text-gray-800 dark:text-gray-100 ml-1.5">Preview Day 1</Text>
               </Pressable>
             </View>
+            <TogetherCard plan={plan} />
 
             <Text className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-2">What to expect</Text>
             <View style={{ gap: 10 }}>
@@ -315,13 +320,16 @@ export default function PlanScreen() {
 
                     <DayLabel>Reflect</DayLabel>
                     <Text className="text-xs text-gray-500 dark:text-gray-400 -mt-1 mb-2">
-                      Your answers are private and kept in My notes.
+                      {together
+                        ? "Your answers stay private unless you share one with your group."
+                        : "Your answers are private and kept in My notes."}
                     </Text>
                     <View style={{ gap: 6 }} className="mb-4">
                       {day.questions.map((q, qi) => (
                         <View key={q} className="rounded-xl bg-white/80 dark:bg-gray-900/40 px-3 py-3">
                           <Text className="text-[15px] leading-6 text-gray-800 dark:text-gray-100">{q}</Text>
                           <AnswerBox id={planAnswerId(plan.id, n, qi + 1)} />
+                          <GroupAnswers planId={plan.id} day={n} question={qi + 1} answerId={planAnswerId(plan.id, n, qi + 1)} />
                           <Pressable
                             onPress={() => ask(label, q)}
                             hitSlop={6}

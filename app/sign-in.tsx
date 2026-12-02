@@ -47,7 +47,11 @@ export default function SignInScreen() {
   // Once signed in (by any route), close this screen.
   useEffect(() => {
     if (!user) return;
-    if (router.canGoBack()) router.back();
+    // A new account picks the username friends will find them by (they can skip it).
+    if (useAccount.getState().justSignedUp) {
+      useAccount.setState({ justSignedUp: false });
+      router.replace({ pathname: "/friends/username", params: { welcome: "1" } });
+    } else if (router.canGoBack()) router.back();
     else router.replace("/");
   }, [user, router]);
 

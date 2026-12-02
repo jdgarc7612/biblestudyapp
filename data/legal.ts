@@ -10,7 +10,7 @@
  */
 
 export const LEGAL_DRAFT = false;
-export const LEGAL_UPDATED = "December 1, 2026";
+export const LEGAL_UPDATED = "December 2, 2026";
 /** Temporary until the app has its own address. */
 export const CONTACT_EMAIL = "hello@omeora.com";
 /** Who runs Omeora. */
@@ -51,6 +51,16 @@ export const PRIVACY: LegalSection[] = [
       "• your settings, such as your first name and preferred translation",
       "• your Ask AI answers and the questions that led to them, so you can find them again",
       "We also count how many free Ask AI questions you've used each day, to apply the daily limit.",
+    ],
+  },
+  {
+    heading: "Friends and studying together",
+    body: [
+      "Friends are optional. If you choose a username, other people can find you by searching for that exact username. Nobody can find you by your email, and search shows only usernames.",
+      "Your friends, people who send you a friend request, and people in a study group with you see your username and the name you chose for friends.",
+      "When you do a guided study with a group, its members see which days you've finished, the answers you choose to share with the group, and the prayer requests you add. Your other answers, notes and journal stay private.",
+      "If you turn on Share my activity, your friends see your highlights, the guided study days you finish and the verses you add to memorize, for 30 days. Never your notes, answers, journal or prayers. Turning it off removes what you shared.",
+      "If you block someone, they can't find you, send you requests or join a study with you, and they aren't told. If you report someone, we keep the report, including the words reported, so we can review it, even if either account is later deleted.",
     ],
   },
   {
@@ -103,7 +113,7 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "Deleting your data",
     body: [
-      "You can delete your account anytime in Profile → Delete account. That permanently deletes your email, everything synced to your account, your recorded activity and any feedback linked to it, and clears it from that device. It can't be undone.",
+      "You can delete your account anytime in Profile → Delete account. That permanently deletes your email, everything synced to your account, your username, friends and anything you shared with friends or study groups, your recorded activity and any feedback linked to it, and clears it from that device. It can't be undone.",
     ],
   },
   {
@@ -145,7 +155,14 @@ export const TERMS: LegalSection[] = [
     heading: "Your account and your content",
     body: [
       "Keep your sign-in secure and use an email you control. You're responsible for what happens under your account.",
-      "Your notes and answers belong to you. You let us store and sync them only so Omeora can show them back to you. Today everything you write is private to you.",
+      "Your notes and answers belong to you. You let us store and sync them only so Omeora can show them back to you. What you write stays private to you unless you choose to share an answer or prayer request with a study group.",
+    ],
+  },
+  {
+    heading: "Friends and study groups",
+    body: [
+      "Be kind. Usernames, names, shared answers and prayer requests must not be offensive, hateful, sexual, threatening or meant to impersonate someone. You can block or report anyone from their name, and we review every report.",
+      "We may remove content, change a username, or suspend accounts that break these rules.",
     ],
   },
   {
@@ -153,6 +170,7 @@ export const TERMS: LegalSection[] = [
     body: [
       "• misuse or try to break Omeora, its servers or its limits",
       "• use Ask AI to create anything harmful, hateful or unlawful",
+      "• harass, bully or spam other people, or share anything offensive with friends or study groups",
       "• copy Omeora's own study content (book introductions, notes, plans) to sell or republish",
       "We may suspend accounts that do these things.",
     ],
