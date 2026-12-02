@@ -110,7 +110,11 @@ export default function AskAIScreen() {
   const openReference = (ref: FoundReference) => {
     router.push({
       pathname: "/read/[book]/[chapter]",
-      params: { book: ref.book.id, chapter: String(ref.chapter) },
+      params: {
+        book: ref.book.id,
+        chapter: String(ref.chapter),
+        ...(ref.verse ? { v: String(ref.verse), e: String(ref.endVerse ?? ref.verse) } : {}),
+      },
     });
   };
 
@@ -349,6 +353,7 @@ export default function AskAIScreen() {
                       className="text-base text-gray-900 dark:text-gray-900"
                       style={{ lineHeight: 22 }}
                       onReferencePress={openReference}
+                      translation={translation}
                     />
                   )}
                 </View>

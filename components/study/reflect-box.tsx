@@ -128,6 +128,7 @@ export function ReflectBox({
           <FormattedText
             text={saved.text}
             onReferencePress={openReference}
+            translation={translation}
             className="text-[15px] leading-6 text-gray-800 dark:text-gray-100"
           />
           <Text className="text-[11px] leading-4 text-gray-500 dark:text-gray-400 mt-2.5">
