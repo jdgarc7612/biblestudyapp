@@ -24,6 +24,7 @@ import { buildReviewQueue, deckSummary } from "../../lib/memory";
 import { finishedADayOn, getPlan, nextDay, readingsLabel, type StudyPlan } from "../../lib/plans";
 import { getVerseOfTheDay } from "../../lib/verse-of-the-day";
 import { useAppStore } from "../../store/useAppStore";
+import { WhyNote } from "../../components/ui/why-note";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -413,7 +414,7 @@ function CardHeading({ heading, goalSet, onChange }: { heading: string; goalSet:
   );
 }
 
-/** The one main card: what to do today for their goal, how far along they are, and why. */
+/** The one main card: what to do today for their goal, how far along they are, and why (folded away). */
 function MainCard(props: {
   heading: string;
   goalSet: boolean;
@@ -448,10 +449,7 @@ function MainCard(props: {
       >
         <Text className="text-[15px] font-semibold text-white">{props.cta}</Text>
       </Pressable>
-      <Text className="text-xs leading-[17px] text-gray-500 dark:text-gray-400 mt-3 pt-3 border-t border-brand-blue/15">
-        <Text className="font-bold text-gray-700 dark:text-gray-300">Why this: </Text>
-        {props.why}
-      </Text>
+      <WhyNote divider>{props.why}</WhyNote>
     </CardShell>
   );
 }

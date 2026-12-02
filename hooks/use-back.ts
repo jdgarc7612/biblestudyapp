@@ -1,4 +1,4 @@
-import { useRoute } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
 import { useNavigationContainerRef, useRouter, type Href } from "expo-router";
 import { useCallback } from "react";
 import { create } from "zustand";
@@ -51,12 +51,13 @@ function hrefFor(place: Place): Href {
 /**
  * The back control for the screen this is used in. `label` is where it goes ("John 3", "Home"),
  * when someone got here by following a link; `goBack` returns there, to the same screen, chapter
- * and scroll position. With no trail it falls back to the stack's own back, then `fallback`.
+ * and scroll position. With no trail it goes back within the screen's own stack, then to `fallback`.
  */
 export function useBack(fallback?: Href) {
   const router = useRouter();
   const navRef = useNavigationContainerRef();
   const route = useRoute();
+  const navigation = useNavigation();
   const trail = useTrail((s) => s.trail);
   const prev = previousPlace(trail, { key: route.key, path: [], params: {}, label: "" });
 
@@ -77,9 +78,14 @@ export function useBack(fallback?: Href) {
       router.navigate(hrefFor(prev));
       return;
     }
-    if (router.canGoBack()) router.back();
+    // No trail (a tab was just pressed, or the page reloaded). Only step back within this screen's
+    // own stack: anything further (another tab's history) lands somewhere unexpected, like Home
+    // instead of the Read tab's book list. With nothing below, go to the screen's own parent.
+    const own = navigation.getState() as unknown as NavState | undefined;
+    if (own?.type === "stack" && (own.index ?? 0) > 0) navigation.goBack();
     else if (fallback) router.replace(fallback);
-  }, [prev, navRef, router, fallback]);
+    else if (router.canGoBack()) router.back();
+  }, [prev, navRef, router, fallback, navigation]);
 
   return { label: prev?.label ?? null, canGoBack: !!prev, goBack };
 }

@@ -1,4 +1,4 @@
-import { Link, Redirect, useLocalSearchParams, useRouter } from "expo-router";
+import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ActivityIndicator,
@@ -37,6 +37,7 @@ import {
   parseVerseRangeId,
   useChapter,
   verseRangeId,
+  type BookMeta,
 } from "../../../../lib/bible";
 import { chapterAnswerMarks } from "../../../../lib/ai-answers";
 import { activitySummary, verseActivity, type VerseActivityItem } from "../../../../lib/verse-activity";
@@ -56,6 +57,7 @@ import {
 } from "../../../../lib/verse-marks";
 import { useAppStore } from "../../../../store/useAppStore";
 import { BackButton } from "../../../../components/back-button";
+import { BookPickerSheet } from "../../../../components/read/book-picker-sheet";
 import { ReadingSettingsSheet } from "../../../../components/read/reading-settings";
 import { ChapterQuickCheck } from "../../../../components/read/quick-check";
 import { useColorScheme } from "../../../../hooks/use-color-scheme";
@@ -169,6 +171,7 @@ function ChapterReader({
   const boldStart = useAppStore((state) => state.readerBoldStart);
   const readingFont = useReadingFont();
   const [readingOpen, setReadingOpen] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
   const book = getBook(bookId)!;
   const translation = useAppStore((state) => state.translation);
   const setLastRead = useAppStore((state) => state.setLastRead);
@@ -473,9 +476,15 @@ function ChapterReader({
       params: { book: target.book.id, chapter: String(target.chapter) },
     });
   };
+  /** From the book picker: the chosen chapter takes this one's place, so back still goes where it did. */
+  const openFromPicker = (target: BookMeta, chapter: number) => {
+    setPickerOpen(false);
+    if (target.id === bookId && chapter === chapterNum) return;
+    router.replace({ pathname: "/read/[book]/[chapter]", params: { book: target.id, chapter: String(chapter) } });
+  };
   const swipeRef = useRef({ enabled: true, canNext: false, canPrev: false, width: 400, go: (_d: "next" | "prev") => {} });
   swipeRef.current = {
-    enabled: !sheetOpen && !actionsOpen && !deepDiveOpen && !readingOpen,
+    enabled: !sheetOpen && !actionsOpen && !deepDiveOpen && !readingOpen && !pickerOpen,
     canNext: !!next,
     canPrev: !!prev,
     width: windowWidth,
@@ -694,16 +703,21 @@ function ChapterReader({
       >
         <BackButton fallback="/read" className="p-1" />
         <View className="flex-row items-center" style={{ gap: 10 }}>
-          <Link href={{ pathname: "/read/[book]", params: { book: bookId } }} asChild>
-            <Pressable hitSlop={8} accessibilityLabel={`${chapterTitle(book.name, chapterNum)}. Choose a chapter`} className="active:opacity-60">
-              <Text
-                className="text-base font-semibold text-gray-900 dark:text-white"
-                style={themeColors ? { color: themeColors.text } : undefined}
-              >
-                {chapterTitle(book.name, chapterNum)}
-              </Text>
-            </Pressable>
-          </Link>
+          <Pressable
+            onPress={() => setPickerOpen(true)}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel={`${chapterTitle(book.name, chapterNum)}. Choose a book and chapter`}
+            className="flex-row items-center active:opacity-60"
+          >
+            <Text
+              className="text-base font-semibold text-gray-900 dark:text-white"
+              style={themeColors ? { color: themeColors.text } : undefined}
+            >
+              {chapterTitle(book.name, chapterNum)}
+            </Text>
+            <Ionicons name="chevron-down" size={14} color={themeColors?.accent ?? "#9CA3AF"} style={{ marginLeft: 3 }} />
+          </Pressable>
           <TranslationPill compact />
         </View>
         <View className="flex-row items-center" style={{ gap: 6 }}>
@@ -1078,6 +1092,12 @@ function ChapterReader({
       )}
 
       <ReadingSettingsSheet visible={readingOpen} onClose={() => setReadingOpen(false)} dark={dark} />
+      <BookPickerSheet
+        visible={pickerOpen}
+        current={{ book, chapter: chapterNum }}
+        onClose={() => setPickerOpen(false)}
+        onSelect={openFromPicker}
+      />
 
       {deepDiveAvailable && contextNote && (
         <DeepDiveSheet
