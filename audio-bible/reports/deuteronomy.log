@@ -1,5 +1,9 @@
 Deuteronomy: 34 chapters, 993 clips, 132363 characters, cost cap $5.54
-TTS probe failed: HTTP 429 {
-  "error": {
-    "code": 429,
-    "message": "Quota exceeded for aiplatform.googleapis.com/global_generate_content_requests_per_minute_per_project_per_base_model with base model: gemini-2.5-flash-tts. Please submit a quota increase request. https://cloud.google.com/vertex-ai/docs/generative-ai/quo
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:0 take 1 flagged: too long (4.5s, expected about 1.6s); re-recording
+  2:13 take 1 flagged: repeated "the brook of zared"; re-recording
+  2:13 take 2 flagged: repeated "the brook of zared"; re-recording
+  100/993 clips done, about $0.22 so far
+  200/993 clips done, about $0.44 so far
+  7:3 take 1 flagged: repeated "do not intermarry with them"; added "do not intermarry with them"; re-recording
+  8:0 take 1 flagged: repeated "deuteronomy chapter eight"; added "deuteronomy chapter eight"; too long (4.8s, expected about 1.6s); re-recording

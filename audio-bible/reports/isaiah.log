@@ -1,5 +1,5 @@
 Isaiah: 66 chapters, 1358 clips, 178752 characters, cost cap $7.44
-TTS probe failed: HTTP 429 {
-  "error": {
-    "code": 429,
-    "message": "Quota exceeded for aiplatform.googleapis.com/global_generate_content_requests_per_minute_per_project_per_base_model with base model: gemini-2.5-flash-tts. Please submit a quota increase request. https://cloud.google.com/vertex-ai/docs/generative-ai/quo
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:11 take 1 flagged: repeated "and the loftiness of"; added "reverand warm and sincere"; re-recording
+  2:17 take 1 flagged: repeated "of man will be"; re-recording
+  100/1358 clips done, about $0.21 so far

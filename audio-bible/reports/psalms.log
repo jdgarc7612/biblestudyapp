@@ -1,5 +1,4 @@
 Psalms: 150 chapters, 2611 clips, 210895 characters, cost cap $8.76
-TTS probe failed: HTTP 429 {
-  "error": {
-    "code": 429,
-    "message": "Quota exceeded for aiplatform.googleapis.com/global_generate_content_requests_per_minute_per_project_per_base_model with base model: gemini-2.5-flash-tts. Please submit a quota increase request. https://cloud.google.com/vertex-ai/docs/generative-ai/quo
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:0 take 1 flagged: added "for what do the nations rage and the peoples devise a vain plot the kings of the earth rise up and the rulers take their part against the lord and against his anointed"; too long (14.8s, expected about 0.6s); re-recording
+  2:0 take 2 flagged: added "psalm chapter two revererent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (11.0s, expected about 0.6s); re-recording
