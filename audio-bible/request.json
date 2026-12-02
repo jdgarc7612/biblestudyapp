@@ -1,5 +1,5 @@
 {
   "books": ["diagnose"],
   "parallel": 1,
-  "commit_audio": false
+  "commit_audio": false, "run": 2
 }
