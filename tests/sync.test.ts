@@ -87,3 +87,20 @@ test("deleted lists stay deleted", () => {
   );
   assert.equal(merged.memoryLists["list-a"].deleted, true);
 });
+
+test("a fresh browser's first day joins the account's streak instead of resetting it", () => {
+  const account = data([], { currentReadStreak: 11, longestReadStreak: 11, lastReadDate: "2026-11-30" });
+  const browser = data([], { currentReadStreak: 1, longestReadStreak: 1, lastReadDate: "2026-12-01", updatedAt: 2 });
+  const merged = mergeSyncData(browser, account, true);
+  assert.equal(merged.lastReadDate, "2026-12-01");
+  assert.equal(merged.currentReadStreak, 12);
+  assert.equal(merged.longestReadStreak, 12);
+});
+
+test("a real gap between the two copies still resets the streak", () => {
+  const account = data([], { currentReadStreak: 11, longestReadStreak: 11, lastReadDate: "2026-11-28" });
+  const browser = data([], { currentReadStreak: 1, longestReadStreak: 1, lastReadDate: "2026-12-01", updatedAt: 2 });
+  const merged = mergeSyncData(browser, account, true);
+  assert.equal(merged.currentReadStreak, 1);
+  assert.equal(merged.longestReadStreak, 11);
+});
