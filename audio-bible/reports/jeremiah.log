@@ -1,19 +1,7 @@
 Jeremiah: 52 chapters, 1416 clips, 208961 characters, cost cap $8.68
 model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
-Traceback (most recent call last):
-  File "/home/runner/work/biblestudyapp/biblestudyapp/scripts/audio-bible/record.py", line 397, in <module>
-    main()
-  File "/home/runner/work/biblestudyapp/biblestudyapp/scripts/audio-bible/record.py", line 327, in main
-    audio = fut.result()
-            ^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/_base.py", line 449, in result
-    return self.__get_result()
-           ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
-    raise self._exception
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/thread.py", line 58, in run
-    result = self.fn(*self.args, **self.kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/biblestudyapp/biblestudyapp/scripts/audio-bible/record.py", line 266, in say
-    raise RuntimeError('TTS kept failing after 12 tries')
-RuntimeError: TTS kept failing after 12 tries
+  100/1416 clips done, about $0.24 so far
+  7:0 take 1 flagged: repeated "jeremiah chapter seven"; added "jeremiah chapter seven"; too long (4.2s, expected about 1.4s); re-recording
+  200/1416 clips done, about $0.48 so far
+  9:0 take 1 flagged: too long (4.4s, expected about 1.4s); re-recording
+  300/1416 clips done, about $0.72 so far
