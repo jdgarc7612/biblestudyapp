@@ -16,6 +16,9 @@ for b in order:
     lines.append(f"| {r['name']} | {r['audio_minutes']} | {r['retakes']} | {len(r['flagged'])} | ${r['estimated_cost_usd']:.2f} |")
     tot[0] += r['audio_minutes']; tot[1] += r['retakes']; tot[2] += len(r['flagged']); tot[3] += r['estimated_cost_usd']
 lines.append(f'| **Total** | {tot[0]:.0f} | {tot[1]} | {tot[2]} | ${tot[3]:.2f} |')
+unfinished = [b for b in order if (d / f'{b}.log').exists() and b not in reps]
+if unfinished:
+    lines += ['', '## Not finished (see the .log files)', '', ', '.join(unfinished)]
 lines += ['', '## Verses to listen to', '']
 for b in order:
     r = reps.get(b)

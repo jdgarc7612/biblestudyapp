@@ -18,6 +18,7 @@ jobs:
     outputs:
       books: ${{ steps.p.outputs.books }}
       parallel: ${{ steps.p.outputs.parallel }}
+      rpm: ${{ steps.p.outputs.rpm }}
       commit_audio: ${{ steps.p.outputs.commit_audio }}
     steps:
       - uses: actions/checkout@v4
@@ -25,6 +26,7 @@ jobs:
         run: |
           echo "books=$(jq -c .books audio-bible/request.json)" >> "$GITHUB_OUTPUT"
           echo "parallel=$(jq -r '.parallel // 4' audio-bible/request.json)" >> "$GITHUB_OUTPUT"
+          echo "rpm=$(jq -r '((.rpm // 100) / (.parallel // 4))' audio-bible/request.json)" >> "$GITHUB_OUTPUT"
           echo "commit_audio=$(jq -r '.commit_audio // false' audio-bible/request.json)" >> "$GITHUB_OUTPUT"
   record:
     needs: plan
@@ -50,12 +52,14 @@ jobs:
         with:
           credentials_json: ${{ secrets.GOOGLE_TTS_SA_KEY }}
       - name: Record and check
+        shell: bash
         run: |
+          set -o pipefail
           mkdir -p out/report
           if [ "${{ matrix.book }}" = "diagnose" ]; then
             python -u scripts/audio-bible/diagnose.py 2>&1 | tee out/report/diagnose.log
           else
-            python -u scripts/audio-bible/record.py --book "${{ matrix.book }}" --out out 2>&1 | tee "out/report/${{ matrix.book }}.log"
+            python -u scripts/audio-bible/record.py --book "${{ matrix.book }}" --out out --rpm "${{ needs.plan.outputs.rpm }}" 2>&1 | tee "out/report/${{ matrix.book }}.log"
           fi
       - if: always()
         run: rm -f gha-creds-*.json

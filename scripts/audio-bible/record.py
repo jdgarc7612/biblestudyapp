@@ -207,6 +207,18 @@ class TTS:
         self.input_chars = 0
         self.requests = 0
         self.timeouts = self.throttled = self.errors = 0
+        self.gap = 0.0          # seconds between request starts (set from --rpm)
+        self.next_start = 0.0
+
+    def pace(self):
+        # Space request starts so all parallel jobs together stay under the
+        # project's per-minute quota for this model.
+        with self.lock:
+            now = time.monotonic()
+            start = max(now, self.next_start)
+            self.next_start = start + self.gap
+        if start > now:
+            time.sleep(start - now)
 
     def headers(self):
         with self.lock:
@@ -224,21 +236,32 @@ class TTS:
                 'audioConfig': ac}
 
     def probe(self):
-        r = requests.post(URL, headers=self.headers(), json=self.body('In the beginning.'), timeout=120)
-        if r.status_code == 400 and self.rate:
-            print(f'speakingRate rejected ({r.json().get("error", {}).get("message", "")[:200]}); '
-                  'using the written direction alone', flush=True)
-            self.rate = None
-            r = requests.post(URL, headers=self.headers(), json=self.body('In the beginning.'), timeout=120)
-        if r.status_code != 200:
+        for attempt in range(30):
+            self.pace()
+            try:
+                r = requests.post(URL, headers=self.headers(), json=self.body('In the beginning.'), timeout=(10, 60))
+            except requests.RequestException:
+                time.sleep(5); continue
+            if r.status_code == 400 and self.rate:
+                print(f'speakingRate rejected ({r.json().get("error", {}).get("message", "")[:200]}); '
+                      'using the written direction alone', flush=True)
+                self.rate = None; continue
+            if r.status_code == 200:
+                print(f'model {MODEL}, voice {VOICE}, speaking rate {self.rate or "default"}', flush=True)
+                return
+            if r.status_code == 429 or r.status_code >= 500:
+                time.sleep(min(60, 5 * 2 ** min(attempt, 4)) + random.random() * 5); continue
             sys.exit(f'TTS probe failed: HTTP {r.status_code} {r.text[:300]}')
-        print(f'model {MODEL}, voice {VOICE}, speaking rate {self.rate or "default"}', flush=True)
+        sys.exit('TTS probe kept failing')
 
     def say(self, text):
         # Most requests finish in 4-10 s, but about 1 in 4 hangs until Google's
         # gateway gives up (502 after 240 s). Cut those off early and retry.
         read_to = max(30.0, len(text) / CPS * 1.5 + 15)
-        for attempt in range(12):
+        # Throttling and gateway errors are waited out (up to ~40 min per clip)
+        # rather than crashing the book and losing what was already paid for.
+        for attempt in range(60):
+            self.pace()
             try:
                 r = requests.post(URL, headers=self.headers(), json=self.body(text), timeout=(10, read_to))
             except requests.RequestException:
@@ -263,7 +286,7 @@ class TTS:
             with self.lock:
                 self.errors += 1
             time.sleep(2 + random.random() * 3)
-        raise RuntimeError('TTS kept failing after 12 tries')
+        raise RuntimeError('TTS kept failing after 60 tries')
 
     def cost(self):
         return (self.billed_seconds * AUDIO_TOKENS_PER_SEC * USD_PER_M_AUDIO_TOKENS
@@ -277,6 +300,7 @@ def main():
     ap.add_argument('--out', default='out')
     ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--whisper', default='small.en')
+    ap.add_argument('--rpm', type=float, default=30, help='max TTS requests per minute for this job')
     args = ap.parse_args()
 
     meta = {b['id']: b for b in json.loads((ROOT / 'data/bible/books.json').read_text())}[args.book]
@@ -304,6 +328,7 @@ def main():
     from faster_whisper import WhisperModel
     whisper = WhisperModel(args.whisper, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
     tts = TTS(os.environ['GOOGLE_APPLICATION_CREDENTIALS'])
+    tts.gap = 60.0 / args.rpm
     tts.probe()
 
     best = {}      # key -> (score, reasons, heard, path, takes)

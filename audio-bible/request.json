@@ -68,5 +68,6 @@
   "2john"
  ],
  "parallel": 8,
- "commit_audio": false
+ "commit_audio": false,
+ "rpm": 100
 }
