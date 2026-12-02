@@ -1,7 +1,0 @@
-Jeremiah: 52 chapters, 1416 clips, 208961 characters, cost cap $8.68
-model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
-  100/1416 clips done, about $0.24 so far
-  7:0 take 1 flagged: repeated "jeremiah chapter seven"; added "jeremiah chapter seven"; too long (4.2s, expected about 1.4s); re-recording
-  200/1416 clips done, about $0.48 so far
-  9:0 take 1 flagged: too long (4.4s, expected about 1.4s); re-recording
-  300/1416 clips done, about $0.72 so far

@@ -1,5 +1,0 @@
-2 Corinthians: 13 chapters, 270 clips, 31338 characters, cost cap $1.39
-TTS probe failed: HTTP 429 {
-  "error": {
-    "code": 429,
-    "message": "Quota exceeded for aiplatform.googleapis.com/global_generate_content_requests_per_minute_per_project_per_base_model with base model: gemini-2.5-flash-tts. Please submit a quota increase request. https://cloud.google.com/vertex-ai/docs/generative-ai/quo

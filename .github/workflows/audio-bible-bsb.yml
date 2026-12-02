@@ -7,9 +7,17 @@ on:
     branches: [claude/project-thread-paj95p]
     paths: [audio-bible/request.json]
   workflow_dispatch:
+    inputs:
+      books:
+        description: JSON list of books to record (default audio-bible/request.json)
+        required: false
+      round:
+        description: How many runs in a row so far (stops chaining after 6)
+        required: false
+        default: '1'
 permissions:
   contents: write
-  actions: read
+  actions: write
 concurrency:
   group: audio-bible-bsb
   cancel-in-progress: false
@@ -25,7 +33,9 @@ jobs:
       - uses: actions/checkout@v4
       - id: p
         run: |
-          echo "books=$(jq -c .books audio-bible/request.json)" >> "$GITHUB_OUTPUT"
+          books='${{ inputs.books }}'
+          [ -n "$books" ] || books=$(jq -c .books audio-bible/request.json)
+          echo "books=$(echo "$books" | jq -c .)" >> "$GITHUB_OUTPUT"
           echo "parallel=$(jq -r '.parallel // 4' audio-bible/request.json)" >> "$GITHUB_OUTPUT"
           echo "rpm=$(jq -r '((.rpm // 100) / (.parallel // 4))' audio-bible/request.json)" >> "$GITHUB_OUTPUT"
           echo "commit_audio=$(jq -r '.commit_audio // false' audio-bible/request.json)" >> "$GITHUB_OUTPUT"
@@ -122,3 +132,17 @@ jobs:
           [ -d audio-bible/pilot ] && git add audio-bible/pilot
           git commit -m "Audio Bible: recording reports [skip ci]" || exit 0
           for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push && break; sleep 5; done
+      - name: Carry on with books that stopped early
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          left=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs?per_page=100" \
+                 --jq '[.jobs[] | select(.name | startswith("record (")) | select(.conclusion != "success")
+                        | .name | sub("^record \\(";"") | sub("\\)$";"") | select(. != "diagnose")]')
+          round=${{ inputs.round || '1' }}
+          echo "unfinished: $left (round $round)"
+          if [ "$left" != "[]" ] && [ "$round" -lt 6 ]; then
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/audio-bible-bsb.yml/dispatches" \
+              -f ref="$GITHUB_REF_NAME" -f "inputs[books]=$left" -f "inputs[round]=$((round + 1))"
+          fi
