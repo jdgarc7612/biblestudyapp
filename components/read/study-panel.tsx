@@ -27,6 +27,7 @@ import {
 import { useAppStore } from "../../store/useAppStore";
 import { WordStudy } from "./word-study";
 import { AI_PURPLE } from "../../constants/ai";
+import { WhyNote } from "../ui/why-note";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -334,9 +335,9 @@ function CrossReferences(props: {
 
   return (
     <View>
-      <Text className="text-sm text-gray-500 dark:text-gray-400 mb-3 leading-5">
+      <WhyNote label="Why these passages?" className="mb-3">
         Scripture explains Scripture. These passages speak to the same words, people or truths.
-      </Text>
+      </WhyNote>
       <View style={{ gap: 8 }}>
         {shown.map((ref) => (
           <CrossReferenceRow key={ref.label} reference={ref} translation={props.translation} onOpen={props.onOpen} />

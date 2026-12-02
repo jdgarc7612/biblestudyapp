@@ -1,7 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { advanceTrail, focusKey, focusedPlace, isDirectlyBelow, previousPlace, type NavState } from "../lib/nav-trail";
+import {
+  advanceTrail,
+  focusKey,
+  focusedPlace,
+  isDirectlyBelow,
+  nextAhead,
+  previousPlace,
+  trailStep,
+  type NavState,
+  type Place,
+} from "../lib/nav-trail";
 
 // Root stack > tabs > (Home | Read stack | Ask AI), the shape Omeora's navigation has.
 function root(opts: { tab: number; read: { key: string; name: string; params?: Record<string, unknown> }[]; over?: string }): NavState {
@@ -90,4 +100,38 @@ test("focusKey: switches tab without touching the other stacks, pops what was ab
   // The Read stack stays as it was: tapping Read still shows Romans 8.
   assert.equal(home.routes[0].state!.routes[1].state!.routes.length, 3);
   assert.equal(focusKey(over, "missing"), null);
+});
+
+test("forward: going back puts the place ahead, forward takes it off, anywhere new clears it", () => {
+  const home = root({ tab: 0, read: [READ_INDEX] });
+  const atJohn = root({ tab: 1, read: [READ_INDEX, JOHN3] });
+  const atAi = root({ tab: 2, read: [READ_INDEX, JOHN3] });
+  let trail: Place[] = [];
+  let ahead: Place[] = [];
+  const go = (state: NavState, opts: { forward?: boolean; tabPress?: boolean } = {}) => {
+    const place = focusedPlace(state)!;
+    const step = trailStep(trail, place, state, { tabPress: opts.tabPress });
+    ahead = nextAhead(ahead, step, place, !!opts.forward);
+    trail = step.trail;
+  };
+  go(home);
+  go(atJohn);
+  go(atAi);
+  assert.equal(ahead.length, 0);
+  go(atJohn); // back to John 3
+  assert.deepEqual(ahead.map((p) => p.label), ["Ask AI"]);
+  go(home); // back again
+  assert.deepEqual(ahead.map((p) => p.label), ["Ask AI", "John 3"]);
+  go(atJohn, { forward: true });
+  assert.deepEqual(ahead.map((p) => p.label), ["Ask AI"]);
+  assert.deepEqual(trail.map((p) => p.label), ["Home", "John 3"]);
+  go(atJohn); // the same screen again changes nothing
+  assert.deepEqual(ahead.map((p) => p.label), ["Ask AI"]);
+  const atRomans = root({ tab: 1, read: [READ_INDEX, JOHN3, ROM8] });
+  go(atRomans); // somewhere new
+  assert.equal(ahead.length, 0);
+  go(atJohn);
+  assert.deepEqual(ahead.map((p) => p.label), ["Rom 8"]);
+  go(atAi, { tabPress: true });
+  assert.equal(ahead.length, 0);
 });
