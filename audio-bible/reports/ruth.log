@@ -1,0 +1,10 @@
+Ruth: 4 chapters, 89 clips, 12548 characters, cost cap $0.62
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:15 take 1 flagged: skipped "follow her back home"; re-recording
+  2:22 take 1 flagged: skipped "my daughter it is good for you to work with his young women so that nothing will happen to you in another field"; re-recording
+  3:1 take 1 flagged: skipped "my daughter should i not seek a resting place for you that it may be well with you"; re-recording
+  2:22 take 2 flagged: skipped "my daughter it is good for you to work with his young women so that nothing will happen to you in another field"; re-recording
+  3:1 take 2 flagged: skipped "my daughter should i not seek a resting place for you that it may be well with you"; re-recording
+  4:9 take 1 flagged: skipped "you are witnesses today that i am buying from naomi all that belonged to elimelech chilion and mahlon"; re-recording
+Ruth: done. 14.2 min of audio, 6 re-recordings, 2 verses still flagged, about $0.22

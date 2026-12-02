@@ -1,0 +1,35 @@
+{
+ "book": "ruth",
+ "name": "Ruth",
+ "chapters": 4,
+ "clips": 89,
+ "characters": 12548,
+ "retakes": 6,
+ "requests": 95,
+ "billed_audio_seconds": 848.8,
+ "audio_minutes": 14.2,
+ "estimated_cost_usd": 0.216,
+ "speaking_rate": 1.15,
+ "flagged": [
+  {
+   "chapter": 2,
+   "verse": 22,
+   "reasons": [
+    "skipped \"my daughter it is good for you to work with his young women so that nothing will happen to you in another field\""
+   ],
+   "heard": "and Naomi said to her daughter-in-law Ruth,",
+   "text": "And Naomi said to her daughter-in-law Ruth, \u201cMy daughter, it is good for you to work with his young women, so that nothing will happen to you in another field.\u201d",
+   "takes": 1
+  },
+  {
+   "chapter": 3,
+   "verse": 1,
+   "reasons": [
+    "skipped \"my daughter should i not seek a resting place for you that it may be well with you\""
+   ],
+   "heard": "One day, Ruth's mother-in-law Naomi said to her,",
+   "text": "One day Ruth\u2019s mother-in-law Naomi said to her, \u201cMy daughter, should I not seek a resting place for you, that it may be well with you?",
+   "takes": 1
+  }
+ ]
+}
