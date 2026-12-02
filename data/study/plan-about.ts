@@ -12,6 +12,10 @@ export const PLAN_ABOUT: Record<string, string[]> = {
     "A week on the basics of following Jesus: grace, who Jesus is, knowing you belong to God, prayer, the Bible, church and the Holy Spirit.",
     "Each day is one short passage from the New Testament. It's written for anyone who has just come to faith, or wants to go back to the foundations.",
   ],
+  "big-questions": [
+    "Thirty questions people really ask, like Is God real?, Why do we suffer?, Am I enough? and What happens when we die?, each answered from Scripture. Not just Bible questions, but life questions.",
+    "Each day starts with a short answer drawn from a few passages, then you read those passages for yourself. It's a good first study, and a good one to go through with a friend.",
+  ],
   "psalms-of-comfort": [
     "Seven psalms for when life feels heavy, including Psalm 23, 46 and 139. They were written by people who knew fear, grief and waiting, and they bring all of it to God.",
     "Read one psalm a day, slowly. You can pray it back to God as you go.",

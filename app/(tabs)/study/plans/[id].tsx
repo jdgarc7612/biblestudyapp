@@ -88,6 +88,7 @@ export default function PlanScreen() {
   const fresh = doneCount === 0 && !following && !finished;
   const about = PLAN_ABOUT[plan.id] ?? [plan.summary];
   const manyChapters = plan.days.some((d) => d.readings.length > 1);
+  const answers = plan.days.some((d) => d.answer?.length);
   const questionCount = plan.days[0]?.questions.length ?? 2;
 
   const ask = (label: string, question: string) =>
@@ -205,7 +206,14 @@ export default function PlanScreen() {
 
             <Text className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-3">Each day</Text>
             <View style={{ gap: 12 }}>
-              <EachDayRow icon="book-outline" text={manyChapters ? "Read the day's passage, sometimes a few chapters" : "Read one passage"} />
+              {answers ? (
+                <>
+                  <EachDayRow icon="help-circle-outline" text="One real-life question, with a short answer from Scripture" />
+                  <EachDayRow icon="book-outline" text="Read the few short passages the answer comes from" />
+                </>
+              ) : (
+                <EachDayRow icon="book-outline" text={manyChapters ? "Read the day's passage, sometimes a few chapters" : "Read one passage"} />
+              )}
               <EachDayRow icon="chatbubble-ellipses-outline" text={`Think through ${questionCount === 2 ? "two" : questionCount} questions, and write your answers if you like`} />
               <EachDayRow icon="sparkles" ai text="Reflect with Omeora when you want to go further" />
               <EachDayRow icon="calendar-outline" text="A new day opens each day, so it fits into a daily habit" />
@@ -267,7 +275,38 @@ export default function PlanScreen() {
 
                 {isOpen && (
                   <View className="px-4 pb-4">
-                    <DayLabel>Read</DayLabel>
+                    {day.answer && (
+                      <View className="mb-5">
+                        <DayLabel>What the Bible says</DayLabel>
+                        <View style={{ gap: 10 }}>
+                          {day.answer.map((para) => (
+                            <Text
+                              key={para}
+                              style={{ fontFamily: serifFont }}
+                              className="text-[16px] leading-7 text-gray-800 dark:text-gray-100"
+                            >
+                              {para}
+                            </Text>
+                          ))}
+                        </View>
+                        <Pressable
+                          onPress={() =>
+                            router.push({ pathname: "/ai", params: { draft: `About "${day.title}" (${label}): ` } })
+                          }
+                          hitSlop={6}
+                          accessibilityRole="button"
+                          accessibilityLabel={`Ask Omeora about ${day.title}`}
+                          className="flex-row items-center self-start mt-3 active:opacity-60"
+                        >
+                          <Ionicons name="sparkles" size={13} color={AI_PURPLE} />
+                          <Text className="text-[13px] font-semibold ml-1" style={{ color: AI_PURPLE }}>
+                            Ask about this question
+                          </Text>
+                        </Pressable>
+                      </View>
+                    )}
+
+                    <DayLabel>{day.answer ? "Read the passages" : "Read"}</DayLabel>
                     <View style={{ gap: 8 }} className="mb-5">
                       {day.readings.map((r) => (
                         <ReadingText key={`${r.book}-${r.chapter}-${r.start ?? ""}`} reading={r} />
