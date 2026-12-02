@@ -1,0 +1,371 @@
+#!/usr/bin/env python3
+"""Record one BSB book as audio with Gemini TTS (voice Algenib, the faster take
+Josh picked), check every verse by transcribing it with Whisper and comparing it
+with the text, re-record verses that fail, and build one MP3 per chapter with
+verse timings.
+
+Usage: record.py --book ruth --out out
+Needs GOOGLE_APPLICATION_CREDENTIALS (service account JSON) and ffmpeg.
+Writes out/audio/bsb/<book>/ (MP3s + timings.json) and out/report/<book>.json.
+"""
+import argparse, base64, concurrent.futures as cf, difflib, json, math, os, random, re
+import subprocess, sys, threading, time, wave
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+import requests
+from google.auth.transport.requests import Request
+from google.oauth2 import service_account
+from num2words import num2words
+
+URL = 'https://texttospeech.googleapis.com/v1/text:synthesize'
+MODEL, VOICE = 'gemini-2.5-flash-tts', 'Algenib'
+PROMPT = ('Read this aloud as Holy Scripture: reverent, warm and sincere, at a brisk, natural '
+          'speaking pace, like a modern audiobook narrator. Keep it flowing; do not slow down, '
+          'linger or draw out words.')
+SPEAKING_RATE = 1.15
+RATE = 24000
+LEAD, HEAD_GAP, VERSE_GAP, TAIL = 0.4, 1.2, 0.75, 1.0  # seconds of silence
+CPS = 14.0            # characters of text per second of speech (from the sample)
+MAX_RETAKES = 2
+# Gemini 2.5 Flash TTS list prices (Google Cloud TTS pricing page, Nov 2026)
+USD_PER_M_AUDIO_TOKENS, USD_PER_M_INPUT_TOKENS, AUDIO_TOKENS_PER_SEC = 10.0, 0.5, 25
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+# ---------- text ----------
+def spoken_book(name):
+    return re.sub(r'^([123]) ', lambda m: ('First ', 'Second ', 'Third ')[int(m.group(1)) - 1], name)
+
+
+def clean(s):
+    s = re.sub(r'\b[A-Z]{2,}\b', lambda m: m.group().capitalize(), s)  # LORD -> Lord, GOD -> God
+    s = s.replace('—', ', ')
+    return re.sub(r'\s+,', ',', re.sub(r' {2,}', ' ', s)).strip()
+
+
+def heading(book_id, name, n_chapters, ch, titles):
+    if book_id == 'psalms':
+        t = titles.get(str(ch))
+        t = re.sub(r'^A Psalms of', 'A Psalm of', t or '')  # one source typo (Psalm 3)
+        return f'Psalm {ch}.' + (f' {clean(t)}' if t else '')
+    if n_chapters == 1:
+        return f'{spoken_book(name)}.'
+    return f'{spoken_book(name)}, chapter {ch}.'
+
+
+def _num(m):
+    return ' ' + num2words(int(m.group().replace(',', ''))).replace(' and ', ' ') + ' '
+
+
+def norm(s):
+    s = s.lower().replace('’', "'").replace('‘', "'")
+    s = re.sub(r'\d[\d,]*\d|\d', _num, s)
+    s = re.sub(r"'s\b", 's', s).replace("'", '')
+    s = re.sub(r'[^a-z]+', ' ', s)
+    return s.split()
+
+
+# ---------- checking ----------
+def same(a, b):
+    if a == b:
+        return True
+    if min(len(a), len(b)) < 4:
+        return False
+    r = difflib.SequenceMatcher(None, a, b).ratio()
+    return r >= 0.75 or (a[0] == b[0] and min(len(a), len(b)) >= 5 and r >= 0.6)
+
+
+def align(ref, hyp):
+    n, m = len(ref), len(hyp)
+    D = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        D[i][0] = i
+    for j in range(m + 1):
+        D[0][j] = j
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            c = 0 if same(ref[i - 1], hyp[j - 1]) else 1
+            D[i][j] = min(D[i - 1][j - 1] + c, D[i - 1][j] + 1, D[i][j - 1] + 1)
+    ops, i, j = [], n, m
+    while i or j:
+        if i and j and D[i][j] == D[i - 1][j - 1] + (0 if same(ref[i - 1], hyp[j - 1]) else 1):
+            ops.append(('ok' if same(ref[i - 1], hyp[j - 1]) else 'sub', ref[i - 1], hyp[j - 1]))
+            i, j = i - 1, j - 1
+        elif i and D[i][j] == D[i - 1][j] + 1:
+            ops.append(('del', ref[i - 1], None)); i -= 1
+        else:
+            ops.append(('ins', None, hyp[j - 1])); j -= 1
+    return ops[::-1]
+
+
+def doubled(ws, n):
+    return {tuple(ws[i:i + n]) for i in range(len(ws) - 2 * n + 1) if ws[i:i + n] == ws[i + n:i + 2 * n]}
+
+
+def repeat_in(ref, hyp):
+    for n in range(2, 9):
+        extra = doubled(hyp, n) - doubled(ref, n)
+        if extra:
+            return ' '.join(sorted(extra)[0])
+    for n in (4, 5, 6):
+        r = Counter(tuple(ref[i:i + n]) for i in range(len(ref) - n + 1))
+        h = Counter(tuple(hyp[i:i + n]) for i in range(len(hyp) - n + 1))
+        extra = [g for g, k in h.items() if k > r.get(g, 0) and k > 1]
+        if extra:
+            return ' '.join(extra[0])
+    return None
+
+
+def check(text, heard, seconds):
+    ref, hyp = norm(text), norm(heard)
+    ops = align(ref, hyp)
+    S = sum(o[0] == 'sub' for o in ops)
+    Dl = sum(o[0] == 'del' for o in ops)
+    I = sum(o[0] == 'ins' for o in ops)
+    run = {'del': 0, 'ins': 0}
+    best = {'del': [], 'ins': []}
+    cur = {'del': [], 'ins': []}
+    for o in ops:
+        for k in ('del', 'ins'):
+            if o[0] == k:
+                cur[k].append(o[1] if k == 'del' else o[2])
+                if len(cur[k]) > len(best[k]):
+                    best[k] = list(cur[k])
+            else:
+                cur[k] = []
+    reasons = []
+    rep = repeat_in(ref, hyp)
+    if rep:
+        reasons.append(f'repeated "{rep}"')
+    if len(best['del']) >= 2:
+        reasons.append(f'skipped "{" ".join(best["del"])}"')
+    if len(best['ins']) >= 3:
+        reasons.append(f'added "{" ".join(best["ins"])}"')
+    if S + Dl + I >= max(3, math.ceil(0.15 * len(ref))) and len(reasons) == 0:
+        reasons.append(f'wording differs ({S + Dl + I} words)')
+    expect = len(text) / CPS
+    if seconds > expect * 1.8 + 1.5:
+        reasons.append(f'too long ({seconds:.1f}s, expected about {expect:.1f}s)')
+    elif seconds < expect * 0.45:
+        reasons.append(f'too short ({seconds:.1f}s, expected about {expect:.1f}s)')
+    score = S + 2 * (Dl + I) + 10 * len(reasons)
+    return reasons, score
+
+
+# ---------- audio ----------
+def pcm(wav_bytes):
+    i = 12
+    while i < len(wav_bytes) - 8:
+        cid = wav_bytes[i:i + 4]
+        size = int.from_bytes(wav_bytes[i + 4:i + 8], 'little')
+        if cid == b'data':
+            return np.frombuffer(wav_bytes[i + 8:i + 8 + size], dtype='<i2')
+        i += 8 + size
+    return np.frombuffer(wav_bytes[44:], dtype='<i2')
+
+
+def trim(a, th=400, keep=0.08):
+    idx = np.nonzero(np.abs(a.astype(np.int32)) >= th)[0]
+    if len(idx) == 0:
+        return a[:0]
+    k = int(keep * RATE)
+    return a[max(0, idx[0] - k): min(len(a), idx[-1] + k + 1)]
+
+
+def write_wav(path, a):
+    with wave.open(str(path), 'wb') as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
+        w.writeframes(a.astype('<i2').tobytes())
+
+
+def silence(sec):
+    return np.zeros(int(round(sec * RATE)), dtype='<i2')
+
+
+# ---------- Google TTS ----------
+class TTS:
+    def __init__(self, cred_file):
+        self.creds = service_account.Credentials.from_service_account_file(
+            cred_file, scopes=['https://www.googleapis.com/auth/cloud-platform'])
+        self.project = self.creds.project_id
+        self.lock = threading.Lock()
+        self.rate = SPEAKING_RATE
+        self.billed_seconds = 0.0
+        self.input_chars = 0
+        self.requests = 0
+
+    def headers(self):
+        with self.lock:
+            if not self.creds.valid:
+                self.creds.refresh(Request())
+            return {'Authorization': f'Bearer {self.creds.token}', 'x-goog-user-project': self.project,
+                    'Content-Type': 'application/json'}
+
+    def body(self, text):
+        ac = {'audioEncoding': 'LINEAR16', 'sampleRateHertz': RATE}
+        if self.rate:
+            ac['speakingRate'] = self.rate
+        return {'input': {'prompt': PROMPT, 'text': text},
+                'voice': {'languageCode': 'en-US', 'name': VOICE, 'modelName': MODEL},
+                'audioConfig': ac}
+
+    def probe(self):
+        r = requests.post(URL, headers=self.headers(), json=self.body('In the beginning.'), timeout=120)
+        if r.status_code == 400 and self.rate:
+            print(f'speakingRate rejected ({r.json().get("error", {}).get("message", "")[:200]}); '
+                  'using the written direction alone', flush=True)
+            self.rate = None
+            r = requests.post(URL, headers=self.headers(), json=self.body('In the beginning.'), timeout=120)
+        if r.status_code != 200:
+            sys.exit(f'TTS probe failed: HTTP {r.status_code} {r.text[:300]}')
+        print(f'model {MODEL}, voice {VOICE}, speaking rate {self.rate or "default"}', flush=True)
+
+    def say(self, text):
+        for attempt in range(9):
+            try:
+                r = requests.post(URL, headers=self.headers(), json=self.body(text), timeout=180)
+            except requests.RequestException as e:
+                time.sleep(min(60, 2 ** attempt) + random.random()); continue
+            if r.status_code == 200:
+                content = r.json().get('audioContent')
+                if content:
+                    a = pcm(base64.b64decode(content))
+                    with self.lock:
+                        self.billed_seconds += len(a) / RATE
+                        self.input_chars += len(text) + len(PROMPT)
+                        self.requests += 1
+                    return trim(a)
+            elif r.status_code not in (429, 500, 502, 503, 504):
+                raise RuntimeError(f'TTS HTTP {r.status_code}: {r.text[:300]}')
+            time.sleep(min(90, 3 * 2 ** attempt) + random.random() * 2)
+        raise RuntimeError('TTS kept failing after 9 tries')
+
+    def cost(self):
+        return (self.billed_seconds * AUDIO_TOKENS_PER_SEC * USD_PER_M_AUDIO_TOKENS
+                + self.input_chars / 4 * USD_PER_M_INPUT_TOKENS) / 1e6
+
+
+# ---------- main ----------
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--book', required=True)
+    ap.add_argument('--out', default='out')
+    ap.add_argument('--workers', type=int, default=4)
+    ap.add_argument('--whisper', default='small.en')
+    args = ap.parse_args()
+
+    meta = {b['id']: b for b in json.loads((ROOT / 'data/bible/books.json').read_text())}[args.book]
+    data = json.loads((ROOT / f'data/bible/bsb/{args.book}.json').read_text())
+    titles = data.get('t') or {}
+    n_ch = len(data['c'])
+    items = []  # (chapter, verse, text) verse 0 = heading
+    for ci, verses in enumerate(data['c'], 1):
+        items.append((ci, 0, heading(args.book, meta['name'], n_ch, ci, titles)))
+        for vi, v in enumerate(verses, 1):
+            if v.strip():
+                items.append((ci, vi, clean(v)))
+    chars = sum(len(t) for _, _, t in items)
+    budget = (chars / CPS * 1.15 * AUDIO_TOKENS_PER_SEC * USD_PER_M_AUDIO_TOKENS / 1e6) * 2.0 + 0.10
+    print(f'{meta["name"]}: {n_ch} chapters, {len(items)} clips, {chars} characters, '
+          f'cost cap ${budget:.2f}', flush=True)
+
+    out = Path(args.out)
+    work = out / 'work' / args.book
+    audio_dir = out / 'audio' / 'bsb' / args.book
+    report_dir = out / 'report'
+    for d in (work, audio_dir, report_dir):
+        d.mkdir(parents=True, exist_ok=True)
+
+    from faster_whisper import WhisperModel
+    whisper = WhisperModel(args.whisper, device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
+    tts = TTS(os.environ['GOOGLE_APPLICATION_CREDENTIALS'])
+    tts.probe()
+
+    best = {}      # key -> (score, reasons, heard, path, takes)
+    takes = Counter()
+    retakes = 0
+    pool = cf.ThreadPoolExecutor(args.workers)
+    pending = {}
+
+    def submit(item):
+        takes[item[:2]] += 1
+        pending[pool.submit(tts.say, item[2])] = (item, takes[item[:2]])
+
+    queue = list(reversed(items))
+    done_clips = 0
+    while pending or queue:
+        while queue and len(pending) < args.workers * 3:
+            submit(queue.pop())
+        fut = next(cf.as_completed(list(pending)))
+        item, take = pending.pop(fut)
+        ch, v, text = item
+        audio = fut.result()
+        path = work / f'{ch:03d}-{v:03d}-take{take}.wav'
+        write_wav(path, audio)
+        segs, _ = whisper.transcribe(str(path), language='en', beam_size=3, temperature=0.0,
+                                     condition_on_previous_text=False, without_timestamps=True)
+        heard = ' '.join(s.text.strip() for s in segs)
+        reasons, score = check(text, heard, len(audio) / RATE)
+        prev = best.get(item[:2])
+        if prev is None or score < prev[0]:
+            best[item[:2]] = (score, reasons, heard, path, take)
+        cur = best[item[:2]]
+        if cur[1] and take <= MAX_RETAKES:
+            retakes += 1
+            print(f'  {ch}:{v} take {take} flagged: {"; ".join(reasons)}; re-recording', flush=True)
+            submit(item)
+        else:
+            done_clips += 1
+            if done_clips % 100 == 0:
+                print(f'  {done_clips}/{len(items)} clips done, about ${tts.cost():.2f} so far', flush=True)
+        if tts.cost() > budget:
+            pool.shutdown(cancel_futures=True)
+            sys.exit(f'Stopped: spend for {meta["name"]} passed its cap of ${budget:.2f}')
+    pool.shutdown()
+
+    # build chapters
+    timings = {'book': args.book, 'name': meta['name'], 'translation': 'BSB', 'voice': f'{MODEL} {VOICE}',
+               'chapters': []}
+    for ci in range(1, n_ch + 1):
+        keys = sorted(k for k in best if k[0] == ci)
+        parts, t, verses, head = [silence(LEAD)], LEAD, [], None
+        for k in keys:
+            with wave.open(str(best[k][3])) as w:
+                a = np.frombuffer(w.readframes(w.getnframes()), dtype='<i2')
+            start = t
+            parts.append(a); t += len(a) / RATE
+            if k[1] == 0:
+                head = [round(start, 2), round(t, 2)]
+                parts.append(silence(HEAD_GAP)); t += HEAD_GAP
+            else:
+                verses.append([k[1], round(start, 2), round(t, 2)])
+                parts.append(silence(VERSE_GAP)); t += VERSE_GAP
+        parts.append(silence(TAIL - VERSE_GAP)); t += TAIL - VERSE_GAP
+        wav_path = work / f'chapter-{ci:03d}.wav'
+        write_wav(wav_path, np.concatenate(parts))
+        mp3 = audio_dir / f'{args.book}-{ci:03d}.mp3'
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(wav_path), '-ac', '1',
+                        '-codec:a', 'libmp3lame', '-b:a', '96k', str(mp3)], check=True)
+        timings['chapters'].append({'chapter': ci, 'file': mp3.name, 'duration': round(t, 2),
+                                    'heading': head, 'verses': verses})
+    (audio_dir / 'timings.json').write_text(json.dumps(timings, separators=(',', ':')))
+
+    flagged = [{'chapter': k[0], 'verse': k[1], 'reasons': b[1], 'heard': b[2],
+                'text': next(t for c, v, t in items if (c, v) == k), 'takes': b[4]}
+               for k, b in sorted(best.items()) if b[1]]
+    report = {'book': args.book, 'name': meta['name'], 'chapters': n_ch, 'clips': len(items),
+              'characters': chars, 'retakes': retakes, 'requests': tts.requests,
+              'billed_audio_seconds': round(tts.billed_seconds, 1),
+              'audio_minutes': round(sum(c['duration'] for c in timings['chapters']) / 60, 1),
+              'estimated_cost_usd': round(tts.cost(), 3), 'speaking_rate': tts.rate,
+              'flagged': flagged}
+    (report_dir / f'{args.book}.json').write_text(json.dumps(report, indent=1))
+    print(f'{meta["name"]}: done. {report["audio_minutes"]} min of audio, {retakes} re-recordings, '
+          f'{len(flagged)} verses still flagged, about ${report["estimated_cost_usd"]:.2f}', flush=True)
+
+
+if __name__ == '__main__':
+    main()

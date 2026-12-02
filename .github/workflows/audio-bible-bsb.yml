@@ -1,0 +1,95 @@
+name: Audio Bible (BSB)
+# Records the books listed in audio-bible/request.json with Gemini TTS, checks
+# every verse with Whisper and re-records failures. Each book's MP3s and timings
+# are kept as a workflow artifact; the reports are committed back to this branch.
+on:
+  push:
+    branches: [claude/project-thread-paj95p]
+    paths: [audio-bible/request.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: audio-bible-bsb
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      books: ${{ steps.p.outputs.books }}
+      parallel: ${{ steps.p.outputs.parallel }}
+      commit_audio: ${{ steps.p.outputs.commit_audio }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          echo "books=$(jq -c .books audio-bible/request.json)" >> "$GITHUB_OUTPUT"
+          echo "parallel=$(jq -r '.parallel // 4' audio-bible/request.json)" >> "$GITHUB_OUTPUT"
+          echo "commit_audio=$(jq -r '.commit_audio // false' audio-bible/request.json)" >> "$GITHUB_OUTPUT"
+  record:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
+      matrix:
+        book: ${{ fromJSON(needs.plan.outputs.books) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-en-v1
+      - run: |
+          pip install -q faster-whisper num2words google-auth requests numpy
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GOOGLE_TTS_SA_KEY }}
+      - name: Record and check
+        run: |
+          mkdir -p out/report
+          python -u scripts/audio-bible/record.py --book "${{ matrix.book }}" --out out 2>&1 | tee "out/report/${{ matrix.book }}.log"
+      - if: always()
+        run: rm -f gha-creds-*.json
+      - if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-bsb-${{ matrix.book }}
+          path: out/audio/bsb/${{ matrix.book }}
+          retention-days: 90
+          compression-level: 0
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-${{ matrix.book }}
+          path: out/report
+          retention-days: 90
+  report:
+    needs: [plan, record]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: report-*
+          path: audio-bible/reports
+          merge-multiple: true
+      - if: needs.plan.outputs.commit_audio == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: audio-bsb-*
+          path: audio-bible/pilot
+      - run: python3 scripts/audio-bible/summarize.py audio-bible/reports
+      - name: Commit reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add audio-bible/reports
+          [ -d audio-bible/pilot ] && git add audio-bible/pilot
+          git commit -m "Audio Bible: recording reports [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push && break; sleep 5; done
