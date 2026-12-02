@@ -13,7 +13,7 @@ const EARTH = "#C19A6B";
 
 const PREVIEW = "In the beginning was the Word, and the Word was with God, and the Word was God.";
 
-/** The Aa sheet in Read: Bible text size and font, your reading themes, and the optional reading aids. */
+/** Reader settings (the gear in Read): Bible text size and font, your reading themes, and the optional reading aids. */
 export function ReadingSettingsSheet({
   visible,
   onClose,
@@ -48,7 +48,7 @@ export function ReadingSettingsSheet({
         <Pressable className="bg-white dark:bg-gray-900 rounded-t-3xl pt-5" style={{ maxHeight: "92%" }}>
           <View className="self-center w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700 mb-5" />
           <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 36 }} showsVerticalScrollIndicator={false}>
-          <Text className="text-lg font-bold text-gray-900 dark:text-white mb-4">Reading</Text>
+          <Text className="text-lg font-bold text-gray-900 dark:text-white mb-4">Reader settings</Text>
 
           {/* Live preview in the chosen size and theme. */}
           <View

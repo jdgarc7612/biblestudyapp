@@ -178,7 +178,7 @@ function ChapterReader({
   // BSB section headings, shown above the same verse in every translation (lib/headings.ts).
   const headingEntries = useChapterHeadings(bookId, chapterNum);
   const chapterVerses = chapterData.verses;
-  // Bold start (Aa sheet): each verse split once into plain and bold pieces.
+  // Bold start (Reader settings): each verse split once into plain and bold pieces.
   const boldPieces = useMemo(
     () => (boldStart ? new Map(chapterVerses.map((v) => [v.verse, boldStartSegments(v.text)])) : null),
     [boldStart, chapterVerses]
@@ -701,7 +701,18 @@ function ChapterReader({
           onChooseChapter={() => setPickerOpen(true)}
           themeColors={themeColors}
         />
-        <View className="flex-1" />
+        <View className="flex-1 flex-row justify-end">
+          <Pressable
+            onPress={() => setReadingOpen(true)}
+            hitSlop={6}
+            accessibilityRole="button"
+            accessibilityLabel="Reader settings: text size, font, theme and reading aids"
+            className={`w-9 h-9 rounded-full items-center justify-center active:opacity-60 ${themeColors ? "" : "bg-gray-100 dark:bg-gray-800"}`}
+            style={themeColors ? { backgroundColor: `${themeColors.accent}1F` } : undefined}
+          >
+            <Ionicons name="settings-outline" size={18} color={themeColors?.accent ?? BLUE} />
+          </Pressable>
+        </View>
       </View>
 
       <View ref={readerRef} className="flex-1" onLayout={keepSelectionInView} {...swipeResponder.panHandlers}>
@@ -1038,18 +1049,6 @@ function ChapterReader({
             </Text>
           </Pressable>
           </View>
-          <Pressable
-            onPress={() => setReadingOpen(true)}
-            hitSlop={6}
-            accessibilityRole="button"
-            accessibilityLabel="Text size, font and reading theme"
-            className={`w-10 h-10 rounded-full items-center justify-center active:opacity-60 ${themeColors ? "" : "bg-gray-100 dark:bg-gray-800"}`}
-            style={themeColors ? { backgroundColor: `${themeColors.accent}1F` } : undefined}
-          >
-            <Text style={{ fontFamily: serifFont, fontSize: 16, color: themeColors?.accent }} className={themeColors ? "" : "text-gray-600 dark:text-gray-300"}>
-              Aa
-            </Text>
-          </Pressable>
           <View className="flex-1 items-end">
           <Pressable
             disabled={!next}

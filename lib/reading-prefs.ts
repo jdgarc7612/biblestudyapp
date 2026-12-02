@@ -96,7 +96,7 @@ export interface ReadingFont {
   bold: string | null;
 }
 
-/** Bible text fonts in the Aa sheet. Only the one in use is downloaded (lib/reading-font.ts). */
+/** Bible text fonts in Reader settings. Only the one in use is downloaded (lib/reading-font.ts). */
 export const READING_FONTS: ReadingFont[] = [
   { id: "georgia", name: "Georgia", note: "Classic", regular: null, bold: null },
   { id: "literata", name: "Literata", note: "Book serif", regular: "Literata_400Regular", bold: "Literata_600SemiBold" },
