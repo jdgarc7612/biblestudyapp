@@ -10,6 +10,7 @@ import {
   normalizeUsername,
   RESERVED_USERNAMES,
   suggestUsername,
+  usernameIdeas,
   usernameProblem,
 } from "../lib/username";
 
@@ -66,4 +67,15 @@ test("the server's lists match the app's", () => {
   // schema.sql carries the same functions for new projects.
   const schema = readFileSync("supabase/schema.sql", "utf8");
   assert.ok(schema.includes(sql.slice(sql.indexOf("create table if not exists public.profiles"))));
+});
+
+test("offers free-name ideas built from the username and the name", () => {
+  const ideas = usernameIdeas("josh", "Josh Garcia", 8, () => 0.5);
+  assert.deepEqual(ideas.slice(0, 4), ["josh_garcia", "joshgarcia", "josh_g", "josh_reads"]);
+  assert.ok(ideas.includes("josh55"));
+  assert.ok(ideas.every((i) => usernameProblem(i) === null && i !== "josh"));
+  assert.equal(new Set(ideas).size, ideas.length);
+  // A long username still gives valid ideas, and no name still gives some.
+  assert.ok(usernameIdeas("a_really_long_name_xx", "", 8, () => 0.1).every((i) => i.length <= 20 && !usernameProblem(i)));
+  assert.ok(usernameIdeas("grace", "").length >= 3);
 });
