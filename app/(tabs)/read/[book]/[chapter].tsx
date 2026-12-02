@@ -25,7 +25,7 @@ import { VerseActionSheet, type SheetStatus } from "../../../../components/read/
 import { SettingCard } from "../../../../components/read/setting-card";
 import { DeepDiveSheet } from "../../../../components/read/deep-dive-sheet";
 import { hasDeepDive } from "../../../../data/study/deep-dive";
-import { TranslationPill } from "../../../../components/read/translation-picker";
+import { ReaderTitlePill } from "../../../../components/read/reader-title-pill";
 import { contextNoteForChapter } from "../../../../data/study/context-notes";
 import { serifFont } from "../../../../constants/fonts";
 import { useReadingFont } from "../../../../lib/reading-font";
@@ -42,7 +42,6 @@ import {
 import { chapterAnswerMarks } from "../../../../lib/ai-answers";
 import { activitySummary, verseActivity, type VerseActivityItem } from "../../../../lib/verse-activity";
 import { placeHeadings, useChapterHeadings, type ChapterHeading } from "../../../../lib/headings";
-import { localDateString } from "../../../../lib/date";
 import { selectionNoteStatus } from "../../../../lib/notes";
 import { track } from "../../../../lib/activity";
 import { copyText, shareText } from "../../../../lib/share";
@@ -217,8 +216,6 @@ function ChapterReader({
   const addToMemoryDeck = useAppStore((state) => state.addToMemoryDeck);
   const removeFromMemoryDeck = useAppStore((state) => state.removeFromMemoryDeck);
   const logReadEngagement = useAppStore((state) => state.logReadEngagement);
-  const lastReadDate = useAppStore((state) => state.lastReadDate);
-  const readToday = lastReadDate === localDateString();
 
   const engagementLoggedRef = useRef(false);
   const scrollYRef = useRef(0);
@@ -261,11 +258,6 @@ function ChapterReader({
       engagementLoggedRef.current = true;
       logReadEngagement();
     }
-  };
-
-  const handleMarkAsRead = () => {
-    engagementLoggedRef.current = true;
-    logReadEngagement();
   };
 
   // `anchor` is the first verse tapped; `focus` is the most recently tapped verse.
@@ -698,53 +690,18 @@ function ChapterReader({
       edges={["top"]}
     >
       <View
-        className="flex-row items-center justify-between px-5 py-3 border-b border-gray-100 dark:border-gray-800"
+        className="flex-row items-center px-4 py-2.5 border-b border-gray-100 dark:border-gray-800"
         style={themeColors ? { borderBottomColor: `${themeColors.accent}33` } : undefined}
       >
-        <BackButton fallback="/read" className="p-1" />
-        <View className="flex-row items-center" style={{ gap: 10 }}>
-          <Pressable
-            onPress={() => setPickerOpen(true)}
-            hitSlop={8}
-            accessibilityRole="button"
-            accessibilityLabel={`${chapterTitle(book.name, chapterNum)}. Choose a book and chapter`}
-            className="flex-row items-center active:opacity-60"
-          >
-            <Text
-              className="text-base font-semibold text-gray-900 dark:text-white"
-              style={themeColors ? { color: themeColors.text } : undefined}
-            >
-              {chapterTitle(book.name, chapterNum)}
-            </Text>
-            <Ionicons name="chevron-down" size={14} color={themeColors?.accent ?? "#9CA3AF"} style={{ marginLeft: 3 }} />
-          </Pressable>
-          <TranslationPill compact />
+        <View className="flex-1 flex-row">
+          <BackButton fallback="/read" pills tint={themeColors?.accent} className="" />
         </View>
-        <View className="flex-row items-center" style={{ gap: 6 }}>
-          <Pressable
-            onPress={() => setReadingOpen(true)}
-            hitSlop={8}
-            className="p-1 active:opacity-60"
-            accessibilityRole="button"
-            accessibilityLabel="Text size and reading theme"
-          >
-            <Text style={{ fontFamily: serifFont, fontSize: 17, color: themeColors?.accent }} className={themeColors ? "" : "text-gray-500 dark:text-gray-400"}>
-              Aa
-            </Text>
-          </Pressable>
-          <Pressable
-            onPress={handleMarkAsRead}
-            hitSlop={8}
-            className="p-1 active:opacity-60"
-            accessibilityLabel={readToday ? "Marked as read today" : "Mark as Read"}
-          >
-            <Ionicons
-              name={readToday ? "checkmark-circle" : "checkmark-circle-outline"}
-              size={22}
-              color={readToday ? "#16A34A" : "#9CA3AF"}
-            />
-          </Pressable>
-        </View>
+        <ReaderTitlePill
+          title={chapterTitle(book.name, chapterNum)}
+          onChooseChapter={() => setPickerOpen(true)}
+          themeColors={themeColors}
+        />
+        <View className="flex-1" />
       </View>
 
       <View ref={readerRef} className="flex-1" onLayout={keepSelectionInView} {...swipeResponder.panHandlers}>
@@ -1063,7 +1020,11 @@ function ChapterReader({
         ) : null}
         </View>
       ) : (
-        <View className="flex-row items-center justify-between px-5 py-4 border-t border-gray-100 dark:border-gray-800">
+        <View
+          className="flex-row items-center px-5 py-3 border-t border-gray-100 dark:border-gray-800"
+          style={themeColors ? { borderTopColor: `${themeColors.accent}33` } : undefined}
+        >
+          <View className="flex-1 items-start">
           <Pressable
             disabled={!prev}
             onPress={() => goToChapter("prev")}
@@ -1076,6 +1037,20 @@ function ChapterReader({
               {prev ? `${prev.book.short} ${prev.chapter}` : "Previous"}
             </Text>
           </Pressable>
+          </View>
+          <Pressable
+            onPress={() => setReadingOpen(true)}
+            hitSlop={6}
+            accessibilityRole="button"
+            accessibilityLabel="Text size, font and reading theme"
+            className={`w-10 h-10 rounded-full items-center justify-center active:opacity-60 ${themeColors ? "" : "bg-gray-100 dark:bg-gray-800"}`}
+            style={themeColors ? { backgroundColor: `${themeColors.accent}1F` } : undefined}
+          >
+            <Text style={{ fontFamily: serifFont, fontSize: 16, color: themeColors?.accent }} className={themeColors ? "" : "text-gray-600 dark:text-gray-300"}>
+              Aa
+            </Text>
+          </Pressable>
+          <View className="flex-1 items-end">
           <Pressable
             disabled={!next}
             onPress={() => goToChapter("next")}
@@ -1088,6 +1063,7 @@ function ChapterReader({
             </Text>
             <Ionicons name="chevron-forward" size={16} color="#4A6FA5" />
           </Pressable>
+          </View>
         </View>
       )}
 

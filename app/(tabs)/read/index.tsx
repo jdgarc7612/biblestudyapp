@@ -67,7 +67,7 @@ export default function ReadScreen() {
         contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
       >
-        <BackButton onlyAfterLink className="self-start -ml-1 mb-3" />
+        <BackButton onlyAfterLink pills className="self-start mb-3" />
         <View className="flex-row items-end justify-between mb-6">
           <View className="flex-1 pr-3">
             <Text className="text-sm font-medium text-gray-400 dark:text-gray-500">
