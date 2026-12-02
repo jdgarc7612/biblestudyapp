@@ -39,7 +39,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
       - name: Check the Expo token is set
@@ -55,6 +55,21 @@ jobs:
           if [ -n "$ASC_KEY" ]; then
             printf '%s' "$ASC_KEY" > "$RUNNER_TEMP/asc-key.p8"
             echo "EXPO_ASC_API_KEY_PATH=$RUNNER_TEMP/asc-key.p8" >> "$GITHUB_ENV"
+          fi
+      # The build itself runs on Expo's servers, which don't see this job's env, so the
+      # app's public settings (Supabase, AI endpoint, sign-in options) go into eas.json.
+      - name: Pass the app's public settings to the Expo build
+        run: |
+          jq --arg ai "$EXPO_PUBLIC_AI_ENDPOINT" --arg url "$EXPO_PUBLIC_SUPABASE_URL" \
+             --arg key "$EXPO_PUBLIC_SUPABASE_KEY" --arg auth "$EXPO_PUBLIC_AUTH_PROVIDERS" \
+            '({ EXPO_PUBLIC_AI_ENDPOINT: $ai, EXPO_PUBLIC_SUPABASE_URL: $url,
+               EXPO_PUBLIC_SUPABASE_KEY: $key, EXPO_PUBLIC_AUTH_PROVIDERS: $auth }
+              | with_entries(select(.value != ""))) as $env
+             | .build |= with_entries(.value.env = ((.value.env // {}) + $env))' \
+            eas.json > "$RUNNER_TEMP/eas.json"
+          cp "$RUNNER_TEMP/eas.json" eas.json
+          if [ -z "$EXPO_PUBLIC_SUPABASE_URL" ]; then
+            echo "::warning::EXPO_PUBLIC_SUPABASE_URL is empty, so sign-in won't work in this build."
           fi
       - name: Build
         run: |
