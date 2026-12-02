@@ -77,8 +77,8 @@ export const MAP_BOUNDS: Record<MapId, { b: [number, number, number, number]; w:
 const MIN_SPAN: Record<MapId, number> = { land: 60, med: 160 };
 
 export const MAP_COLORS = {
-  light: { sea: "#DCE7F3", land: "#F4EDE1", coast: "#D8C9AE", lake: "#B7CDE7", river: "#8FB0D6", label: "#7C6A55" },
-  dark: { sea: "#121C28", land: "#221E18", coast: "#3A3024", lake: "#24415F", river: "#3E6797", label: "#A99A86" },
+  light: { sea: "#DCE7F3", land: "#F4EDE1", coast: "#D8C9AE", lake: "#B7CDE7", river: "#8FB0D6", label: "#7C6A55", water: "#5677A3", town: "#5C5146", name: "#3D3328", halo: "#F4EDE1" },
+  dark: { sea: "#121C28", land: "#221E18", coast: "#3A3024", lake: "#24415F", river: "#3E6797", label: "#A99A86", water: "#7FA0CB", town: "#B9AB98", name: "#EDE4D6", halo: "#221E18" },
 };
 
 export function chapterPlaces(data: PlacesData, bookId: string, chapter: number): ChapterPlace[] {
@@ -175,70 +175,252 @@ export interface Pin {
   ids: string[];
 }
 
-export interface AreaLabel {
+export type MapTextKind = "pin" | "region" | "water" | "town";
+
+export interface MapText {
+  kind: MapTextKind;
+  text: string;
+  /** The point it hangs from, as a share of the frame (0–1)… */
   fx: number;
   fy: number;
-  id: string;
-  name: string;
+  /** …plus a fixed nudge in pixels, so names stay snug to their pins at any size. */
+  dx: number;
+  dy: number;
+  /** "left": text starts at the point; "right": ends at it; "center": centred on it. */
+  align: "left" | "center" | "right";
 }
 
 export interface MapLayout {
   pins: Pin[];
-  labels: AreaLabel[];
+  /** Every name on the map: pin names, regions, seas and rivers, and reference towns. */
+  texts: MapText[];
+  /** Small dots for reference towns the chapter doesn't name. */
+  dots: { fx: number; fy: number }[];
   /** The number each place carries in the list (areas and off-map places have none). */
   numbers: Record<string, number>;
   /** Places the map can't show, listed as "off the map". */
   offMap: string[];
 }
 
+type Spot = { ll: LonLat; align: "left" | "center" | "right" };
+interface RefFeature {
+  /** The place id it stands for, so it isn't drawn twice when the chapter names it. */
+  id: string;
+  name: string;
+  /** A shorter name to try where the full one doesn't fit. */
+  short?: string;
+  kind: "region" | "water" | "town";
+  /** Where the name can go, best first. */
+  spots: Spot[];
+}
+
+const c = (lon: number, lat: number): Spot => ({ ll: [lon, lat], align: "center" });
+const l = (lon: number, lat: number): Spot => ({ ll: [lon, lat], align: "left" });
+const r = (lon: number, lat: number): Spot => ({ ll: [lon, lat], align: "right" });
+
+/** Seas, rivers, regions and towns that are always worth seeing, so a map is never bare shapes. */
+const REFERENCE: Record<MapId, RefFeature[]> = {
+  land: [
+    {
+      id: "mediterranean-sea",
+      name: "Mediterranean Sea",
+      short: "Mediterranean",
+      kind: "water",
+      // Right-aligned against the coast, so the name always ends in open water.
+      spots: [r(34.8, 32.5), r(34.68, 32.05), r(34.95, 33.0), r(34.45, 31.6), r(35.1, 33.4)],
+    },
+    { id: "sea-of-galilee", name: "Sea of Galilee", kind: "water", spots: [l(35.67, 32.83), r(35.51, 32.83), l(35.66, 32.75), r(35.53, 32.9), c(35.6, 32.67)] },
+    { id: "dead-sea", name: "Dead Sea", kind: "water", spots: [l(35.62, 31.5), r(35.37, 31.5), r(35.41, 31.68), l(35.6, 31.68), r(35.38, 31.38)] },
+    { id: "jordan-river", name: "Jordan River", short: "Jordan", kind: "water", spots: [l(35.6, 32.3), r(35.52, 32.3), l(35.6, 32.0), r(35.5, 32.0), r(35.5, 31.88), l(35.6, 32.55), r(35.53, 32.55)] },
+    { id: "jerusalem", name: "Jerusalem", kind: "town", spots: [l(35.2342, 31.7767)] },
+    { id: "nazareth", name: "Nazareth", kind: "town", spots: [l(35.2977, 32.7021)] },
+    { id: "capernaum", name: "Capernaum", kind: "town", spots: [l(35.575, 32.8811)] },
+    { id: "damascus", name: "Damascus", kind: "town", spots: [l(36.3064, 33.5111)] },
+    { id: "mount-hermon", name: "Mt. Hermon", kind: "town", spots: [l(35.857, 33.416), r(35.857, 33.416)] },
+    { id: "galilee", name: "Galilee", kind: "region", spots: [c(35.35, 32.85), c(35.3, 32.95)] },
+    { id: "samaria", name: "Samaria", kind: "region", spots: [c(35.2, 32.25), c(35.15, 32.35), c(35.25, 32.12)] },
+    { id: "syria", name: "Syria", kind: "region", spots: [c(36.55, 33.7), c(36.6, 33.15)] },
+    { id: "decapolis", name: "Decapolis", kind: "region", spots: [c(35.95, 32.45), c(36.0, 32.25)] },
+    { id: "phoenicia", name: "Phoenicia", kind: "region", spots: [c(35.4, 33.4), c(35.45, 33.25)] },
+    { id: "idumea", name: "Idumea", kind: "region", spots: [c(35.0, 31.15), c(34.9, 31.0)] },
+    { id: "judea", name: "Judea", kind: "region", spots: [c(35.05, 31.55), c(35.0, 31.45), c(34.98, 31.7), c(35.12, 31.85)] },
+  ],
+  med: [
+    { id: "mediterranean-sea", name: "Mediterranean Sea", kind: "water", spots: [c(18.5, 34.0), c(27.5, 34.3), c(32.0, 33.6), c(15.5, 36.4), c(23.0, 35.6)] },
+    { id: "aegean-sea", name: "Aegean Sea", kind: "water", spots: [c(25.0, 38.9), c(25.3, 37.6)] },
+    { id: "black-sea", name: "Black Sea", kind: "water", spots: [c(34.5, 42.6), c(31.5, 42.5)] },
+    { id: "nile-river", name: "Nile River", kind: "water", spots: [l(31.3, 28.6), r(30.9, 28.6)] },
+    { id: "euphrates-river", name: "Euphrates River", short: "Euphrates", kind: "water", spots: [r(43.1, 33.55), l(44.6, 32.2)] },
+    { id: "tigris-river", name: "Tigris River", short: "Tigris", kind: "water", spots: [l(43.85, 34.6), l(44.6, 33.6), l(43.3, 36.0)] },
+    { id: "jerusalem", name: "Jerusalem", kind: "town", spots: [l(35.2342, 31.7767), r(35.2342, 31.7767)] },
+    { id: "rome", name: "Rome", kind: "town", spots: [l(12.4852, 41.8922), r(12.4852, 41.8922)] },
+    { id: "athens", name: "Athens", kind: "town", spots: [l(23.7267, 37.9719), r(23.7267, 37.9719)] },
+    { id: "antioch-in-syria", name: "Antioch", kind: "town", spots: [l(36.1717, 36.2267), r(36.1717, 36.2267)] },
+    { id: "alexandria", name: "Alexandria", kind: "town", spots: [r(29.8965, 31.1825), l(29.8965, 31.1825)] },
+    { id: "egypt", name: "Egypt", kind: "region", spots: [c(30.8, 29.8), c(31.5, 28.6)] },
+    { id: "greece", name: "Greece", kind: "region", spots: [c(22.3, 39.4), c(21.8, 38.6)] },
+    { id: "italy", name: "Italy", kind: "region", spots: [c(15.5, 40.9), c(14.2, 42.4)] },
+    { id: "mesopotamia", name: "Mesopotamia", kind: "region", spots: [c(42.0, 35.3), c(43.2, 34.2), c(41.5, 36.3)] },
+    { id: "arabia", name: "Arabia", kind: "region", spots: [c(39.5, 29.6), c(41.0, 30.6), c(38.5, 28.6)] },
+    // Roman provinces and islands from Acts, so close-ups of inland towns still have a frame of reference.
+    ...([
+      ["syria", "Syria", 36.8, 34.8],
+      ["cyprus", "Cyprus", 33.2, 35.05],
+      ["crete", "Crete", 24.9, 35.25],
+      ["cilicia", "Cilicia", 35, 37],
+      ["pamphylia", "Pamphylia", 31, 37],
+      ["lycia", "Lycia", 29.9, 36.6],
+      ["pisidia", "Pisidia", 31, 37.9],
+      ["lycaonia", "Lycaonia", 33, 38],
+      ["galatia", "Galatia", 33, 39.6],
+      ["cappadocia", "Cappadocia", 35, 38.7],
+      ["phrygia", "Phrygia", 30.5, 38.9],
+      ["asia", "Asia", 28.3, 38.5],
+      ["mysia", "Mysia", 27.8, 39.8],
+      ["bithynia", "Bithynia", 30.5, 40.6],
+      ["pontus", "Pontus", 37, 40.9],
+      ["macedonia", "Macedonia", 22.5, 40.8],
+      ["achaia", "Achaia", 22.2, 37.9],
+      ["libya", "Libya", 22, 31],
+    ] as const).map(([id, name, lon, lat]): RefFeature => ({ id, name, kind: "region", spots: [c(lon, lat), c(lon, lat + 0.5), c(lon, lat - 0.5)] })),
+  ],
+};
+
+/** Collision checks assume a narrow phone frame; on a wider screen the names only get more room. */
+const NOMINAL_W = 310;
+const LINE_H = 14;
+const CHAR_PX: Record<MapTextKind, number> = { pin: 6.6, region: 7.2, water: 5.7, town: 5.9 };
+
+type Box = { x0: number; y0: number; x1: number; y1: number };
+const overlaps = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
+
 /**
- * Numbered pins in list order. Pins closer than `minGap` (as a share of the frame's width)
- * share one number, so Jerusalem's gates and pools don't pile up on top of each other.
+ * Numbered pins in list order, each with its name beside it where there's room. Pins closer
+ * than `minGap` (as a share of the frame's width) share one number, so Jerusalem's gates and
+ * pools don't pile up. Then the chapter's regions, then seas, rivers, towns and regions for
+ * orientation, each only where it fits without covering anything already placed.
  */
 export function layout(map: MapId, view: View, items: ChapterPlace[], minGap = 0.07, aspect = view.w / view.h): MapLayout {
+  const W = NOMINAL_W;
+  const H = W / aspect;
+  const toPx = (ll: LonLat) => {
+    const [px, py] = project(ll, map);
+    return [((px - view.x) / view.w) * W, ((py - view.y) / view.h) * H] as const;
+  };
   const pins: Pin[] = [];
-  const labels: AreaLabel[] = [];
+  const regions: { id: string; name: string; x: number; y: number }[] = [];
   const numbers: Record<string, number> = {};
   const offMap: string[] = [];
+  const shownIds = new Set<string>();
   for (const it of items) {
-    const [px, py] = project(it.place.ll, map);
-    const fx = (px - view.x) / view.w;
-    const fy = (py - view.y) / view.h;
-    const inside = inMap(it.place.ll, map) && fx >= 0 && fx <= 1 && fy >= 0 && fy <= 1;
+    const [x, y] = toPx(it.place.ll);
+    const inside = inMap(it.place.ll, map) && x >= 0 && x <= W && y >= 0 && y <= H;
     if (it.place.k === "a") {
-      if (inside && fx > 0.08 && fx < 0.92 && fy > 0.06 && fy < 0.94) labels.push({ fx, fy, id: it.id, name: it.place.n });
+      if (inside) regions.push({ id: it.id, name: it.place.n, x, y });
       continue;
     }
     if (!inside) {
       offMap.push(it.id);
       continue;
     }
-    const near = pins.find((p) => Math.hypot(p.fx - fx, (p.fy - fy) / aspect) < minGap);
+    shownIds.add(it.id);
+    const near = pins.find((p) => Math.hypot(p.fx * W - x, p.fy * H - y) < minGap * W);
     if (near) {
       near.ids.push(it.id);
       numbers[it.id] = near.num;
     } else {
       const num = pins.length + 1;
-      pins.push({ fx, fy, num, ids: [it.id] });
+      pins.push({ fx: x / W, fy: y / H, num, ids: [it.id] });
       numbers[it.id] = num;
     }
   }
-  // Move a region's name up or down off a pin or another name, or leave it out if it can't fit.
-  const halfWidth = (name: string) => name.length * 0.009 + 0.02;
-  const kept: AreaLabel[] = [];
-  for (const l of labels) {
-    for (const dy of [0, -0.11, 0.11]) {
-      const fy = l.fy + dy;
-      if (fy < 0.06 || fy > 0.94) continue;
-      const onPin = pins.some((p) => Math.abs(p.fx - l.fx) < halfWidth(l.name) + 0.03 && Math.abs(p.fy - fy) < 0.08);
-      const onLabel = kept.some((k) => Math.abs(k.fx - l.fx) < halfWidth(l.name) + halfWidth(k.name) && Math.abs(k.fy - fy) < 0.07);
-      if (!onPin && !onLabel) {
-        kept.push({ ...l, fy });
-        break;
+
+  const taken: Box[] = pins.map((p) => ({ x0: p.fx * W - 10, y0: p.fy * H - 10, x1: p.fx * W + 10, y1: p.fy * H + 10 }));
+  const texts: MapText[] = [];
+  const dots: { fx: number; fy: number }[] = [];
+  const fits = (b: Box) => b.x0 >= 2 && b.y0 >= 2 && b.x1 <= W - 2 && b.y1 <= H - 2 && !taken.some((t) => overlaps(t, b));
+  type Try = { x: number; y: number; dx: number; dy: number; align: MapText["align"] };
+  const boxOf = (kind: MapTextKind, text: string, t: Try): Box => {
+    const w = text.length * CHAR_PX[kind] + 4;
+    const ax = t.x + t.dx;
+    const y0 = t.y + t.dy - LINE_H / 2;
+    const x0 = t.align === "left" ? ax : t.align === "right" ? ax - w : ax - w / 2;
+    return { x0, y0, x1: x0 + w, y1: y0 + LINE_H };
+  };
+  const place = (kind: MapTextKind, text: string, tries: Try[]) => {
+    for (const t of tries) {
+      const box = boxOf(kind, text, t);
+      if (!fits(box)) continue;
+      taken.push(box);
+      texts.push({ kind, text, fx: t.x / W, fy: t.y / H, dx: t.dx, dy: t.dy, align: t.align });
+      return true;
+    }
+    return false;
+  };
+  const gapFor = (align: Spot["align"], gap: number) => (align === "left" ? gap : align === "right" ? -gap : 0);
+
+  // 1. Each pin's name: right, left, above, then below it.
+  for (const p of pins) {
+    const first = items.find((i) => i.id === p.ids[0])!.place.n;
+    const more = p.ids.length > 1 ? ` +${p.ids.length - 1}` : "";
+    const x = p.fx * W;
+    const y = p.fy * H;
+    // "Antioch in Syria" can drop to "Antioch" where the full name won't fit.
+    const names = [first, first.replace(/ (in|of) .*$/, "")].filter((n, i, a) => a.indexOf(n) === i);
+    names.some((n) => place("pin", n + more, [
+      { x, y, dx: 13, dy: 0, align: "left" },
+      { x, y, dx: -13, dy: 0, align: "right" },
+      { x, y, dx: 11, dy: -10, align: "left" },
+      { x, y, dx: 11, dy: 10, align: "left" },
+      { x, y, dx: -11, dy: -10, align: "right" },
+      { x, y, dx: -11, dy: 10, align: "right" },
+      { x, y, dx: 0, dy: -19, align: "center" },
+      { x, y, dx: 0, dy: 19, align: "center" },
+    ]));
+  }
+  // 2. The chapter's own regions, seas and rivers, nudged up or down if something's in the way.
+  for (const g of regions) {
+    shownIds.add(g.id);
+    const kind: MapTextKind = /sea|river/i.test(g.name) ? "water" : "region";
+    const text = kind === "region" ? g.name.toUpperCase() : g.name;
+    // Seas and rivers we know well sit beside the water rather than over a thin lake or line.
+    const ref = REFERENCE[map].find((f) => f.id === g.id);
+    const known = (ref?.spots ?? []).map((s) => {
+      const [x, y] = toPx(s.ll);
+      return { x, y, dx: gapFor(s.align, 4), dy: 0, align: s.align };
+    });
+    place(kind, text, [...known, ...[0, -22, 22].map((dy) => ({ x: g.x, y: g.y, dx: 0, dy, align: "center" as const }))]);
+  }
+  // 3. Reference seas and rivers, towns, then regions.
+  const refs = REFERENCE[map].filter((f) => !shownIds.has(f.id));
+  for (const kind of ["water", "town", "region"] as const) {
+    for (const f of refs.filter((f) => f.kind === kind)) {
+      const text = kind === "region" ? f.name.toUpperCase() : f.name;
+      const tries = (name: string) =>
+        f.spots.map((s) => {
+          const [x, y] = toPx(s.ll);
+          return { name, t: { x, y, dx: gapFor(s.align, 4), dy: 0, align: s.align } };
+        });
+      if (kind === "town") {
+        const [x, y] = toPx(f.spots[0].ll);
+        if (x < 4 || x > W - 4 || y < 4 || y > H - 4) continue;
+        // A town the chapter already pins (or one right beside a pin) isn't repeated.
+        if (pins.some((p) => Math.hypot(p.fx * W - x, p.fy * H - y) < 14)) continue;
+        const dot: Box = { x0: x - 3, y0: y - 3, x1: x + 3, y1: y + 3 };
+        if (!fits(dot)) continue;
+        taken.push(dot);
+        if (place("town", text, f.spots.map((s) => ({ x, y, dx: gapFor(s.align, 6), dy: 0, align: s.align })))) {
+          dots.push({ fx: x / W, fy: y / H });
+        } else taken.pop();
+        continue;
+      }
+      // The full name anywhere it fits first, then the short one.
+      for (const { name, t } of [...tries(text), ...(f.short ? tries(f.short) : [])]) {
+        if (place(kind, name, [t])) break;
       }
     }
   }
-  return { pins, labels: kept, numbers, offMap };
+  return { pins, texts, dots, numbers, offMap };
 }
 
 /** The base map as an SVG, cut to the view, for an <Image> data URI. */

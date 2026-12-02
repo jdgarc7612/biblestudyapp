@@ -81,7 +81,9 @@ test("places: John 4 uses the Holy Land map and numbers its towns in order", () 
   assert.ok(Math.abs(view.w / view.h - 1.6) < 1e-9);
   const lay = layout("land", view, items);
   assert.equal(lay.numbers.sychar, 1, "Sychar is the first town named");
-  assert.ok(lay.labels.some((l) => l.id === "samaria"), "Samaria shows as a label");
+  assert.ok(lay.texts.some((t) => t.kind === "region" && t.text === "SAMARIA"), "Samaria shows as a label");
+  assert.ok(lay.texts.some((t) => t.kind === "pin" && t.text.startsWith("Sychar")), "Sychar's pin is named");
+  assert.ok(lay.texts.some((t) => t.kind === "water"), "a sea or river is named for orientation");
   assert.equal(lay.numbers.galilee, undefined, "areas don't get numbers");
   for (const p of lay.pins) assert.ok(p.fx >= 0 && p.fx <= 1 && p.fy >= 0 && p.fy <= 1);
 });
@@ -105,6 +107,10 @@ test("places: every chapter with places can draw a map", () => {
     const lay = layout(map, view, items);
     const pinsInMap = items.filter((i) => i.place.k === "p" && inMap(i.place.ll, map));
     assert.equal(pinsInMap.length, Object.keys(lay.numbers).length, `${key}: a pin fell outside its view`);
+    const names = lay.texts.filter((t) => t.kind !== "pin");
+    assert.ok(names.length >= 1, `${key}: no reference names, so the map is bare shapes`);
+    const named = new Set(lay.texts.filter((t) => t.kind === "pin").map((t) => t.text));
+    assert.ok(named.size >= Math.min(1, lay.pins.length), `${key}: no pin is named`);
   }
 });
 
