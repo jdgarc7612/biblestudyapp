@@ -402,6 +402,32 @@ def who_god_says():
 {grain()}"""
 
 
+def big_questions():
+    """A traveler with a lamp where a path divides at dusk: "a lamp to my feet" (Psalm 119:105)."""
+    return f"""<defs>{lin("sky", [(0,"#18223D"),(0.45,"#3F5079"),(0.62,"#9A8A9A"),(0.72,"#E3AD80")])}{rad("lamp","#FFD596",0.95)}
+{rad("dusk","#FFD9A8",0.6,0.5,0.66,0.55)}{lin("path", [(0,"#B8987A"),(1,"#7A5E48")])}{GRAIN}</defs>
+<rect width="400" height="225" fill="url(#sky)"/>
+<rect width="400" height="225" fill="url(#dusk)"/>
+{stars(111, 55, 70, "#F3EEDC")}
+<circle cx="318" cy="40" r="2" fill="#FFF6E0"/>
+{ridge(134, 9, 112, "#5E5F7C", 0.8)}
+{ridge(146, 8, 113, "#454B69", 1.1)}
+<path d="M0 225 V154 C110 148 260 146 400 152 V225Z" fill="#2E3449"/>
+<path d="M199 160 C176 157 130 156 80 160 C50 163 20 168 0 174 L0 177 C24 171 54 166 84 163 C132 159 178 160 198 164Z" fill="url(#path)" opacity="0.55"/>
+<path d="M203 160 C230 156 290 154 340 157 C364 158.5 384 161 400 164 L400 167 C382 164 362 161.5 338 160 C290 157 230 160 204 164Z" fill="url(#path)" opacity="0.55"/>
+<path d="M200 159 C200 154 201 150 201.5 147 L202 147 C202 150 202.5 154 203 159Z" fill="url(#path)" opacity="0.45"/>
+<circle cx="214" cy="176" r="48" fill="url(#lamp)"/>
+<path d="M176 225 C188 200 196 178 199 158 L203 158 C208 178 220 200 236 225Z" fill="url(#path)" opacity="0.9"/>
+<g fill="#1F2333"><rect x="230" y="130" width="2.2" height="32" rx="1"/>
+<path d="M231 134 L251 134 L255 137.5 L251 141 L231 141Z"/><path d="M231 144 L212 144 L208 147.5 L212 151 L231 151Z"/></g>
+{person(208, 182, 1.9, "#1A1E2C")}
+<path d="M211 172 L216 172" stroke="#1A1E2C" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="216.5" cy="173.5" r="2.4" fill="#FFE3A8"/>
+<path d="M0 225 V196 C40 190 80 194 120 206 C134 211 144 218 150 225Z" fill="#20253A"/>
+{olive(60, 200, 1.7, "#1B2033", "#1B2033")}
+<path d="M400 225 V200 C360 194 320 198 290 210 C280 214 274 220 272 225Z" fill="#20253A"/>
+{grain()}"""
+
 SCENES = {
     "meet-jesus-john": meet_jesus_john,
     "first-steps": first_steps,
@@ -416,6 +442,7 @@ SCENES = {
     "peace-anxious-hearts": peace_anxious_hearts,
     "forgiven-forgiving": forgiven_forgiving,
     "who-god-says": who_god_says,
+    "big-questions": big_questions,
 }
 
 def to_jpg():

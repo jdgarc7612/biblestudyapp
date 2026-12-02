@@ -1,3 +1,5 @@
+import { BIG_QUESTIONS_PLAN } from "./plan-big-questions";
+
 /**
  * Guided studies: short multi-day reading plans, bundled with the app (no AI or network per day).
  * Each day is one passage (or a few whole chapters) plus two reflection questions.
@@ -18,6 +20,11 @@ export interface PlanDay {
   title: string;
   readings: PlanReading[];
   questions: string[];
+  /**
+   * Question-led studies only (30 Big Questions): a short answer from the day's passages, one
+   * paragraph per string, shown before the reading. The day's title is the question.
+   */
+  answer?: string[];
 }
 
 export interface StudyPlan {
@@ -166,6 +173,7 @@ export const STUDY_PLANS: StudyPlan[] = [
       },
     ],
   },
+  BIG_QUESTIONS_PLAN,
   {
     id: "psalms-of-comfort",
     title: "Psalms of Comfort",

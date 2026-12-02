@@ -21,6 +21,7 @@ const COVERS: Record<string, ImageSourcePropType> = {
   "peace-anxious-hearts": require("../assets/study-covers/peace-anxious-hearts.jpg"),
   "forgiven-forgiving": require("../assets/study-covers/forgiven-forgiving.jpg"),
   "who-god-says": require("../assets/study-covers/who-god-says.jpg"),
+  "big-questions": require("../assets/study-covers/big-questions.jpg"),
 };
 
 /** What each cover shows, for screen readers. */
@@ -38,6 +39,7 @@ const COVER_LABELS: Record<string, string> = {
   "peace-anxious-hearts": "A small boat on a stormy sea",
   "forgiven-forgiving": "A house with a lit window at dusk",
   "who-god-says": "Stars over desert dunes",
+  "big-questions": "A traveler with a lamp where a path divides at dusk",
 };
 
 export function planCover(id: string): ImageSourcePropType | null {
