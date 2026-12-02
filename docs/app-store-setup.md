@@ -8,8 +8,8 @@ App IDs (permanent once published): **com.omeora.app** on both stores.
 
 ## 1. Expo account (free, 5 minutes)
 
-1. Make a free account at expo.dev. The free plan includes 15 iPhone and 15 Android builds a
-   month, plenty for launch.
+1. Done: the Expo account `omeora` and its project `omeora` are linked in `app.json`. The free
+   plan includes 15 iPhone and 15 Android builds a month, plenty for launch.
 2. **Account settings → Access tokens → Create token.** Copy it.
 3. In GitHub, **Settings → Secrets and variables → Actions → New repository secret**:
    name `EXPO_TOKEN`, value the token.

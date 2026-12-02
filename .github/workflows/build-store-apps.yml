@@ -56,8 +56,6 @@ jobs:
             printf '%s' "$ASC_KEY" > "$RUNNER_TEMP/asc-key.p8"
             echo "EXPO_ASC_API_KEY_PATH=$RUNNER_TEMP/asc-key.p8" >> "$GITHUB_ENV"
           fi
-      # Links this repo to the Expo project (creates it on the first run).
-      - run: npx eas-cli@latest init --non-interactive --force
       - name: Build
         run: |
           SUBMIT=""
