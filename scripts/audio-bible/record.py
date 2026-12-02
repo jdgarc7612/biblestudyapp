@@ -26,7 +26,7 @@ PROMPT = ('Read this aloud as Holy Scripture: reverent, warm and sincere, at a b
           'linger or draw out words.')
 SPEAKING_RATE = 1.15
 RATE = 24000
-LEAD, HEAD_GAP, VERSE_GAP, TAIL = 0.4, 1.2, 0.75, 1.0  # seconds of silence
+LEAD, HEAD_GAP, VERSE_GAP, TAIL = 0.4, 1.2, 0.75, 0.3  # seconds of silence
 CPS = 14.0            # characters of text per second of speech (from the sample)
 MAX_RETAKES = 2
 # Gemini 2.5 Flash TTS list prices (Google Cloud TTS pricing page, Nov 2026)
@@ -181,6 +181,16 @@ def write_wav(path, a):
         w.writeframes(a.astype('<i2').tobytes())
 
 
+def gap_after(text):
+    # Short pause when the sentence runs on into the next verse, longer at a full stop.
+    end = text.rstrip()[-1:]
+    if end in (',', '') or end.isalpha():
+        return 0.2
+    if end in (';', ':', '—'):
+        return 0.45
+    return VERSE_GAP
+
+
 def silence(sec):
     return np.zeros(int(round(sec * RATE)), dtype='<i2')
 
@@ -329,6 +339,7 @@ def main():
     # build chapters
     timings = {'book': args.book, 'name': meta['name'], 'translation': 'BSB', 'voice': f'{MODEL} {VOICE}',
                'chapters': []}
+    texts = {(c, v): x for c, v, x in items}
     for ci in range(1, n_ch + 1):
         keys = sorted(k for k in best if k[0] == ci)
         parts, t, verses, head = [silence(LEAD)], LEAD, [], None
@@ -342,8 +353,9 @@ def main():
                 parts.append(silence(HEAD_GAP)); t += HEAD_GAP
             else:
                 verses.append([k[1], round(start, 2), round(t, 2)])
-                parts.append(silence(VERSE_GAP)); t += VERSE_GAP
-        parts.append(silence(TAIL - VERSE_GAP)); t += TAIL - VERSE_GAP
+                g = gap_after(texts[k])
+                parts.append(silence(g)); t += g
+        parts.append(silence(TAIL)); t += TAIL
         wav_path = work / f'chapter-{ci:03d}.wav'
         write_wav(wav_path, np.concatenate(parts))
         mp3 = audio_dir / f'{args.book}-{ci:03d}.mp3'
