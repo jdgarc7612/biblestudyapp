@@ -35,7 +35,7 @@ export default function BookScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
       <View className="flex-row items-center justify-between px-5 py-3 border-b border-gray-100 dark:border-gray-800">
-        <BackButton fallback="/read" className="p-1" />
+        <BackButton fallback="/read" pills className="" />
         <TranslationPill compact />
       </View>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 20, paddingBottom: 40 }}>
