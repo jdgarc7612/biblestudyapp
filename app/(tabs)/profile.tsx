@@ -1,6 +1,7 @@
 import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { FriendsProfileCard } from "../../components/friends/profile-card";
 import { JournalProfileCard } from "../../components/journal/journal-card";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -322,6 +323,8 @@ export default function ProfileScreen() {
           </View>
           <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
         </Pressable>
+
+        <FriendsProfileCard />
 
         <SectionLabel>Your progress</SectionLabel>
         <View className="flex-row mb-8" style={{ gap: 10 }}>

@@ -80,6 +80,10 @@ export default function RootLayout() {
           <Stack.Screen name="memory/collection/[id]" />
           <Stack.Screen name="memory/join" />
           <Stack.Screen name="memory/review" />
+          <Stack.Screen name="friends/index" />
+          <Stack.Screen name="friends/username" />
+          <Stack.Screen name="friends/blocked" />
+          <Stack.Screen name="together/join" />
         </Stack.Protected>
         <Stack.Protected guard={gate !== "not-invited"}>
           <Stack.Screen name="sign-in" options={{ presentation: "modal" }} />
