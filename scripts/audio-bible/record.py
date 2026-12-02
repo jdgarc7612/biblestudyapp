@@ -206,6 +206,7 @@ class TTS:
         self.billed_seconds = 0.0
         self.input_chars = 0
         self.requests = 0
+        self.timeouts = self.throttled = self.errors = 0
 
     def headers(self):
         with self.lock:
@@ -234,11 +235,16 @@ class TTS:
         print(f'model {MODEL}, voice {VOICE}, speaking rate {self.rate or "default"}', flush=True)
 
     def say(self, text):
-        for attempt in range(9):
+        # Most requests finish in 4-10 s, but about 1 in 4 hangs until Google's
+        # gateway gives up (502 after 240 s). Cut those off early and retry.
+        read_to = max(30.0, len(text) / CPS * 1.5 + 15)
+        for attempt in range(12):
             try:
-                r = requests.post(URL, headers=self.headers(), json=self.body(text), timeout=180)
-            except requests.RequestException as e:
-                time.sleep(min(60, 2 ** attempt) + random.random()); continue
+                r = requests.post(URL, headers=self.headers(), json=self.body(text), timeout=(10, read_to))
+            except requests.RequestException:
+                with self.lock:
+                    self.timeouts += 1
+                time.sleep(1 + random.random() * 2); continue
             if r.status_code == 200:
                 content = r.json().get('audioContent')
                 if content:
@@ -248,10 +254,16 @@ class TTS:
                         self.input_chars += len(text) + len(PROMPT)
                         self.requests += 1
                     return trim(a)
-            elif r.status_code not in (429, 500, 502, 503, 504):
+            elif r.status_code == 429:
+                with self.lock:
+                    self.throttled += 1
+                time.sleep(min(60, 5 * 2 ** min(attempt, 4)) + random.random() * 3); continue
+            elif r.status_code not in (500, 502, 503, 504):
                 raise RuntimeError(f'TTS HTTP {r.status_code}: {r.text[:300]}')
-            time.sleep(min(90, 3 * 2 ** attempt) + random.random() * 2)
-        raise RuntimeError('TTS kept failing after 9 tries')
+            with self.lock:
+                self.errors += 1
+            time.sleep(2 + random.random() * 3)
+        raise RuntimeError('TTS kept failing after 12 tries')
 
     def cost(self):
         return (self.billed_seconds * AUDIO_TOKENS_PER_SEC * USD_PER_M_AUDIO_TOKENS
@@ -315,8 +327,9 @@ def main():
         audio = fut.result()
         path = work / f'{ch:03d}-{v:03d}-take{take}.wav'
         write_wav(path, audio)
-        segs, _ = whisper.transcribe(str(path), language='en', beam_size=3, temperature=0.0,
-                                     condition_on_previous_text=False, without_timestamps=True)
+        # Timestamps on: without them Whisper sometimes stops before a quotation.
+        segs, _ = whisper.transcribe(str(path), language='en', beam_size=1, temperature=0.0,
+                                     condition_on_previous_text=False, without_timestamps=False)
         heard = ' '.join(s.text.strip() for s in segs)
         reasons, score = check(text, heard, len(audio) / RATE)
         prev = best.get(item[:2])
@@ -373,6 +386,7 @@ def main():
               'billed_audio_seconds': round(tts.billed_seconds, 1),
               'audio_minutes': round(sum(c['duration'] for c in timings['chapters']) / 60, 1),
               'estimated_cost_usd': round(tts.cost(), 3), 'speaking_rate': tts.rate,
+              'tts_timeouts': tts.timeouts, 'tts_throttled': tts.throttled, 'tts_errors': tts.errors,
               'flagged': flagged}
     (report_dir / f'{args.book}.json').write_text(json.dumps(report, indent=1))
     print(f'{meta["name"]}: done. {report["audio_minutes"]} min of audio, {retakes} re-recordings, '
