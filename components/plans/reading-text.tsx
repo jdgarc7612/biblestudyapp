@@ -1,4 +1,5 @@
 import { useRouter } from "expo-router";
+import { useEffect } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
@@ -6,6 +7,7 @@ import { serifFont } from "../../constants/fonts";
 import { useChapter } from "../../lib/bible";
 import { useReadingFont } from "../../lib/reading-font";
 import { readingLabel, type PlanReading } from "../../lib/plans";
+import { READ_ENGAGEMENT_SECONDS } from "../../lib/rewards";
 import { useAppStore } from "../../store/useAppStore";
 
 const BLUE = "#4A6FA5";
@@ -19,6 +21,16 @@ export function ReadingText({ reading }: { reading: PlanReading }) {
   const start = reading.start ?? 1;
   const end = reading.end ?? reading.start ?? 999;
   const verses = chapter.verses.filter((v) => v.verse >= start && v.verse <= end);
+
+  // Reading the passage here counts toward the read streak, the same as in the Bible tab:
+  // once it has been on screen for 20 seconds.
+  const logReadEngagement = useAppStore((s) => s.logReadEngagement);
+  const shown = verses.length > 0;
+  useEffect(() => {
+    if (!shown) return;
+    const timer = setTimeout(logReadEngagement, READ_ENGAGEMENT_SECONDS * 1000);
+    return () => clearTimeout(timer);
+  }, [shown, logReadEngagement]);
 
   const openInBible = () =>
     router.push({
