@@ -161,7 +161,7 @@ export const TERMS: LegalSection[] = [
   {
     heading: "Friends and study groups",
     body: [
-      "Be kind. Usernames, names, shared answers and prayer requests must not be offensive, hateful, sexual, threatening or meant to impersonate someone. You can block or report anyone from their name, and we review every report.",
+      "Be kind. Usernames, names, shared answers and prayer requests must not be offensive, hateful, sexual, threatening or meant to impersonate someone. You can block or report anyone from their name, and we review every report within 24 hours.",
       "We may remove content, change a username, or suspend accounts that break these rules.",
     ],
   },

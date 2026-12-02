@@ -1,3 +1,4 @@
+import { AI_CONSENT_DECLINED, ensureAiConsent } from "./ai-consent";
 import { AI_ENDPOINT, isLiveAiConfigured } from "./ai-config";
 import type { TranslationId } from "./bible-types";
 import { generateMockAnswer, VerseContext } from "./mock-ai";
@@ -50,6 +51,7 @@ export async function askStudyCompanion(req: AskRequest): Promise<AskResult> {
     return { ok: true, answer: generateMockAnswer(req.question, req.context), live: false };
   }
 
+  if (!(await ensureAiConsent())) return { ok: false, message: AI_CONSENT_DECLINED };
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
@@ -124,6 +126,7 @@ export async function getStudyHint(req: HintRequest): Promise<HintResult> {
   }
   const headers = await accountHeaders();
   if (!headers.Authorization) return { ok: false, message: "Sign in to get hints on this passage.", signedOut: true };
+  if (!(await ensureAiConsent())) return { ok: false, message: AI_CONSENT_DECLINED };
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 30_000);
   try {
@@ -181,6 +184,7 @@ export async function getReflection(req: ReflectRequest): Promise<ReflectResult>
   }
   const headers = await accountHeaders();
   if (!headers.Authorization) return { ok: false, message: "Sign in to reflect with AI.", signedOut: true };
+  if (!(await ensureAiConsent())) return { ok: false, message: AI_CONSENT_DECLINED };
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 45_000);
   try {
@@ -236,6 +240,7 @@ export async function suggestVerses(req: { text: string; verse?: string; transla
   }
   const headers = await accountHeaders();
   if (!headers.Authorization) return { ok: false, message: "Sign in to get verse suggestions.", signedOut: true };
+  if (!(await ensureAiConsent())) return { ok: false, message: AI_CONSENT_DECLINED };
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 30_000);
   try {

@@ -3,6 +3,7 @@ import Head from "expo-router/head";
 import { useEffect } from "react";
 import "../global.css";
 
+import { AiConsentSheet } from "../components/ai-consent-sheet";
 import { ConsentBanner } from "../components/consent-banner";
 import { useAppearanceSync } from "../hooks/use-appearance-sync";
 import { recordPlace } from "../hooks/use-back";
@@ -93,6 +94,7 @@ export default function RootLayout() {
         <Stack.Screen name="auth-callback" />
       </Stack>
       <ConsentBanner />
+      <AiConsentSheet />
     </>
   );
 }

@@ -1,0 +1,68 @@
+name: Build store apps
+
+# Builds the iPhone and Android apps on Expo's servers (EAS) and, if asked, sends them to
+# App Store Connect (TestFlight) and Google Play's internal test track.
+# Run it from Actions > Build store apps > Run workflow. Setup: docs/app-store-setup.md.
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Which app to build
+        type: choice
+        options: [all, ios, android]
+        default: all
+      profile:
+        description: production for the stores, preview for a test build you install directly
+        type: choice
+        options: [production, preview]
+        default: production
+      submit:
+        description: Send the finished production build to TestFlight / Google Play internal testing
+        type: boolean
+        default: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      # The same settings the website is built with (Settings > Secrets and variables > Actions).
+      EXPO_PUBLIC_AI_ENDPOINT: ${{ vars.EXPO_PUBLIC_AI_ENDPOINT }}
+      EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
+      EXPO_PUBLIC_SUPABASE_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_KEY }}
+      EXPO_PUBLIC_AUTH_PROVIDERS: ${{ vars.EXPO_PUBLIC_AUTH_PROVIDERS }}
+      # Apple: an App Store Connect API key lets EAS make and keep the signing certificates.
+      EXPO_ASC_KEY_ID: ${{ secrets.EXPO_ASC_KEY_ID }}
+      EXPO_ASC_ISSUER_ID: ${{ secrets.EXPO_ASC_ISSUER_ID }}
+      EXPO_APPLE_TEAM_ID: ${{ secrets.EXPO_APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Check the Expo token is set
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Add the EXPO_TOKEN secret first (docs/app-store-setup.md, step 1)."
+            exit 1
+          fi
+      - name: Write the App Store Connect key, if there is one
+        env:
+          ASC_KEY: ${{ secrets.EXPO_ASC_API_KEY }}
+        run: |
+          if [ -n "$ASC_KEY" ]; then
+            printf '%s' "$ASC_KEY" > "$RUNNER_TEMP/asc-key.p8"
+            echo "EXPO_ASC_API_KEY_PATH=$RUNNER_TEMP/asc-key.p8" >> "$GITHUB_ENV"
+          fi
+      # Links this repo to the Expo project (creates it on the first run).
+      - run: npx eas-cli@latest init --non-interactive --force
+      - name: Build
+        run: |
+          SUBMIT=""
+          if [ "${{ inputs.submit }}" = "true" ] && [ "${{ inputs.profile }}" = "production" ]; then
+            SUBMIT="--auto-submit"
+          fi
+          npx eas-cli@latest build --platform "${{ inputs.platform }}" \
+            --profile "${{ inputs.profile }}" --non-interactive --no-wait $SUBMIT

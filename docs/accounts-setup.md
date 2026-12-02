@@ -90,9 +90,8 @@ so the app hides the Google button on iPhone until Apple is switched on as well.
 
 This needs the Apple Developer Program ($99/year), which you'll need for the App Store anyway.
 
-1. In the Apple Developer site, under **Identifiers**, create an App ID for Omeora (for
-   example `com.yourname.deepword`) with **Sign in with Apple** ticked. Set the same value as
-   `ios.bundleIdentifier` in `app.json` when the app gets its real name and icon.
+1. In the Apple Developer site, under **Identifiers**, create an App ID for Omeora
+   (`com.omeora.app`, already set as `ios.bundleIdentifier` in `app.json`) with **Sign in with Apple** ticked.
 2. In Supabase, **Authentication → Sign In / Providers → Apple:** turn it on and add that App
    ID under **Client IDs**. That's enough for iPhones, which use Apple's own sign-in sheet.
 3. For the website and Android, Apple sign-in goes through Apple's web page and needs a
