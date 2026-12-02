@@ -1,57 +1,10 @@
-model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
-sequential: 200 latency 6.4s, 173 chars -> 10.4s audio 
-sequential: 200 latency 7.1s, 211 chars -> 12.6s audio 
-sequential: 502 latency 240.1s, 72 chars -> 0.0s audio <!DOCTYPE html>
-<html lang=en>
-  <meta charset=utf-8>
-  <meta name=viewport content="initial-scale=1, minimum-scale=1, width=device-width">
-  <title>Error 502 (
-sequential: 200 latency 5.8s, 130 chars -> 8.1s audio 
-sequential: 200 latency 5.6s, 99 chars -> 7.6s audio 
-sequential: 200 latency 9.2s, 159 chars -> 9.4s audio 
-sequential: 6 requests in 274s
-parallel-4: 200 latency 4.7s, 144 chars -> 8.4s audio 
-parallel-4: 502 latency 240.1s, 170 chars -> 0.0s audio <!DOCTYPE html>
-<html lang=en>
-  <meta charset=utf-8>
-  <meta name=viewport content="initial-scale=1, minimum-scale=1, width=device-width">
-  <title>Error 502 (
-parallel-4: 502 latency 240.1s, 117 chars -> 0.0s audio <!DOCTYPE html>
-<html lang=en>
-  <meta charset=utf-8>
-  <meta name=viewport content="initial-scale=1, minimum-scale=1, width=device-width">
-  <title>Error 502 (
-parallel-4: 502 latency 240.1s, 58 chars -> 0.0s audio <!DOCTYPE html>
-<html lang=en>
-  <meta charset=utf-8>
-  <meta name=viewport content="initial-scale=1, minimum-scale=1, width=device-width">
-  <title>Error 502 (
-parallel-4: 200 latency 170.3s, 129 chars -> 8.1s audio 
-parallel-4: 200 latency 6.7s, 159 chars -> 10.9s audio 
-parallel-4: 200 latency 16.8s, 184 chars -> 11.3s audio 
-parallel-4: 200 latency 4.2s, 89 chars -> 6.0s audio 
-parallel-4: 8 requests in 240s
-parallel-8: 200 latency 4.2s, 104 chars -> 6.9s audio 
-parallel-8: 502 latency 240.1s, 205 chars -> 0.0s audio <!DOCTYPE html>
-<html lang=en>
-  <meta charset=utf-8>
-  <meta name=viewport content="initial-scale=1, minimum-scale=1, width=device-width">
-  <title>Error 502 (
-parallel-8: 200 latency 9.5s, 145 chars -> 11.2s audio 
-parallel-8: 200 latency 3.8s, 91 chars -> 5.3s audio 
-parallel-8: 502 latency 240.1s, 187 chars -> 0.0s audio <!DOCTYPE html>
-<html lang=en>
-  <meta charset=utf-8>
-  <meta name=viewport content="initial-scale=1, minimum-scale=1, width=device-width">
-  <title>Error 502 (
-parallel-8: 502 latency 240.4s, 106 chars -> 0.0s audio <!DOCTYPE html>
-<html lang=en>
-  <meta charset=utf-8>
-  <meta name=viewport content="initial-scale=1, minimum-scale=1, width=device-width">
-  <title>Error 502 (
-parallel-8: 200 latency 7.7s, 158 chars -> 11.0s audio 
-parallel-8: 200 latency 6.1s, 154 chars -> 8.6s audio 
-parallel-8: 8 requests in 240s
-long-chunk: 200 latency 28.4s, 1165 chars -> 63.8s audio 
-long-chunk: 1 requests in 28s
-estimated spend $0.000
+== quota as Google reports it ==
+cloudquotas.googleapis.com: HTTP 403
+  {   "error": {     "code": 403,     "message": "Cloud Quotas API has not been used in project omeora before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/cloudquotas.googleapis.com/overview?project=omeora then retry. If you enabled this API recently, wait a 
+serviceusage.googleapis.com: HTTP 403
+  {   "error": {     "code": 403,     "message": "Permission denied to get quota on service [texttospeech.googleapis.com]\nHelp Token: AaVM3aNAGGes1Xb9-7nG-kp9het1_lUNdvl0mCaMagMncJUEewElpJz-ONvrCc-L7Cglo6IIJoUyEJ2G2QdlDNO8EvfpYGiiRAkM9LM5-rituJIl",     "status": "PERMISSION_DENIED",     "details": [ 
+== requests per minute that get through ==
+10 rpm for 90s: {200: 15}  -> 10 successful per minute
+  first 429 says: {   "error": {     "code": 429,     "message": "Quota exceeded for aiplatform.googleapis.com/global_generate_content_requests_per_minute_per_project_per_base_model with base model: gemini-2.5-flash-tts. Please submit a quota increase request. https://cloud.google.com/vertex-ai/docs/generative-ai/quotas-genai.",     "status": "RESOURCE_EXHAUSTED"   } } 
+20 rpm for 90s: {200: 19, 429: 10, 'timeout': 1}  -> 13 successful per minute
+  stopping: most requests throttled at this rate
