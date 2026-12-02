@@ -124,30 +124,60 @@ export function advanceTrail(
   state: NavState | undefined,
   opts: { tabPress?: boolean } = {}
 ): Place[] {
-  if (opts.tabPress || trail.length === 0) return [place];
+  return trailStep(trail, place, state, opts).trail;
+}
+
+/**
+ * The same move, also saying how it happened, for the forward control:
+ * - "back": they went back; `left` is what they went back from, most recent last.
+ * - "new": they went somewhere new (or a tab, or a replacement), so there's nothing ahead now.
+ * - "same": the same screen, at most with new details.
+ */
+export type TrailStep = { trail: Place[]; kind: "back" | "new" | "same"; left: Place[] };
+
+export function trailStep(
+  trail: Place[],
+  place: Place,
+  state: NavState | undefined,
+  opts: { tabPress?: boolean } = {}
+): TrailStep {
+  if (opts.tabPress || trail.length === 0) return { trail: [place], kind: "new", left: [] };
   const last = trail[trail.length - 1];
   if (last.key === place.key) {
-    return samePlace(last, place) ? trail : [...trail.slice(0, -1), place];
+    return { trail: samePlace(last, place) ? trail : [...trail.slice(0, -1), place], kind: "same", left: [] };
   }
   // Back to a place already on the trail (the back control, browser back, a swipe): unwind to it.
   for (let i = trail.length - 2; i >= 0; i--) {
-    if (trail[i].key === place.key) return [...trail.slice(0, i), place];
+    if (trail[i].key === place.key) return { trail: [...trail.slice(0, i), place], kind: "back", left: trail.slice(i + 1) };
   }
   if (!hasKey(state, last.key)) {
     const before = trail[trail.length - 2];
     // Browser back can rebuild a screen under a new key; the address still matches.
-    if (before && sameLocation(before, place)) return [...trail.slice(0, -2), place];
-    return [...trail.slice(0, -1), place];
+    if (before && sameLocation(before, place)) return { trail: [...trail.slice(0, -2), place], kind: "back", left: [last] };
+    return { trail: [...trail.slice(0, -1), place], kind: "new", left: [] };
   }
   const next = [...trail, place];
-  return next.length > TRAIL_LIMIT ? next.slice(next.length - TRAIL_LIMIT) : next;
+  return { trail: next.length > TRAIL_LIMIT ? next.slice(next.length - TRAIL_LIMIT) : next, kind: "new", left: [] };
+}
+
+/**
+ * The places ahead after a step, like a browser's forward list (the next one last).
+ * Going back puts what was left ahead; going forward to the next one takes it off; going
+ * anywhere else clears it.
+ */
+export function nextAhead(ahead: Place[], step: TrailStep, place: Place, goingForward: boolean): Place[] {
+  if (step.kind === "same") return ahead;
+  if (step.kind === "back") return [...ahead, ...[...step.left].reverse()].slice(-TRAIL_LIMIT);
+  const top = ahead[ahead.length - 1];
+  if (goingForward && top && (top.key === place.key || sameLocation(top, place))) return ahead.slice(0, -1);
+  return [];
 }
 
 function samePlace(a: Place, b: Place) {
   return a.label === b.label && sameLocation(a, b);
 }
 
-function sameLocation(a: Place, b: Place) {
+export function sameLocation(a: Place, b: Place) {
   if (a.path.join("/") !== b.path.join("/")) return false;
   const ka = Object.keys(a.params);
   if (ka.length !== Object.keys(b.params).length) return false;

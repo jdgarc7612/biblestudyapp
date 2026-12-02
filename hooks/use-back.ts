@@ -4,12 +4,15 @@ import { useCallback } from "react";
 import { create } from "zustand";
 
 import {
-  advanceTrail,
   focusKey,
+  hasKey,
   isDirectlyBelow,
+  nextAhead,
   previousPlace,
+  trailStep,
   type NavState,
   type Place,
+  type TrailStep,
 } from "../lib/nav-trail";
 
 type TrailStore = {
@@ -18,9 +21,19 @@ type TrailStore = {
   tabPressed: boolean;
   /** Set when going back had to open a place again; the next screen change lands there. */
   returningTo: number | null;
+  /** Places someone went back from, for the forward control; the next one is last. */
+  ahead: Place[];
+  /** Set when the forward control was pressed; the next screen change is that step. */
+  goingForward: boolean;
 };
 
-export const useTrail = create<TrailStore>(() => ({ trail: [], tabPressed: false, returningTo: null }));
+export const useTrail = create<TrailStore>(() => ({
+  trail: [],
+  tabPressed: false,
+  returningTo: null,
+  ahead: [],
+  goingForward: false,
+}));
 
 let tabPressTimer: ReturnType<typeof setTimeout> | undefined;
 export function markTabPress() {
@@ -32,11 +45,18 @@ export function markTabPress() {
 
 /** Called by the root layout every time the navigation state changes. */
 export function recordPlace(place: Place, state: NavState | undefined) {
-  const { trail, tabPressed, returningTo } = useTrail.getState();
-  let next: Place[];
-  if (returningTo !== null && returningTo <= trail.length) next = [...trail.slice(0, returningTo), place];
-  else next = advanceTrail(trail, place, state, { tabPress: tabPressed });
-  useTrail.setState({ trail: next, tabPressed: false, returningTo: null });
+  const { trail, tabPressed, returningTo, ahead, goingForward } = useTrail.getState();
+  const step: TrailStep =
+    returningTo !== null && returningTo <= trail.length
+      ? { trail: [...trail.slice(0, returningTo), place], kind: "back", left: trail.slice(returningTo + 1) }
+      : trailStep(trail, place, state, { tabPress: tabPressed });
+  useTrail.setState({
+    trail: step.trail,
+    ahead: nextAhead(ahead, step, place, goingForward),
+    tabPressed: false,
+    returningTo: null,
+    goingForward: step.kind === "same" ? goingForward : false,
+  });
 }
 
 /** "/read/[book]/[chapter]" from the route names of a place, for opening it again. */
@@ -88,4 +108,36 @@ export function useBack(fallback?: Href) {
   }, [prev, navRef, router, fallback, navigation]);
 
   return { label: prev?.label ?? null, canGoBack: !!prev, goBack };
+}
+
+/**
+ * The forward control's half: after going back, the place you came back from (like a browser's
+ * forward), so two places can be flipped between. `label` is null when there's nowhere ahead.
+ */
+export function useForward() {
+  const router = useRouter();
+  const navRef = useNavigationContainerRef();
+  const route = useRoute();
+  const next = useTrail((s) => {
+    const last = s.trail[s.trail.length - 1];
+    // Only on the screen on show, never on one waiting underneath.
+    return last && last.key === route.key ? (s.ahead[s.ahead.length - 1] ?? null) : null;
+  });
+
+  const goForward = useCallback(() => {
+    if (!next) return;
+    useTrail.setState({ goingForward: true });
+    const state = navRef.isReady() ? (navRef.getRootState() as unknown as NavState) : undefined;
+    // Still open (for example in another tab): bring that very screen back, scroll and all.
+    if (state && hasKey(state, next.key)) {
+      const focused = focusKey(state, next.key);
+      if (focused) {
+        navRef.resetRoot(focused as never);
+        return;
+      }
+    }
+    router.push(hrefFor(next));
+  }, [next, navRef, router]);
+
+  return { label: next?.label ?? null, goForward };
 }
