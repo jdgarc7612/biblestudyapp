@@ -3,7 +3,9 @@
 | Book | Audio (min) | Re-recordings | Still flagged | Est. cost |
 |---|---|---|---|---|
 | Ruth | 14.2 | 6 | 2 | $0.22 |
-| **Total** | 14 | 6 | 2 | $0.22 |
+| Nahum | 7.7 | 0 | 0 | $0.11 |
+| 1 Timothy | 15.7 | 1 | 0 | $0.23 |
+| **Total** | 38 | 7 | 2 | $0.55 |
 
 ## Verses to listen to
 

@@ -1,0 +1,22 @@
+Amos: 9 chapters, 155 clips, 20295 characters, cost cap $0.93
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:9 take 1 flagged: skipped "for three transgressions of tyre even four i will not revoke my judgment because they delivered up a whole congregation of exiles to edom and broke a covenant of brotherhood"; re-recording
+  2:4 take 1 flagged: skipped "for three transgressions of judah even four i will not revoke my judgment because they reject the law of the lord and fail to keep his statutes they are led astray by the lies in which their fathers walked"; re-recording
+  3:12 take 1 flagged: skipped "as the shepherd snatches from the mouth of the lion two legs or a piece of an ear so the israelites dwelling in samaria will be rescued having just the corner of a bed or the cushion of a couch"; re-recording
+Traceback (most recent call last):
+  File "/home/runner/work/biblestudyapp/biblestudyapp/scripts/audio-bible/record.py", line 397, in <module>
+    main()
+  File "/home/runner/work/biblestudyapp/biblestudyapp/scripts/audio-bible/record.py", line 327, in main
+    audio = fut.result()
+            ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/biblestudyapp/biblestudyapp/scripts/audio-bible/record.py", line 266, in say
+    raise RuntimeError('TTS kept failing after 12 tries')
+RuntimeError: TTS kept failing after 12 tries

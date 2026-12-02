@@ -1,10 +1,21 @@
 Ruth: 4 chapters, 89 clips, 12548 characters, cost cap $0.62
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
-  1:15 take 1 flagged: skipped "follow her back home"; re-recording
-  2:22 take 1 flagged: skipped "my daughter it is good for you to work with his young women so that nothing will happen to you in another field"; re-recording
-  3:1 take 1 flagged: skipped "my daughter should i not seek a resting place for you that it may be well with you"; re-recording
-  2:22 take 2 flagged: skipped "my daughter it is good for you to work with his young women so that nothing will happen to you in another field"; re-recording
-  3:1 take 2 flagged: skipped "my daughter should i not seek a resting place for you that it may be well with you"; re-recording
-  4:9 take 1 flagged: skipped "you are witnesses today that i am buying from naomi all that belonged to elimelech chilion and mahlon"; re-recording
-Ruth: done. 14.2 min of audio, 6 re-recordings, 2 verses still flagged, about $0.22
+  1:4 take 1 flagged: added "they had been"; re-recording
+  1:0 take 1 flagged: too long (3.9s, expected about 1.1s); re-recording
+Traceback (most recent call last):
+  File "/home/runner/work/biblestudyapp/biblestudyapp/scripts/audio-bible/record.py", line 397, in <module>
+    main()
+  File "/home/runner/work/biblestudyapp/biblestudyapp/scripts/audio-bible/record.py", line 327, in main
+    audio = fut.result()
+            ^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/biblestudyapp/biblestudyapp/scripts/audio-bible/record.py", line 266, in say
+    raise RuntimeError('TTS kept failing after 12 tries')
+RuntimeError: TTS kept failing after 12 tries
