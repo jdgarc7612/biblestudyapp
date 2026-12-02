@@ -409,6 +409,29 @@ begin
 end;
 $$;
 
+-- Which of these usernames someone else already has (your own doesn't count). At most 12 at once,
+-- for the "available" check and free-name ideas while choosing a username.
+create or replace function public.usernames_taken(p_names text[])
+returns text[]
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  me uuid := public.st_me();
+begin
+  if coalesce(array_length(p_names, 1), 0) > 12 then
+    raise exception 'Check up to 12 usernames at a time.' using errcode = '22023';
+  end if;
+  return coalesce((
+    select array_agg(p.username)
+    from public.profiles p
+    where p.username = any (select lower(btrim(n)) from unnest(p_names) n)
+      and p.user_id <> me), '{}');
+end;
+$$;
+
 -- Search by username only. Short searches match exactly; 3+ characters also match the start.
 -- People who blocked you, or whom you blocked, never show up.
 create or replace function public.find_people(p_query text)
@@ -1003,7 +1026,7 @@ do $$
 declare f text;
 begin
   foreach f in array array[
-    'is_my_friend(uuid)', 'my_social()', 'set_username(text, text)', 'find_people(text)',
+    'is_my_friend(uuid)', 'my_social()', 'set_username(text, text)', 'usernames_taken(text[])', 'find_people(text)',
     'send_friend_request(uuid)', 'answer_friend_request(uuid, boolean)', 'remove_friend(uuid)',
     'block_user(uuid)', 'unblock_user(uuid)', 'report_user(uuid, text, text, text, text)',
     'start_study_group(text, smallint)', 'invite_to_group(uuid, uuid[])', 'answer_group_invite(uuid, boolean)',

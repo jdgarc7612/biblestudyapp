@@ -75,3 +75,44 @@ export function suggestUsername(displayName: string): string {
     .slice(0, USERNAME_MAX);
   return base === "you" || base.length < USERNAME_MIN || usernameProblem(base) ? "" : base;
 }
+
+/**
+ * Free-name ideas to offer when the wanted username is taken: "josh" with the name
+ * "Josh Garcia" → josh_garcia, joshgarcia, josh_g, josh_reads, josh plus a short number.
+ * Only names that pass `usernameProblem` come back, without duplicates, at most `max`.
+ * `random` is there so tests get the same numbers every time.
+ */
+export function usernameIdeas(wanted: string, displayName: string, max = 8, random: () => number = Math.random): string[] {
+  const words = displayName
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+  const base = wanted.replace(/_+$/, "").slice(0, USERNAME_MAX - 3) || words[0] || "";
+  if (!base) return [];
+  const rest = words.filter((w) => w !== base);
+  const last = rest[rest.length - 1];
+  const n = (lo: number, hi: number) => String(lo + Math.floor(random() * (hi - lo)));
+  const raw = [
+    last && `${base}_${last}`,
+    last && `${base}${last}`,
+    last && `${base}_${last[0]}`,
+    `${base}_reads`,
+    `${base}${n(10, 100)}`,
+    `${base}_${n(10, 100)}`,
+    `${base}${n(100, 1000)}`,
+    `the_${base}`,
+  ];
+  const seen = new Set<string>([wanted]);
+  const ideas: string[] = [];
+  for (const r of raw) {
+    if (!r) continue;
+    const name = r.slice(0, USERNAME_MAX).replace(/_+$/, "");
+    if (seen.has(name) || usernameProblem(name)) continue;
+    seen.add(name);
+    ideas.push(name);
+    if (ideas.length === max) break;
+  }
+  return ideas;
+}

@@ -173,6 +173,11 @@ export async function saveUsername(username: string, displayName: string) {
   return r.error;
 }
 
+/** Which of these usernames someone else already has (yours doesn't count). Up to 12 at once. */
+export async function takenUsernames(names: string[]) {
+  return call<string[]>("usernames_taken", { p_names: names.slice(0, 12) });
+}
+
 export async function findPeople(query: string) {
   return call<FindResult[]>("find_people", { p_query: query });
 }
