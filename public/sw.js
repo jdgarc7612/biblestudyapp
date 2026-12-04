@@ -1,5 +1,5 @@
 // Omeora's service worker: shows reminder notifications (supabase/functions/push) and opens the
-// right screen when one is tapped. It doesn't cache anything; the app loads as it always has.
+// right screen when one is tapped. It caches nothing but the last tapped reminder; the app loads as it always has.
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
@@ -23,23 +23,29 @@ self.addEventListener("push", (event) => {
   );
 });
 
+// iPhone's Home Screen app can ignore the address it's asked to open, or reload on a navigate.
+// So the tap is also left in a small cache, and the app opens it itself (lib/push.ts).
+const OPEN_CACHE = "omeora-open";
+const OPEN_KEY = "/__omeora-open";
+
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  const url = new URL(event.notification.data?.url || "/", self.location.origin).href;
+  const path = event.notification.data?.url || "/";
+  const url = new URL(path, self.location.origin).href;
   event.waitUntil(
     (async () => {
+      try {
+        const cache = await caches.open(OPEN_CACHE);
+        await cache.put(OPEN_KEY, new Response(JSON.stringify({ url: path, at: Date.now() })));
+      } catch {
+        // The app still gets the message or the address below.
+      }
       const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-      for (const client of windows) {
-        if (new URL(client.url).origin !== self.location.origin) continue;
-        await client.focus();
-        if ("navigate" in client) {
-          try {
-            await client.navigate(url);
-            return;
-          } catch {
-            // Fall through to opening a window.
-          }
-        }
+      const open = windows.find((c) => new URL(c.url).origin === self.location.origin);
+      if (open) {
+        await open.focus().catch(() => {});
+        open.postMessage({ type: "omeora-open", url: path });
+        return;
       }
       await self.clients.openWindow(url);
     })()

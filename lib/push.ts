@@ -145,9 +145,56 @@ export async function forgetThisDevice(): Promise<void> {
   }
 }
 
-/** On the web, the service worker opens the right page itself when a reminder is tapped. */
-export function onReminderTap(_open: (url: string) => void): () => void {
-  return () => {};
+const OPEN_CACHE = "omeora-open";
+const OPEN_KEY = "/__omeora-open";
+const OPEN_FRESH_MS = 10 * 60 * 1000;
+
+/** Takes the reminder tap the service worker left (public/sw.js), once. */
+async function takeTappedReminder(): Promise<string | null> {
+  if (typeof caches === "undefined") return null;
+  try {
+    const cache = await caches.open(OPEN_CACHE);
+    const hit = await cache.match(OPEN_KEY);
+    if (!hit) return null;
+    const { url, at } = (await hit.json()) as { url?: unknown; at?: unknown };
+    // Whoever deletes it first opens it, so a message and a wake can't both open it.
+    if (!(await cache.delete(OPEN_KEY))) return null;
+    if (typeof url !== "string" || !url.startsWith("/") || url.startsWith("//")) return null;
+    if (typeof at !== "number" || Date.now() - at > OPEN_FRESH_MS) return null;
+    return url;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Opens the screen a tapped reminder points to. The service worker tells an open app by
+ * message; when it had to start the app, the app finds the tap on launch or when it comes back
+ * into view, since iPhone's Home Screen app may open at Home instead of the address it was given.
+ */
+export function onReminderTap(open: (url: string) => void): () => void {
+  if (typeof window === "undefined" || typeof navigator === "undefined" || !("serviceWorker" in navigator)) {
+    return () => {};
+  }
+  const check = async () => {
+    const url = await takeTappedReminder();
+    if (!url) return;
+    const here = window.location.pathname + window.location.search;
+    if (url !== here) open(url);
+  };
+  const onMessage = (event: MessageEvent) => {
+    if (event.data?.type === "omeora-open") void check();
+  };
+  const onVisible = () => {
+    if (document.visibilityState === "visible") void check();
+  };
+  navigator.serviceWorker.addEventListener("message", onMessage);
+  document.addEventListener("visibilitychange", onVisible);
+  void check();
+  return () => {
+    navigator.serviceWorker.removeEventListener("message", onMessage);
+    document.removeEventListener("visibilitychange", onVisible);
+  };
 }
 
 /**
