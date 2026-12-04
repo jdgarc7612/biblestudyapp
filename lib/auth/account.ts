@@ -5,6 +5,7 @@ import { flushActivity, setActivityUser } from "../activity";
 import { analyticsEvent } from "../analytics";
 import { setSocialUser, startTogetherWatch } from "../friends";
 import { friendlySignInError } from "../beta";
+import { forgetThisDevice } from "../push";
 import { getSupabase } from "../supabase";
 import { flushSync, setSyncUser, startSync } from "../sync";
 
@@ -120,6 +121,7 @@ export async function signOut(): Promise<void> {
   if (!supabase) return;
   await flushSync();
   await flushActivity();
+  await forgetThisDevice(); // reminders for this account stop coming to this device
   await setSyncUser(null);
   await supabase.auth.signOut();
   useAppStore.getState().resetLocalData();

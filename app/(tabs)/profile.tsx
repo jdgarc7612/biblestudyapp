@@ -381,6 +381,8 @@ export default function ProfileScreen() {
               onPress={() => setTranslationOpen(true)}
             />
             <Divider />
+            <SettingsRow icon="notifications-outline" label="Reminders" onPress={() => router.push("/reminders")} />
+            <Divider />
             <View className="px-4 pt-3.5 pb-4">
               <View className="flex-row items-center mb-3">
                 <Ionicons name="contrast-outline" size={18} color="#4A6FA5" />
