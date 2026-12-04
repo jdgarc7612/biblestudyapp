@@ -6,6 +6,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { BackButton } from "../../components/back-button";
 import { writeParams } from "../../components/journal/journal-card";
+import { growHref } from "../../constants/nav";
 import { AI_PURPLE } from "../../constants/ai";
 import { serifFont } from "../../constants/fonts";
 import { useAccount } from "../../lib/auth/account";
@@ -19,7 +20,7 @@ import {
   PLAN_WHY,
   type HomeGoal,
 } from "../../lib/home-goal";
-import { listPrayers } from "../../lib/journal";
+import { listPrayers, nextCheckIn, type PrayerItem } from "../../lib/journal";
 import { buildReviewQueue, deckSummary } from "../../lib/memory";
 import { finishedADayOn, getPlan, nextDay, readingsLabel, type StudyPlan } from "../../lib/plans";
 import { getVerseOfTheDay } from "../../lib/verse-of-the-day";
@@ -123,7 +124,7 @@ export default function HomeScreen() {
         plan={planCard.plan}
         next={planCard.next}
         onOpen={(p) => openPlan(p)}
-        onBrowse={() => router.push("/study")}
+        onBrowse={() => router.push(growHref("studies"))}
       />
     );
   } else if (planCard) {
@@ -165,7 +166,7 @@ export default function HomeScreen() {
           cta={journaled ? "Open your journal" : "Write about it"}
           onCta={() =>
             journaled
-              ? router.push("/journal")
+              ? router.push(growHref("journal"))
               : router.push({
                   pathname: "/journal/write",
                   params: { ...writeParams(passage), ...(prompt ? { prompt } : {}) },
@@ -239,7 +240,7 @@ export default function HomeScreen() {
         progress={progress}
         bar={learned / memoryDeck.length}
         cta="Add a verse"
-        onCta={() => router.push("/memory")}
+        onCta={() => router.push(growHref("memory"))}
         why="Short daily practice is what moves a verse from learning to known by heart."
       />
     );
@@ -287,21 +288,21 @@ export default function HomeScreen() {
       color: EARTH,
       title: "Guided study",
       sub: activePlan && activeNext ? `Day ${activeNext} of ${activePlan.days.length}` : "Pick a study",
-      onPress: () => (activePlan ? openPlan(activePlan, activeNext) : router.push("/study")),
+      onPress: () => (activePlan ? openPlan(activePlan, activeNext) : router.push(growHref("studies"))),
     },
     memory: {
       icon: "albums",
       color: EARTH,
       title: "Memory verses",
       sub: queue.length ? `${queue.length} to practice` : memoryDeck.length ? "All caught up" : "Learn a first verse",
-      onPress: () => (queue.length ? router.push("/memory/review") : router.push("/memory")),
+      onPress: () => (queue.length ? router.push("/memory/review") : router.push(growHref("memory"))),
     },
     journal: {
-      icon: "journal",
+      icon: "heart",
       color: BLUE,
-      title: "Prayer journal",
-      sub: praying ? `${praying} praying for` : "Write a prayer",
-      onPress: () => router.push("/journal"),
+      title: "Prayer",
+      sub: praying ? `${praying} praying for` : "Listen and pray",
+      onPress: () => router.push(growHref("pray")),
     },
   };
 
@@ -365,6 +366,8 @@ export default function HomeScreen() {
             </View>
             <Ionicons name="chevron-forward" size={16} color="#9CA3AF" />
           </Pressable>
+
+          <PrayerCheckIn />
 
           <Text className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mt-6 mb-2.5">
             Your other habits
@@ -512,6 +515,72 @@ interface TileProps {
   title: string;
   sub: string;
   onPress: () => void;
+}
+
+/**
+ * A prayer coming back a week, a month and three months after it was added, one a day at most:
+ * how has it gone? Answered opens it to write how; Still praying sends it on to its next check-in.
+ */
+function PrayerCheckIn() {
+  const router = useRouter();
+  const prayers = useAppStore((s) => s.prayerRequests);
+  const checkInPrayer = useAppStore((s) => s.checkInPrayer);
+  const [kept, setKept] = useState<PrayerItem | null>(null);
+  const due = nextCheckIn(prayers);
+  const prayer = kept ?? due;
+  if (!prayer) return null;
+  const answer = (how: "yes" | "differently") => router.push({ pathname: "/journal/prayer", params: { id: prayer.id, answer: how } });
+
+  return (
+    <View className="rounded-2xl px-4 py-4 mt-3" style={{ backgroundColor: `${EARTH}14`, borderWidth: 1, borderColor: `${EARTH}40` }}>
+      <Text className="text-[11px] font-semibold uppercase tracking-wide mb-1.5" style={{ color: "#8A6A44" }}>
+        {kept ? "Still praying" : `${due!.label} you prayed`}
+      </Text>
+      <Pressable onPress={() => router.push({ pathname: "/journal/prayer", params: { id: prayer.id } })} className="active:opacity-70">
+        <Text style={{ fontFamily: serifFont }} className="text-[16px] leading-6 text-gray-900 dark:text-gray-100" numberOfLines={3}>
+          {prayer.text}
+        </Text>
+        {prayer.verse ? (
+          <Text className="text-[12px] leading-5 text-gray-500 dark:text-gray-400 mt-1" numberOfLines={2}>
+            Praying from {prayer.verse.reference}
+            {prayer.heard ? ` · “${prayer.heard}”` : ""}
+          </Text>
+        ) : null}
+      </Pressable>
+      {kept ? (
+        <Text className="text-[13px] leading-5 text-gray-600 dark:text-gray-300 mt-2.5">Keep going. It&apos;ll come back for another check-in later.</Text>
+      ) : (
+        <>
+          <Text className="text-[13px] font-semibold text-gray-700 dark:text-gray-200 mt-3 mb-2">How has it gone?</Text>
+          <View className="flex-row" style={{ gap: 6 }}>
+            {[
+              { label: "Answered", onPress: () => answer("yes") },
+              { label: "Differently", onPress: () => answer("differently") },
+              {
+                label: "Still praying",
+                onPress: () => {
+                  checkInPrayer(prayer.id);
+                  setKept(prayer);
+                },
+              },
+            ].map((b) => (
+              <Pressable
+                key={b.label}
+                onPress={b.onPress}
+                className="flex-1 items-center rounded-full py-2 bg-white dark:bg-gray-800 active:opacity-70"
+                style={{ borderWidth: 1, borderColor: `${EARTH}55` }}
+                accessibilityLabel={b.label === "Differently" ? "Answered differently" : b.label}
+              >
+                <Text className="text-[13px] font-semibold" style={{ color: "#8A6A44" }}>
+                  {b.label}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </>
+      )}
+    </View>
+  );
 }
 
 function HabitTile({ icon, color, title, sub, onPress }: TileProps) {

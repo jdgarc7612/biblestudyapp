@@ -50,6 +50,7 @@ import { useAppStore } from "../../store/useAppStore";
 import { BackButton } from "../../components/back-button";
 import { useBack } from "../../hooks/use-back";
 import { AI_PURPLE } from "../../constants/ai";
+import { growHref } from "../../constants/nav";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -57,13 +58,14 @@ const EARTH = "#C19A6B";
 type View_ = { kind: "pick" } | { kind: "intro"; passage: Passage } | { kind: "step"; index: number } | { kind: "summary"; earned?: boolean };
 
 /**
- * One Study journal study (SOAP, Prayerful reading or Inductive), one step per screen.
+ * One Study journal study (SOAP, Listen and pray or Inductive), one step per screen. A new or
+ * unfinished Listen and pray goes to its own guided screen, app/listen.tsx.
  * Opened with ?id= for a saved study, ?book=&chapter=&start=&end= to start on a passage,
  * or with nothing to pick a passage first. The method is chosen on the first screen.
  */
 export default function StudyEntryScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ id?: string; book?: string; chapter?: string; start?: string; end?: string }>();
+  const params = useLocalSearchParams<{ id?: string; book?: string; chapter?: string; start?: string; end?: string; earned?: string }>();
   const startStudy = useAppStore((s) => s.startStudy);
   const [id, setId] = useState<string | null>(params.id ?? null);
   const entry = useAppStore((s) => (id ? s.studyEntries[id] : undefined));
@@ -71,7 +73,10 @@ export default function StudyEntryScreen() {
   const [view, setView] = useState<View_>(() => {
     if (params.id) {
       const saved = useAppStore.getState().studyEntries[params.id];
-      if (saved && !saved.deleted) return saved.finishedAt ? { kind: "summary" } : { kind: "step", index: resumeStep(saved) };
+      if (saved && !saved.deleted)
+        return saved.finishedAt
+          ? { kind: "summary", earned: params.earned === undefined ? undefined : params.earned === "1" }
+          : { kind: "step", index: resumeStep(saved) };
     }
     if (params.book && params.chapter) {
       const start = Number(params.start) || 1;
@@ -92,23 +97,29 @@ export default function StudyEntryScreen() {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
     setView(next);
   };
-  const { goBack: close } = useBack("/study");
+  const { goBack: close } = useBack(growHref("studies"));
 
   const missing = params.id && (!entry || entry.deleted) && view.kind !== "pick" && view.kind !== "intro";
+
+  // Listen and pray runs on its own guided screen while it's unfinished; finished ones are read here.
+  const toListen = !!entry && !!id && !entry.deleted && !entry.finishedAt && entry.method === "prayerful" && view.kind === "step";
+  useEffect(() => {
+    if (toListen) router.replace({ pathname: "/listen", params: { id: id! } });
+  }, [toListen, id, router]);
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top", "bottom"]}>
       <View className="flex-row items-center px-5 py-3 border-b border-gray-100 dark:border-gray-800">
-        <BackButton fallback="/study" className="p-1 mr-2" />
+        <BackButton fallback={growHref("studies")} className="p-1 mr-2" />
         <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1" numberOfLines={1}>
-          {view.kind === "pick" ? "Start a study" : entry ? entry.reference : "Study journal"}
+          {view.kind === "pick" ? "Start a study" : entry ? entry.reference : "Study a passage"}
         </Text>
       </View>
 
       {missing ? (
         <View className="flex-1 items-center justify-center px-8">
           <Text className="text-[15px] text-gray-500 dark:text-gray-400 text-center mb-4">This study isn&apos;t here any more.</Text>
-          <Pressable onPress={() => router.replace("/journal")} className="rounded-2xl px-5 py-3 active:opacity-80" style={{ backgroundColor: BLUE }}>
+          <Pressable onPress={() => router.dismissTo(growHref("journal"))} className="rounded-2xl px-5 py-3 active:opacity-80" style={{ backgroundColor: BLUE }}>
             <Text className="text-[15px] font-semibold text-white">Open your Journal</Text>
           </Pressable>
         </View>
@@ -126,6 +137,15 @@ export default function StudyEntryScreen() {
         <Intro
           passage={view.passage}
           onBegin={(method) => {
+            if (method === "prayerful") {
+              // Listen and pray has its own guided screen, starting with a moment of quiet.
+              const p = view.passage;
+              router.replace({
+                pathname: "/listen",
+                params: { book: p.book, chapter: String(p.chapter), start: String(p.start), end: String(p.end) },
+              });
+              return;
+            }
             const newId = startStudy(view.passage, method);
             setId(newId);
             router.setParams({ id: newId, book: undefined, chapter: undefined, start: undefined, end: undefined });
@@ -175,7 +195,7 @@ function Intro({ passage, onBegin }: { passage: Passage; onBegin: (method: Study
   };
   return (
     <Scroll>
-      <Text className="text-xs font-semibold uppercase tracking-wide text-brand-earth mb-2">Study journal</Text>
+      <Text className="text-xs font-semibold uppercase tracking-wide text-brand-earth mb-2">Study a passage</Text>
       <Text style={{ fontFamily: serifFont }} className="text-[28px] leading-9 text-gray-900 dark:text-white mb-4">
         {passageReference(passage)}
       </Text>
@@ -579,7 +599,8 @@ function Summary({
       {finishedOn && <Text className="text-xs text-gray-500 dark:text-gray-400 mt-1 mb-5">{finishedOn}</Text>}
 
       <View style={{ gap: 18 }}>
-        {stepsFor(entry).map((s, i) => (
+        {stepsFor(entry).map((s, i) =>
+          !s.required && !stepText(entry, s.id).trim() ? null : (
           <View key={s.id}>
             <View className="flex-row items-center justify-between mb-1.5">
               <View className="flex-row items-center">
@@ -594,7 +615,8 @@ function Summary({
               {stepText(entry, s.id) || <Text className="text-gray-400 dark:text-gray-500">Nothing written</Text>}
             </Text>
           </View>
-        ))}
+          )
+        )}
       </View>
 
       <View className="mt-8">
@@ -651,7 +673,7 @@ function Summary({
             <Pressable
               onPress={() => {
                 deleteStudy(id);
-                router.replace("/journal");
+                router.dismissTo(growHref("journal"));
               }}
               hitSlop={8}
               className="active:opacity-60"

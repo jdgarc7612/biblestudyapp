@@ -2,7 +2,6 @@ import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { FriendsProfileCard } from "../../components/friends/profile-card";
-import { JournalProfileCard } from "../../components/journal/journal-card";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -11,7 +10,6 @@ import { TranslationSheet } from "../../components/read/translation-picker";
 import { deleteAccount, signOut, useAccount } from "../../lib/auth/account";
 import { useBetaGate } from "../../lib/auth/beta-gate";
 import { TRANSLATIONS } from "../../lib/bible";
-import { isDue, isSecure } from "../../lib/memory";
 import { isAccountsConfigured } from "../../lib/supabase";
 import { getSyncStatus, onSyncStatus, SyncStatus } from "../../lib/sync";
 import { useAppStore } from "../../store/useAppStore";
@@ -188,7 +186,6 @@ export default function ProfileScreen() {
   const [busy, setBusy] = useState<null | "signout" | "delete">(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const displayName = useAppStore((state) => state.displayName);
-  const noteCount = useAppStore((state) => Object.values(state.verseNotes).filter((n) => n.text).length);
   const tokenBalance = useAppStore((state) => state.tokenBalance);
   const currentReadStreak = useAppStore((state) => state.currentReadStreak);
   const longestReadStreak = useAppStore((state) => state.longestReadStreak);
@@ -196,12 +193,8 @@ export default function ProfileScreen() {
   const currentMemoryStreak = useAppStore((state) => state.currentMemoryStreak);
   const longestMemoryStreak = useAppStore((state) => state.longestMemoryStreak);
   const memoryStreakFreezesAvailable = useAppStore((state) => state.memoryStreakFreezesAvailable);
-  const memoryDeck = useAppStore((state) => state.memoryDeck);
   const milestonesAchieved = useAppStore((state) => state.milestonesAchieved);
 
-  // "Secure for now": reviewed well enough that the next review is 3+ weeks out (lib/srs.ts isSecureSrs).
-  const cardsSecure = memoryDeck.filter(isSecure).length;
-  const dueCount = memoryDeck.filter((c) => isDue(c)).length;
   const translationName = TRANSLATIONS.find((t) => t.id === translation)?.name ?? translation;
 
   const startEditingName = () => {
@@ -291,8 +284,6 @@ export default function ProfileScreen() {
           />
         </View>
 
-        <JournalProfileCard />
-
         <Pressable
           onPress={() => router.push("/shop")}
           className="flex-row items-center rounded-2xl px-5 py-4 mb-8 active:opacity-80"
@@ -308,43 +299,7 @@ export default function ProfileScreen() {
           <Ionicons name="chevron-forward" size={18} color="#FFFFFF" />
         </Pressable>
 
-        <Pressable
-          onPress={() => router.push("/notes")}
-          className="flex-row items-center rounded-2xl border border-gray-100 dark:border-gray-800 px-5 py-4 -mt-4 mb-8 active:opacity-70"
-        >
-          <View className="w-9 h-9 rounded-full bg-brand-blue/10 items-center justify-center mr-3">
-            <Ionicons name="create-outline" size={16} color="#4A6FA5" />
-          </View>
-          <View className="flex-1">
-            <Text className="text-base font-semibold text-gray-900 dark:text-white">My notes & saved verses</Text>
-            <Text className="text-xs text-gray-400 dark:text-gray-500">
-              {noteCount === 1 ? "1 note" : `${noteCount} notes`} on passages you&apos;ve studied
-            </Text>
-          </View>
-          <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
-        </Pressable>
-
         <FriendsProfileCard />
-
-        <SectionLabel>Your progress</SectionLabel>
-        <View className="flex-row mb-8" style={{ gap: 10 }}>
-          <View className="flex-1 rounded-2xl bg-gray-50 dark:bg-gray-800 px-4 py-4">
-            <Text className="text-2xl font-bold text-gray-900 dark:text-white">
-              {memoryDeck.length}
-            </Text>
-            <Text className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">Cards in deck</Text>
-          </View>
-          <View className="flex-1 rounded-2xl bg-gray-50 dark:bg-gray-800 px-4 py-4">
-            <Text className="text-2xl font-bold text-gray-900 dark:text-white">
-              {cardsSecure}
-            </Text>
-            <Text className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">Secure for now</Text>
-          </View>
-          <View className="flex-1 rounded-2xl bg-gray-50 dark:bg-gray-800 px-4 py-4">
-            <Text className="text-2xl font-bold text-gray-900 dark:text-white">{dueCount}</Text>
-            <Text className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">Due today</Text>
-          </View>
-        </View>
 
         <SectionLabel>Badges</SectionLabel>
         {milestonesAchieved.length === 0 ? (

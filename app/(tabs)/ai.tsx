@@ -454,7 +454,7 @@ export default function AskAIScreen() {
             <Text className="flex-1 text-xs text-gray-600 dark:text-gray-300 ml-2">
               That&apos;s all {dailyLimit} of today&apos;s questions. You get{" "}
               {AI_DAILY_QUESTION_LIMIT} more tomorrow, and the Bible is always open in the meantime.
-              {studyBonusToday ? "" : " Finishing a study in the Study tab adds one more today."}
+              {studyBonusToday ? "" : " Finishing a study in Grow adds one more today."}
               {shopBonusToday ? "" : ` You can also buy 1 extra with ${EXTRA_QUESTION_COST} tokens in the Rewards Shop.`}
             </Text>
           </View>

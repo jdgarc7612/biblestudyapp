@@ -58,7 +58,7 @@ export default function JoinChallengeScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
       <View className="flex-row items-center px-4 py-2" style={{ maxWidth: 720, width: "100%", alignSelf: "center" }}>
-        <BackButton fallback={{ pathname: "/study", params: { tab: "memory" } }} label="Memory" className="p-1" />
+        <BackButton fallback={{ pathname: "/study", params: { section: "memory" } }} label="Memory" className="p-1" />
       </View>
       <ScrollView
         keyboardShouldPersistTaps="handled"

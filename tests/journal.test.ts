@@ -2,6 +2,12 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
+  answeredByMonth,
+  checkInDue,
+  nextCheckIn,
+  prayedForShort,
+  withCheckIn,
+  withVerse,
   daysBetween,
   deletedEntry,
   deletedPrayer,
@@ -128,4 +134,90 @@ test("prayers can be filed under a category, filtered by it, and older ones stay
   assert.equal(isPrayerCategory("work"), false);
   assert.equal(prayerCategoryLabel("world"), "The world");
   assert.equal(prayerCategoryLabel(undefined), undefined);
+});
+
+const DAY = 86_400_000;
+const VERSE = { book: "psalms", chapter: 46, start: 1, end: 3, reference: "Psalm 46:1-3" };
+
+test("a prayer can keep the passage it was prayed from, and what stood out", () => {
+  const p = newPrayer("  Help with the deadline ", NOV_2, null, { verse: VERSE, heard: " ever-present help " });
+  assert.deepEqual(p.verse, VERSE);
+  assert.equal(p.heard, "ever-present help");
+  assert.equal(newPrayer("x", NOV_2).verse, undefined);
+  const moved = withVerse(p, { ...VERSE, start: 10, end: 10, reference: "Psalm 46:10" }, NOV_28);
+  assert.equal(moved.heard, undefined, "what stood out belongs to the old passage");
+  assert.equal(withVerse(p, VERSE, NOV_28).heard, "ever-present help");
+  const none = withVerse(p, null, NOV_28);
+  assert.equal(none.verse, undefined);
+  assert.equal(none.updatedAt, NOV_28);
+});
+
+test("answered differently is kept, cleared by moving back, and left alone by a note", () => {
+  const p = newPrayer("A new job", NOV_2);
+  const diff = withAnswer(p, { at: NOV_28, note: "Stayed, and it was right", differently: true }, NOV_28);
+  assert.equal(diff.answeredDifferently, true);
+  assert.equal(withAnswer(diff, { at: DEC_1, note: "edited" }, DEC_1).answeredDifferently, true);
+  assert.equal(withAnswer(diff, { at: DEC_1, differently: false }, DEC_1).answeredDifferently, undefined);
+  const back = withAnswer(diff, null, DEC_1);
+  assert.equal(back.answeredDifferently, undefined);
+  assert.equal(back.answeredAt, null);
+  assert.equal(back.checkedAt, DEC_1);
+});
+
+test("check-ins come at a week, a month and three months, then every three months", () => {
+  const start = new Date(2026, 0, 5, 9).getTime();
+  const p = newPrayer("Dad's trip", start);
+  assert.equal(checkInDue(p, start + 6 * DAY), null);
+  assert.equal(checkInDue(p, start + 7 * DAY)?.label, "A week ago");
+  const week = withCheckIn(p, start + 8 * DAY);
+  assert.equal(checkInDue(week, start + 20 * DAY), null);
+  assert.equal(checkInDue(week, start + 30 * DAY)?.label, "A month ago");
+  assert.equal(checkInDue(p, start + 40 * DAY)?.label, "A month ago", "a missed week check-in folds into the month");
+  const month = withCheckIn(week, start + 31 * DAY);
+  assert.equal(checkInDue(month, start + 90 * DAY)?.label, "Three months ago");
+  const three = withCheckIn(month, start + 91 * DAY);
+  assert.equal(checkInDue(three, start + 150 * DAY), null);
+  assert.match(checkInDue(three, start + 181 * DAY)?.label ?? "", /months ago/);
+  assert.equal(checkInDue(withAnswer(p, { at: start + 2 * DAY }, start + 2 * DAY), start + 30 * DAY), null);
+});
+
+test("one check-in a day at most, the oldest prayer first", () => {
+  const now = new Date(2026, 5, 1, 9).getTime();
+  const prayers = {
+    a: newPrayer("Newer", now - 8 * DAY),
+    b: newPrayer("Older", now - 35 * DAY),
+    c: newPrayer("Too new", now - 2 * DAY),
+  };
+  const first = nextCheckIn(prayers, now);
+  assert.equal(first?.id, "b");
+  assert.equal(first?.label, "A month ago");
+  const after = { ...prayers, b: withCheckIn(prayers.b, now) };
+  assert.equal(nextCheckIn(after, now + 3_600_000), null, "already checked on one today");
+  assert.equal(nextCheckIn(after, now + DAY)?.id, "a");
+  assert.equal(nextCheckIn({}, now), null);
+});
+
+test("answered prayers look back by month, with how long they were prayed", () => {
+  const prayers = {
+    a: withAnswer(newPrayer("One", NOV_2), { at: NOV_28 }, NOV_28),
+    b: withAnswer(newPrayer("Two", NOV_2), { at: DEC_1, differently: true }, DEC_1),
+    c: newPrayer("Open", NOV_2),
+  };
+  const months = answeredByMonth(listPrayers(prayers).answered);
+  assert.deepEqual(
+    months.map((m) => m.prayers.map((p) => p.id)),
+    [["b"], ["a"]]
+  );
+  assert.equal(prayedForShort({ createdAt: NOV_2, answeredAt: NOV_2 }), "same day");
+  assert.equal(prayedForShort({ createdAt: NOV_2, answeredAt: NOV_2 + 3 * DAY }), "3 days");
+  assert.equal(prayedForShort({ createdAt: NOV_2, answeredAt: NOV_2 + 21 * DAY }), "3 weeks");
+  assert.equal(prayedForShort({ createdAt: NOV_2, answeredAt: NOV_2 + 95 * DAY }), "3 months");
+});
+
+test("new prayer fields sync like any other change", () => {
+  const older = newPrayer("Trip", NOV_2);
+  const newer = withCheckIn(withVerse(older, VERSE, NOV_28), DEC_1);
+  const side = (p: typeof older, updatedAt: number) => ({ updatedAt, prayerRequests: { p } }) as unknown as SyncData;
+  const merged = mergeSyncData(side(newer, DEC_1), side(older, NOV_2), false);
+  assert.deepEqual(merged.prayerRequests?.p, newer);
 });

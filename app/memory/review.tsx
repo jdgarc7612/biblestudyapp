@@ -157,8 +157,8 @@ export default function MemorySessionScreen() {
     if (isPerfectSession(history)) awardPerfectRecallBonus();
   }, [isComplete, kind, history, awardPerfectRecallBonus, markMemoryReviewDone]);
 
-  const close = () => (router.canGoBack() ? router.back() : router.replace({ pathname: "/study", params: { tab: "memory" } }));
-  const done = () => router.dismissTo({ pathname: "/study", params: { tab: "memory" } });
+  const close = () => (router.canGoBack() ? router.back() : router.replace({ pathname: "/study", params: { section: "memory" } }));
+  const done = () => router.dismissTo({ pathname: "/study", params: { section: "memory" } });
   const openInRead = () =>
     card &&
     router.push({

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { LATEST_RELEASE, RELEASES, usedBefore, visibleItems, whatsNewDecision } from "../lib/whats-new";
+import { RELEASES, usedBefore, visibleItems, whatsNewDecision } from "../lib/whats-new";
 
 test("a brand-new person skips the popup, a returning one sees it once", () => {
   assert.equal(whatsNewDecision(null, "r2", false), "mark-seen");
@@ -20,7 +20,7 @@ test("used before means some saved trace of using the app", () => {
 });
 
 test("the Home Screen tip shows only where it applies", () => {
-  const items = LATEST_RELEASE!.items;
+  const items = RELEASES.find((r) => r.items.some((i) => i.homeScreenTip))!.items;
   assert.ok(visibleItems(items, true).some((i) => i.homeScreenTip));
   assert.ok(!visibleItems(items, false).some((i) => i.homeScreenTip));
 });

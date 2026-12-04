@@ -32,6 +32,41 @@ export interface WhatsNewRelease {
 
 export const RELEASES: WhatsNewRelease[] = [
   {
+    id: "2026-12-04-prayer",
+    date: "2026-12-04",
+    title: "Grow, and prayer that listens first",
+    items: [
+      {
+        id: "grow-tab",
+        icon: "leaf-outline",
+        title: "Everything you practise, in Grow",
+        line: "Studies, prayer, memory and your journal now share one tab.",
+        href: "/study",
+      },
+      {
+        id: "listen",
+        icon: "ear-outline",
+        title: "Listen and pray",
+        line: "Be still, read slowly, then pray the passage back to God.",
+        href: "/listen",
+      },
+      {
+        id: "prayer-check-ins",
+        icon: "heart-outline",
+        title: "Prayer check-ins",
+        line: "Prayers come back after a week, a month and three months.",
+        href: "/study?section=pray",
+      },
+      {
+        id: "answered-differently",
+        icon: "return-down-forward",
+        title: "Answered differently",
+        line: "Mark a no or a wait as answered, and look back by month.",
+        href: "/study?section=pray",
+      },
+    ],
+  },
+  {
     id: "2026-12-04",
     date: "2026-12-04",
     title: "A lot is new in Omeora",
