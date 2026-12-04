@@ -536,31 +536,6 @@ export function reviewNudgeCount(
 }
 
 /**
- * When to send phone reminders over the next `days` days: at the chosen time on each day that
- * has verses due, skipping today once Review is done and any time already past.
- */
-export function reminderDates(
-  deck: MemoryCard[],
-  opts: { hour: number; minute: number; reviewDoneDate?: string | null; days?: number },
-  now: Date = new Date()
-): Date[] {
-  const today = localDateString(now);
-  const dueDays = deck.filter((c) => !isNew(c)).map((c) => dueDateOf(c.srs));
-  const out: Date[] = [];
-  for (let i = 0; i < (opts.days ?? 7); i++) {
-    const at = new Date(now);
-    at.setDate(at.getDate() + i);
-    at.setHours(opts.hour, opts.minute, 0, 0);
-    const day = localDateString(at);
-    if (at.getTime() <= now.getTime()) continue;
-    if (day === today && opts.reviewDoneDate === today) continue;
-    if (!dueDays.some((d) => d <= day)) continue;
-    out.push(at);
-  }
-  return out;
-}
-
-/**
  * A Review session earns the perfect-recall bonus when every graded recall was Good or Easy
  * and, where accuracy was measured, at least 98%.
  */

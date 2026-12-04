@@ -10,7 +10,7 @@ import { recordPlace } from "../hooks/use-back";
 import { useGateView } from "../hooks/use-gate-view";
 import { trackScreen } from "../lib/activity";
 import { initAnalytics, pageView } from "../lib/analytics";
-import { useMemoryReminders } from "../hooks/use-memory-reminders";
+import { useReminders } from "../hooks/use-reminders";
 import { initAccount } from "../lib/auth/account";
 import { initBetaGate } from "../lib/auth/beta-gate";
 import { noteScreen } from "../lib/feedback";
@@ -20,7 +20,7 @@ export default function RootLayout() {
   const pathname = usePathname();
   const gate = useGateView();
   const open = gate === "open";
-  useMemoryReminders();
+  useReminders();
   useAppearanceSync();
 
   useEffect(() => {
@@ -76,6 +76,7 @@ export default function RootLayout() {
           <Stack.Screen name="journal/write" />
           <Stack.Screen name="journal/prayer" />
           <Stack.Screen name="shop" />
+          <Stack.Screen name="reminders" />
           <Stack.Screen name="memory/index" />
           <Stack.Screen name="memory/challenge" />
           <Stack.Screen name="memory/collection/[id]" />

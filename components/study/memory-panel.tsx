@@ -22,7 +22,6 @@ import {
 } from "../../lib/memory";
 import { challengeProgress, type MemoryChallenge } from "../../lib/memory-challenge";
 import { memberCardsFor } from "../../lib/memory-text";
-import { remindersSupported, requestReminderPermission } from "../../lib/reminders";
 import { daysUntil } from "../../lib/srs";
 import { useAppStore } from "../../store/useAppStore";
 import { METHODS, methodLabel } from "../memory/methods";
@@ -167,7 +166,7 @@ export function MemoryPanel() {
       </View>
 
       <ProgressCard deck={memoryDeck} streak={streak} />
-      {remindersSupported && <ReminderRow />}
+      <ReminderRow />
 
       {/* Collections */}
       <View className="flex-row items-center justify-between mt-7 mb-2">
@@ -352,65 +351,23 @@ function ProgressStat({ value, label, color }: { value: number; label: string; c
   );
 }
 
-const REMINDER_HOURS = [7, 8, 12, 18, 21];
-const timeLabel = (hour: number, minute = 0) =>
-  new Date(2000, 0, 1, hour, minute).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
-
-/** The phone's daily reminder (iPhone and Android build only). Permission is asked when it's turned on. */
+/** Opens Profile > Reminders, where memory verse reminders sit beside the others. */
 function ReminderRow() {
-  const reminder = useAppStore((s) => s.memoryReminder);
-  const setMemoryReminder = useAppStore((s) => s.setMemoryReminder);
-  const [open, setOpen] = useState(false);
-  const [note, setNote] = useState<string | null>(null);
-  const label = reminder.enabled ? timeLabel(reminder.hour, reminder.minute) : "Off";
-
-  const choose = async (hour: number | null) => {
-    setOpen(false);
-    setNote(null);
-    if (hour === null) {
-      setMemoryReminder({ ...reminder, enabled: false });
-      return;
-    }
-    const granted = await requestReminderPermission();
-    if (granted) setMemoryReminder({ enabled: true, hour, minute: 0 });
-    else setNote("Notifications are off for Omeora. You can allow them in your phone's Settings.");
-  };
-
+  const router = useRouter();
   return (
-    <View className="mt-3">
-      <Pressable
-        onPress={() => setOpen(true)}
-        accessibilityRole="button"
-        accessibilityLabel={`Daily reminder: ${reminder.enabled ? label : "off"}. Change`}
-        className="flex-row items-center rounded-2xl bg-gray-50 dark:bg-gray-800 px-4 py-3 active:opacity-70"
-      >
-        <Ionicons name={reminder.enabled ? "notifications" : "notifications-outline"} size={17} color={BLUE} />
-        <View className="flex-1 ml-3">
-          <Text className="text-[14px] font-semibold text-gray-900 dark:text-white">Daily reminder</Text>
-          <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-            {reminder.enabled ? `${label}, only on days with verses due` : "Off"}
-          </Text>
-        </View>
-        <Ionicons name="chevron-forward" size={15} color="#9CA3AF" />
-      </Pressable>
-      {note && <Text className="text-xs text-gray-500 dark:text-gray-400 mt-2 px-1">{note}</Text>}
-      <Sheet
-        visible={open}
-        title="Daily reminder"
-        subtitle="A gentle note on days with verses due. Quiet once you've reviewed."
-        onClose={() => setOpen(false)}
-        options={[
-          { key: "off", label: "Off", icon: "notifications-off-outline", selected: !reminder.enabled, onPress: () => void choose(null) },
-          ...REMINDER_HOURS.map((h) => ({
-            key: String(h),
-            label: timeLabel(h),
-            icon: "time-outline" as const,
-            selected: reminder.enabled && reminder.hour === h,
-            onPress: () => void choose(h),
-          })),
-        ]}
-      />
-    </View>
+    <Pressable
+      onPress={() => router.push("/reminders")}
+      accessibilityRole="button"
+      accessibilityLabel="Reminders"
+      className="flex-row items-center rounded-2xl bg-gray-50 dark:bg-gray-800 px-4 py-3 mt-3 active:opacity-70"
+    >
+      <Ionicons name="notifications-outline" size={17} color={BLUE} />
+      <View className="flex-1 ml-3">
+        <Text className="text-[14px] font-semibold text-gray-900 dark:text-white">Reminders</Text>
+        <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">A nudge on days with verses due</Text>
+      </View>
+      <Ionicons name="chevron-forward" size={15} color="#9CA3AF" />
+    </Pressable>
   );
 }
 
