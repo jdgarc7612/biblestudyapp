@@ -10,7 +10,7 @@ import {
   View,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "../../components/safe-area-view";
 
 import { NOTE_RESULT_TEXT, useAddAnswerToNote } from "../../components/ai/answer-actions";
 import { FormattedText } from "../../components/ai/formatted-text";
@@ -467,30 +467,36 @@ export default function AskAIScreen() {
           )
         )}
 
-        <View className="flex-row items-end px-5 pb-4 pt-2" style={{ gap: 8 }}>
-          <TextInput
-            ref={inputRef}
-            value={input}
-            onChangeText={setInput}
-            placeholder={questionsLeft > 0 ? "Ask a question…" : "Come back tomorrow for more questions"}
-            placeholderTextColor="#9CA3AF"
-            multiline
-            editable={questionsLeft > 0}
-            className="flex-1 text-base text-gray-900 dark:text-gray-100 border border-gray-200 dark:border-gray-700 rounded-2xl px-4 py-3"
-            style={{ maxHeight: 100, opacity: questionsLeft > 0 ? 1 : 0.6 }}
-          />
-          <Pressable
-            onPress={() => sendMessage(input)}
-            disabled={input.trim().length === 0 || !canSend}
-            accessibilityLabel="Send"
-            className="w-11 h-11 rounded-full items-center justify-center active:opacity-80"
-            style={{
-              backgroundColor: "#4A6FA5",
-              opacity: input.trim().length === 0 || !canSend ? 0.4 : 1,
-            }}
+        <View className="px-5 pt-1 pb-3">
+          <View
+            className="flex-row items-end rounded-2xl border bg-gray-50 dark:bg-gray-800 pl-3.5 pr-1.5"
+            style={{ borderColor: `${AI_PURPLE}66`, opacity: questionsLeft > 0 ? 1 : 0.6 }}
           >
-            <Ionicons name="arrow-up" size={20} color="#FFFFFF" />
-          </Pressable>
+            <Ionicons name="sparkles" size={17} color={AI_PURPLE} style={{ marginBottom: 13 }} />
+            <TextInput
+              ref={inputRef}
+              value={input}
+              onChangeText={setInput}
+              placeholder={questionsLeft > 0 ? "Ask a question…" : "Come back tomorrow for more questions"}
+              placeholderTextColor="#9CA3AF"
+              multiline
+              // On the web a multiline box starts two lines tall; one line lines it up with the button.
+              {...(Platform.OS === "web" ? ({ rows: 1 } as object) : {})}
+              editable={questionsLeft > 0}
+              accessibilityLabel="Ask a question"
+              className="flex-1 text-base text-gray-900 dark:text-gray-100 ml-2.5 py-3"
+              style={{ maxHeight: 100 }}
+            />
+            <Pressable
+              onPress={() => sendMessage(input)}
+              disabled={input.trim().length === 0 || !canSend}
+              accessibilityLabel="Send"
+              className="w-9 h-9 rounded-xl items-center justify-center mb-1.5 ml-1 active:opacity-80"
+              style={{ backgroundColor: input.trim().length > 0 && canSend ? AI_PURPLE : "#9CA3AF33" }}
+            >
+              <Ionicons name="arrow-up" size={18} color={input.trim().length > 0 && canSend ? "#FFFFFF" : "#9CA3AF"} />
+            </Pressable>
+          </View>
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>

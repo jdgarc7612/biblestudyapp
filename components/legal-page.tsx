@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ScrollView, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "./safe-area-view";
 
 import { serifFont } from "../constants/fonts";
 import { LEGAL_DRAFT, LEGAL_UPDATED, OPERATOR, type LegalSection } from "../data/legal";

@@ -14,7 +14,7 @@ import {
   View,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "../components/safe-area-view";
 
 import { BackButton } from "../components/back-button";
 import { BLUE, DEEP_EARTH, EARTH } from "../components/journal/journal-ui";

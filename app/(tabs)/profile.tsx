@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { FriendsProfileCard } from "../../components/friends/profile-card";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "../../components/safe-area-view";
 
 import { AppearancePicker } from "../../components/appearance-picker";
 import { TranslationSheet } from "../../components/read/translation-picker";
