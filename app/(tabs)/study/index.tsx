@@ -6,7 +6,10 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { PlanCover, PlanHero } from "../../../components/plans/plan-cover";
 import { PlanProgressBar } from "../../../components/plans/progress-bar";
-import { JournalCard } from "../../../components/study/journal-card";
+import { StudyPassageCard } from "../../../components/study/journal-card";
+import { JournalSection } from "../../../components/grow/journal-section";
+import { PraySection } from "../../../components/grow/pray-section";
+import { GROW_SECTIONS, GROW_TAB, isGrowSection, type GrowSection } from "../../../constants/nav";
 import { MemoryPanel } from "../../../components/study/memory-panel";
 import { serifFont } from "../../../constants/fonts";
 import { localDateString } from "../../../lib/date";
@@ -18,19 +21,31 @@ import { BackButton } from "../../../components/back-button";
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
 
-type Side = "plans" | "memory";
+/** The section a link asks for: `section`, or the older `tab` ("plans" or "memory"). */
+function sectionFrom(section?: string, tab?: string): GrowSection | null {
+  if (isGrowSection(section)) return section;
+  if (tab === "memory") return "memory";
+  if (tab === "plans") return "studies";
+  return null;
+}
 
 /**
- * The Study tab: the daily habits in one place. Today's plan day and memory review sit on top,
- * then a Plans / Memory switch.
+ * The Grow tab (route /study): everything you practise, in four sections. Today's plan day and
+ * memory review sit on top, then Studies, Pray, Memory and Journal.
  */
-export default function StudyScreen() {
+export default function GrowScreen() {
   const router = useRouter();
-  const { tab } = useLocalSearchParams<{ tab?: string }>();
-  const [side, setSide] = useState<Side>(tab === "memory" ? "memory" : "plans");
+  const { section, tab, show } = useLocalSearchParams<{ section?: string; tab?: string; show?: string }>();
+  const [side, setSide] = useState<GrowSection>(sectionFrom(section, tab) ?? "studies");
   useEffect(() => {
-    if (tab === "memory" || tab === "plans") setSide(tab);
-  }, [tab]);
+    const next = sectionFrom(section, tab);
+    if (next) setSide(next);
+  }, [section, tab, show]);
+  // Keep the address in step, so a later link to a section always lands there.
+  const choose = (next: GrowSection) => {
+    setSide(next);
+    router.setParams({ section: next });
+  };
 
   const activePlanId = useAppStore((s) => s.activePlanId);
   const planProgress = useAppStore((s) => s.planProgress);
@@ -62,35 +77,35 @@ export default function StudyScreen() {
         keyboardShouldPersistTaps="handled"
       >
         <BackButton onlyAfterLink className="self-start -ml-1 mb-3" />
-        <Text className="text-3xl font-bold text-gray-900 dark:text-white mt-1 mb-5">Study</Text>
+        <Text className="text-3xl font-bold text-gray-900 dark:text-white mt-1 mb-5">{GROW_TAB}</Text>
 
         <TodayCard
           active={active}
-          onPlan={(day) => (active ? openPlan(active, day) : setSide("plans"))}
+          onPlan={(day) => (active ? openPlan(active, day) : choose("studies"))}
           dueCount={dueCount}
           deckSize={memoryDeck.length}
           newLeft={newLeft}
           nudge={reviewNudgeCount(memoryDeck, reviewDoneDate, null) > 0}
           reviewedToday={reviewDoneDate === localDateString()}
-          onMemory={() => (queueSize > 0 ? router.push("/memory/review") : setSide("memory"))}
+          onMemory={() => (queueSize > 0 ? router.push("/memory/review") : choose("memory"))}
         />
 
-        <View className="flex-row rounded-2xl bg-gray-100 dark:bg-gray-800 p-1 mt-6 mb-5">
-          {(["plans", "memory"] as const).map((s) => {
-            const on = s === side;
+        <View className="flex-row rounded-2xl bg-gray-100 dark:bg-gray-800 p-1 mt-6 mb-5" accessibilityRole="tablist">
+          {GROW_SECTIONS.map(({ id, label }) => {
+            const on = id === side;
             return (
               <Pressable
-                key={s}
-                onPress={() => setSide(s)}
+                key={id}
+                onPress={() => choose(id)}
                 accessibilityRole="tab"
                 accessibilityState={{ selected: on }}
                 className="flex-1 flex-row items-center justify-center rounded-xl py-2.5"
-                style={[{ gap: 6 }, on ? { backgroundColor: BLUE } : undefined]}
+                style={[{ gap: 5 }, on ? { backgroundColor: BLUE } : undefined]}
               >
-                <Text className="text-sm font-semibold" style={{ color: on ? "#FFFFFF" : "#6B7280" }}>
-                  {s === "plans" ? "Plans" : "Memory"}
+                <Text className="text-[13px] font-semibold" style={{ color: on ? "#FFFFFF" : "#6B7280" }} numberOfLines={1}>
+                  {label}
                 </Text>
-                {s === "memory" && dueCount > 0 && (
+                {id === "memory" && dueCount > 0 && (
                   <View
                     className="rounded-full px-1.5 items-center justify-center"
                     style={{ minWidth: 18, height: 18, backgroundColor: on ? "#FFFFFF33" : EARTH }}
@@ -103,9 +118,9 @@ export default function StudyScreen() {
           })}
         </View>
 
-        {side === "plans" ? (
+        {side === "studies" ? (
           <>
-            <JournalCard />
+            <StudyPassageCard onSeeAll={() => router.setParams({ section: "journal", show: "studies" })} />
             <View className="h-6" />
             {active && (
               <>
@@ -149,8 +164,12 @@ export default function StudyScreen() {
               ))}
             </View>
           </>
-        ) : (
+        ) : side === "pray" ? (
+          <PraySection />
+        ) : side === "memory" ? (
           <MemoryPanel />
+        ) : (
+          <JournalSection show={show} />
         )}
       </ScrollView>
     </SafeAreaView>

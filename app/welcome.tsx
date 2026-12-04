@@ -151,7 +151,7 @@ const FEATURES: {
   {
     icon: "compass-outline",
     title: "Study plans and methods",
-    body: "Guided plans, and a study journal for SOAP, Listen and pray or Inductive study, with AI to help you reflect.",
+    body: "Guided plans, and step-by-step study of any passage (SOAP, Listen and pray or Inductive), with AI to help you reflect.",
   },
   {
     icon: "albums-outline",
@@ -161,7 +161,7 @@ const FEATURES: {
   {
     icon: "journal-outline",
     title: "Journal and pray",
-    body: "A private journal and prayer list, just for you.",
+    body: "Listen and pray, a prayer list that remembers what God answered, and a private journal.",
   },
 ];
 

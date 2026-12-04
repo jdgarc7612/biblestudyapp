@@ -40,6 +40,7 @@ import {
 } from "../lib/listen";
 import { canFinish, stepText, WHOLE_CHAPTER, type Passage, type StudyStep } from "../lib/study-journal";
 import { useAppStore } from "../store/useAppStore";
+import { growHref } from "../constants/nav";
 
 /**
  * Listen and pray: a guided few minutes that start with listening to Scripture before talking.
@@ -107,7 +108,7 @@ export default function ListenScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top", "bottom"]}>
       <View className="flex-row items-center px-5 py-3 border-b border-gray-100 dark:border-gray-800">
-        <BackButton fallback="/journal" className="p-1 mr-2" />
+        <BackButton fallback={growHref("pray")} className="p-1 mr-2" />
         <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1" numberOfLines={1}>
           {stage === "start" ? "Listen and pray" : listenReference(shown)}
         </Text>

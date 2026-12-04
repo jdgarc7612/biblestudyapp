@@ -50,6 +50,7 @@ import { useAppStore } from "../../store/useAppStore";
 import { BackButton } from "../../components/back-button";
 import { useBack } from "../../hooks/use-back";
 import { AI_PURPLE } from "../../constants/ai";
+import { growHref } from "../../constants/nav";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -96,7 +97,7 @@ export default function StudyEntryScreen() {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
     setView(next);
   };
-  const { goBack: close } = useBack("/study");
+  const { goBack: close } = useBack(growHref("studies"));
 
   const missing = params.id && (!entry || entry.deleted) && view.kind !== "pick" && view.kind !== "intro";
 
@@ -109,16 +110,16 @@ export default function StudyEntryScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top", "bottom"]}>
       <View className="flex-row items-center px-5 py-3 border-b border-gray-100 dark:border-gray-800">
-        <BackButton fallback="/study" className="p-1 mr-2" />
+        <BackButton fallback={growHref("studies")} className="p-1 mr-2" />
         <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1" numberOfLines={1}>
-          {view.kind === "pick" ? "Start a study" : entry ? entry.reference : "Study journal"}
+          {view.kind === "pick" ? "Start a study" : entry ? entry.reference : "Study a passage"}
         </Text>
       </View>
 
       {missing ? (
         <View className="flex-1 items-center justify-center px-8">
           <Text className="text-[15px] text-gray-500 dark:text-gray-400 text-center mb-4">This study isn&apos;t here any more.</Text>
-          <Pressable onPress={() => router.replace("/journal")} className="rounded-2xl px-5 py-3 active:opacity-80" style={{ backgroundColor: BLUE }}>
+          <Pressable onPress={() => router.dismissTo(growHref("journal"))} className="rounded-2xl px-5 py-3 active:opacity-80" style={{ backgroundColor: BLUE }}>
             <Text className="text-[15px] font-semibold text-white">Open your Journal</Text>
           </Pressable>
         </View>
@@ -194,7 +195,7 @@ function Intro({ passage, onBegin }: { passage: Passage; onBegin: (method: Study
   };
   return (
     <Scroll>
-      <Text className="text-xs font-semibold uppercase tracking-wide text-brand-earth mb-2">Study journal</Text>
+      <Text className="text-xs font-semibold uppercase tracking-wide text-brand-earth mb-2">Study a passage</Text>
       <Text style={{ fontFamily: serifFont }} className="text-[28px] leading-9 text-gray-900 dark:text-white mb-4">
         {passageReference(passage)}
       </Text>
@@ -672,7 +673,7 @@ function Summary({
             <Pressable
               onPress={() => {
                 deleteStudy(id);
-                router.replace("/journal");
+                router.dismissTo(growHref("journal"));
               }}
               hitSlop={8}
               className="active:opacity-60"

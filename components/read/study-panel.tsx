@@ -148,7 +148,7 @@ export function StudyPanel(props: Props) {
               <Pressable
                 onPress={() => props.onJournal()}
                 accessibilityRole="button"
-                accessibilityLabel={`Study ${props.reference} in your Study journal`}
+                accessibilityLabel={`Study ${props.reference} step by step`}
                 className="flex-row items-center rounded-2xl px-4 py-3 mb-2 bg-brand-blue/10 dark:bg-brand-blue/20 active:opacity-70"
               >
                 <Ionicons name="create-outline" size={18} color={BLUE} />

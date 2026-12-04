@@ -14,6 +14,7 @@ import { getBook } from "../../lib/bible";
 import { ENTRY_PROMPTS, type JournalVerse } from "../../lib/journal";
 import { passageReference, WHOLE_CHAPTER, type Passage } from "../../lib/study-journal";
 import { useAppStore } from "../../store/useAppStore";
+import { growHref } from "../../constants/nav";
 
 function verseFrom(p: Passage): JournalVerse {
   return { book: p.book, chapter: p.chapter, start: p.start, end: p.end, reference: passageReference(p) };
@@ -35,7 +36,7 @@ function passageParam(params: { book?: string; chapter?: string; start?: string;
  */
 export default function WriteEntryScreen() {
   const router = useRouter();
-  const back = useBack("/journal");
+  const back = useBack(growHref("journal"));
   const params = useLocalSearchParams<{ id?: string; book?: string; chapter?: string; start?: string; end?: string; prompt?: string }>();
   const existing = useAppStore((s) => (params.id ? s.journalEntries[params.id] : undefined));
   const translation = useAppStore((s) => s.translation);
@@ -79,7 +80,7 @@ export default function WriteEntryScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top", "bottom"]}>
       <View className="flex-row items-center px-5 py-3 border-b border-gray-100 dark:border-gray-800">
-        <BackButton fallback="/journal" className="p-1 mr-2" />
+        <BackButton fallback={growHref("journal")} className="p-1 mr-2" />
         <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1" numberOfLines={1}>
           {picking ? "Add a verse" : existing ? "Journal entry" : "New entry"}
         </Text>
@@ -100,7 +101,7 @@ export default function WriteEntryScreen() {
       {missing ? (
         <View className="flex-1 items-center justify-center px-8">
           <Text className="text-[15px] text-gray-500 dark:text-gray-400 text-center mb-4">This entry isn&apos;t here any more.</Text>
-          <Pressable onPress={() => router.replace("/journal")} className="rounded-2xl px-5 py-3 active:opacity-80" style={{ backgroundColor: BLUE }}>
+          <Pressable onPress={() => router.dismissTo(growHref("journal"))} className="rounded-2xl px-5 py-3 active:opacity-80" style={{ backgroundColor: BLUE }}>
             <Text className="text-[15px] font-semibold text-white">Open your Journal</Text>
           </Pressable>
         </View>
@@ -215,7 +216,7 @@ export default function WriteEntryScreen() {
                     onPress={() => {
                       deleted.current = true;
                       if (idRef.current) deleteJournalEntry(idRef.current);
-                      router.replace("/journal");
+                      router.dismissTo(growHref("journal"));
                     }}
                     hitSlop={8}
                     className="active:opacity-60"

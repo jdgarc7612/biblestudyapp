@@ -34,8 +34,15 @@ export const RELEASES: WhatsNewRelease[] = [
   {
     id: "2026-12-04-prayer",
     date: "2026-12-04",
-    title: "Prayer that listens first",
+    title: "Grow, and prayer that listens first",
     items: [
+      {
+        id: "grow-tab",
+        icon: "leaf-outline",
+        title: "Everything you practise, in Grow",
+        line: "Studies, prayer, memory and your journal now share one tab.",
+        href: "/study",
+      },
       {
         id: "listen",
         icon: "ear-outline",
@@ -48,14 +55,14 @@ export const RELEASES: WhatsNewRelease[] = [
         icon: "heart-outline",
         title: "Prayer check-ins",
         line: "Prayers come back after a week, a month and three months.",
-        href: "/journal?show=prayers",
+        href: "/study?section=pray",
       },
       {
         id: "answered-differently",
         icon: "return-down-forward",
         title: "Answered differently",
         line: "Mark a no or a wait as answered, and look back by month.",
-        href: "/journal?show=prayers",
+        href: "/study?section=pray",
       },
     ],
   },

@@ -6,6 +6,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 import { BackButton } from "../../components/back-button";
 import { writeParams } from "../../components/journal/journal-card";
+import { growHref } from "../../constants/nav";
 import { AI_PURPLE } from "../../constants/ai";
 import { serifFont } from "../../constants/fonts";
 import { useAccount } from "../../lib/auth/account";
@@ -123,7 +124,7 @@ export default function HomeScreen() {
         plan={planCard.plan}
         next={planCard.next}
         onOpen={(p) => openPlan(p)}
-        onBrowse={() => router.push("/study")}
+        onBrowse={() => router.push(growHref("studies"))}
       />
     );
   } else if (planCard) {
@@ -165,7 +166,7 @@ export default function HomeScreen() {
           cta={journaled ? "Open your journal" : "Write about it"}
           onCta={() =>
             journaled
-              ? router.push("/journal")
+              ? router.push(growHref("journal"))
               : router.push({
                   pathname: "/journal/write",
                   params: { ...writeParams(passage), ...(prompt ? { prompt } : {}) },
@@ -239,7 +240,7 @@ export default function HomeScreen() {
         progress={progress}
         bar={learned / memoryDeck.length}
         cta="Add a verse"
-        onCta={() => router.push("/memory")}
+        onCta={() => router.push(growHref("memory"))}
         why="Short daily practice is what moves a verse from learning to known by heart."
       />
     );
@@ -287,21 +288,21 @@ export default function HomeScreen() {
       color: EARTH,
       title: "Guided study",
       sub: activePlan && activeNext ? `Day ${activeNext} of ${activePlan.days.length}` : "Pick a study",
-      onPress: () => (activePlan ? openPlan(activePlan, activeNext) : router.push("/study")),
+      onPress: () => (activePlan ? openPlan(activePlan, activeNext) : router.push(growHref("studies"))),
     },
     memory: {
       icon: "albums",
       color: EARTH,
       title: "Memory verses",
       sub: queue.length ? `${queue.length} to practice` : memoryDeck.length ? "All caught up" : "Learn a first verse",
-      onPress: () => (queue.length ? router.push("/memory/review") : router.push("/memory")),
+      onPress: () => (queue.length ? router.push("/memory/review") : router.push(growHref("memory"))),
     },
     journal: {
-      icon: "journal",
+      icon: "heart",
       color: BLUE,
-      title: "Prayer journal",
+      title: "Prayer",
       sub: praying ? `${praying} praying for` : "Listen and pray",
-      onPress: () => router.push("/journal"),
+      onPress: () => router.push(growHref("pray")),
     },
   };
 

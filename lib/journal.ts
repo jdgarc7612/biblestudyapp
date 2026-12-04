@@ -231,7 +231,7 @@ export type JournalFilter = "all" | "entries" | "prayers" | "studies";
 /**
  * Everything in one timeline, newest first. An entry sits on the day it was written, a prayer on
  * the day it was answered (or added, while still praying), a study on the day it was finished.
- * Studies still in progress live on the Study tab, not here.
+ * Studies still in progress live under Grow > Studies, not here.
  */
 export function journalTimeline(
   entries: Record<string, JournalEntry> | undefined,

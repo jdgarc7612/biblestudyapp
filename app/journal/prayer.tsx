@@ -12,6 +12,7 @@ import { useBack } from "../../hooks/use-back";
 import { isPrayerCategory, prayedForLabel, type JournalVerse, type PrayerCategory } from "../../lib/journal";
 import { passageReference, type Passage } from "../../lib/study-journal";
 import { useAppStore } from "../../store/useAppStore";
+import { growHref } from "../../constants/nav";
 
 function verseFrom(p: Passage): JournalVerse {
   return { book: p.book, chapter: p.chapter, start: p.start, end: p.end, reference: passageReference(p) };
@@ -25,7 +26,7 @@ function verseFrom(p: Passage): JournalVerse {
  */
 export default function PrayerScreen() {
   const router = useRouter();
-  const back = useBack("/journal?show=prayers");
+  const back = useBack(growHref("pray"));
   const { id, category: startCategory, answer } = useLocalSearchParams<{ id?: string; category?: string; answer?: string }>();
   const prayer = useAppStore((s) => (id ? s.prayerRequests[id] : undefined));
   const translation = useAppStore((s) => s.translation);
@@ -58,7 +59,7 @@ export default function PrayerScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top", "bottom"]}>
       <View className="flex-row items-center px-5 py-3 border-b border-gray-100 dark:border-gray-800">
-        <BackButton fallback="/journal?show=prayers" className="p-1 mr-2" />
+        <BackButton fallback={growHref("pray")} className="p-1 mr-2" />
         <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1">
           {isNew ? "New prayer" : answered ? "Answered prayer" : "Prayer"}
         </Text>
@@ -67,7 +68,7 @@ export default function PrayerScreen() {
       {missing ? (
         <View className="flex-1 items-center justify-center px-8">
           <Text className="text-[15px] text-gray-500 dark:text-gray-400 text-center mb-4">This prayer isn&apos;t here any more.</Text>
-          <Pressable onPress={() => router.replace("/journal?show=prayers")} className="rounded-2xl px-5 py-3 active:opacity-80" style={{ backgroundColor: BLUE }}>
+          <Pressable onPress={() => router.dismissTo(growHref("pray"))} className="rounded-2xl px-5 py-3 active:opacity-80" style={{ backgroundColor: BLUE }}>
             <Text className="text-[15px] font-semibold text-white">See your prayers</Text>
           </Pressable>
         </View>
@@ -310,7 +311,7 @@ export default function PrayerScreen() {
                   <Pressable
                     onPress={() => {
                       deletePrayer(id!);
-                      router.replace("/journal?show=prayers");
+                      router.dismissTo(growHref("pray"));
                     }}
                     hitSlop={8}
                     className="active:opacity-60"

@@ -5,6 +5,7 @@ import { Platform } from "react-native";
 
 import { DuoTabRail } from "../../components/duo-tab-rail";
 import { AI_PURPLE } from "../../constants/ai";
+import { GROW_TAB } from "../../constants/nav";
 import { markTabPress } from "../../hooks/use-back";
 import { useColorScheme } from "../../hooks/use-color-scheme";
 import { useDuo } from "../../hooks/use-duo";
@@ -70,9 +71,9 @@ export default function TabLayout() {
       <Tabs.Screen
         name="study"
         options={{
-          title: "Study",
+          title: GROW_TAB,
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="library" size={size} color={color} />
+            <Ionicons name="leaf" size={size} color={color} />
           ),
         }}
       />
