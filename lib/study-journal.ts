@@ -1,7 +1,7 @@
 /**
  * The Study journal: guided ways to study one passage, written privately and kept per account.
- * Three methods: SOAP (quick and simple), Prayerful reading (slow, prayer-led, in the Lectio
- * tradition but anchored in what the text says) and Inductive study (observe, interpret, connect,
+ * Three methods: SOAP (quick and simple), Listen and pray (id "prayerful": slow reading that turns
+ * into prayer, run by app/listen.tsx, anchored in what the text says) and Inductive study (observe, interpret, connect,
  * apply). Plain helpers (no React, no Supabase) so they can be tested.
  */
 import type { TranslationId } from "./bible-types";
@@ -114,11 +114,11 @@ export const PRAYERFUL_STEPS: StudyStepInfo[] = [
   {
     id: "read",
     letter: "1",
-    icon: "book-outline",
-    title: "Read",
-    prompt: "Ask God to speak, then read slowly.",
-    help: "Read the passage two or three times, out loud if you can. Notice the word or phrase that stops you, and write it down.",
-    placeholder: "The phrase that stopped me",
+    icon: "ear-outline",
+    title: "Notice",
+    prompt: "Read slowly. What stands out to you?",
+    help: "Read the passage twice, the second time slower, out loud if you can. Write the word or phrase that stops you.",
+    placeholder: "The phrase that stood out",
     tips: [
       "Read it once for the whole, then again a phrase at a time.",
       "Where did you slow down without meaning to?",
@@ -130,11 +130,11 @@ export const PRAYERFUL_STEPS: StudyStepInfo[] = [
   {
     id: "reflect",
     letter: "2",
-    icon: "ear-outline",
-    title: "Reflect",
-    prompt: "What is God showing you here?",
-    help: "Read it once more. Turn your phrase over: what it means in this passage, what it shows about God, and why it might meet you today.",
-    placeholder: "I think God is showing me…",
+    icon: "bulb-outline",
+    title: "Why it matters",
+    prompt: "Why might this matter for you today?",
+    help: "Stay with your phrase: what it means in this passage, what it shows about God, and where it meets your life right now.",
+    placeholder: "It matters because…",
     tips: [
       "What does the phrase mean in the verses around it?",
       "What does it show about who God is, or what Jesus has done?",
@@ -142,29 +142,31 @@ export const PRAYERFUL_STEPS: StudyStepInfo[] = [
       "Where does it touch something going on in your life right now?",
     ],
     required: true,
+    showPassage: true,
   },
   {
     id: "respond",
     letter: "3",
     icon: "heart-outline",
-    title: "Respond",
-    prompt: "Talk to God about it.",
-    help: "Pray your phrase back to him in your own words. Thank him, confess, ask, or simply tell him honestly where you are.",
+    title: "Pray it back",
+    prompt: "Turn the passage into prayer.",
+    help: "Four short parts: what it teaches you about God, what to thank him for, what to confess, and what to ask.",
     placeholder: "Father…",
     tips: [
       "Start with the words of the passage, and make them yours.",
       "Is there something to thank him for, or to confess?",
-      "Ask him for help to trust or obey what he's shown you.",
+      "Ask him for help to trust or obey what the passage says.",
     ],
+    guide: ["Learn:", "Thank:", "Confess:", "Ask:"],
     required: true,
   },
   {
     id: "rest",
     letter: "4",
     icon: "leaf-outline",
-    title: "Rest",
+    title: "Carry it",
     prompt: "Be still with him for a moment.",
-    help: "Stop writing for a minute and rest in what this passage says is true. Then, if you like, note one way to carry it into your day.",
+    help: "Rest in what this passage says is true. Then, if you like, note one way to carry it into your day.",
     placeholder: "Today I'll carry…",
     tips: [
       "Say your phrase quietly to yourself a few times.",
@@ -251,13 +253,13 @@ export const STUDY_METHODS: Record<StudyMethod, StudyMethodInfo> = {
   },
   prayerful: {
     id: "prayerful",
-    name: "Prayerful reading",
-    tagline: "Read slowly, listen for what stops you, and talk with God about it.",
-    time: "About 15 minutes",
+    name: "Listen and pray",
+    tagline: "Be still, read slowly, notice what stands out, and pray it back.",
+    time: "About 10 minutes",
     intro:
-      "An old way of reading Scripture slowly and prayerfully. You read a short passage several times, notice the phrase that stops you, and turn it into prayer. God speaks through his Word, so stay with what the passage says.",
+      "Prayer that starts by listening. Be still, read a short passage twice, notice the phrase that stands out, then pray it back to God. He speaks through his Word, so stay with what the passage says.",
     steps: PRAYERFUL_STEPS,
-    preview: ["read", "reflect", "respond", "rest"],
+    preview: ["reflect", "read", "respond", "rest"],
   },
   inductive: {
     id: "inductive",
@@ -362,7 +364,7 @@ export interface StudyEntry {
   observation: string;
   application: string;
   prayer: string;
-  /** Writing for Prayerful reading and Inductive studies, by step. */
+  /** Writing for Listen and pray and Inductive studies, by step. */
   answers?: Partial<Record<StudyStep, string>>;
   /** AI hints already shown, by step, so reopening a study never calls the AI again. */
   hints: Partial<Record<StudyStep, string>>;

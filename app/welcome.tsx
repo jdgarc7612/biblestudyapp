@@ -151,7 +151,7 @@ const FEATURES: {
   {
     icon: "compass-outline",
     title: "Study plans and methods",
-    body: "Guided plans, and a study journal for SOAP, Prayerful reading or Inductive study, with AI to help you reflect.",
+    body: "Guided plans, and a study journal for SOAP, Listen and pray or Inductive study, with AI to help you reflect.",
   },
   {
     icon: "albums-outline",

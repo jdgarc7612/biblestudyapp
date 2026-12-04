@@ -30,7 +30,7 @@ export function JournalCard() {
           </View>
         </View>
         <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-600 dark:text-gray-300 mb-4">
-          Go through a passage step by step: a quick SOAP study, a slow prayerful reading, or a deeper inductive study.
+          Go through a passage step by step: a quick SOAP study, Listen and pray (slow reading turned into prayer), or a deeper inductive study.
         </Text>
         <View className="flex-row" style={{ gap: 8 }}>
           <Pressable

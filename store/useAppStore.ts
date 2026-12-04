@@ -70,6 +70,8 @@ import {
   newPrayer,
   withCategory,
   withAnswer,
+  withCheckIn,
+  withVerse,
   type JournalEntry,
   type JournalVerse,
   type PrayerCategory,
@@ -313,12 +315,24 @@ interface AppState {
    */
   saveJournalEntry: (id: string | null, text: string, verse?: JournalVerse | null) => string | null;
   deleteJournalEntry: (id: string) => void;
-  /** Saves a prayer's words; with no id, adds a new one. Returns its id, or null if empty. */
-  savePrayer: (id: string | null, text: string, category?: PrayerCategory | null) => string | null;
+  /**
+   * Saves a prayer's words; with no id, adds a new one, optionally with the passage it was prayed
+   * from and what stood out. Returns its id, or null if empty.
+   */
+  savePrayer: (
+    id: string | null,
+    text: string,
+    category?: PrayerCategory | null,
+    from?: { verse?: JournalVerse; heard?: string }
+  ) => string | null;
+  /** Ties a prayer to a passage or, with null, to none. */
+  setPrayerVerse: (id: string, verse: JournalVerse | null) => void;
+  /** Checks on a prayer that's still being prayed: it comes back for its next check-in later. */
+  checkInPrayer: (id: string) => void;
   /** Files a prayer under a category or, with null, under none. */
   setPrayerCategory: (id: string, category: PrayerCategory | null) => void;
-  /** Marks a prayer answered (with a note on how) or, with null, back to still praying. */
-  setPrayerAnswered: (id: string, answered: { note?: string } | null) => void;
+  /** Marks a prayer answered (with a note on how, and whether differently) or, with null, back to still praying. */
+  setPrayerAnswered: (id: string, answered: { note?: string; differently?: boolean } | null) => void;
   deletePrayer: (id: string) => void;
   /** Makes a plan the active one, starting it fresh if it's new or already finished. */
   startPlan: (id: string, totalDays: number) => void;
@@ -865,13 +879,13 @@ export const useAppStore = create<AppState>()(
           return { journalEntries: { ...state.journalEntries, [id]: deletedEntry(entry, Date.now()) } };
         }),
 
-      savePrayer: (id, text, category) => {
+      savePrayer: (id, text, category, from) => {
         const trimmed = text.trim();
         const existing = id ? get().prayerRequests[id] : undefined;
         if (!existing || existing.deleted) {
           if (!trimmed) return null;
           const newId = makeJournalId("prayer");
-          set((state) => ({ prayerRequests: { ...state.prayerRequests, [newId]: newPrayer(trimmed, Date.now(), category) } }));
+          set((state) => ({ prayerRequests: { ...state.prayerRequests, [newId]: newPrayer(trimmed, Date.now(), category, from) } }));
           return newId;
         }
         if (!trimmed || existing.text === trimmed) return id;
@@ -884,7 +898,21 @@ export const useAppStore = create<AppState>()(
           const prayer = state.prayerRequests[id];
           if (!prayer || prayer.deleted) return state;
           const now = Date.now();
-          return { prayerRequests: { ...state.prayerRequests, [id]: withAnswer(prayer, answered ? { at: now, note: answered.note } : null, now) } };
+          return { prayerRequests: { ...state.prayerRequests, [id]: withAnswer(prayer, answered ? { at: now, ...answered } : null, now) } };
+        }),
+
+      setPrayerVerse: (id, verse) =>
+        set((state) => {
+          const prayer = state.prayerRequests[id];
+          if (!prayer || prayer.deleted) return state;
+          return { prayerRequests: { ...state.prayerRequests, [id]: withVerse(prayer, verse, Date.now()) } };
+        }),
+
+      checkInPrayer: (id) =>
+        set((state) => {
+          const prayer = state.prayerRequests[id];
+          if (!prayer || prayer.deleted || prayer.answeredAt) return state;
+          return { prayerRequests: { ...state.prayerRequests, [id]: withCheckIn(prayer, Date.now()) } };
         }),
 
       setPrayerCategory: (id, category) =>

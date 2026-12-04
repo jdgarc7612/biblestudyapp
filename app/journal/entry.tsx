@@ -57,13 +57,14 @@ const EARTH = "#C19A6B";
 type View_ = { kind: "pick" } | { kind: "intro"; passage: Passage } | { kind: "step"; index: number } | { kind: "summary"; earned?: boolean };
 
 /**
- * One Study journal study (SOAP, Prayerful reading or Inductive), one step per screen.
+ * One Study journal study (SOAP, Listen and pray or Inductive), one step per screen. A new or
+ * unfinished Listen and pray goes to its own guided screen, app/listen.tsx.
  * Opened with ?id= for a saved study, ?book=&chapter=&start=&end= to start on a passage,
  * or with nothing to pick a passage first. The method is chosen on the first screen.
  */
 export default function StudyEntryScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ id?: string; book?: string; chapter?: string; start?: string; end?: string }>();
+  const params = useLocalSearchParams<{ id?: string; book?: string; chapter?: string; start?: string; end?: string; earned?: string }>();
   const startStudy = useAppStore((s) => s.startStudy);
   const [id, setId] = useState<string | null>(params.id ?? null);
   const entry = useAppStore((s) => (id ? s.studyEntries[id] : undefined));
@@ -71,7 +72,10 @@ export default function StudyEntryScreen() {
   const [view, setView] = useState<View_>(() => {
     if (params.id) {
       const saved = useAppStore.getState().studyEntries[params.id];
-      if (saved && !saved.deleted) return saved.finishedAt ? { kind: "summary" } : { kind: "step", index: resumeStep(saved) };
+      if (saved && !saved.deleted)
+        return saved.finishedAt
+          ? { kind: "summary", earned: params.earned === undefined ? undefined : params.earned === "1" }
+          : { kind: "step", index: resumeStep(saved) };
     }
     if (params.book && params.chapter) {
       const start = Number(params.start) || 1;
@@ -95,6 +99,12 @@ export default function StudyEntryScreen() {
   const { goBack: close } = useBack("/study");
 
   const missing = params.id && (!entry || entry.deleted) && view.kind !== "pick" && view.kind !== "intro";
+
+  // Listen and pray runs on its own guided screen while it's unfinished; finished ones are read here.
+  const toListen = !!entry && !!id && !entry.deleted && !entry.finishedAt && entry.method === "prayerful" && view.kind === "step";
+  useEffect(() => {
+    if (toListen) router.replace({ pathname: "/listen", params: { id: id! } });
+  }, [toListen, id, router]);
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top", "bottom"]}>
@@ -126,6 +136,15 @@ export default function StudyEntryScreen() {
         <Intro
           passage={view.passage}
           onBegin={(method) => {
+            if (method === "prayerful") {
+              // Listen and pray has its own guided screen, starting with a moment of quiet.
+              const p = view.passage;
+              router.replace({
+                pathname: "/listen",
+                params: { book: p.book, chapter: String(p.chapter), start: String(p.start), end: String(p.end) },
+              });
+              return;
+            }
             const newId = startStudy(view.passage, method);
             setId(newId);
             router.setParams({ id: newId, book: undefined, chapter: undefined, start: undefined, end: undefined });
@@ -579,7 +598,8 @@ function Summary({
       {finishedOn && <Text className="text-xs text-gray-500 dark:text-gray-400 mt-1 mb-5">{finishedOn}</Text>}
 
       <View style={{ gap: 18 }}>
-        {stepsFor(entry).map((s, i) => (
+        {stepsFor(entry).map((s, i) =>
+          !s.required && !stepText(entry, s.id).trim() ? null : (
           <View key={s.id}>
             <View className="flex-row items-center justify-between mb-1.5">
               <View className="flex-row items-center">
@@ -594,7 +614,8 @@ function Summary({
               {stepText(entry, s.id) || <Text className="text-gray-400 dark:text-gray-500">Nothing written</Text>}
             </Text>
           </View>
-        ))}
+          )
+        )}
       </View>
 
       <View className="mt-8">

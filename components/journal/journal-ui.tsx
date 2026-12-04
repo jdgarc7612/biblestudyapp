@@ -162,10 +162,13 @@ export function TimelineRow({ item, first }: { item: TimelineItem; first?: boole
     reference = item.entry.verse?.reference;
     onPress = () => router.push({ pathname: "/journal/write", params: { id: item.id } });
   } else if (item.kind === "prayer") {
-    label = answered ? `Answered · ${prayedForLabel(item.prayer).toLowerCase()}` : "Praying for";
+    label = answered
+      ? `${item.prayer.answeredDifferently ? "Answered differently" : "Answered"} · ${prayedForLabel(item.prayer).toLowerCase()}`
+      : "Praying for";
+    reference = item.prayer.verse?.reference;
     onPress = () => router.push({ pathname: "/journal/prayer", params: { id: item.id } });
   } else {
-    label = `${methodInfo(item.study.method).name} study`;
+    label = item.study.method === "prayerful" ? "Listen and pray" : `${methodInfo(item.study.method).name} study`;
     reference = item.study.reference;
     onPress = () => router.push({ pathname: "/journal/entry", params: { id: item.id } });
   }

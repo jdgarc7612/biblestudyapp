@@ -154,7 +154,7 @@ export function StudyPanel(props: Props) {
                 <Ionicons name="create-outline" size={18} color={BLUE} />
                 <View className="flex-1 ml-3">
                   <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">Study this passage</Text>
-                  <Text className="text-xs text-gray-500 dark:text-gray-400">SOAP, prayerful reading or inductive</Text>
+                  <Text className="text-xs text-gray-500 dark:text-gray-400">SOAP, listen and pray, or inductive</Text>
                 </View>
                 <Ionicons name="chevron-forward" size={16} color={BLUE} />
               </Pressable>

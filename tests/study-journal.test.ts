@@ -86,7 +86,7 @@ test("prayerful and inductive studies keep their writing by step", () => {
   // Rest is optional.
   const done = withStepText(withStepText(read, "reflect", "He leads me"), "respond", "Lord, lead me");
   assert.equal(canFinish(done), true);
-  assert.equal(studyPreview(done), "The Lord is my shepherd");
+  assert.equal(studyPreview(done), "He leads me");
   assert.deepEqual(
     studyReflectAnswers(done).map((a) => a.text),
     ["The Lord is my shepherd", "He leads me", "Lord, lead me", ""]
