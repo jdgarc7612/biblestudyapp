@@ -414,6 +414,8 @@ export default function ProfileScreen() {
 
           <SectionLabel>Help and feedback</SectionLabel>
           <View className="rounded-2xl bg-gray-50 dark:bg-gray-800 mb-8">
+            <SettingsRow icon="newspaper-outline" label="What's new" onPress={() => router.push("/whats-new")} />
+            <Divider />
             <SettingsRow
               icon="chatbubble-ellipses-outline"
               label="Send feedback"

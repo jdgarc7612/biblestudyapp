@@ -149,3 +149,13 @@ export async function forgetThisDevice(): Promise<void> {
 export function onReminderTap(_open: (url: string) => void): () => void {
   return () => {};
 }
+
+/**
+ * Whether to suggest saving Omeora to the Home Screen (the What's new tip): only in a browser
+ * tab, never once it already runs from the Home Screen. "apple" gets Safari's Share steps.
+ */
+export function homeScreenTipKind(): "apple" | "other" | null {
+  if (typeof window === "undefined" || typeof navigator === "undefined") return null;
+  if (isStandalone()) return null;
+  return isAppleMobile() ? "apple" : "other";
+}

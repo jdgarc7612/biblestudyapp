@@ -44,6 +44,7 @@ export const ACTIVITY_EVENTS = {
   quick_check: "Finished a chapter quick check",
   reminders_on: "Turned reminders on",
   reminders_off: "Turned reminders off",
+  whats_new: "Saw What's new",
 } as const;
 
 export type ActivityEvent = keyof typeof ACTIVITY_EVENTS;
@@ -78,6 +79,7 @@ const SCREEN_LABELS: Record<string, string> = {
   "/terms": "Terms of Use",
   "/shop": "Shop",
   "/reminders": "Reminders",
+  "/whats-new": "What's new",
   "/sign-in": "Sign in",
   "/welcome": "Welcome",
 };
