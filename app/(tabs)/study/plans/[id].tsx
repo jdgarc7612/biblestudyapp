@@ -1,6 +1,6 @@
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
-import { LayoutAnimation, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { LayoutAnimation, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -24,6 +24,7 @@ import {
 import { planReflectionId } from "../../../../lib/reflect";
 import { useAppStore } from "../../../../store/useAppStore";
 import { BackButton } from "../../../../components/back-button";
+import { useDuo } from "../../../../hooks/use-duo";
 import { AI_PURPLE } from "../../../../constants/ai";
 import { PLAN_ABOUT } from "../../../../data/study/plan-about";
 
@@ -53,6 +54,10 @@ export default function PlanScreen() {
   const isSaved = useAppStore((s) => (id ? !!s.savedPlans[id]?.saved : false));
   const toggleSavedPlan = useAppStore((s) => s.toggleSavedPlan);
   const scrollRef = useRef<ScrollView>(null);
+  // iPhone Duo, open and sideways: the day's reading on the left screen, its questions on the right.
+  const duo = useDuo();
+  const split = duo?.split === "row";
+  const { width: windowWidth } = useWindowDimensions();
   const daysY = useRef(0);
 
   const next = plan ? nextDay(plan, progress) : null;
@@ -96,8 +101,91 @@ export default function PlanScreen() {
   const ask = (label: string, question: string) =>
     router.push({ pathname: "/ai", params: { question: `About ${label}: ${question}` } });
 
+  // Today's questions, answers and Mark done. On an open iPhone Duo held sideways they sit on the
+  // right screen, beside the day's reading on the left (lib/duo.ts).
+  const reflectSection = (n: number, day: PlanDay, label: string, doneOn: string | undefined) => (
+    <>
+    <DayLabel>Reflect</DayLabel>
+    <Text className="text-xs text-gray-500 dark:text-gray-400 -mt-1 mb-2">
+      {together
+        ? "Your answers stay private unless you share one with your group."
+        : "Your answers are private and kept in My notes."}
+    </Text>
+    <View style={{ gap: 6 }} className="mb-4">
+      {day.questions.map((q, qi) => (
+        <View key={q} className="rounded-xl bg-white/80 dark:bg-gray-900/40 px-3 py-3">
+          <Text className="text-[15px] leading-6 text-gray-800 dark:text-gray-100">{q}</Text>
+          <AnswerBox id={planAnswerId(plan.id, n, qi + 1)} />
+          <GroupAnswers planId={plan.id} day={n} question={qi + 1} answerId={planAnswerId(plan.id, n, qi + 1)} />
+          <Pressable
+            onPress={() => ask(label, q)}
+            hitSlop={6}
+            className="flex-row items-center self-start mt-1.5 active:opacity-60"
+          >
+            <Ionicons name="sparkles" size={12} color={AI_PURPLE} />
+            <Text className="text-xs font-semibold text-brand-blue dark:text-blue-300 ml-1">
+              Talk it through
+            </Text>
+          </Pressable>
+        </View>
+      ))}
+    </View>
+
+    <DayReflect planId={plan.id} day={n} dayInfo={day} label={label} />
+
+    {doneOn ? (
+      <View className="flex-row items-center justify-between">
+        <Text className="text-sm text-gray-500 dark:text-gray-400">
+          {doneOn === today ? "Done today" : `Done ${formatDay(doneOn)}`}
+        </Text>
+        <Pressable onPress={() => markDone(n, false)} hitSlop={8} className="active:opacity-60">
+          <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">Mark not done</Text>
+        </Pressable>
+      </View>
+    ) : (
+      <Pressable
+        onPress={() => markDone(n, true)}
+        className="flex-row items-center justify-center rounded-2xl py-3 active:opacity-80"
+        style={{ backgroundColor: BLUE }}
+      >
+        <Ionicons name="checkmark-circle-outline" size={17} color="#FFFFFF" />
+        <Text className="text-[15px] font-semibold text-white ml-2">Mark day {n} done</Text>
+      </Pressable>
+    )}
+    </>
+  );
+
+  const paneDay = openDay !== null && plan.days[openDay - 1] && isDayOpen(plan, progress, openDay, today) ? openDay : null;
+  const pane = split ? (
+    <View className="flex-1 bg-gray-50 dark:bg-gray-800/40 border-l border-gray-100 dark:border-gray-800">
+      {paneDay !== null ? (
+        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
+          <Text className="text-xs font-semibold tracking-wide uppercase text-brand-earth mb-1">Day {paneDay}</Text>
+          <Text style={{ fontFamily: serifFont }} className="text-2xl text-gray-900 dark:text-white mb-4">
+            {plan.days[paneDay - 1].title}
+          </Text>
+          {reflectSection(
+            paneDay,
+            plan.days[paneDay - 1],
+            readingsLabel(plan.days[paneDay - 1].readings),
+            progress?.done[paneDay],
+          )}
+        </ScrollView>
+      ) : (
+        <View className="flex-1 items-center justify-center px-8">
+          <Ionicons name="chatbubbles-outline" size={28} color="#C19A6B" />
+          <Text className="text-[15px] text-center text-gray-500 dark:text-gray-400 mt-3">
+            Open a day to read on the left and reflect here.
+          </Text>
+        </View>
+      )}
+    </View>
+  ) : null;
+
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
+      <View style={{ flex: 1, flexDirection: "row" }}>
+      <View style={split ? { width: Math.round(windowWidth / 2 - (duo?.tabs === "left" ? duo.railWidth : 0)) } : { flex: 1 }}>
       <View className="flex-row items-center px-5 py-3 border-b border-gray-100 dark:border-gray-800">
         <BackButton fallback="/study" className="p-1 mr-2" />
         <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1" numberOfLines={1}>
@@ -318,52 +406,10 @@ export default function PlanScreen() {
                       ))}
                     </View>
 
-                    <DayLabel>Reflect</DayLabel>
-                    <Text className="text-xs text-gray-500 dark:text-gray-400 -mt-1 mb-2">
-                      {together
-                        ? "Your answers stay private unless you share one with your group."
-                        : "Your answers are private and kept in My notes."}
-                    </Text>
-                    <View style={{ gap: 6 }} className="mb-4">
-                      {day.questions.map((q, qi) => (
-                        <View key={q} className="rounded-xl bg-white/80 dark:bg-gray-900/40 px-3 py-3">
-                          <Text className="text-[15px] leading-6 text-gray-800 dark:text-gray-100">{q}</Text>
-                          <AnswerBox id={planAnswerId(plan.id, n, qi + 1)} />
-                          <GroupAnswers planId={plan.id} day={n} question={qi + 1} answerId={planAnswerId(plan.id, n, qi + 1)} />
-                          <Pressable
-                            onPress={() => ask(label, q)}
-                            hitSlop={6}
-                            className="flex-row items-center self-start mt-1.5 active:opacity-60"
-                          >
-                            <Ionicons name="sparkles" size={12} color={AI_PURPLE} />
-                            <Text className="text-xs font-semibold text-brand-blue dark:text-blue-300 ml-1">
-                              Talk it through
-                            </Text>
-                          </Pressable>
-                        </View>
-                      ))}
-                    </View>
-
-                    <DayReflect planId={plan.id} day={n} dayInfo={day} label={label} />
-
-                    {doneOn ? (
-                      <View className="flex-row items-center justify-between">
-                        <Text className="text-sm text-gray-500 dark:text-gray-400">
-                          {doneOn === today ? "Done today" : `Done ${formatDay(doneOn)}`}
-                        </Text>
-                        <Pressable onPress={() => markDone(n, false)} hitSlop={8} className="active:opacity-60">
-                          <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">Mark not done</Text>
-                        </Pressable>
-                      </View>
+                    {split ? (
+                      <Text className="text-xs text-gray-500 dark:text-gray-400">Reflect on the right.</Text>
                     ) : (
-                      <Pressable
-                        onPress={() => markDone(n, true)}
-                        className="flex-row items-center justify-center rounded-2xl py-3 active:opacity-80"
-                        style={{ backgroundColor: BLUE }}
-                      >
-                        <Ionicons name="checkmark-circle-outline" size={17} color="#FFFFFF" />
-                        <Text className="text-[15px] font-semibold text-white ml-2">Mark day {n} done</Text>
-                      </Pressable>
+                      reflectSection(n, day, label, doneOn)
                     )}
                   </View>
                 )}
@@ -378,6 +424,9 @@ export default function PlanScreen() {
           </Pressable>
         )}
       </ScrollView>
+      </View>
+      {pane}
+      </View>
     </SafeAreaView>
   );
 }

@@ -18,10 +18,12 @@ import {
 import { WHOLE_CHAPTER } from "../../../../lib/study-journal";
 import { JournalNudge } from "../../../../components/journal/journal-card";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { StudyPanel, type OpenTarget, type StudyTab } from "../../../../components/read/study-panel";
 import { VerseActionSheet, type SheetStatus } from "../../../../components/read/verse-action-sheet";
+import { ParallelChapter, otherTranslation } from "../../../../components/read/parallel-chapter";
+import { useDuo } from "../../../../hooks/use-duo";
 import { SettingCard } from "../../../../components/read/setting-card";
 import { DeepDiveSheet } from "../../../../components/read/deep-dive-sheet";
 import { hasDeepDive } from "../../../../data/study/deep-dive";
@@ -38,6 +40,7 @@ import {
   useChapter,
   verseRangeId,
   type BookMeta,
+  type TranslationId,
 } from "../../../../lib/bible";
 import { chapterAnswerMarks } from "../../../../lib/ai-answers";
 import { activitySummary, verseActivity, type VerseActivityItem } from "../../../../lib/verse-activity";
@@ -277,6 +280,14 @@ function ChapterReader({
     if (statusTimer.current) clearTimeout(statusTimer.current);
   }, []);
   const { height: windowHeight } = useWindowDimensions();
+  // iPhone Duo, open: the chapter on one half and the verse menu and study tools on the other,
+  // split at the fold (lib/duo.ts). Null on every other phone.
+  const duo = useDuo();
+  const split = duo?.split ?? null;
+  const insets = useSafeAreaInsets();
+  const [paneHeight, setPaneHeight] = useState(0);
+  // Open and sideways: a second translation of the chapter shown beside the reader.
+  const [parallel, setParallel] = useState<TranslationId | null>(null);
   // Which tab (and word) the study panel opens on. A context note's "word to notice" sets both.
   const [studyTab, setStudyTab] = useState<StudyTab>(routeTab);
   const [initialWord, setInitialWord] = useState<number | undefined>(routeWord);
@@ -683,12 +694,291 @@ function ChapterReader({
     if (!keepSelection) clearSelection();
   };
 
+  // Where the verse bar goes: under the chapter as on other phones, or in the Duo's side panel.
+  // With a second translation open in that panel, it stays under the chapter.
+  const barInMain = !split || (split === "row" && !!parallel);
+
+  const chapterNav = (
+      <View
+        className="flex-row items-center px-5 py-3 border-t border-gray-100 dark:border-gray-800"
+        style={themeColors ? { borderTopColor: `${themeColors.accent}33` } : undefined}
+      >
+        <View className="flex-1 items-start">
+        <Pressable
+          disabled={!prev}
+          onPress={() => goToChapter("prev")}
+          accessibilityLabel={prev ? `Previous chapter, ${chapterTitle(prev.book.name, prev.chapter)}. Or swipe right.` : undefined}
+          className="flex-row items-center px-4 py-2 rounded-xl active:opacity-60"
+          style={{ opacity: prev ? 1 : 0.3 }}
+        >
+          <Ionicons name="chevron-back" size={16} color="#4A6FA5" />
+          <Text className="text-sm font-semibold text-brand-blue ml-1">
+            {prev ? `${prev.book.short} ${prev.chapter}` : "Previous"}
+          </Text>
+        </Pressable>
+        </View>
+        <View className="flex-1 items-end">
+        <Pressable
+          disabled={!next}
+          onPress={() => goToChapter("next")}
+          accessibilityLabel={next ? `Next chapter, ${chapterTitle(next.book.name, next.chapter)}. Or swipe left.` : undefined}
+          className="flex-row items-center px-4 py-2 rounded-xl active:opacity-60"
+          style={{ opacity: next ? 1 : 0.3 }}
+        >
+          <Text className="text-sm font-semibold text-brand-blue mr-1">
+            {next ? `${next.book.short} ${next.chapter}` : "Next"}
+          </Text>
+          <Ionicons name="chevron-forward" size={16} color="#4A6FA5" />
+        </Pressable>
+        </View>
+      </View>
+  );
+
+  const selectionBar = selection ? (
+      <View
+        className={`border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 ${actionsOpen ? "rounded-t-3xl" : ""}`}
+        style={[NO_SELECT, actionsOpen ? styles.sheetShadow : null, themeColors ? { backgroundColor: themeColors.background } : null]}
+      >
+      <View {...dragResponder.panHandlers}>
+        {!barInMain ? null : (
+        <Pressable
+          onPress={() => setActionsOpen((open) => !open)}
+          hitSlop={{ top: 6, bottom: 2 }}
+          className="items-center pt-2 pb-0.5 active:opacity-60"
+          accessibilityRole="button"
+          accessibilityLabel={
+            actionsOpen
+              ? `Hide extra actions for ${verseReference}`
+              : hasVerseActivity
+                ? `Show more actions and your activity on ${verseReference}`
+                : `Show more actions for ${verseReference}`
+          }
+          accessibilityState={{ expanded: actionsOpen }}
+        >
+          <View className="flex-row items-center">
+            <View className="rounded-full bg-gray-300 dark:bg-gray-600" style={{ width: 36, height: 4 }} />
+          </View>
+          <View className="flex-row items-center mt-0.5">
+            <Ionicons name={actionsOpen ? "chevron-down" : "chevron-up"} size={12} color="#9CA3AF" />
+            <Text className="text-[10px] font-semibold text-gray-400 dark:text-gray-500 ml-0.5">
+              {actionsOpen ? "Less" : "More"}
+            </Text>
+            {!actionsOpen && hasVerseActivity ? (
+              <>
+                <View className="rounded-full bg-brand-blue ml-1.5 mr-1" style={{ width: 5, height: 5 }} />
+                <Text className="text-[10px] font-semibold text-brand-blue dark:text-blue-300">Your activity</Text>
+              </>
+            ) : null}
+          </View>
+        </Pressable>
+        )}
+      <View className="flex-row items-center px-4 pt-1 pb-3">
+        <Pressable
+          onPress={clearSelection}
+          hitSlop={8}
+          className="p-1 mr-2 active:opacity-60"
+          accessibilityRole="button"
+          accessibilityLabel={`Clear selection of ${verseReference}`}
+        >
+          <Ionicons name="close" size={20} color="#9CA3AF" />
+        </Pressable>
+        <Pressable
+          onPress={() => openStudyPanel()}
+          className="flex-1 mr-1 active:opacity-70"
+          accessibilityRole="button"
+          accessibilityLabel={`Open the study panel for ${verseReference}`}
+        >
+          <Text className="text-sm font-semibold text-brand-blue" numberOfLines={1}>
+            {verseReference}
+          </Text>
+          <Text className="text-[10px] text-gray-400 dark:text-gray-500" numberOfLines={1}>Original words, cross-refs, context, notes</Text>
+        </Pressable>
+        <View className="flex-row" style={{ gap: 2 }}>
+          <BarAction
+            icon={isInDeck ? "albums" : "albums-outline"}
+            label={isInDeck ? "In Memory" : "Memorize"}
+            color={EARTH}
+            onPress={() => toggleMemoryDeck()}
+            accessibilityLabel={
+              isInDeck ? `Remove ${verseReference} from Memory` : `Add ${verseReference} to Memory`
+            }
+            accessibilityState={{ selected: isInDeck }}
+          />
+          <BarAction
+            icon={noteStatus.own ? "create" : "create-outline"}
+            label={noteStatus.own ? "Edit note" : noteStatus.count ? `Notes · ${noteStatus.count}` : "Note"}
+            color={BLUE}
+            dot={noteStatus.count > 0}
+            onPress={() => openStudyPanel("note")}
+            accessibilityLabel={
+              noteStatus.own
+                ? `Edit your note on ${verseReference}`
+                : noteStatus.count
+                  ? `Write a note on ${verseReference}. You have ${noteStatus.count} ${noteStatus.count === 1 ? "note" : "notes"} on these verses`
+                  : `Write a note on ${verseReference}`
+            }
+          />
+          <BarAction
+            icon="chatbubble-ellipses-outline"
+            label="Ask AI"
+            color={AI_PURPLE}
+            onPress={() => goToAI()}
+            accessibilityLabel={`Ask AI about ${verseReference}`}
+          />
+          <BarAction
+            icon="school"
+            label="Study"
+            color={BLUE}
+            filled
+            onPress={() => openStudyPanel()}
+            accessibilityLabel={`Study ${verseReference}: original words, cross-references, context`}
+          />
+        </View>
+      </View>
+      </View>
+      {(actionsOpen || !barInMain) && cardId && rangeStart !== null && rangeEnd !== null ? (
+        <VerseActionSheet
+          reference={verseReference}
+          previewText={selectedText}
+          translation={translation}
+          bookId={bookId}
+          chapter={chapterNum}
+          start={rangeStart}
+          end={rangeEnd}
+          highlight={selectionColor}
+          anyHighlight={selectionHasHighlight}
+          saved={isSavedSelection}
+          status={status}
+          maxHeight={!barInMain ? Math.max(200, paneHeight - 96) : Math.round(windowHeight * 0.45)}
+          onHighlight={highlightSelection}
+          onToggleSave={toggleSaved}
+          onCopy={copySelection}
+          onShare={shareSelection}
+          onReadIn={setTranslation}
+          activity={activity}
+          activitySummary={activitySummary(activity)}
+          onOpenActivity={openActivity}
+          focus={activityFocus}
+          onCompare={split === "row" ? () => setParallel(otherTranslation(translation)) : undefined}
+        />
+      ) : null}
+      </View>
+  ) : null;
+
+  const renderStudyPanel = (inline: boolean) =>
+    selection && cardId && rangeStart !== null && rangeEnd !== null ? (
+        <StudyPanel
+          visible={sheetOpen}
+          onClose={() => setSheetOpen(false)}
+          bookId={bookId}
+          chapter={chapterNum}
+          start={rangeStart}
+          end={rangeEnd}
+          noteId={cardId}
+          reference={verseReference}
+          text={selectedText}
+          translation={translation}
+          isInDeck={isInDeck}
+          onToggleDeck={() => toggleMemoryDeck(true)}
+          onInsights={() => goToAI("insights")}
+          onAsk={(question) => goToAI(undefined, question)}
+          onOpen={openPassage}
+          onJournal={(studyId) => {
+            setSheetOpen(false);
+            router.push({
+              pathname: "/journal/entry",
+              params: studyId
+                ? { id: studyId }
+                : { book: bookId, chapter: String(chapterNum), start: String(rangeStart), end: String(rangeEnd) },
+            });
+          }}
+          initialTab={studyTab}
+          initialWord={initialWord}
+          inline={inline}
+        />
+    ) : null;
+
+  // iPhone Duo, open: the half beside the chapter. Sideways it is always there; upright it opens
+  // below the fold when a verse is selected, so reading keeps the full screen otherwise.
+  const paneShown = split === "row" || (split === "column" && !!selection);
+  const mainStyle = !paneShown
+    ? { flex: 1 }
+    : split === "row"
+      ? { width: Math.round(windowWidth / 2 - (duo?.tabs === "left" ? duo.railWidth : 0)) }
+      : { height: Math.round(windowHeight / 2 - insets.top) };
+  const pane = paneShown ? (
+    <View
+      onLayout={(e) => setPaneHeight(e.nativeEvent.layout.height)}
+      className="flex-1 bg-gray-50 dark:bg-gray-800/40 border-gray-100 dark:border-gray-800"
+      style={split === "row" ? { borderLeftWidth: 1 } : { borderTopWidth: 1 }}
+    >
+      {selection && sheetOpen ? (
+        renderStudyPanel(true)
+      ) : parallel && split === "row" ? (
+        <ParallelChapter
+          translation={parallel}
+          reading={translation}
+          bookId={bookId}
+          chapter={chapterNum}
+          title={chapterTitle(book.name, chapterNum)}
+          start={rangeStart}
+          end={rangeEnd}
+          onPick={setParallel}
+          onVerse={(v) => setSelection({ anchor: v, focus: v })}
+          onClose={() => setParallel(null)}
+        />
+      ) : selection ? (
+        selectionBar
+      ) : (
+        <ScrollView contentContainerStyle={{ padding: 24 }}>
+          <Text className="text-xs font-semibold tracking-wide uppercase text-brand-earth mb-1">Study</Text>
+          <Text style={{ fontFamily: serifFont }} className="text-2xl text-gray-900 dark:text-white mb-2">
+            {chapterTitle(book.name, chapterNum)}
+          </Text>
+          <Text className="text-[15px] leading-6 text-gray-600 dark:text-gray-300 mb-5">
+            Tap a verse to study it here: original words, cross references, context and your notes, with the chapter still open beside it.
+          </Text>
+          <View style={{ gap: 8 }}>
+            <PaneAction
+              icon="git-compare-outline"
+              label="Read side by side"
+              detail="This chapter in another translation"
+              onPress={() => setParallel(otherTranslation(translation))}
+            />
+            {deepDiveAvailable ? (
+              <PaneAction
+                icon="compass-outline"
+                label="Go Deeper"
+                detail="Setting, background and themes"
+                onPress={() => {
+                  track("go_deeper", `${bookId} ${chapterNum}`);
+                  setDeepDiveOpen(true);
+                }}
+              />
+            ) : null}
+            <PaneAction
+              icon="sparkles"
+              label="Ask about this chapter"
+              detail="Omeora answers from Scripture"
+              color={AI_PURPLE}
+              onPress={() =>
+                router.push({ pathname: "/ai", params: { draft: `About ${chapterTitle(book.name, chapterNum)}: ` } })
+              }
+            />
+          </View>
+        </ScrollView>
+      )}
+    </View>
+  ) : null;
+
   return (
     <SafeAreaView
       className="flex-1 bg-white dark:bg-gray-900"
       style={themeColors ? { backgroundColor: themeColors.background } : undefined}
       edges={["top"]}
     >
+      <View style={{ flex: 1, flexDirection: split === "row" ? "row" : "column" }}>
+      <View style={mainStyle}>
       <View
         className="flex-row items-center px-4 py-2.5 border-b border-gray-100 dark:border-gray-800"
         style={themeColors ? { borderBottomColor: `${themeColors.accent}33` } : undefined}
@@ -894,7 +1184,7 @@ function ChapterReader({
         )}
       </ScrollView>
       </Animated.View>
-      {selection && actionsOpen ? (
+      {selection && actionsOpen && barInMain ? (
         <Pressable
           style={StyleSheet.absoluteFill}
           onPress={() => setActionsOpen(false)}
@@ -904,167 +1194,10 @@ function ChapterReader({
       ) : null}
       </View>
 
-      {selection ? (
-        <View
-          className={`border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 ${actionsOpen ? "rounded-t-3xl" : ""}`}
-          style={[NO_SELECT, actionsOpen ? styles.sheetShadow : null, themeColors ? { backgroundColor: themeColors.background } : null]}
-        >
-        <View {...dragResponder.panHandlers}>
-          <Pressable
-            onPress={() => setActionsOpen((open) => !open)}
-            hitSlop={{ top: 6, bottom: 2 }}
-            className="items-center pt-2 pb-0.5 active:opacity-60"
-            accessibilityRole="button"
-            accessibilityLabel={
-              actionsOpen
-                ? `Hide extra actions for ${verseReference}`
-                : hasVerseActivity
-                  ? `Show more actions and your activity on ${verseReference}`
-                  : `Show more actions for ${verseReference}`
-            }
-            accessibilityState={{ expanded: actionsOpen }}
-          >
-            <View className="flex-row items-center">
-              <View className="rounded-full bg-gray-300 dark:bg-gray-600" style={{ width: 36, height: 4 }} />
-            </View>
-            <View className="flex-row items-center mt-0.5">
-              <Ionicons name={actionsOpen ? "chevron-down" : "chevron-up"} size={12} color="#9CA3AF" />
-              <Text className="text-[10px] font-semibold text-gray-400 dark:text-gray-500 ml-0.5">
-                {actionsOpen ? "Less" : "More"}
-              </Text>
-              {!actionsOpen && hasVerseActivity ? (
-                <>
-                  <View className="rounded-full bg-brand-blue ml-1.5 mr-1" style={{ width: 5, height: 5 }} />
-                  <Text className="text-[10px] font-semibold text-brand-blue dark:text-blue-300">Your activity</Text>
-                </>
-              ) : null}
-            </View>
-          </Pressable>
-        <View className="flex-row items-center px-4 pt-1 pb-3">
-          <Pressable
-            onPress={clearSelection}
-            hitSlop={8}
-            className="p-1 mr-2 active:opacity-60"
-            accessibilityRole="button"
-            accessibilityLabel={`Clear selection of ${verseReference}`}
-          >
-            <Ionicons name="close" size={20} color="#9CA3AF" />
-          </Pressable>
-          <Pressable
-            onPress={() => openStudyPanel()}
-            className="flex-1 mr-1 active:opacity-70"
-            accessibilityRole="button"
-            accessibilityLabel={`Open the study panel for ${verseReference}`}
-          >
-            <Text className="text-sm font-semibold text-brand-blue" numberOfLines={1}>
-              {verseReference}
-            </Text>
-            <Text className="text-[10px] text-gray-400 dark:text-gray-500" numberOfLines={1}>Original words, cross-refs, context, notes</Text>
-          </Pressable>
-          <View className="flex-row" style={{ gap: 2 }}>
-            <BarAction
-              icon={isInDeck ? "albums" : "albums-outline"}
-              label={isInDeck ? "In Memory" : "Memorize"}
-              color={EARTH}
-              onPress={() => toggleMemoryDeck()}
-              accessibilityLabel={
-                isInDeck ? `Remove ${verseReference} from Memory` : `Add ${verseReference} to Memory`
-              }
-              accessibilityState={{ selected: isInDeck }}
-            />
-            <BarAction
-              icon={noteStatus.own ? "create" : "create-outline"}
-              label={noteStatus.own ? "Edit note" : noteStatus.count ? `Notes · ${noteStatus.count}` : "Note"}
-              color={BLUE}
-              dot={noteStatus.count > 0}
-              onPress={() => openStudyPanel("note")}
-              accessibilityLabel={
-                noteStatus.own
-                  ? `Edit your note on ${verseReference}`
-                  : noteStatus.count
-                    ? `Write a note on ${verseReference}. You have ${noteStatus.count} ${noteStatus.count === 1 ? "note" : "notes"} on these verses`
-                    : `Write a note on ${verseReference}`
-              }
-            />
-            <BarAction
-              icon="chatbubble-ellipses-outline"
-              label="Ask AI"
-              color={AI_PURPLE}
-              onPress={() => goToAI()}
-              accessibilityLabel={`Ask AI about ${verseReference}`}
-            />
-            <BarAction
-              icon="school"
-              label="Study"
-              color={BLUE}
-              filled
-              onPress={() => openStudyPanel()}
-              accessibilityLabel={`Study ${verseReference}: original words, cross-references, context`}
-            />
-          </View>
-        </View>
-        </View>
-        {actionsOpen && cardId && rangeStart !== null && rangeEnd !== null ? (
-          <VerseActionSheet
-            reference={verseReference}
-            previewText={selectedText}
-            translation={translation}
-            bookId={bookId}
-            chapter={chapterNum}
-            start={rangeStart}
-            end={rangeEnd}
-            highlight={selectionColor}
-            anyHighlight={selectionHasHighlight}
-            saved={isSavedSelection}
-            status={status}
-            maxHeight={Math.round(windowHeight * 0.45)}
-            onHighlight={highlightSelection}
-            onToggleSave={toggleSaved}
-            onCopy={copySelection}
-            onShare={shareSelection}
-            onReadIn={setTranslation}
-            activity={activity}
-            activitySummary={activitySummary(activity)}
-            onOpenActivity={openActivity}
-            focus={activityFocus}
-          />
-        ) : null}
-        </View>
-      ) : (
-        <View
-          className="flex-row items-center px-5 py-3 border-t border-gray-100 dark:border-gray-800"
-          style={themeColors ? { borderTopColor: `${themeColors.accent}33` } : undefined}
-        >
-          <View className="flex-1 items-start">
-          <Pressable
-            disabled={!prev}
-            onPress={() => goToChapter("prev")}
-            accessibilityLabel={prev ? `Previous chapter, ${chapterTitle(prev.book.name, prev.chapter)}. Or swipe right.` : undefined}
-            className="flex-row items-center px-4 py-2 rounded-xl active:opacity-60"
-            style={{ opacity: prev ? 1 : 0.3 }}
-          >
-            <Ionicons name="chevron-back" size={16} color="#4A6FA5" />
-            <Text className="text-sm font-semibold text-brand-blue ml-1">
-              {prev ? `${prev.book.short} ${prev.chapter}` : "Previous"}
-            </Text>
-          </Pressable>
-          </View>
-          <View className="flex-1 items-end">
-          <Pressable
-            disabled={!next}
-            onPress={() => goToChapter("next")}
-            accessibilityLabel={next ? `Next chapter, ${chapterTitle(next.book.name, next.chapter)}. Or swipe left.` : undefined}
-            className="flex-row items-center px-4 py-2 rounded-xl active:opacity-60"
-            style={{ opacity: next ? 1 : 0.3 }}
-          >
-            <Text className="text-sm font-semibold text-brand-blue mr-1">
-              {next ? `${next.book.short} ${next.chapter}` : "Next"}
-            </Text>
-            <Ionicons name="chevron-forward" size={16} color="#4A6FA5" />
-          </Pressable>
-          </View>
-        </View>
-      )}
+      {barInMain && selection ? selectionBar : chapterNav}
+      </View>
+      {pane}
+      </View>
 
       <ReadingSettingsSheet visible={readingOpen} onClose={() => setReadingOpen(false)} dark={dark} />
       <BookPickerSheet
@@ -1102,36 +1235,7 @@ function ChapterReader({
         />
       )}
 
-      {selection && cardId && rangeStart !== null && rangeEnd !== null && (
-        <StudyPanel
-          visible={sheetOpen}
-          onClose={() => setSheetOpen(false)}
-          bookId={bookId}
-          chapter={chapterNum}
-          start={rangeStart}
-          end={rangeEnd}
-          noteId={cardId}
-          reference={verseReference}
-          text={selectedText}
-          translation={translation}
-          isInDeck={isInDeck}
-          onToggleDeck={() => toggleMemoryDeck(true)}
-          onInsights={() => goToAI("insights")}
-          onAsk={(question) => goToAI(undefined, question)}
-          onOpen={openPassage}
-          onJournal={(studyId) => {
-            setSheetOpen(false);
-            router.push({
-              pathname: "/journal/entry",
-              params: studyId
-                ? { id: studyId }
-                : { book: bookId, chapter: String(chapterNum), start: String(rangeStart), end: String(rangeEnd) },
-            });
-          }}
-          initialTab={studyTab}
-          initialWord={initialWord}
-        />
-      )}
+      {split ? null : renderStudyPanel(false)}
     </SafeAreaView>
   );
 }
@@ -1254,5 +1358,36 @@ function VerseMark({ label, onPress, children }: { label: string; onPress: () =>
       {" "}
       {children}
     </Text>
+  );
+}
+
+/** A row in the Duo side panel's starting view. */
+function PaneAction({
+  icon,
+  label,
+  detail,
+  color = "#4A6FA5",
+  onPress,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  label: string;
+  detail: string;
+  color?: string;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${label}: ${detail}`}
+      className="flex-row items-center rounded-2xl px-4 py-3 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 active:opacity-70"
+    >
+      <Ionicons name={icon} size={18} color={color} />
+      <View className="flex-1 ml-3">
+        <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">{label}</Text>
+        <Text className="text-xs text-gray-500 dark:text-gray-400">{detail}</Text>
+      </View>
+      <Ionicons name="chevron-forward" size={16} color={color} />
+    </Pressable>
   );
 }

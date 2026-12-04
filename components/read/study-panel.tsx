@@ -66,6 +66,8 @@ interface Props {
   onJournal: (studyId?: string) => void;
   initialTab?: StudyTab;
   initialWord?: number;
+  /** iPhone Duo, open: shown in the side panel beside the chapter instead of as a sheet. */
+  inline?: boolean;
 }
 
 /** The Reader's study panel: the verse, quick actions, and three ways to go deeper. */
@@ -91,26 +93,9 @@ export function StudyPanel(props: Props) {
     { id: "note", label: noteCount ? `Notes · ${noteCount}` : "Notes", icon: "create-outline" },
   ];
 
-  return (
-    <Modal visible={props.visible} transparent animationType="slide" onRequestClose={props.onClose}>
-      <KeyboardAvoidingView
-        className="flex-1"
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-      >
-        <Pressable
-          className="flex-1 justify-end"
-          style={{ backgroundColor: "#00000066" }}
-          onPress={props.onClose}
-        >
-          <Pressable
-            className="bg-white dark:bg-gray-900 rounded-t-3xl"
-            style={{ maxHeight: height * 0.88, width: "100%", maxWidth: 720, alignSelf: "center" }}
-          >
-            <View className="items-center pt-3 pb-1">
-              <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700" />
-            </View>
+  const body = (
             <ScrollView
-              contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 8, paddingBottom: 36 }}
+              contentContainerStyle={{ paddingHorizontal: props.inline ? 20 : 24, paddingTop: props.inline ? 16 : 8, paddingBottom: 36 }}
               keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
             >
@@ -118,7 +103,7 @@ export function StudyPanel(props: Props) {
                 <Text className="text-xs font-semibold tracking-wide uppercase text-brand-earth">
                   Study
                 </Text>
-                <Pressable onPress={props.onClose} hitSlop={10} accessibilityLabel="Close">
+                <Pressable onPress={props.onClose} hitSlop={10} accessibilityLabel={props.inline ? "Back to the verse menu" : "Close"}>
                   <Ionicons name="close" size={22} color="#9CA3AF" />
                 </Pressable>
               </View>
@@ -263,6 +248,36 @@ export function StudyPanel(props: Props) {
                 />
               )}
             </ScrollView>
+  );
+
+  if (props.inline) {
+    if (!props.visible) return null;
+    return (
+      <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : undefined}>
+        {body}
+      </KeyboardAvoidingView>
+    );
+  }
+
+  return (
+    <Modal visible={props.visible} transparent animationType="slide" onRequestClose={props.onClose}>
+      <KeyboardAvoidingView
+        className="flex-1"
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
+        <Pressable
+          className="flex-1 justify-end"
+          style={{ backgroundColor: "#00000066" }}
+          onPress={props.onClose}
+        >
+          <Pressable
+            className="bg-white dark:bg-gray-900 rounded-t-3xl"
+            style={{ maxHeight: height * 0.88, width: "100%", maxWidth: 720, alignSelf: "center" }}
+          >
+            <View className="items-center pt-3 pb-1">
+              <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700" />
+            </View>
+            {body}
           </Pressable>
         </Pressable>
       </KeyboardAvoidingView>

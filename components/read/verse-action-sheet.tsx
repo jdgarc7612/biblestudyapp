@@ -42,6 +42,7 @@ export function VerseActionSheet({
   activitySummary,
   onOpenActivity,
   focus = null,
+  onCompare,
 }: {
   reference: string;
   previewText: string;
@@ -68,6 +69,8 @@ export function VerseActionSheet({
   onOpenActivity: (item: VerseActivityItem) => void;
   /** Set when a verse's mark opened the sheet: that kind of activity comes first, in view. */
   focus?: VerseActivityItem["kind"] | null;
+  /** iPhone Duo, open and sideways: Compare opens the whole chapter in another version beside it. */
+  onCompare?: () => void;
 }) {
   const [mode, setMode] = useState<"actions" | "compare">("actions");
   const scrollRef = useRef<ScrollView>(null);
@@ -173,7 +176,8 @@ export function VerseActionSheet({
                 label="Compare"
                 onPress={() => {
                   track("verse_compare", reference);
-                  setMode("compare");
+                  if (onCompare) onCompare();
+                  else setMode("compare");
                 }}
                 accessibilityLabel={`Compare ${reference} in BSB, WEB and KJV`}
               />
