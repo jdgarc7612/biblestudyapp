@@ -5,6 +5,7 @@ import "../global.css";
 
 import { AiConsentSheet } from "../components/ai-consent-sheet";
 import { ConsentBanner } from "../components/consent-banner";
+import { WhatsNewPopup } from "../components/whats-new/whats-new-popup";
 import { useAppearanceSync } from "../hooks/use-appearance-sync";
 import { recordPlace } from "../hooks/use-back";
 import { useGateView } from "../hooks/use-gate-view";
@@ -15,6 +16,7 @@ import { initAccount } from "../lib/auth/account";
 import { initBetaGate } from "../lib/auth/beta-gate";
 import { noteScreen } from "../lib/feedback";
 import { focusedPlace, type NavState } from "../lib/nav-trail";
+import { initWhatsNew } from "../lib/whats-new-popup";
 
 export default function RootLayout() {
   const pathname = usePathname();
@@ -27,6 +29,7 @@ export default function RootLayout() {
     initAnalytics();
     initAccount();
     initBetaGate();
+    initWhatsNew();
   }, []);
 
   // Remembered so feedback can say which screen someone was on.
@@ -77,6 +80,7 @@ export default function RootLayout() {
           <Stack.Screen name="journal/prayer" />
           <Stack.Screen name="shop" />
           <Stack.Screen name="reminders" />
+          <Stack.Screen name="whats-new" />
           <Stack.Screen name="memory/index" />
           <Stack.Screen name="memory/challenge" />
           <Stack.Screen name="memory/collection/[id]" />
@@ -96,6 +100,7 @@ export default function RootLayout() {
       </Stack>
       <ConsentBanner />
       <AiConsentSheet />
+      <WhatsNewPopup appOpen={open} />
     </>
   );
 }

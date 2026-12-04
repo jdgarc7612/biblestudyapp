@@ -120,3 +120,8 @@ export function onReminderTap(open: (url: string) => void): () => void {
   const sub = Notifications.addNotificationResponseReceivedListener(handle);
   return () => sub.remove();
 }
+
+/** The store apps are already on the Home Screen, so there's no tip to show. */
+export function homeScreenTipKind(): "apple" | "other" | null {
+  return null;
+}
