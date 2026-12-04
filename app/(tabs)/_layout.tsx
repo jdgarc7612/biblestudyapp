@@ -1,10 +1,13 @@
+import { BottomTabBar } from "@react-navigation/bottom-tabs";
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { Platform } from "react-native";
 
+import { DuoTabRail } from "../../components/duo-tab-rail";
 import { AI_PURPLE } from "../../constants/ai";
 import { markTabPress } from "../../hooks/use-back";
 import { useColorScheme } from "../../hooks/use-color-scheme";
+import { useDuo } from "../../hooks/use-duo";
 
 const COLORS = {
   active: "#4A6FA5", // soft blue
@@ -14,13 +17,21 @@ const COLORS = {
 export default function TabLayout() {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === "dark";
+  // iPhone Duo only: the tabs move into a column down the side (lib/duo.ts). Every other phone
+  // keeps the bottom bar.
+  const duo = useDuo();
+  const rail = duo && duo.tabs !== "bottom" ? duo : null;
 
   return (
     <Tabs
+      tabBar={(props) =>
+        rail ? <DuoTabRail {...props} layout={rail} dark={isDark} colors={COLORS} /> : <BottomTabBar {...props} />
+      }
       // Choosing a tab starts a fresh way back; following a link adds to it (hooks/use-back.ts).
       screenListeners={{ tabPress: markTabPress }}
       screenOptions={{
         headerShown: false,
+        tabBarPosition: rail ? rail.tabs : "bottom",
         tabBarActiveTintColor: COLORS.active,
         tabBarInactiveTintColor: COLORS.inactive,
         tabBarStyle: {

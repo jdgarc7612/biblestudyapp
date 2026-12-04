@@ -1,6 +1,8 @@
 import { ScrollViewStyleReset } from "expo-router/html";
 import type { PropsWithChildren } from "react";
 
+import { DUO_HEAD_SCRIPT, DUO_HEAD_STYLE } from "../lib/duo";
+
 /**
  * The web page around the app. The small script picks light or dark from the saved Appearance
  * choice (lib/appearance.ts) before the app loads, so a dark page never flashes white.
@@ -23,6 +25,9 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
         <script dangerouslySetInnerHTML={{ __html: pickLook }} />
+        {/* iPhone Duo only: lets the app use the status strip beside the screen (lib/duo.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: DUO_HEAD_SCRIPT }} />
+        <style dangerouslySetInnerHTML={{ __html: DUO_HEAD_STYLE }} />
         <ScrollViewStyleReset />
       </head>
       <body>{children}</body>
