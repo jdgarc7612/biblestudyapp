@@ -62,6 +62,12 @@ export function duoLayout(
   const side: "left" | "right" = insets.left > insets.right + 10 ? "left" : "right";
   const strip = side === "left" ? insets.left : insets.right;
   const inStrip = strip >= STRIP_MIN;
+  // Front screen: the rail only earns its place inside the status strip. Where the page can't
+  // draw there (the strip is outside the window), a rail would squeeze the content, so the tabs
+  // stay along the bottom as on other phones.
+  if (!open && !inStrip) {
+    return { screen: "cover", landscape, tabs: "bottom", railWidth: 0, railTop: 0, split: null };
+  }
   return {
     screen: open ? "open" : "cover",
     landscape,
@@ -79,7 +85,7 @@ export function duoLayout(
  * draw into the status strip and marks the page so CSS can keep sheets clear of the strip.
  * Plain ES5 so it can be inlined as a string.
  */
-export const DUO_HEAD_SCRIPT = `(function(){try{var s=window.screen,a=Math.min(s.width,s.height),b=Math.max(s.width,s.height);if(a!==${DUO_SCREEN.width}||b!==${DUO_SCREEN.height}||Math.round(window.devicePixelRatio||1)!==${DUO_SCREEN.scale})return;var m=document.querySelector('meta[name="viewport"]');if(m&&m.content.indexOf("viewport-fit")<0)m.setAttribute("content",m.content+", viewport-fit=cover");document.documentElement.setAttribute("data-duo","1");}catch(e){}})();`;
+export const DUO_HEAD_SCRIPT = `(function(){try{var s=window.screen,a=Math.min(s.width,s.height),b=Math.max(s.width,s.height);if(a!==${DUO_SCREEN.width}||b!==${DUO_SCREEN.height}||Math.round(window.devicePixelRatio||1)!==${DUO_SCREEN.scale})return;var m=document.querySelector('meta[name="viewport"]');if(m&&m.content.indexOf("viewport-fit")<0){var n=document.createElement("meta");n.name="viewport";n.content=m.content+", viewport-fit=cover";m.parentNode.replaceChild(n,m);}document.documentElement.setAttribute("data-duo","1");}catch(e){}})();`;
 
 /**
  * Sheets and pop-ups open in their own layer over the whole page. On the Duo that layer is kept

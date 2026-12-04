@@ -38,8 +38,15 @@ test("open upright stacks at the fold with tabs along the bottom", () => {
   assert.deepEqual(l, { screen: "open", landscape: false, tabs: "bottom", railWidth: 0, railTop: 0, split: "column" });
 });
 
-test("no strip still gets a usable rail", () => {
-  const l = duoLayout(DUO, { width: 466, height: 678 }, none);
+test("front screen with no strip to draw in keeps the tabs at the bottom", () => {
+  const l = duoLayout(DUO, { width: 382, height: 512 }, none);
+  assert.equal(l?.tabs, "bottom");
+  assert.equal(l?.railWidth, 0);
+});
+
+test("open sideways with no strip still gets a usable rail", () => {
+  const l = duoLayout(DUO, { width: 951, height: 537 }, none);
+  assert.equal(l?.tabs, "right");
   assert.equal(l?.railWidth, 76);
   assert.equal(l?.railTop, 12);
 });
