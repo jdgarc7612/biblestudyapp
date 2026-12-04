@@ -1,14 +1,16 @@
 import { useRouter } from "expo-router";
 import { useEffect, useMemo, useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
-import { BLUE, TimelineRow } from "../journal/journal-ui";
-import { serifFont } from "../../constants/fonts";
-import { groupByMonth, journalTimeline, searchTimeline } from "../../lib/journal";
+import { chapterTitle, getBook } from "../../lib/bible";
+import { localDateString } from "../../lib/date";
+import { groupByMonth, itemPreview, journalTimeline, searchTimeline, type TimelineItem } from "../../lib/journal";
+import { methodInfo } from "../../lib/study-journal";
 import { listSaved } from "../../lib/verse-marks";
 import { useAppStore } from "../../store/useAppStore";
 import { PrivateNote } from "./private-note";
+import { GrowChips, GrowList, GrowRow, TextAction, UpNextCard } from "./ui";
 
 type Show = "all" | "entries" | "studies";
 
@@ -18,10 +20,15 @@ const FILTERS: { id: Show; label: string }[] = [
   { id: "studies", label: "Studies" },
 ];
 
+/** Search shows once there's enough to search. */
+const SEARCH_FROM = 4;
+
+const day = (at: number) => new Date(at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+
 /**
- * Journal, in the Grow tab: what you've written and the studies you've finished, newest first,
- * with your verse notes and saved verses a tap away. Prayers have their own section, Pray.
- * `show` opens it on one kind.
+ * Journal, in the Grow tab: a question to write from, your notes and saved verses, then what
+ * you've written and the studies you've finished, by month. Prayers have their own section,
+ * Pray. `show` opens it on one kind.
  */
 export function JournalSection({ show }: { show?: string }) {
   const router = useRouter();
@@ -29,10 +36,13 @@ export function JournalSection({ show }: { show?: string }) {
   useEffect(() => {
     if (show === "entries" || show === "studies") setFilter(show);
   }, [show]);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
 
   const entries = useAppStore((s) => s.journalEntries);
   const studies = useAppStore((s) => s.studyEntries);
+  const lastRead = useAppStore((s) => s.lastRead);
+  const lastReadDate = useAppStore((s) => s.lastReadDate);
   const noteCount = useAppStore((s) => Object.values(s.verseNotes).filter((n) => n.text).length);
   const savedCount = useAppStore((s) => listSaved(s.savedVerses).length);
 
@@ -43,6 +53,17 @@ export function JournalSection({ show }: { show?: string }) {
   );
   const months = groupByMonth(items);
   const searching = query.trim().length > 0;
+  const panel = searchOpen || filter !== "all" || searching;
+  const closePanel = () => {
+    setSearchOpen(false);
+    setQuery("");
+    setFilter("all");
+  };
+
+  // A question to write from: the chapter you last read, or an open one.
+  const book = lastRead ? getBook(lastRead.book) : undefined;
+  const chapter = book && lastRead ? chapterTitle(book.name, lastRead.chapter) : undefined;
+  const prompt = chapter ? `What stood out to you in ${chapter}?` : "What's on your heart today?";
 
   const notesSub = [
     noteCount ? `${noteCount} ${noteCount === 1 ? "note" : "notes"}` : "",
@@ -51,99 +72,85 @@ export function JournalSection({ show }: { show?: string }) {
 
   return (
     <View>
-      <Pressable
-        onPress={() => router.push("/journal/write")}
-        className="flex-row items-center justify-center rounded-2xl py-3 mb-3 active:opacity-80"
-        style={{ backgroundColor: BLUE }}
-      >
-        <Ionicons name="create-outline" size={17} color="#FFFFFF" />
-        <Text className="text-[15px] font-semibold text-white ml-2">Write an entry</Text>
-      </Pressable>
-      <Pressable
-        onPress={() => router.push("/notes")}
-        accessibilityRole="button"
-        className="flex-row items-center rounded-2xl border border-gray-100 dark:border-gray-800 px-4 py-3.5 mb-5 active:opacity-70"
-      >
-        <View className="w-9 h-9 rounded-full bg-brand-blue/10 items-center justify-center mr-3">
-          <Ionicons name="bookmark-outline" size={16} color={BLUE} />
-        </View>
-        <View className="flex-1">
-          <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">Notes and saved verses</Text>
-          <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5" numberOfLines={1}>
-            {notesSub.length ? notesSub.join(" · ") : "What you note and save while reading"}
-          </Text>
-        </View>
-        <Ionicons name="chevron-forward" size={16} color="#9CA3AF" />
-      </Pressable>
+      <UpNextCard
+        context={chapter ? (lastReadDate === localDateString() ? "From today's reading" : "From your last reading") : undefined}
+        title={prompt}
+        line={chapter ? "A few lines about it while it's fresh." : "Write what you're learning, or what you're carrying."}
+        action="Write an entry"
+        onAction={() => router.push({ pathname: "/journal/write", params: { prompt } })}
+      />
+
+      <GrowList label="Notes and saved verses">
+        <GrowRow
+          icon="bookmark-outline"
+          title="Notes and saved verses"
+          sub={notesSub.length ? notesSub.join(" · ") : "What you note and save while reading"}
+          onPress={() => router.push("/notes")}
+        />
+      </GrowList>
 
       {everything.length === 0 ? (
-        <View className="rounded-3xl bg-brand-blue/5 dark:bg-brand-blue/15 px-5 py-6">
-          <Text style={{ fontFamily: serifFont }} className="text-[20px] leading-7 text-gray-900 dark:text-white mb-2">
-            A quiet place for what God is doing
-          </Text>
-          <Text className="text-[15px] leading-6 text-gray-600 dark:text-gray-300">
-            Write what you&apos;re learning and what&apos;s on your heart. Studies you finish show up here too, so you
-            can look back on all of it in one place.
-          </Text>
-        </View>
+        <GrowList label="Your journal">
+          <GrowRow
+            icon="create-outline"
+            title="Nothing here yet"
+            sub="Entries and the studies you finish gather here"
+            onPress={() => router.push("/journal/write")}
+          />
+        </GrowList>
       ) : (
         <>
-          {everything.length >= 4 && (
-            <View className="flex-row items-center rounded-2xl bg-gray-100 dark:bg-gray-800 px-3.5 mb-3">
-              <Ionicons name="search" size={15} color="#9CA3AF" />
-              <TextInput
-                value={query}
-                onChangeText={setQuery}
-                placeholder="Search your journal"
-                placeholderTextColor="#9CA3AF"
-                className="flex-1 py-2.5 ml-2 text-[15px] text-gray-900 dark:text-white"
-                accessibilityLabel="Search your journal"
-                returnKeyType="search"
-              />
-              {searching && (
-                <Pressable onPress={() => setQuery("")} hitSlop={8} accessibilityLabel="Clear search">
-                  <Ionicons name="close-circle" size={16} color="#9CA3AF" />
-                </Pressable>
+          {panel && (
+            <View className="mb-2">
+              {everything.length >= SEARCH_FROM && (
+                <View className="flex-row items-center rounded-2xl bg-gray-100 dark:bg-gray-800 px-3.5 mb-3">
+                  <Ionicons name="search" size={15} color="#9CA3AF" />
+                  <TextInput
+                    value={query}
+                    onChangeText={setQuery}
+                    autoFocus={searchOpen && !searching}
+                    placeholder="Search your journal"
+                    placeholderTextColor="#9CA3AF"
+                    className="flex-1 py-2.5 ml-2 text-[15px] text-gray-900 dark:text-white"
+                    accessibilityLabel="Search your journal"
+                    returnKeyType="search"
+                  />
+                  {searching && (
+                    <Pressable onPress={() => setQuery("")} hitSlop={8} accessibilityLabel="Clear search">
+                      <Ionicons name="close-circle" size={16} color="#9CA3AF" />
+                    </Pressable>
+                  )}
+                </View>
               )}
+              <View className="flex-row items-start justify-between">
+                <GrowChips items={FILTERS} value={filter} onChange={setFilter} />
+                <View className="pt-1.5">
+                  <TextAction label="Done" onPress={closePanel} />
+                </View>
+              </View>
             </View>
           )}
 
-          <View className="flex-row mb-5" style={{ gap: 6 }} accessibilityRole="tablist">
-            {FILTERS.map((f) => {
-              const on = f.id === filter;
-              return (
-                <Pressable
-                  key={f.id}
-                  onPress={() => setFilter(f.id)}
-                  accessibilityRole="tab"
-                  accessibilityState={{ selected: on }}
-                  className={`rounded-full px-3.5 py-1.5 ${on ? "" : "border border-gray-200 dark:border-gray-700"}`}
-                  style={on ? { backgroundColor: BLUE } : undefined}
-                >
-                  <Text className={`text-[13px] font-semibold ${on ? "text-white" : "text-gray-600 dark:text-gray-300"}`}>{f.label}</Text>
-                </Pressable>
-              );
-            })}
-          </View>
-
           {months.length === 0 ? (
-            <Text className="text-[15px] text-gray-500 dark:text-gray-400 text-center mt-6">
-              {searching
-                ? "Nothing in your journal matches that."
-                : filter === "entries"
-                  ? "No entries yet. Tap Write an entry to start one."
-                  : "Finished studies show up here. Start one under Studies."}
-            </Text>
+            <GrowList label={searching ? "No matches" : filter === "entries" ? "Entries" : "Studies"}>
+              <GrowRow
+                icon={searching ? "search" : filter === "entries" ? "create-outline" : "book-outline"}
+                title={searching ? "Nothing in your journal matches that" : filter === "entries" ? "No entries yet" : "No finished studies yet"}
+                sub={searching ? "Try other words" : filter === "entries" ? "Write one from the card above" : "Start one under Studies"}
+              />
+            </GrowList>
           ) : (
-            months.map((m) => (
-              <View key={m.label} className="mb-5">
-                <Text className="text-xs font-semibold uppercase tracking-wide text-brand-earth mb-2">{m.label}</Text>
-                <View className="rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden">
-                  {m.items.map((item, i) => (
-                    <TimelineRow key={`${item.kind}-${item.id}`} item={item} first={i === 0} />
-                  ))}
-                </View>
-              </View>
+            months.map((m, i) => (
+              <GrowList
+                key={m.label}
+                label={m.label}
+                action={i === 0 && !panel ? "Search" : undefined}
+                onAction={() => setSearchOpen(true)}
+              >
+                {m.items.map((item) => (
+                  <JournalRow key={`${item.kind}-${item.id}`} item={item} />
+                ))}
+              </GrowList>
             ))
           )}
         </>
@@ -151,4 +158,35 @@ export function JournalSection({ show }: { show?: string }) {
       <PrivateNote />
     </View>
   );
+}
+
+/** One thing in the journal: an entry in your own words, or a study you finished. */
+function JournalRow({ item }: { item: TimelineItem }) {
+  const router = useRouter();
+  if (item.kind === "entry") {
+    const preview = itemPreview(item);
+    const ref = item.entry.verse?.reference;
+    return (
+      <GrowRow
+        icon="create-outline"
+        serif
+        title={preview || ref || "Entry"}
+        sub={`Entry · ${day(item.at)}${ref ? ` · ${ref}` : ""}`}
+        onPress={() => router.push({ pathname: "/journal/write", params: { id: item.id } })}
+      />
+    );
+  }
+  if (item.kind === "study") {
+    const method = item.study.method === "prayerful" ? "Listen and pray" : `${methodInfo(item.study.method).name} study`;
+    return (
+      <GrowRow
+        icon={item.study.method === "prayerful" ? "ear-outline" : "book-outline"}
+        serif
+        title={item.study.reference}
+        sub={`${method} · ${day(item.at)}`}
+        onPress={() => router.push({ pathname: "/journal/entry", params: { id: item.id } })}
+      />
+    );
+  }
+  return null;
 }
