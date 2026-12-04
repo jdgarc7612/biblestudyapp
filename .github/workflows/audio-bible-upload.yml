@@ -3,6 +3,9 @@ name: Audio Bible upload (R2)
 # "Audio Bible (BSB)" workflow) into the Cloudflare R2 bucket omeora-audio,
 # under bsb/<book>/. Books already in the bucket are skipped unless forced.
 on:
+  push:
+    branches: [claude/project-thread-paj95p]
+    paths: [.github/workflows/audio-bible-upload.yml]
   workflow_dispatch:
     inputs:
       books:
