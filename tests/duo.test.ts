@@ -44,9 +44,8 @@ test("front screen with no strip to draw in keeps the tabs at the bottom", () =>
   assert.equal(l?.railWidth, 0);
 });
 
-test("open sideways with no strip still gets a usable rail", () => {
+test("open sideways with no strip keeps the split but puts the tabs at the bottom", () => {
   const l = duoLayout(DUO, { width: 951, height: 537 }, none);
-  assert.equal(l?.tabs, "right");
-  assert.equal(l?.railWidth, 76);
-  assert.equal(l?.railTop, 12);
+  assert.equal(l?.tabs, "bottom");
+  assert.equal(l?.split, "row");
 });
