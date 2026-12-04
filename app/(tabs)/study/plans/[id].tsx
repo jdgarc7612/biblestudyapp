@@ -2,7 +2,7 @@ import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { LayoutAnimation, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "../../../../components/safe-area-view";
 
 import { GroupAnswers, TogetherCard, useStudyingTogether } from "../../../../components/friends/together";
 import { PlanHero } from "../../../../components/plans/plan-cover";

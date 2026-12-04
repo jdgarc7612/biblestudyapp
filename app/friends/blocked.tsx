@@ -1,7 +1,7 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "../../components/safe-area-view";
 
 import { BackButton } from "../../components/back-button";
 import { Avatar, Notice, PersonName, PillButton } from "../../components/friends/ui";

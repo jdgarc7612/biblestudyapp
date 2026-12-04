@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "../../components/safe-area-view";
 
 import { formatAskedDate } from "../../components/ai/answer-card";
 import { NOTE_RESULT_TEXT, useAddAnswerToNote, useOpenAnswerPassage } from "../../components/ai/answer-actions";

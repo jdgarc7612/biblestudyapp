@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { Image, Pressable, ScrollView, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "../components/safe-area-view";
 
 import { AI_PURPLE } from "../constants/ai";
 import { useColorScheme } from "../hooks/use-color-scheme";

@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "../../../components/safe-area-view";
 
 import { CardMenu, DeckRow, NewListSheet } from "../../../components/study/memory-panel";
 import { Sheet } from "../../../components/memory/sheet";

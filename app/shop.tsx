@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "../components/safe-area-view";
 
 import { AI_DAILY_QUESTION_LIMIT } from "../lib/ai-config";
 import { claimShopQuestion } from "../lib/ai-client";

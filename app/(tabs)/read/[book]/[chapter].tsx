@@ -18,7 +18,8 @@ import {
 import { WHOLE_CHAPTER } from "../../../../lib/study-journal";
 import { JournalNudge } from "../../../../components/journal/journal-card";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaView } from "../../../../components/safe-area-view";
 
 import { StudyPanel, type OpenTarget, type StudyTab } from "../../../../components/read/study-panel";
 import { VerseActionSheet, type SheetStatus } from "../../../../components/read/verse-action-sheet";

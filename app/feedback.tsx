@@ -11,7 +11,7 @@ import {
   View,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "../components/safe-area-view";
 
 import { useAccount } from "../lib/auth/account";
 import { track } from "../lib/activity";
