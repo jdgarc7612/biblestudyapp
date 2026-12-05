@@ -10,7 +10,7 @@
  */
 
 export const LEGAL_DRAFT = false;
-export const LEGAL_UPDATED = "December 2, 2026";
+export const LEGAL_UPDATED = "December 5, 2026";
 /** Temporary until the app has its own address. */
 export const CONTACT_EMAIL = "hello@omeora.com";
 /** Who runs Omeora. */
@@ -96,6 +96,12 @@ export const PRIVACY: LegalSection[] = [
     heading: "Feedback",
     body: [
       "When you send feedback, we keep your message, the screen you were on, your app version and device type, and, if you're signed in, a link to your account. If you're not signed in and add an email for a reply, we keep that too.",
+    ],
+  },
+  {
+    heading: "If a screen crashes",
+    body: [
+      "If a screen crashes, we keep the error message, the screen and your app version so we can fix it, along with your device type and, if you're signed in, a link to your account. Nothing you've written is included.",
     ],
   },
   {

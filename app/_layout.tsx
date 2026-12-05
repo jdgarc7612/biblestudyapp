@@ -1,15 +1,19 @@
-import { Stack, useNavigationContainerRef, usePathname } from "expo-router";
+import { type ErrorBoundaryProps, Stack, useNavigationContainerRef, usePathname, useRouter } from "expo-router";
 import Head from "expo-router/head";
 import { useEffect } from "react";
+import { Image, Pressable, Text, View } from "react-native";
 import "../global.css";
 
 import { AiConsentSheet } from "../components/ai-consent-sheet";
+import { SafeAreaView } from "../components/safe-area-view";
 import { ConsentBanner } from "../components/consent-banner";
 import { WhatsNewPopup } from "../components/whats-new/whats-new-popup";
 import { useAppearanceSync } from "../hooks/use-appearance-sync";
+import { useColorScheme } from "../hooks/use-color-scheme";
 import { recordPlace } from "../hooks/use-back";
 import { useGateView } from "../hooks/use-gate-view";
 import { trackScreen } from "../lib/activity";
+import { logClientError } from "../lib/client-errors";
 import { initAnalytics, pageView } from "../lib/analytics";
 import { useReminders } from "../hooks/use-reminders";
 import { initAccount } from "../lib/auth/account";
@@ -17,6 +21,70 @@ import { initBetaGate } from "../lib/auth/beta-gate";
 import { noteScreen } from "../lib/feedback";
 import { focusedPlace, type NavState } from "../lib/nav-trail";
 import { initWhatsNew } from "../lib/whats-new-popup";
+
+const BLUE = "#4A6FA5";
+
+/**
+ * Shown in place of a screen that crashed. Try again re-renders it; Send feedback opens the
+ * feedback form instead. One short row about the crash goes to the error log (lib/client-errors.ts).
+ */
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  const router = useRouter();
+  const pathname = usePathname();
+  const dark = useColorScheme() === "dark";
+
+  useEffect(() => {
+    logClientError(error, pathname);
+  }, [error, pathname]);
+
+  const sendFeedback = () => {
+    // Swap the broken screen for the form first, so trying again shows the form, not the crash.
+    router.replace("/feedback");
+    retry();
+  };
+
+  return (
+    <SafeAreaView className="flex-1 bg-white dark:bg-gray-900">
+      <View className="flex-1 items-center justify-center px-8">
+        <View className="w-full items-center" style={{ maxWidth: 360 }}>
+          <Image
+            source={
+              dark ? require("../assets/images/omeora-mark-dark.png") : require("../assets/images/omeora-mark-light.png")
+            }
+            accessibilityRole="image"
+            accessibilityLabel="Omeora"
+            resizeMode="contain"
+            style={{ width: 56, height: 56 }}
+          />
+          <Text
+            className="text-[22px] leading-[28px] font-bold text-gray-900 dark:text-white text-center mt-5"
+            accessibilityRole="header"
+          >
+            Something went wrong on this screen.
+          </Text>
+          <Text className="text-[15px] leading-[21px] text-gray-500 dark:text-gray-400 text-center mt-2">
+            Your study is safe. Try again, or tell us what happened.
+          </Text>
+          <Pressable
+            onPress={retry}
+            accessibilityRole="button"
+            className="w-full h-[52px] rounded-2xl items-center justify-center mt-7 active:opacity-80"
+            style={{ backgroundColor: BLUE }}
+          >
+            <Text className="text-base font-semibold text-white">Try again</Text>
+          </Pressable>
+          <Pressable
+            onPress={sendFeedback}
+            accessibilityRole="button"
+            className="w-full h-11 mt-1.5 items-center justify-center active:opacity-60"
+          >
+            <Text className="text-[15px] font-medium text-brand-blue">Send feedback</Text>
+          </Pressable>
+        </View>
+      </View>
+    </SafeAreaView>
+  );
+}
 
 export default function RootLayout() {
   const pathname = usePathname();
