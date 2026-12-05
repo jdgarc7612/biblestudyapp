@@ -27,6 +27,7 @@ import { ParallelChapter, otherTranslation } from "../../../../components/read/p
 import { useDuo } from "../../../../hooks/use-duo";
 import { SettingCard } from "../../../../components/read/setting-card";
 import { DeepDiveSheet } from "../../../../components/read/deep-dive-sheet";
+import { AskAIChat, type AskAIParams } from "../../../../components/ai/ask-ai-chat";
 import { hasDeepDive } from "../../../../data/study/deep-dive";
 import { ReaderTitlePill } from "../../../../components/read/reader-title-pill";
 import { contextNoteForChapter } from "../../../../data/study/context-notes";
@@ -289,6 +290,28 @@ function ChapterReader({
   const [paneHeight, setPaneHeight] = useState(0);
   // Open and sideways: a second translation of the chapter shown beside the reader.
   const [parallel, setParallel] = useState<TranslationId | null>(null);
+  // Open and sideways, Ask AI and Go Deeper open in the side panel beside the chapter, and the
+  // panel can be hidden so the chapter fills the screen. Anything opened there shows it again.
+  const inRow = split === "row";
+  const [aiParams, setAiParams] = useState<AskAIParams | null>(null);
+  const [aiKey, setAiKey] = useState(0);
+  const [paneHidden, setPaneHidden] = useState(false);
+  const openAI = (params: AskAIParams) => {
+    setAiParams(params);
+    setAiKey((k) => k + 1);
+    setPaneHidden(false);
+  };
+  const openDeepDive = () => {
+    track("go_deeper", `${bookId} ${chapterNum}`);
+    setDeepDiveOpen(true);
+    if (inRow) setPaneHidden(false);
+  };
+  useEffect(() => {
+    if (sheetOpen || parallel) setPaneHidden(false);
+  }, [sheetOpen, parallel]);
+  useEffect(() => {
+    setDeepDiveOpen(false);
+  }, [bookId, chapterNum]);
   // Which tab (and word) the study panel opens on. A context note's "word to notice" sets both.
   const [studyTab, setStudyTab] = useState<StudyTab>(routeTab);
   const [initialWord, setInitialWord] = useState<number | undefined>(routeWord);
@@ -488,7 +511,7 @@ function ChapterReader({
   };
   const swipeRef = useRef({ enabled: true, canNext: false, canPrev: false, width: 400, go: (_d: "next" | "prev") => {} });
   swipeRef.current = {
-    enabled: !sheetOpen && !actionsOpen && !deepDiveOpen && !readingOpen && !pickerOpen,
+    enabled: !sheetOpen && !actionsOpen && !(deepDiveOpen && !inRow) && !readingOpen && !pickerOpen,
     canNext: !!next,
     canPrev: !!prev,
     width: windowWidth,
@@ -653,16 +676,21 @@ function ChapterReader({
 
   const goToAI = (autoAsk?: "insights", question?: string) => {
     clearSelection();
-    router.push({
-      pathname: "/ai",
-      params: {
-        verseRef: verseReference,
-        verseText: selectedText,
-        translation,
-        ...(autoAsk ? { autoAsk } : {}),
-        ...(question ? { question } : {}),
-      },
-    });
+    const params = {
+      verseRef: verseReference,
+      verseText: selectedText,
+      translation,
+      ...(autoAsk ? { autoAsk } : {}),
+      ...(question ? { question } : {}),
+    };
+    if (inRow) openAI(params);
+    else router.push({ pathname: "/ai", params });
+  };
+
+  // A draft question for Ask AI: in the side panel when open sideways, otherwise the Ask AI tab.
+  const askDraft = (draft: string) => {
+    if (inRow) openAI({ draft });
+    else router.push({ pathname: "/ai", params: { draft } });
   };
 
   const openPassage = (target: OpenTarget) => {
@@ -696,8 +724,8 @@ function ChapterReader({
   };
 
   // Where the verse bar goes: under the chapter as on other phones, or in the Duo's side panel.
-  // With a second translation open in that panel, it stays under the chapter.
-  const barInMain = !split || (split === "row" && !!parallel);
+  // With the panel hidden, or holding a second translation, Ask AI or Go Deeper, it stays under the chapter.
+  const barInMain = !split || (inRow && (paneHidden || !!parallel || !!aiParams || deepDiveOpen));
 
   const chapterNav = (
       <View
@@ -899,22 +927,71 @@ function ChapterReader({
         />
     ) : null;
 
+  // Go Deeper: a slide-up sheet, or in the side panel when open sideways. In the panel it stays
+  // open while a word or verse it points to is studied in the chapter beside it.
+  const renderDeepDive = (inline: boolean) =>
+    deepDiveAvailable && contextNote ? (
+      <DeepDiveSheet
+        inline={inline}
+        visible={deepDiveOpen}
+        onClose={() => setDeepDiveOpen(false)}
+        bookId={bookId}
+        chapter={chapterNum}
+        reference={chapterTitle(book.name, chapterNum)}
+        title={contextNote.title}
+        onWord={(v, s) => {
+          if (!inline) setDeepDiveOpen(false);
+          studyWord(v, s);
+        }}
+        onVerse={(v) => {
+          if (!inline) setDeepDiveOpen(false);
+          setSelection({ anchor: v, focus: v });
+        }}
+        onPersonalize={() => {
+          if (!inline) setDeepDiveOpen(false);
+          askDraft(
+            `Help me apply ${chapterTitle(book.name, chapterNum)} (${contextNote.title}) to my own life. Here's what's going on for me: `,
+          );
+        }}
+      />
+    ) : null;
+
   // iPhone Duo, open: the half beside the chapter. Sideways it is always there; upright it opens
   // below the fold when a verse is selected, so reading keeps the full screen otherwise.
-  const paneShown = split === "row" || (split === "column" && !!selection);
+  const paneShown = (inRow && !paneHidden) || (split === "column" && !!selection);
+  const studyInPane = !!selection && sheetOpen;
+  const aiShown = inRow && !!aiParams && !studyInPane;
   const mainStyle = !paneShown
     ? { flex: 1 }
     : split === "row"
       ? { width: Math.round(windowWidth / 2 - (duo?.tabs === "left" ? duo.railWidth : 0)) }
       : { height: Math.round(windowHeight / 2 - insets.top) };
-  const pane = paneShown ? (
+  // Sideways the panel stays mounted while hidden, so an Ask AI chat keeps its place.
+  const pane = paneShown || inRow ? (
     <View
       onLayout={(e) => setPaneHeight(e.nativeEvent.layout.height)}
       className="flex-1 bg-gray-50 dark:bg-gray-800/40 border-gray-100 dark:border-gray-800"
-      style={split === "row" ? { borderLeftWidth: 1 } : { borderTopWidth: 1 }}
+      style={[split === "row" ? { borderLeftWidth: 1 } : { borderTopWidth: 1 }, paneShown ? null : { display: "none" }]}
     >
-      {selection && sheetOpen ? (
+      {inRow && aiParams ? (
+        <View style={[{ flex: 1 }, aiShown ? null : { display: "none" }]}>
+          <AskAIChat
+            key={aiKey}
+            embedded
+            params={aiParams}
+            onClose={() => setAiParams(null)}
+            onReference={(ref) => {
+              if (ref.book.id !== bookId || ref.chapter !== chapterNum || !ref.verse) return false;
+              setSelection({ anchor: ref.verse, focus: ref.endVerse ?? ref.verse });
+              return true;
+            }}
+          />
+        </View>
+      ) : null}
+      {aiShown ? null : studyInPane ? (
         renderStudyPanel(true)
+      ) : inRow && deepDiveOpen && deepDiveAvailable && contextNote ? (
+        renderDeepDive(true)
       ) : parallel && split === "row" ? (
         <ParallelChapter
           translation={parallel}
@@ -951,10 +1028,7 @@ function ChapterReader({
                 icon="compass-outline"
                 label="Go Deeper"
                 detail="Setting, background and themes"
-                onPress={() => {
-                  track("go_deeper", `${bookId} ${chapterNum}`);
-                  setDeepDiveOpen(true);
-                }}
+                onPress={openDeepDive}
               />
             ) : null}
             <PaneAction
@@ -962,9 +1036,7 @@ function ChapterReader({
               label="Ask about this chapter"
               detail="Omeora answers from Scripture"
               color={AI_PURPLE}
-              onPress={() =>
-                router.push({ pathname: "/ai", params: { draft: `About ${chapterTitle(book.name, chapterNum)}: ` } })
-              }
+              onPress={() => askDraft(`About ${chapterTitle(book.name, chapterNum)}: `)}
             />
           </View>
         </ScrollView>
@@ -992,7 +1064,24 @@ function ChapterReader({
           onChooseChapter={() => setPickerOpen(true)}
           themeColors={themeColors}
         />
-        <View className="flex-1 flex-row justify-end">
+        <View className="flex-1 flex-row justify-end" style={{ gap: 8 }}>
+          {inRow ? (
+            <Pressable
+              onPress={() => setPaneHidden((hidden) => !hidden)}
+              hitSlop={6}
+              accessibilityRole="button"
+              accessibilityLabel={paneHidden ? "Show study panel" : "Hide study panel"}
+              accessibilityState={{ expanded: !paneHidden }}
+              className={`w-9 h-9 rounded-full items-center justify-center active:opacity-60 ${themeColors ? "" : "bg-gray-100 dark:bg-gray-800"}`}
+              style={themeColors ? { backgroundColor: `${themeColors.accent}1F` } : undefined}
+            >
+              <Ionicons
+                name={paneHidden ? "browsers-outline" : "browsers"}
+                size={18}
+                color={themeColors?.accent ?? BLUE}
+              />
+            </Pressable>
+          ) : null}
           <Pressable
             onPress={() => setReadingOpen(true)}
             hitSlop={6}
@@ -1044,10 +1133,7 @@ function ChapterReader({
             places
             onGoDeeper={
               deepDiveAvailable
-                ? () => {
-                    track("go_deeper", `${bookId} ${chapterNum}`);
-                    setDeepDiveOpen(true);
-                  }
+                ? openDeepDive
                 : undefined
             }
           />
@@ -1208,33 +1294,7 @@ function ChapterReader({
         onSelect={openFromPicker}
       />
 
-      {deepDiveAvailable && contextNote && (
-        <DeepDiveSheet
-          visible={deepDiveOpen}
-          onClose={() => setDeepDiveOpen(false)}
-          bookId={bookId}
-          chapter={chapterNum}
-          reference={chapterTitle(book.name, chapterNum)}
-          title={contextNote.title}
-          onWord={(v, s) => {
-            setDeepDiveOpen(false);
-            studyWord(v, s);
-          }}
-          onVerse={(v) => {
-            setDeepDiveOpen(false);
-            setSelection({ anchor: v, focus: v });
-          }}
-          onPersonalize={() => {
-            setDeepDiveOpen(false);
-            router.push({
-              pathname: "/ai",
-              params: {
-                draft: `Help me apply ${chapterTitle(book.name, chapterNum)} (${contextNote.title}) to my own life. Here's what's going on for me: `,
-              },
-            });
-          }}
-        />
-      )}
+      {inRow ? null : renderDeepDive(false)}
 
       {split ? null : renderStudyPanel(false)}
     </SafeAreaView>
