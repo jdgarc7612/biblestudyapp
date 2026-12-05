@@ -1,4 +1,4 @@
-import { daysBetweenLocalDates } from "./date";
+import { daysBetweenLocalDates, localDateString } from "./date";
 
 export type StreakKind = "read" | "memory";
 
@@ -9,7 +9,6 @@ export const DAILY_SESSION_TOKENS = 5;
 export const PERFECT_RECALL_BONUS = 5;
 export const ONBOARDING_BONUS = 10;
 export const REFERRAL_BONUS = 25;
-export const STREAK_FREEZE_COST = 25;
 /** One extra Ask AI question for the day, at most one a day (the account enforces it). */
 export const EXTRA_QUESTION_COST = 50;
 export const DAILY_ROUTINE_TOKEN_CAP = 20;
@@ -24,50 +23,88 @@ export interface StreakFields {
   current: number;
   longest: number;
   lastDate: string | null;
-  freezesAvailable: number;
+}
+
+/** A streak that ended the day you came back, kept for that day so you can restore it. */
+export interface StreakBreak {
+  streak: number;
+  missed: number;
+  date: string;
 }
 
 export interface StreakUpdateResult extends StreakFields {
   isNewDay: boolean;
-  freezeConsumed: boolean;
+  /** Set when today's activity started the streak over after a gap you can still restore. */
+  broke: StreakBreak | null;
+}
+
+/** Restore streak: a streak of at least 7 days, after 1 or 2 missed days, at 25 tokens a missed day. */
+export const RESTORE_MIN_STREAK = 7;
+export const RESTORE_MAX_MISSED = 2;
+export const RESTORE_COST_PER_DAY = 25;
+
+export function addDaysToLocalDate(date: string, days: number): string {
+  const d = new Date(`${date}T00:00:00`);
+  d.setDate(d.getDate() + days);
+  return localDateString(d);
+}
+
+/** Missed days between the last logged day and today, when a restore could still cover them. */
+function restorableMissed(current: number, lastDate: string | null, today: string): number | null {
+  if (!lastDate || current < RESTORE_MIN_STREAK) return null;
+  const missed = daysBetweenLocalDates(lastDate, today) - 1;
+  return missed >= 1 && missed <= RESTORE_MAX_MISSED ? missed : null;
+}
+
+export function updateStreakForToday(fields: StreakFields, today: string): StreakUpdateResult {
+  if (fields.lastDate === today) return { ...fields, isNewDay: false, broke: null };
+
+  let current: number;
+  let broke: StreakBreak | null = null;
+  if (fields.lastDate === null) {
+    current = 1;
+  } else if (daysBetweenLocalDates(fields.lastDate, today) === 1) {
+    current = fields.current + 1;
+  } else {
+    current = 1;
+    const missed = restorableMissed(fields.current, fields.lastDate, today);
+    if (missed !== null) broke = { streak: fields.current, missed, date: today };
+  }
+
+  return { current, longest: Math.max(fields.longest, current), lastDate: today, isNewDay: true, broke };
+}
+
+export interface RestoreOffer {
+  streak: number;
+  missed: number;
+  cost: number;
 }
 
 /**
- * A missed single day is forgiven if a freeze is available (freezes don't
- * cover multi-day gaps — that's a full reset, same as having no freeze).
+ * The restore on offer today, if any. Before you do anything today it comes from the gap since
+ * your last day; once today's activity has started the streak over, from the break it recorded.
+ * It lasts until midnight.
  */
-export function updateStreakForToday(fields: StreakFields, today: string): StreakUpdateResult {
-  if (fields.lastDate === today) {
-    return { ...fields, isNewDay: false, freezeConsumed: false };
+export function restoreOffer(
+  fields: { current: number; lastDate: string | null },
+  brk: StreakBreak | null | undefined,
+  today: string
+): RestoreOffer | null {
+  if (brk && brk.date === today && fields.lastDate === today && fields.current < brk.streak) {
+    return { streak: brk.streak, missed: brk.missed, cost: brk.missed * RESTORE_COST_PER_DAY };
   }
+  const missed = restorableMissed(fields.current, fields.lastDate, today);
+  return missed === null ? null : { streak: fields.current, missed, cost: missed * RESTORE_COST_PER_DAY };
+}
 
-  let current: number;
-  let freezesAvailable = fields.freezesAvailable;
-  let freezeConsumed = false;
-
-  if (fields.lastDate === null) {
-    current = 1;
-  } else {
-    const gap = daysBetweenLocalDates(fields.lastDate, today);
-    if (gap === 1) {
-      current = fields.current + 1;
-    } else if (gap === 2 && freezesAvailable > 0) {
-      current = fields.current + 1;
-      freezesAvailable -= 1;
-      freezeConsumed = true;
-    } else {
-      current = 1;
-    }
-  }
-
-  return {
-    current,
-    longest: Math.max(fields.longest, current),
-    lastDate: today,
-    freezesAvailable,
-    isNewDay: true,
-    freezeConsumed,
-  };
+/** The streak once restored. If you already logged today, today counts as the next day of it. */
+export function restoredStreak(
+  fields: { current: number; lastDate: string | null },
+  offer: RestoreOffer,
+  today: string
+): { current: number; lastDate: string } {
+  if (fields.lastDate === today) return { current: offer.streak + 1, lastDate: today };
+  return { current: offer.streak, lastDate: addDaysToLocalDate(today, -1) };
 }
 
 /**

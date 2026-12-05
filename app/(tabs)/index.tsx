@@ -20,6 +20,8 @@ import {
   PLAN_WHY,
   type HomeGoal,
 } from "../../lib/home-goal";
+import { RestoreStreakCard } from "../../components/home/restore-streak";
+import { liveStreak } from "../../lib/journey";
 import { listPrayers, nextCheckIn, type PrayerItem } from "../../lib/journal";
 import { buildReviewQueue, deckSummary } from "../../lib/memory";
 import { finishedADayOn, getPlan, nextDay, readingsLabel, type StudyPlan } from "../../lib/plans";
@@ -63,6 +65,8 @@ export default function HomeScreen() {
   const currentReadStreak = useAppStore((s) => s.currentReadStreak);
   const currentMemoryStreak = useAppStore((s) => s.currentMemoryStreak);
   const tokenBalance = useAppStore((s) => s.tokenBalance);
+  const lastReadDate = useAppStore((s) => s.lastReadDate);
+  const lastMemoryDate = useAppStore((s) => s.lastMemoryCompletionDate);
   const translation = useAppStore((s) => s.translation);
   const lastRead = useAppStore((s) => s.lastRead);
   const memoryDeck = useAppStore((s) => s.memoryDeck);
@@ -306,6 +310,10 @@ export default function HomeScreen() {
     },
   };
 
+  // A streak whose last day was before yesterday has ended, so the pill shows 0 (Restore may offer it back).
+  const readStreak = liveStreak(currentReadStreak, lastReadDate, dateKey);
+  const memoryStreak = liveStreak(currentMemoryStreak, lastMemoryDate, dateKey);
+
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
       <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : undefined}>
@@ -325,14 +333,16 @@ export default function HomeScreen() {
               <Pressable
                 className="flex-row items-center rounded-full bg-gray-50 dark:bg-gray-800 px-3 py-1.5 mt-1 active:opacity-70"
                 style={{ gap: 10 }}
-                accessibilityLabel={`Reading streak ${currentReadStreak} days, memory streak ${currentMemoryStreak} days, ${tokenBalance} tokens`}
+                accessibilityLabel={`Reading streak ${readStreak} days, memory streak ${memoryStreak} days, ${tokenBalance} tokens`}
               >
-                <Stat icon="book" color={BLUE} value={currentReadStreak} />
-                <Stat icon="flame" color={EARTH} value={currentMemoryStreak} />
+                <Stat icon="book" color={BLUE} value={readStreak} />
+                <Stat icon="flame" color={EARTH} value={memoryStreak} />
                 <Stat icon="sparkles" color={BLUE} value={tokenBalance} />
               </Pressable>
             </Link>
           </View>
+
+          <RestoreStreakCard today={dateKey} />
 
           {card}
 

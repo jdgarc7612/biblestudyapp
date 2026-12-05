@@ -12,7 +12,10 @@ import {
   EXTRA_QUESTION_COST,
   ONBOARDING_BONUS,
   PERFECT_RECALL_BONUS,
-  STREAK_FREEZE_COST,
+  RESTORE_COST_PER_DAY,
+  restoreOffer,
+  restoredStreak,
+  type StreakBreak,
   STREAK_MILESTONES,
   StreakKind,
   updateStreakForToday,
@@ -226,6 +229,7 @@ interface AppState {
   currentReadStreak: number;
   longestReadStreak: number;
   lastReadDate: string | null;
+  /** No longer used: Restore streak replaced freezes (kept so older synced copies still load). */
   readStreakFreezesAvailable: number;
 
   // Memory streak
@@ -233,6 +237,8 @@ interface AppState {
   longestMemoryStreak: number;
   lastMemoryCompletionDate: string | null;
   memoryStreakFreezesAvailable: number;
+  /** Streaks that ended today after a gap you can still restore (this device only). */
+  streakBreaks: Partial<Record<StreakKind, StreakBreak | null>>;
 
   // Earning caps / anti-gaming
   tokensEarnedToday: number;
@@ -366,7 +372,10 @@ interface AppState {
   logReadEngagement: () => void;
   logMemoryEngagement: () => void;
   awardPerfectRecallBonus: () => void;
-  purchaseStreakFreeze: (kind: StreakKind) => boolean;
+  /** Pays to restore a streak that ended after 1 or 2 missed days. False if it can't. */
+  restoreStreak: (kind: StreakKind) => boolean;
+  /** Turns down today's restore offer, so the streak starts over. */
+  dismissStreakRestore: (kind: StreakKind) => void;
   claimOnboardingBonus: (key: OnboardingBonusKey) => void;
   aiQuestionsRemainingToday: () => number;
   recordAiQuestionAsked: () => void;
@@ -437,6 +446,7 @@ export const useAppStore = create<AppState>()(
       longestMemoryStreak: 0,
       lastMemoryCompletionDate: null,
       memoryStreakFreezesAvailable: 0,
+      streakBreaks: {},
 
       tokensEarnedToday: 0,
       tokensEarnedTodayDate: null,
@@ -938,7 +948,6 @@ export const useAppStore = create<AppState>()(
             current: state.currentReadStreak,
             longest: state.longestReadStreak,
             lastDate: state.lastReadDate,
-            freezesAvailable: state.readStreakFreezesAvailable,
           },
           today
         );
@@ -947,7 +956,7 @@ export const useAppStore = create<AppState>()(
           currentReadStreak: result.current,
           longestReadStreak: result.longest,
           lastReadDate: result.lastDate,
-          readStreakFreezesAvailable: result.freezesAvailable,
+          streakBreaks: { ...state.streakBreaks, read: result.broke },
         });
         earnRoutineTokens(DAILY_SESSION_TOKENS);
         checkMilestone("read", result.current);
@@ -963,7 +972,6 @@ export const useAppStore = create<AppState>()(
             current: state.currentMemoryStreak,
             longest: state.longestMemoryStreak,
             lastDate: state.lastMemoryCompletionDate,
-            freezesAvailable: state.memoryStreakFreezesAvailable,
           },
           today
         );
@@ -971,7 +979,7 @@ export const useAppStore = create<AppState>()(
           currentMemoryStreak: result.current,
           longestMemoryStreak: result.longest,
           lastMemoryCompletionDate: result.lastDate,
-          memoryStreakFreezesAvailable: result.freezesAvailable,
+          streakBreaks: { ...state.streakBreaks, memory: result.broke },
         });
         earnRoutineTokens(DAILY_SESSION_TOKENS);
         checkMilestone("memory", result.current);
@@ -984,19 +992,47 @@ export const useAppStore = create<AppState>()(
         earnRoutineTokens(PERFECT_RECALL_BONUS);
       },
 
-      purchaseStreakFreeze: (kind) => {
-        const ok = get().spendTokens(STREAK_FREEZE_COST);
-        if (!ok) return false;
+      restoreStreak: (kind) => {
+        const today = localDateString();
+        const state = get();
+        const fields =
+          kind === "read"
+            ? { current: state.currentReadStreak, lastDate: state.lastReadDate }
+            : { current: state.currentMemoryStreak, lastDate: state.lastMemoryCompletionDate };
+        const offer = restoreOffer(fields, state.streakBreaks[kind], today);
+        if (!offer || !get().spendTokens(offer.cost)) return false;
+        const back = restoredStreak(fields, offer, today);
+        const breaks = { ...state.streakBreaks, [kind]: null };
         if (kind === "read") {
-          set((state) => ({
-            readStreakFreezesAvailable: state.readStreakFreezesAvailable + 1,
+          set((s) => ({
+            currentReadStreak: back.current,
+            lastReadDate: back.lastDate,
+            longestReadStreak: Math.max(s.longestReadStreak, back.current),
+            streakBreaks: breaks,
           }));
         } else {
-          set((state) => ({
-            memoryStreakFreezesAvailable: state.memoryStreakFreezesAvailable + 1,
+          set((s) => ({
+            currentMemoryStreak: back.current,
+            lastMemoryCompletionDate: back.lastDate,
+            longestMemoryStreak: Math.max(s.longestMemoryStreak, back.current),
+            streakBreaks: breaks,
           }));
         }
+        checkMilestone(kind, back.current);
         return true;
+      },
+
+      dismissStreakRestore: (kind) => {
+        const state = get();
+        const breaks = { ...state.streakBreaks, [kind]: null };
+        // Before today's activity, the old count is what makes the offer; it goes to 0 so the
+        // next day you log starts a new streak.
+        const today = localDateString();
+        if (kind === "read") {
+          set({ streakBreaks: breaks, ...(state.lastReadDate !== today ? { currentReadStreak: 0 } : {}) });
+        } else {
+          set({ streakBreaks: breaks, ...(state.lastMemoryCompletionDate !== today ? { currentMemoryStreak: 0 } : {}) });
+        }
       },
 
       claimOnboardingBonus: (key) => {
@@ -1046,7 +1082,7 @@ export const useAppStore = create<AppState>()(
     {
       name: "biblestudyapp-storage",
       storage: createJSONStorage(() => storage),
-      version: 3,
+      version: 4,
       migrate: (persisted, version) => {
         const state = { ...(persisted as Record<string, unknown>) };
         if (version < 1) {
@@ -1075,6 +1111,14 @@ export const useAppStore = create<AppState>()(
           const kept = answersFromChat(chat);
           state.aiAnswers = kept;
           state.chatMessages = chat.map((m) => (m.role === "assistant" && kept[m.id] ? { ...m, answerId: m.id } : m));
+        }
+        if (version < 4) {
+          // v3 sold streak freezes. Restore streak replaced them: each one held comes back as its price.
+          const held = Number(state.readStreakFreezesAvailable ?? 0) + Number(state.memoryStreakFreezesAvailable ?? 0);
+          if (held > 0) state.tokenBalance = Number(state.tokenBalance ?? 0) + held * RESTORE_COST_PER_DAY;
+          state.readStreakFreezesAvailable = 0;
+          state.memoryStreakFreezesAvailable = 0;
+          state.streakBreaks = {};
         }
         return state as unknown as AppState;
       },
