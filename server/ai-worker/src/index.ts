@@ -29,10 +29,13 @@
  */
 import Anthropic from "@anthropic-ai/sdk";
 
+import { type AskBody, type ValidAsk, validateAsk } from "./ask";
 import { type AccountQuota, accountDay, inviteGateOn, makeAccountQuota } from "./quota";
 import { HINT_PROMPT, REFLECT_PROMPT, SUGGEST_PROMPT, SYSTEM_PROMPT } from "./prompt";
 import { BadRequest, buildReflectMessage, validateReflect, type ValidReflect } from "./reflect";
 import { buildSuggestMessage, parseSuggestions, validateSuggest, type ValidSuggest } from "./suggest";
+
+export { validateAsk, type ValidAsk } from "./ask";
 
 export interface Env {
   ANTHROPIC_API_KEY: string;
@@ -47,28 +50,16 @@ export interface Env {
   SUPABASE_KEY?: string;
   /** Free questions per account per day (default 5, matching the app). */
   AI_DAILY_LIMIT?: string;
+  /**
+   * Hints, reflections and verse suggestions per account per day, all together (default 40).
+   * The app's own limits are lower; this only stops someone calling the server directly.
+   */
+  AI_EXTRA_DAILY_LIMIT?: string;
 }
 
 const DEFAULT_MODEL = "claude-haiku-5-5";
-const MAX_QUESTION_CHARS = 1500;
 const MAX_VERSE_CHARS = 4000;
-const MAX_HISTORY_MESSAGES = 8;
-const MAX_HISTORY_CHARS = 2500;
 const TRANSLATIONS = new Set(["WEB", "BSB", "KJV"]);
-
-interface AskBody {
-  question?: unknown;
-  verse?: { reference?: unknown; text?: unknown } | null;
-  translation?: unknown;
-  history?: unknown;
-}
-
-export interface ValidAsk {
-  question: string;
-  verse?: { reference: string; text: string };
-  translation?: string;
-  history: { role: "user" | "assistant"; content: string }[];
-}
 
 
 type HintMethod = "soap" | "prayerful" | "inductive";
@@ -138,44 +129,6 @@ export function buildHintMessage(hint: ValidHint): string {
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
-
-export function validateAsk(body: AskBody): ValidAsk {
-  const question = str(body.question);
-  if (!question) throw new BadRequest("Please include a question.");
-  if (question.length > MAX_QUESTION_CHARS) {
-    throw new BadRequest(`Questions can be up to ${MAX_QUESTION_CHARS} characters.`);
-  }
-
-  let verse: ValidAsk["verse"];
-  if (body.verse && typeof body.verse === "object") {
-    const reference = str(body.verse.reference).slice(0, 80);
-    const text = str(body.verse.text).slice(0, MAX_VERSE_CHARS);
-    if (reference && text) verse = { reference, text };
-  }
-
-  const translation = TRANSLATIONS.has(str(body.translation)) ? str(body.translation) : undefined;
-
-  const history: ValidAsk["history"] = [];
-  if (Array.isArray(body.history)) {
-    for (const m of body.history.slice(-MAX_HISTORY_MESSAGES)) {
-      if (!m || typeof m !== "object") continue;
-      const role = (m as { role?: unknown }).role;
-      const content = str((m as { content?: unknown }).content).slice(0, MAX_HISTORY_CHARS);
-      if ((role === "user" || role === "assistant") && content) history.push({ role, content });
-    }
-  }
-  // The conversation must start with the reader, and roles must alternate.
-  while (history.length && history[0].role !== "user") history.shift();
-  const alternating: ValidAsk["history"] = [];
-  for (const m of history) {
-    const last = alternating[alternating.length - 1];
-    if (last && last.role === m.role) last.content += `\n\n${m.content}`;
-    else alternating.push({ ...m });
-  }
-  if (alternating.length && alternating[alternating.length - 1].role === "user") alternating.pop();
-
-  return { question, verse, translation, history: alternating };
-}
 
 export function buildMessages(ask: ValidAsk): Anthropic.MessageParam[] {
   const parts: string[] = [];
@@ -381,8 +334,10 @@ async function handleHint(request: Request, env: Env, cors: Record<string, strin
 }
 
 /**
- * Hints and reflections are for signed-in readers (and, while the test is invite-only, invited
- * ones). Returns a response to send back when the reader can't go on, or null when they can.
+ * Hints, reflections and verse suggestions are for signed-in readers (and, while the test is
+ * invite-only, invited ones). Each one is counted on the reader's account, with a daily cap that
+ * only someone calling the server directly would reach. Returns a response to send back when the
+ * reader can't go on, or null when they can.
  */
 async function requireReader(
   request: Request,
@@ -393,15 +348,25 @@ async function requireReader(
   if (!env.SUPABASE_URL || !env.SUPABASE_KEY) return null;
   const token = (request.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
   if (!token) return json({ error: `Please sign in to ${what}.`, code: "signed_out" }, 401, cors);
-  const check = await makeAccountQuota(
+  const quota = makeAccountQuota(
     env.SUPABASE_URL,
     env.SUPABASE_KEY,
     token,
     accountDay(request.headers.get("X-Timezone"))
-  ).used();
+  );
+  let check = await quota.recordExtra();
+  // Until supabase/ai-guards.sql has been run there is no count, so only check the sign-in.
+  if (check === "missing") check = await quota.used();
+  else if (typeof check === "number" && check > extraLimit(env)) {
+    return json({ error: "That's all of today's study help. More tomorrow.", code: "daily_limit" }, 429, cors);
+  }
   if (check === "signed_out") return json({ error: `Please sign in again to ${what}.`, code: "signed_out" }, 401, cors);
   if (check === "unavailable") return json({ error: "Something went wrong. Please try again." }, 503, cors);
   return null;
+}
+
+function extraLimit(env: Env): number {
+  return Math.max(1, Number(env.AI_EXTRA_DAILY_LIMIT) || 40);
 }
 
 /** Reflect with AI on what the reader wrote. Never counted toward the daily questions. */

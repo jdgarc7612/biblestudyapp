@@ -5,10 +5,14 @@
  */
 
 export type QuotaCheck = number | "signed_out" | "unavailable";
+/** "missing" means the database function hasn't been created yet (supabase/ai-guards.sql). */
+export type ExtraCheck = QuotaCheck | "missing";
 
 export interface AccountQuota {
   used(): Promise<QuotaCheck>;
   record(): Promise<QuotaCheck>;
+  /** Counts one hint, reflection or verse suggestion today and returns the day's total. */
+  recordExtra(): Promise<ExtraCheck>;
 }
 
 /** Today's date (YYYY-MM-DD) in the reader's time zone, falling back to UTC. */
@@ -34,7 +38,7 @@ export function makeAccountQuota(
   accessToken: string,
   day: string
 ): AccountQuota {
-  const call = async (fn: string): Promise<QuotaCheck> => {
+  const call = async (fn: string): Promise<ExtraCheck> => {
     try {
       const res = await fetch(`${supabaseUrl.replace(/\/+$/, "")}/rest/v1/rpc/${fn}`, {
         method: "POST",
@@ -46,6 +50,10 @@ export function makeAccountQuota(
         body: JSON.stringify({ p_day: day }),
       });
       if (res.status === 401 || res.status === 403) return "signed_out";
+      if (res.status === 404) {
+        console.error("Supabase function missing", fn);
+        return "missing";
+      }
       if (!res.ok) {
         console.error("Supabase quota call failed", fn, res.status);
         return "unavailable";
@@ -57,9 +65,15 @@ export function makeAccountQuota(
       return "unavailable";
     }
   };
+  // A missing question function is a broken setup, so it stays "unavailable" as before.
+  const strict = async (fn: string): Promise<QuotaCheck> => {
+    const check = await call(fn);
+    return check === "missing" ? "unavailable" : check;
+  };
   return {
-    used: () => call("ai_questions_used"),
-    record: () => call("record_ai_question"),
+    used: () => strict("ai_questions_used"),
+    record: () => strict("record_ai_question"),
+    recordExtra: () => call("record_ai_extra"),
   };
 }
 

@@ -58,6 +58,9 @@ export async function sendFeedback(input: {
     app_version: appVersion().slice(0, 40) || null,
     platform: platformLabel().slice(0, 40),
   });
+  if (error?.message?.includes("feedback_rate_limited")) {
+    return "Lots of feedback is coming in right now. Please try again in an hour.";
+  }
   if (error) return "That didn't send. Please check your connection and try again.";
   return null;
 }
