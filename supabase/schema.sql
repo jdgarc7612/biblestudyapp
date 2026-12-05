@@ -370,8 +370,11 @@ begin
 end;
 $$;
 
--- Adds one hint, reflection or verse suggestion to today's count and returns the new count.
-create or replace function public.record_ai_extra(p_day date)
+-- Counts one hint, reflection or verse suggestion today, but only while today's count is under
+-- p_cap (the AI Worker passes its daily limit). Returns the count including this request: at most
+-- p_cap when it was allowed and counted, p_cap + 1 when the day was already full (nothing counted).
+drop function if exists public.record_ai_extra(date);
+create or replace function public.record_ai_extra(p_day date, p_cap integer default 40)
 returns integer
 language plpgsql
 security definer
@@ -380,6 +383,7 @@ as $$
 declare
   uid uuid := auth.uid();
   utc_today date := (now() at time zone 'utc')::date;
+  cap integer := least(greatest(coalesce(p_cap, 40), 1), 1000);
   n integer;
 begin
   if uid is null then
@@ -391,16 +395,21 @@ begin
   if p_day is null or abs(p_day - utc_today) > 1 then
     p_day := utc_today;
   end if;
+  -- One statement, so two requests at once can't both take the last slot.
   insert into public.ai_usage (user_id, day, extras)
   values (uid, p_day, 1)
   on conflict (user_id, day) do update set extras = public.ai_usage.extras + 1
+    where public.ai_usage.extras < cap
   returning extras into n;
+  if n is null then
+    return cap + 1; -- Already full: refused, and not counted.
+  end if;
   return n;
 end;
 $$;
 
-revoke execute on function public.record_ai_extra(date) from public, anon;
-grant execute on function public.record_ai_extra(date) to authenticated;
+revoke execute on function public.record_ai_extra(date, integer) from public, anon;
+grant execute on function public.record_ai_extra(date, integer) to authenticated;
 
 -- Records that the signed-in person finished a study today: one bonus question, at most one a day.
 -- Returns the day's count (questions minus bonus), like the functions above.

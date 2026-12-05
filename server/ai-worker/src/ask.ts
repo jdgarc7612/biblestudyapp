@@ -62,6 +62,10 @@ export function validateAsk(body: AskBody): ValidAsk {
     if (last && last.role === m.role) last.content += `\n\n${m.content}`;
     else alternating.push({ ...m });
   }
+  // Joined turns keep the same limit as a single one.
+  for (const m of alternating) {
+    m.content = m.content.slice(0, m.role === "assistant" ? MAX_ASSISTANT_HISTORY_CHARS : MAX_USER_HISTORY_CHARS);
+  }
   if (alternating.length && alternating[alternating.length - 1].role === "user") alternating.pop();
 
   return { question, verse, translation, history: alternating };

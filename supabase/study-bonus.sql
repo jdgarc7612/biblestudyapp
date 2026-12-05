@@ -1,10 +1,13 @@
 -- Study journal bonus: finishing a SOAP study earns one extra Ask AI question that day.
 -- Safe to run more than once. Already included in schema.sql for new projects.
 --
--- ai_usage gets a "bonus" column. The two quota functions now return questions minus bonus, so
--- the AI worker allows one more question on a day with a bonus without any change of its own.
+-- ai_usage gets a "bonus" column. The quota functions return questions minus both bonuses (this
+-- one and the Rewards Shop's, supabase/shop-question.sql), so the AI worker allows one more
+-- question on a day with a bonus without any change of its own. Running this file again never
+-- undoes the shop's extra question.
 
 alter table public.ai_usage add column if not exists bonus integer not null default 0;
+alter table public.ai_usage add column if not exists shop_bonus integer not null default 0;
 
 create or replace function public.ai_questions_used(p_day date)
 returns integer
@@ -27,7 +30,7 @@ begin
     p_day := utc_today;
   end if;
   return coalesce(
-    (select questions - bonus from public.ai_usage where user_id = uid and day = p_day), 0);
+    (select questions - bonus - shop_bonus from public.ai_usage where user_id = uid and day = p_day), 0);
 end;
 $$;
 
@@ -55,7 +58,7 @@ begin
   insert into public.ai_usage (user_id, day, questions)
   values (uid, p_day, 1)
   on conflict (user_id, day) do update set questions = public.ai_usage.questions + 1
-  returning questions - bonus into n;
+  returning questions - bonus - shop_bonus into n;
   -- Old days are no longer needed.
   delete from public.ai_usage where user_id = uid and day < utc_today - 7;
   return n;
@@ -63,7 +66,7 @@ end;
 $$;
 
 -- Records that the signed-in person finished a study today: one bonus question, at most one a day.
--- Returns the day's count (questions minus bonus), like the functions above.
+-- Returns the day's count (questions minus both bonuses), like the functions above.
 create or replace function public.claim_study_bonus(p_day date)
 returns integer
 language plpgsql
@@ -87,7 +90,7 @@ begin
   insert into public.ai_usage (user_id, day, questions, bonus)
   values (uid, p_day, 0, 1)
   on conflict (user_id, day) do update set bonus = 1
-  returning questions - bonus into n;
+  returning questions - bonus - shop_bonus into n;
   return n;
 end;
 $$;

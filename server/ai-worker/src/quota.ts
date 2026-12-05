@@ -11,8 +11,11 @@ export type ExtraCheck = QuotaCheck | "missing";
 export interface AccountQuota {
   used(): Promise<QuotaCheck>;
   record(): Promise<QuotaCheck>;
-  /** Counts one hint, reflection or verse suggestion today and returns the day's total. */
-  recordExtra(): Promise<ExtraCheck>;
+  /**
+   * Counts one hint, reflection or verse suggestion today while the day is under `cap`. Returns
+   * the count including this request; more than `cap` means the day was full and nothing counted.
+   */
+  recordExtra(cap: number): Promise<ExtraCheck>;
 }
 
 /** Today's date (YYYY-MM-DD) in the reader's time zone, falling back to UTC. */
@@ -38,7 +41,7 @@ export function makeAccountQuota(
   accessToken: string,
   day: string
 ): AccountQuota {
-  const call = async (fn: string): Promise<ExtraCheck> => {
+  const call = async (fn: string, extra: Record<string, number> = {}): Promise<ExtraCheck> => {
     try {
       const res = await fetch(`${supabaseUrl.replace(/\/+$/, "")}/rest/v1/rpc/${fn}`, {
         method: "POST",
@@ -47,7 +50,7 @@ export function makeAccountQuota(
           Authorization: `Bearer ${accessToken}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ p_day: day }),
+        body: JSON.stringify({ p_day: day, ...extra }),
       });
       if (res.status === 401 || res.status === 403) return "signed_out";
       if (res.status === 404) {
@@ -73,7 +76,7 @@ export function makeAccountQuota(
   return {
     used: () => strict("ai_questions_used"),
     record: () => strict("record_ai_question"),
-    recordExtra: () => call("record_ai_extra"),
+    recordExtra: (cap) => call("record_ai_extra", { p_cap: cap }),
   };
 }
 
