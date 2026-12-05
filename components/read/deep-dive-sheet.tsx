@@ -33,6 +33,7 @@ export function DeepDiveSheet({
   onWord,
   onVerse,
   onPersonalize,
+  inline = false,
 }: {
   visible: boolean;
   onClose: () => void;
@@ -47,6 +48,8 @@ export function DeepDiveSheet({
   /** Select a verse in the chapter. */
   onVerse: (verse: number) => void;
   onPersonalize: () => void;
+  /** Render in place (the iPhone Duo's side panel) instead of as a slide-up sheet. */
+  inline?: boolean;
 }) {
   const { height } = useWindowDimensions();
   const [tab, setTab] = useState<DeepDiveTab>("context");
@@ -62,17 +65,8 @@ export function DeepDiveSheet({
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   };
 
-  return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable className="flex-1 justify-end" style={{ backgroundColor: "#00000066" }} onPress={onClose}>
-        <Pressable
-          className="bg-white dark:bg-gray-900 rounded-t-3xl"
-          style={{ height: height * 0.88, width: "100%", maxWidth: 720, alignSelf: "center" }}
-        >
-          <View className="items-center pt-3 pb-1">
-            <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700" />
-          </View>
-
+  const content = (
+    <>
           <View style={{ paddingHorizontal: 24, paddingTop: 8 }}>
             <View className="flex-row items-center justify-between mb-1">
               <Text className="text-xs font-semibold tracking-wide uppercase text-brand-earth">Go deeper</Text>
@@ -141,6 +135,26 @@ export function DeepDiveSheet({
               />
             )}
           </ScrollView>
+    </>
+  );
+
+  if (inline) {
+    if (!visible) return null;
+    return <View style={{ flex: 1, paddingTop: 16 }}>{content}</View>;
+  }
+
+  return (
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+      <Pressable className="flex-1 justify-end" style={{ backgroundColor: "#00000066" }} onPress={onClose}>
+        <Pressable
+          className="bg-white dark:bg-gray-900 rounded-t-3xl"
+          style={{ height: height * 0.88, width: "100%", maxWidth: 720, alignSelf: "center" }}
+        >
+          <View className="items-center pt-3 pb-1">
+            <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700" />
+          </View>
+
+          {content}
         </Pressable>
       </Pressable>
     </Modal>
