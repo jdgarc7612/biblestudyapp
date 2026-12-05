@@ -18,12 +18,16 @@ set search_path = ''
 as $$
 declare
   uid uuid := auth.uid();
+  utc_today date := (now() at time zone 'utc')::date;
 begin
   if uid is null then
     raise exception 'not signed in' using errcode = '28000';
   end if;
   if not public.beta_allows_me() then
     raise exception 'This test is invite-only.' using errcode = '42501';
+  end if;
+  if p_day is null or abs(p_day - utc_today) > 1 then
+    p_day := utc_today;
   end if;
   return coalesce(
     (select questions - bonus - shop_bonus from public.ai_usage where user_id = uid and day = p_day), 0);

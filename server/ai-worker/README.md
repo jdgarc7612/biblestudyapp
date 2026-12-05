@@ -51,6 +51,10 @@ environment (or in a local `.env` file) before building.
 - Signed-in readers get 5 free questions a day per account, counted in Supabase, so
   reinstalling doesn't reset them (see `docs/accounts-setup.md`). Guests get 5 a day per
   device, counted on the device. The spend limit in the Anthropic Console is the real ceiling.
+- Hints, reflections and verse suggestions need a sign-in and are counted per account too:
+  at most 40 a day together (`AI_EXTRA_DAILY_LIMIT` under `[vars]` changes it). The app's own
+  limits are lower; this stops someone calling the Worker directly. The count needs
+  `supabase/ai-guards.sql`; until that has run, these requests only check the sign-in.
 
 ## Changing how it answers
 

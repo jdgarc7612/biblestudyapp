@@ -300,10 +300,13 @@ create table if not exists public.ai_usage (
   bonus integer not null default 0,
   -- An extra question bought in the Rewards Shop that day, 0 or 1 (supabase/shop-question.sql).
   shop_bonus integer not null default 0,
+  -- Hints, reflections and verse suggestions that day; the AI Worker caps these (ai-guards.sql).
+  extras integer not null default 0,
   primary key (user_id, day)
 );
 alter table public.ai_usage add column if not exists bonus integer not null default 0;
 alter table public.ai_usage add column if not exists shop_bonus integer not null default 0;
+alter table public.ai_usage add column if not exists extras integer not null default 0;
 
 alter table public.ai_usage enable row level security;
 revoke all on public.ai_usage from anon, authenticated;
@@ -318,12 +321,17 @@ set search_path = ''
 as $$
 declare
   uid uuid := auth.uid();
+  utc_today date := (now() at time zone 'utc')::date;
 begin
   if uid is null then
     raise exception 'not signed in' using errcode = '28000';
   end if;
   if not public.beta_allows_me() then
     raise exception 'This test is invite-only.' using errcode = '42501';
+  end if;
+  -- Read the same day record_ai_question counts: never more than a day from UTC today.
+  if p_day is null or abs(p_day - utc_today) > 1 then
+    p_day := utc_today;
   end if;
   return coalesce(
     (select questions - bonus - shop_bonus from public.ai_usage where user_id = uid and day = p_day), 0);
@@ -361,6 +369,38 @@ begin
   return n;
 end;
 $$;
+
+-- Adds one hint, reflection or verse suggestion to today's count and returns the new count.
+create or replace function public.record_ai_extra(p_day date)
+returns integer
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  uid uuid := auth.uid();
+  utc_today date := (now() at time zone 'utc')::date;
+  n integer;
+begin
+  if uid is null then
+    raise exception 'not signed in' using errcode = '28000';
+  end if;
+  if not public.beta_allows_me() then
+    raise exception 'This test is invite-only.' using errcode = '42501';
+  end if;
+  if p_day is null or abs(p_day - utc_today) > 1 then
+    p_day := utc_today;
+  end if;
+  insert into public.ai_usage (user_id, day, extras)
+  values (uid, p_day, 1)
+  on conflict (user_id, day) do update set extras = public.ai_usage.extras + 1
+  returning extras into n;
+  return n;
+end;
+$$;
+
+revoke execute on function public.record_ai_extra(date) from public, anon;
+grant execute on function public.record_ai_extra(date) to authenticated;
 
 -- Records that the signed-in person finished a study today: one bonus question, at most one a day.
 -- Returns the day's count (questions minus bonus), like the functions above.
@@ -481,6 +521,31 @@ drop policy if exists "Send feedback" on public.feedback;
 create policy "Send feedback" on public.feedback
   for insert to anon, authenticated
   with check (user_id is not distinct from (select auth.uid()));
+
+-- At most 30 messages an hour from everyone together, so nobody can flood the table.
+create index if not exists feedback_created_at_idx on public.feedback (created_at);
+
+create or replace function public.feedback_rate_guard()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if (select count(*) from public.feedback where created_at > now() - interval '1 hour') >= 30 then
+    raise exception 'feedback_rate_limited' using errcode = 'P0001',
+      hint = 'Too much feedback in the last hour. Try again later.';
+  end if;
+  return new;
+end;
+$$;
+
+revoke execute on function public.feedback_rate_guard() from public, anon, authenticated;
+
+drop trigger if exists feedback_rate_guard on public.feedback;
+create trigger feedback_rate_guard
+  before insert on public.feedback
+  for each row execute function public.feedback_rate_guard();
 
 -- ---------------------------------------------------------------------------------------------
 -- Tester activity (Profile -> Testers, organizer only). The app records which screens and

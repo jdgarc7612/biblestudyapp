@@ -81,6 +81,6 @@ export function verseCheckNote(check: VerseCheck): string {
   }
   if (!real) return "";
   return real === 1
-    ? "The verse cited here is real. Tap it to read it."
-    : `All ${real} verses cited here are real. Tap one to read it.`;
+    ? "The verse cited here is in the Bible. Tap it to read it in context."
+    : `All ${real} verses cited here are in the Bible. Tap one to read it in context.`;
 }
