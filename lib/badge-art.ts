@@ -164,6 +164,12 @@ export interface BadgeArtOptions {
    * MEDALLION instead of the glyph.
    */
   medallion?: boolean;
+  /**
+   * How much of the label to write in the metal tip: all of it, the number alone (bigger), or
+   * nothing (the tip keeps its metal). Small badges can't fit readable words, so callers say
+   * what fits and show the rest beside the badge.
+   */
+  tipText?: "full" | "number" | "none";
 }
 
 export function badgeSvg(o: BadgeArtOptions): string {
@@ -183,10 +189,17 @@ export function badgeSvg(o: BadgeArtOptions): string {
     : GLYPHS[o.glyph](color);
   const moved = label ? `<g transform="translate(60 52) scale(.86) translate(-60 -64)">${glyph}</g>` : glyph;
   const long = (label?.number.length ?? 0) > 2;
+  const text = o.tipText ?? "full";
+  const number = (size: number, y: number) =>
+    `<text x="60" y="${y}" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="${size}" fill="${INK}" letter-spacing="-.3">${escape(label!.number)}</text>`;
   const tip = label
     ? `<g clip-path="url(#${clip})"><rect x="0" y="94" width="120" height="50" fill="${trim}"/><rect x="0" y="94" width="120" height="1.4" fill="#fff" opacity=".6"/></g>` +
-      `<text x="60" y="${long ? 110 : 111}" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="${long ? 13 : 15}" fill="${INK}" letter-spacing="-.3">${escape(label.number)}</text>` +
-      `<text x="60" y="118.5" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="5.6" fill="${INK}" fill-opacity=".75" letter-spacing="1">${escape(label.unit.toUpperCase())}</text>`
+      (text === "full"
+        ? number(long ? 13 : 15, long ? 110 : 111) +
+          `<text x="60" y="118.5" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="5.6" fill="${INK}" fill-opacity=".75" letter-spacing="1">${escape(label.unit.toUpperCase())}</text>`
+        : text === "number"
+          ? number(long ? 16 : 19, long ? 114 : 115)
+          : "")
     : "";
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">` +
