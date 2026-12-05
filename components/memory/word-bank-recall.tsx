@@ -3,6 +3,7 @@ import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
+import { errorHaptic } from "../../lib/haptics";
 import { blankFractionForDifficulty, pickBlankIndices, seededShuffle, wordCore } from "../../lib/blank-words";
 import { normalize } from "../../lib/verse-diff";
 
@@ -111,7 +112,10 @@ export function WordBankRecall({
             {options.map((option, i) => (
               <Pressable
                 key={`${nextBlankIndex}-${i}`}
-                onPress={() => setFilled((f) => [...f, option])}
+                onPress={() => {
+                  if (normalize(option) !== normalize(words[nextBlankIndex])) errorHaptic();
+                  setFilled((f) => [...f, option]);
+                }}
                 accessibilityRole="button"
                 accessibilityLabel={`Choose ${wordCore(option)}`}
                 className="rounded-full px-4 py-2.5 active:opacity-70"

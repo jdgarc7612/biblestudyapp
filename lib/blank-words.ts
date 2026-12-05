@@ -40,18 +40,23 @@ export function blankFractionForDifficulty(difficulty: Difficulty, seedKey: stri
   return min + rand * (max - min);
 }
 
+// A word's letters: letters, digits and apostrophes of any shape, with hyphens joining parts
+// ("full-grown", "mother-in-law"). Anything around it is punctuation.
+const CORE = "[\\p{L}\\p{N}'’‘ʼ]+(?:-[\\p{L}\\p{N}'’‘ʼ]+)*";
+const WORD = new RegExp(`^([^\\p{L}\\p{N}]*?)(${CORE})([^\\p{L}\\p{N}]*)$`, "u");
+
 /** Strips leading/trailing punctuation, returning just the letters/digits of a word. */
 export function wordCore(word: string): string {
-  const match = word.match(/^\W*([\p{L}\p{N}']+)\W*$/u);
-  return match ? match[1] : word;
+  const match = word.match(WORD);
+  return match ? match[2] : word;
 }
 
-/** Fully masks a word's core (e.g. "loved," -> "_____,"), keeping surrounding punctuation. */
+/** Fully masks a word's core (e.g. "loved," -> "_____,", "full-grown" -> "____-_____"), keeping punctuation and hyphens. */
 export function maskWord(word: string): string {
-  const match = word.match(/^(\W*)([\p{L}\p{N}']+)(\W*)$/u);
+  const match = word.match(WORD);
   if (!match) return word;
   const [, lead, core, trail] = match;
-  return lead + "_".repeat(Math.max(core.length, 1)) + trail;
+  return lead + core.replace(/[^-]/g, "_") + trail;
 }
 
 function mulberry32(seed: number) {

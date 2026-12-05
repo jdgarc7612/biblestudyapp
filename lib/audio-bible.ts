@@ -10,7 +10,7 @@ import { AUDIO_RATES, chapterAudioUrl } from "../constants/audio";
 import { audioTimingLoaders } from "../data/audio/bsb";
 import { useAppStore } from "../store/useAppStore";
 import type { BookAudioTimings, ChapterAudioTimings } from "./audio-bible-types";
-import { verseAt, verseStart } from "./audio-timings";
+import { rangeBounds, verseAt, verseStart } from "./audio-timings";
 import * as engine from "./audio-engine";
 import { BOOKS, chapterTitle, getBook } from "./bible";
 
@@ -49,6 +49,32 @@ const get = useAudioBible.getState;
 
 /** The chapter the engine holds ("book:chapter"), or null after a stop. */
 let loadedKey: string | null = null;
+
+/** A few verses playing for Memory's Listen: stops (or loops) at the last one, never runs on. */
+interface RangePlay {
+  from: number;
+  to: number;
+  loop: boolean;
+  onLoop: () => void;
+  onEnd: () => void;
+  onFail: () => void;
+  /** Reached the last verse and stopped; a late time update mustn't end it twice. */
+  ended?: boolean;
+}
+let range: RangePlay | null = null;
+
+function endOfRange(r: RangePlay) {
+  if (r.loop) {
+    engine.seek(r.from);
+    engine.play();
+    r.onLoop();
+    return;
+  }
+  r.ended = true;
+  engine.pause();
+  set({ playing: false });
+  r.onEnd();
+}
 
 const bookTimings = new Map<string, BookAudioTimings>();
 const loadingTimings = new Map<string, Promise<BookAudioTimings | null>>();
@@ -96,6 +122,7 @@ function nextChapter(bookId: string, chapter: number) {
 }
 
 function start(bookId: string, chapter: number, fromVerse?: number) {
+  range = null;
   const timings = chapterTimings(bookId, chapter);
   const at = fromVerse && fromVerse > 1 ? (verseStart(timings, fromVerse) ?? 0) : 0;
   set({
@@ -131,6 +158,7 @@ function start(bookId: string, chapter: number, fromVerse?: number) {
 
 engine.setHandlers({
   onTime: (seconds) => {
+    if (range && !range.ended && seconds >= range.to) return endOfRange(range);
     const state = get();
     const verse = verseAt(state.timings, seconds);
     if (verse !== state.verse || Math.abs(seconds - state.time) >= 0.5) set({ time: seconds, verse });
@@ -141,8 +169,15 @@ engine.setHandlers({
   onLoading: (loading) => {
     if (get().loading !== loading) set({ loading });
   },
-  onError: () => set({ failed: true, loading: false, playing: false }),
+  onError: () => {
+    set({ failed: true, loading: false, playing: false });
+    range?.onFail();
+  },
   onEnded: () => {
+    if (range) {
+      if (!range.ended) endOfRange(range);
+      return;
+    }
     const { book, chapter, advanced } = get();
     if (!book || !chapter) return;
     const next = nextChapter(book, chapter);
@@ -160,6 +195,10 @@ engine.setHandlers({
 /** Plays a chapter, from a verse if given. Call from the tap that asked for it. */
 export function playChapter(bookId: string, chapter: number, fromVerse?: number) {
   const state = get();
+  if (range) {
+    stopRange();
+    return start(bookId, chapter, fromVerse);
+  }
   if (loadedKey === `${bookId}:${chapter}` && !state.failed) {
     if (fromVerse) seekVerse(fromVerse);
     engine.play();
@@ -268,4 +307,68 @@ export function readerBlurred() {
     blurTimer = null;
     if (focusedReaders === 0) pauseAudio();
   }, 600);
+}
+
+/**
+ * Plays verses startVerse..endVerse of a chapter for Memory's Listen, then stops (or loops), with
+ * the Read player bar left closed. Call from the press that asked for sound. False when the
+ * chapter's timings haven't loaded (prefetchTimings first), so the caller can use device speech.
+ */
+export function playRange(
+  bookId: string,
+  chapter: number,
+  startVerse: number,
+  endVerse: number,
+  opts: { rate: number; loop: boolean; onLoop: () => void; onEnd: () => void; onFail: () => void }
+): boolean {
+  const timings = chapterTimings(bookId, chapter);
+  const bounds = rangeBounds(timings, startVerse, endVerse);
+  if (!bounds) return false;
+  const key = `${bookId}:${chapter}`;
+  const reuse = loadedKey === key && !get().failed;
+  range = { ...bounds, loop: opts.loop, onLoop: opts.onLoop, onEnd: opts.onEnd, onFail: opts.onFail };
+  set({ open: false, book: bookId, chapter, failed: false, time: bounds.from, verse: startVerse, timings });
+  engine.setRate(opts.rate);
+  if (reuse) {
+    engine.seek(bounds.from);
+    engine.play();
+  } else {
+    loadedKey = key;
+    set({ loading: true });
+    engine.load(chapterAudioUrl(bookId, chapter), bounds.from, {
+      title: trackTitle(bookId, chapter),
+      artist: "Berean Standard Bible",
+    });
+  }
+  return true;
+}
+
+export function setRangeLoop(loop: boolean) {
+  if (range) range.loop = loop;
+}
+
+export function setRangeRate(rate: number) {
+  if (range) engine.setRate(rate);
+}
+
+export function pauseRange() {
+  if (range) engine.pause();
+}
+
+export function resumeRange() {
+  if (!range) return;
+  if (range.ended) {
+    range.ended = false;
+    engine.seek(range.from);
+  }
+  engine.play();
+}
+
+/** Ends a Memory playback (leaving the exercise, or moving on to say it back). */
+export function stopRange() {
+  if (!range) return;
+  range = null;
+  engine.stop();
+  loadedKey = null;
+  set({ playing: false, loading: false, time: 0, verse: null });
 }

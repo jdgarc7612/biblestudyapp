@@ -1,128 +1,219 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Animated, Platform, Pressable, Text, TextInput, View } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
-import { maskWord, pickBlankIndices, wordCore } from "../../lib/blank-words";
+import { useColorScheme } from "../../hooks/use-color-scheme";
+import { useReduceMotion } from "../../hooks/use-reduce-motion";
+import { maskWord } from "../../lib/blank-words";
+import {
+  HINT_FRACTIONS,
+  giveUp,
+  letterWords,
+  pickHints,
+  scoreDrill,
+  scoreLine,
+  startDrill,
+  typeLetter,
+  type LetterDrill,
+} from "../../lib/first-letter";
+import { errorHaptic } from "../../lib/haptics";
 import { ResultLine } from "./word-bank-recall";
 
 export type LetterTier = 0 | 1 | 2;
 
-/** Warm-up hides a few words, Recall about half, Mastery all of them. Only hidden words are tested. */
+/** Every word is typed at every level; the level sets how many are shown as dim hints. */
 export const TIERS: { label: string; fraction: number; hint: string }[] = [
-  { label: "Warm-up", fraction: 0.25, hint: "A few words hidden" },
-  { label: "Recall", fraction: 0.55, hint: "About half hidden" },
-  { label: "Mastery", fraction: 1, hint: "Every word hidden" },
+  { label: "Warm-up", fraction: HINT_FRACTIONS[0], hint: "Many words shown" },
+  { label: "Recall", fraction: HINT_FRACTIONS[1], hint: "A few words shown" },
+  { label: "Mastery", fraction: HINT_FRACTIONS[2], hint: "No words shown" },
 ];
 
-const hasLetters = (w: string) => /[\p{L}\p{N}]/u.test(w);
+const BLUE = "#4A6FA5";
+const COLORS = {
+  light: { text: "#111827", hint: "#9CA3AF", blank: "#C4C9D1", miss: "#DC2626", recovered: "#B45309" },
+  dark: { text: "#F3F4F6", hint: "#6B7280", blank: "#4B5563", miss: "#F87171", recovered: "#F59E0B" },
+};
 
-/** Type the first letter of each hidden word, in order. Calls onComplete(accuracy) at the end. */
+/**
+ * Type the first letter of every word, in order. Hint words show dimmed and brighten when typed;
+ * the rest are blanks that fill in. A wrong letter flashes and buzzes; the third shows the word.
+ * Calls onComplete(first-try accuracy) at the end. Which words are hints is drawn fresh each time
+ * the exercise opens.
+ */
 export function FirstLetterRecall({
   text,
-  seed,
   tier,
   onComplete,
 }: {
   text: string;
-  seed: string;
   tier: LetterTier;
   onComplete: (accuracy: number) => void;
 }) {
-  const words = useMemo(() => text.trim().split(/\s+/), [text]);
-  const hidden = useMemo(() => {
-    const picked = pickBlankIndices(words.length, TIERS[tier].fraction, `${seed}-fl`).filter((i) => hasLetters(words[i]));
-    if (picked.length) return picked;
-    const fallback = words.findIndex((w, i) => i >= Math.floor(words.length / 2) && wordCore(w).length > 2);
-    return [fallback >= 0 ? fallback : words.findIndex(hasLetters)].filter((i) => i >= 0);
-  }, [words, seed, tier]);
-  const hiddenSet = useMemo(() => new Set(hidden), [hidden]);
+  const words = useMemo(() => letterWords(text), [text]);
+  const order = useMemo(() => words.map((w, i) => (w.expected ? i : -1)).filter((i) => i >= 0), [words]);
+  const expected = useMemo(() => order.map((i) => words[i].expected as string), [order, words]);
+  const place = useMemo(() => new Map(order.map((wordIndex, k) => [wordIndex, k])), [order]);
+  // Drawn once per attempt: a re-render keeps it, a retry or level change remounts and redraws.
+  const [hints] = useState(() => new Set(pickHints(words, TIERS[tier].fraction)));
 
-  const [results, setResults] = useState<boolean[]>([]);
-  const [typed, setTyped] = useState("");
+  const [drill, setDrill] = useState<LetterDrill>(startDrill);
+  const drillRef = useRef(drill);
+  const [flashAt, setFlashAt] = useState<number | null>(null);
+  const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [focused, setFocused] = useState(false);
   const inputRef = useRef<TextInput>(null);
-  const isComplete = results.length >= hidden.length;
-  const current = hidden[results.length];
-  const correctCount = results.filter(Boolean).length;
+  const shake = useRef(new Animated.Value(0)).current;
+  const reduceMotion = useReduceMotion();
+  const colors = COLORS[useColorScheme()];
 
-  const answer = (letter: string | null) => {
-    if (isComplete) return;
-    const expected = wordCore(words[current]).slice(0, 1).toLowerCase();
-    setResults((r) => [...r, letter !== null && letter.toLowerCase() === expected]);
-    setTyped("");
+  const done = drill.outcomes.length >= order.length;
+  const current = order[drill.outcomes.length];
+  const score = scoreDrill(drill.outcomes, order.length);
+
+  useEffect(() => () => {
+    if (flashTimer.current) clearTimeout(flashTimer.current);
+  }, []);
+
+  useEffect(() => {
+    if (done) onComplete(score.accuracy);
+  }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const missed = (wordIndex: number) => {
+    errorHaptic();
+    setFlashAt(wordIndex);
+    if (flashTimer.current) clearTimeout(flashTimer.current);
+    flashTimer.current = setTimeout(() => setFlashAt(null), 450);
+    if (reduceMotion) return;
+    shake.setValue(0);
+    Animated.sequence(
+      [6, -6, 4, -2, 0].map((x) => Animated.timing(shake, { toValue: x, duration: 45, useNativeDriver: Platform.OS !== "web" }))
+    ).start();
+  };
+
+  const apply = (next: LetterDrill) => {
+    drillRef.current = next;
+    setDrill(next);
+  };
+
+  const onKeys = (typed: string) => {
+    let next = drillRef.current;
+    for (const key of Array.from(typed)) {
+      const wordIndex = order[next.outcomes.length];
+      const step = typeLetter(next, expected, key);
+      if (step.result === "wrong" && wordIndex !== undefined) missed(wordIndex);
+      next = step.drill;
+    }
+    apply(next);
+  };
+
+  const dontKnow = () => {
+    if (current === undefined) return;
+    errorHaptic();
+    apply(giveUp(drillRef.current, expected));
     inputRef.current?.focus();
   };
 
-  useEffect(() => {
-    if (isComplete) onComplete(hidden.length ? correctCount / hidden.length : 1);
-  }, [isComplete]); // eslint-disable-line react-hooks/exhaustive-deps
+  const position = drill.outcomes.length + 1;
+  const statusLabel = done
+    ? `${scoreLine(score).replace(/ · /g, ", ")}.`
+    : `Word ${position} of ${order.length}, ${hints.has(current) ? "shown as a hint" : "hidden"}. Type its first letter.`;
 
   return (
     <View>
-      <Text
-        style={{ fontFamily: serifFont }}
-        className="text-xl leading-9 text-gray-900 dark:text-gray-100"
-        accessibilityLabel={
-          isComplete
-            ? `${correctCount} of ${hidden.length} hidden words correct.`
-            : `Hidden word ${results.length + 1} of ${hidden.length}. Type its first letter.`
-        }
+      <Pressable
+        onPress={() => inputRef.current?.focus()}
+        disabled={done}
+        accessibilityLabel={statusLabel}
+        accessibilityHint={done ? undefined : "Opens the keyboard"}
       >
-        {words.map((word, index) => {
-          if (!hiddenSet.has(index)) return <Text key={index}>{word} </Text>;
-          const k = hidden.indexOf(index);
-          if (k >= results.length) {
-            const focused = index === current;
-            return (
-              <Text key={index}>
-                <Text
-                  style={{
-                    color: "#9CA3AF",
-                    borderBottomWidth: focused ? 2 : 0,
-                    borderBottomColor: "#4A6FA5",
-                    backgroundColor: focused ? "#4A6FA51F" : undefined,
-                  }}
-                >
-                  {maskWord(word)}
-                </Text>{" "}
-              </Text>
-            );
-          }
-          const ok = results[k];
-          return (
-            <Text
-              key={index}
-              style={{
-                color: ok ? "#15803D" : "#DC2626",
-                fontWeight: "600",
-                textDecorationLine: ok ? "none" : "underline",
-              }}
-            >
-              {word}
-              {ok ? "" : " ✗"}{" "}
-            </Text>
-          );
-        })}
-      </Text>
-
-      {!isComplete ? (
-        <View className="mt-8 items-center">
-          <Text className="text-xs text-gray-500 dark:text-gray-400 mb-3">
-            Hidden word {results.length + 1} of {hidden.length} · type its first letter
+        <Animated.View style={{ transform: [{ translateX: shake }] }}>
+          <Text style={{ fontFamily: serifFont, color: colors.text }} className="text-xl leading-9">
+            {words.map((word, i) => {
+              const k = place.get(i);
+              if (k === undefined) return <Text key={i}>{word.text + word.after}</Text>;
+              const outcome = drill.outcomes[k];
+              if (outcome === "first") return <Text key={i}>{word.text + word.after}</Text>;
+              if (outcome === "recovered") {
+                return (
+                  <Text key={i}>
+                    <Text style={{ color: colors.recovered, textDecorationLine: "underline", textDecorationStyle: "dotted" }}>{word.text}</Text>
+                    {word.after}
+                  </Text>
+                );
+              }
+              if (outcome === "missed") {
+                return (
+                  <Text key={i}>
+                    <Text style={{ color: colors.miss, fontWeight: "600", textDecorationLine: "underline" }}>{word.text}</Text>
+                    <Text style={{ color: colors.miss }}>{" ✗"}</Text>
+                    {word.after}
+                  </Text>
+                );
+              }
+              const isHint = hints.has(i);
+              const isCurrent = i === current;
+              const flashing = flashAt === i;
+              return (
+                <Text key={i}>
+                  <Text
+                    style={{
+                      color: flashing ? colors.miss : isHint ? colors.hint : colors.blank,
+                      backgroundColor: isCurrent ? (flashing ? `${colors.miss}26` : `${BLUE}26`) : undefined,
+                      textDecorationLine: isCurrent ? "underline" : "none",
+                      textDecorationColor: flashing ? colors.miss : BLUE,
+                    }}
+                  >
+                    {isHint ? word.text : maskWord(word.text)}
+                  </Text>
+                  {word.after}
+                </Text>
+              );
+            })}
           </Text>
+        </Animated.View>
+      </Pressable>
+
+      {!done ? (
+        <View className="mt-6 items-center">
+          {/* Kept in the tree, invisible, so the keyboard stays up for the whole verse. */}
           <TextInput
             ref={inputRef}
-            value={typed}
-            onChangeText={(t) => (t.length ? answer(t[t.length - 1]) : setTyped(""))}
+            value=""
+            onChangeText={onKeys}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
             autoFocus
             autoCapitalize="none"
             autoCorrect={false}
             spellCheck={false}
-            accessibilityLabel={`First letter of hidden word ${results.length + 1}`}
-            style={{ fontFamily: serifFont }}
-            className="w-16 h-16 text-center text-2xl font-semibold rounded-2xl border-2 border-brand-blue text-gray-900 dark:text-white"
+            autoComplete="off"
+            importantForAutofill="no"
+            blurOnSubmit={false}
+            caretHidden
+            contextMenuHidden
+            keyboardType={Platform.OS === "ios" ? "ascii-capable" : Platform.OS === "android" ? "visible-password" : "default"}
+            accessibilityLabel={`First letter of word ${position} of ${order.length}`}
+            style={{ position: "absolute", top: 0, left: 0, width: 1, height: 1, opacity: 0, fontSize: 16 }}
           />
+          {focused ? (
+            <Text className="text-xs text-gray-500 dark:text-gray-400">
+              Word {position} of {order.length} · type its first letter
+            </Text>
+          ) : (
+            <Pressable
+              onPress={() => inputRef.current?.focus()}
+              accessibilityRole="button"
+              accessibilityLabel="Tap to type"
+              hitSlop={8}
+              className="flex-row items-center rounded-full border border-brand-blue/40 px-4 py-2 active:opacity-70"
+            >
+              <Ionicons name="keypad-outline" size={15} color={BLUE} />
+              <Text className="text-sm font-semibold text-brand-blue ml-1.5">Tap here to type</Text>
+            </Pressable>
+          )}
           <Pressable
-            onPress={() => answer(null)}
+            onPress={dontKnow}
             accessibilityRole="button"
             accessibilityLabel="I don't know this word. Show it."
             hitSlop={10}
@@ -132,12 +223,16 @@ export function FirstLetterRecall({
           </Pressable>
         </View>
       ) : (
-        <ResultLine
-          ok={correctCount === hidden.length}
-          text={`${correctCount} of ${hidden.length} correct${
-            correctCount < hidden.length ? " · missed words are marked ✗ and underlined" : ""
-          }`}
-        />
+        <>
+          <ResultLine ok={score.firstTry === score.total} text={scoreLine(score)} />
+          {(score.recovered > 0 || score.missed > 0) && (
+            <Text className="text-xs text-gray-500 dark:text-gray-400 mt-2 ml-7 leading-5">
+              {[score.recovered > 0 && "Dotted amber words took a second try.", score.missed > 0 && "Words marked ✗ were shown for you."]
+                .filter(Boolean)
+                .join(" ")}
+            </Text>
+          )}
+        </>
       )}
     </View>
   );

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 
 import { serifFont } from "../../constants/fonts";
+import { errorHaptic } from "../../lib/haptics";
 import { diffVerse } from "../../lib/verse-diff";
 import { ResultLine } from "./word-bank-recall";
 
@@ -39,6 +40,7 @@ export function TypingRecall({
   const check = () => {
     const r = diffVerse(text, typed);
     setResult(r);
+    if (r.tokens.some((t) => t.type !== "match")) errorHaptic();
     onComplete(r.accuracy);
   };
 
@@ -50,6 +52,7 @@ export function TypingRecall({
           value={typed}
           onChangeText={setTyped}
           onFocus={onInputFocus}
+          onContentSizeChange={onInputFocus}
           multiline
           autoFocus
           autoCorrect

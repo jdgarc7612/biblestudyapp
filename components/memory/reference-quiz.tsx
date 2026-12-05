@@ -4,6 +4,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
 import { isTranslationId, loadBook } from "../../lib/bible";
+import { errorHaptic } from "../../lib/haptics";
 import type { MemoryCard } from "../../lib/memory";
 import { quizPrompt, referenceChoices } from "../../lib/memory-reference";
 
@@ -89,6 +90,7 @@ export function ReferenceQuiz({
               onPress={() => {
                 if (answered) return;
                 setPicked(i);
+                if (!choice.correct) errorHaptic();
                 onComplete(choice.correct ? 1 : 0);
               }}
               disabled={answered}
