@@ -119,7 +119,7 @@ export function PlacesRow({ bookId, chapter }: { bookId: string; chapter: number
                 </Text>
               </Pressable>
             ) : null}
-            <Text className="text-[10px] text-gray-400 dark:text-gray-500 mt-2">{CREDIT}</Text>
+            <Text className="text-xs text-gray-400 dark:text-gray-400 mt-2">{CREDIT}</Text>
           </View>
         )
       ) : null}
@@ -348,7 +348,7 @@ function PlaceSheet({
             <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 8, paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
               <View className="flex-row items-start justify-between">
                 <View className="flex-1 pr-3">
-                  <Text className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: EARTH_TEXT }}>
+                  <Text className="text-xs font-semibold uppercase tracking-wide" style={{ color: EARTH_TEXT }}>
                     Place · {ref}
                   </Text>
                   <Text style={{ fontFamily: serifFont }} className="text-[26px] leading-9 text-gray-900 dark:text-white mt-1">
@@ -402,7 +402,7 @@ function PlaceSheet({
                 <Ionicons name="sparkles" size={16} color="#FFFFFF" />
                 <Text className="text-[15px] font-semibold text-white ml-2">Ask about this place</Text>
               </Pressable>
-              <Text className="text-[10px] text-gray-400 dark:text-gray-500 text-center mt-3">{CREDIT}</Text>
+              <Text className="text-xs text-gray-400 dark:text-gray-400 text-center mt-3">{CREDIT}</Text>
             </ScrollView>
           ) : null}
         </Pressable>
@@ -426,7 +426,7 @@ function AlsoIn({
   if (!refs.length) return null;
   return (
     <View className="mt-5">
-      <Text className="text-[10px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-1">
+      <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mb-1">
         Also in your Bible
       </Text>
       {refs.map(([b, c, v], i) => (

@@ -264,7 +264,7 @@ export function AskAIChat({
                 className="flex-row items-center active:opacity-60"
               >
                 <Ionicons name="add-circle-outline" size={16} color="#9CA3AF" />
-                <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 ml-1">New chat</Text>
+                <Text className="text-xs font-semibold text-gray-400 dark:text-gray-400 ml-1">New chat</Text>
               </Pressable>
             )}
             {historyCount > 0 && (
@@ -305,12 +305,12 @@ export function AskAIChat({
             <Text className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
               Ask me anything about Scripture
             </Text>
-            <Text className="text-base text-gray-400 dark:text-gray-500 mb-8">
+            <Text className="text-base text-gray-400 dark:text-gray-400 mb-8">
               Answers grounded in Scripture, with the verses to read for yourself. No question is
               too basic.
             </Text>
 
-            <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-3">
+            <Text className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-wide mb-3">
               Topics to explore
             </Text>
             <View className="flex-row flex-wrap mb-8" style={{ gap: 8 }}>
@@ -333,7 +333,7 @@ export function AskAIChat({
               ))}
             </View>
 
-            <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-3">
+            <Text className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-wide mb-3">
               Or try asking
             </Text>
             <View style={{ gap: 8 }}>
@@ -427,7 +427,7 @@ export function AskAIChat({
                       </Pressable>
                     ) : null}
                     {status ? (
-                      <Text accessibilityLiveRegion="polite" className="text-xs text-gray-400 dark:text-gray-500 flex-shrink">
+                      <Text accessibilityLiveRegion="polite" className="text-xs text-gray-400 dark:text-gray-400 flex-shrink">
                         {status}
                       </Text>
                     ) : null}
@@ -437,7 +437,7 @@ export function AskAIChat({
             })}
             {isThinking && (
               <View className="self-start max-w-[85%] rounded-2xl rounded-bl-md px-4 py-3 bg-gray-50 dark:bg-gray-800">
-                <Text className="text-sm text-gray-400 dark:text-gray-500">
+                <Text className="text-sm text-gray-400 dark:text-gray-400">
                   Searching the Scriptures…
                 </Text>
               </View>
@@ -454,7 +454,7 @@ export function AskAIChat({
               </View>
             )}
             {!isLiveAiConfigured && (
-              <Text className="text-[11px] text-gray-300 dark:text-gray-600 text-center mt-2">
+              <Text className="text-[11px] text-gray-300 dark:text-gray-400 text-center mt-2">
                 Preview answers. Full answers arrive once the study companion is switched on.
               </Text>
             )}
@@ -489,7 +489,7 @@ export function AskAIChat({
           </View>
         ) : (
           questionsLeft < dailyLimit && (
-            <Text className="text-[11px] text-gray-400 dark:text-gray-500 mx-5 mb-1.5">
+            <Text className="text-[11px] text-gray-400 dark:text-gray-400 mx-5 mb-1.5">
               {questionsLeft} of {dailyLimit} free questions left today
               {bonusNote}
             </Text>

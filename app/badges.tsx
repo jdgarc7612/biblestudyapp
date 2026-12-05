@@ -103,7 +103,7 @@ export default function BadgesScreen() {
             })}
           </View>
           {open.def.ref ? (
-            <Text className="text-[13px] text-gray-400 dark:text-gray-500 mt-4 text-center">{open.def.ref}</Text>
+            <Text className="text-[13px] text-gray-400 dark:text-gray-400 mt-4 text-center">{open.def.ref}</Text>
           ) : null}
         </Sheet>
       ) : null}

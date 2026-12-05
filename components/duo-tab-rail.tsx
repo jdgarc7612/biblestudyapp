@@ -64,7 +64,7 @@ export function DuoTabRail({
             })}
           >
             {options.tabBarIcon?.({ focused, color, size: 24 })}
-            <Text numberOfLines={1} style={{ color, fontSize: 11, fontWeight: "600", marginTop: 4 }}>
+            <Text numberOfLines={1} maxFontSizeMultiplier={1.3} style={{ color, fontSize: 11, fontWeight: "600", marginTop: 4 }}>
               {label}
             </Text>
           </Pressable>

@@ -5,9 +5,35 @@ import { serifFont } from "../../constants/fonts";
 import { diffVerse } from "../../lib/verse-diff";
 import { ResultLine } from "./word-bank-recall";
 
+// What someone has typed so far, by card, so switching exercises or stepping away for a moment
+// doesn't wipe it. Cleared once the card is graded (clearTypingDraft).
+const drafts = new Map<string, string>();
+
+export function clearTypingDraft(key: string) {
+  drafts.delete(key);
+}
+
 /** Type the whole passage, then see a word-by-word check. No timer. */
-export function TypingRecall({ text, onComplete }: { text: string; onComplete: (accuracy: number) => void }) {
-  const [typed, setTyped] = useState("");
+export function TypingRecall({
+  text,
+  onComplete,
+  draftKey,
+  onInputFocus,
+}: {
+  text: string;
+  onComplete: (accuracy: number) => void;
+  /** Keeps the draft under this key until clearTypingDraft. */
+  draftKey?: string;
+  /** Lets the screen scroll the Check button above the keyboard. */
+  onInputFocus?: () => void;
+}) {
+  const [typed, setTypedState] = useState(() => (draftKey ? (drafts.get(draftKey) ?? "") : ""));
+  const setTyped = (value: string) => {
+    setTypedState(value);
+    if (!draftKey) return;
+    if (value) drafts.set(draftKey, value);
+    else drafts.delete(draftKey);
+  };
   const [result, setResult] = useState<ReturnType<typeof diffVerse> | null>(null);
 
   const check = () => {
@@ -23,6 +49,7 @@ export function TypingRecall({ text, onComplete }: { text: string; onComplete: (
         <TextInput
           value={typed}
           onChangeText={setTyped}
+          onFocus={onInputFocus}
           multiline
           autoFocus
           autoCorrect

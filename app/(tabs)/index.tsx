@@ -1,5 +1,5 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Link, useRouter } from "expo-router";
+import { useRouter } from "expo-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { AppState, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "../../components/safe-area-view";
@@ -88,6 +88,8 @@ export default function HomeScreen() {
   // Re-check the date when the app comes back to the foreground, so the verse
   // turns over at midnight even if the app was left open.
   const [dateKey, setDateKey] = useState(localDateString());
+  // Tapping the stats pill shows what its three numbers are.
+  const [statsKey, setStatsKey] = useState(false);
   useEffect(() => {
     const sub = AppState.addEventListener("change", (status) => {
       if (status === "active") setDateKey(localDateString());
@@ -327,20 +329,29 @@ export default function HomeScreen() {
           <BackButton onlyAfterLink className="self-start -ml-1 mb-3" />
           <View className="flex-row items-start justify-between mb-5">
             <View className="flex-1">
-              <Text className="text-sm font-medium text-gray-400 dark:text-gray-500">{today}</Text>
+              <Text className="text-sm font-medium text-gray-400 dark:text-gray-400">{today}</Text>
               <Text className="text-3xl font-bold text-gray-900 dark:text-white mt-1">{getGreeting()}</Text>
             </View>
-            <Link href="/profile" asChild>
+            <View className="items-end">
               <Pressable
+                onPress={() => setStatsKey((v) => !v)}
                 className="flex-row items-center rounded-full bg-gray-50 dark:bg-gray-800 px-3 py-1.5 mt-1 active:opacity-70"
                 style={{ gap: 10 }}
+                accessibilityRole="button"
                 accessibilityLabel={`Reading streak ${readStreak} days, memory streak ${memoryStreak} days, ${tokenBalance} tokens`}
+                accessibilityHint={statsKey ? "Hides what each number means" : "Shows what each number means"}
+                accessibilityState={{ expanded: statsKey }}
               >
                 <Stat icon="book" color={BLUE} value={readStreak} />
                 <Stat icon="flame" color={EARTH} value={memoryStreak} />
                 <Stat icon="sparkles" color={BLUE} value={tokenBalance} />
               </Pressable>
-            </Link>
+              {statsKey ? (
+                <Text maxFontSizeMultiplier={1.3} className="text-xs text-gray-500 dark:text-gray-400 mt-1.5 mr-1">
+                  Reading streak · Memory streak · Tokens
+                </Text>
+              ) : null}
+            </View>
           </View>
 
           <StorageNotice />
@@ -369,7 +380,7 @@ export default function HomeScreen() {
               <Ionicons name="sunny" size={16} color={EARTH} />
             </View>
             <View className="flex-1">
-              <Text className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">
+              <Text className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400">
                 Today&apos;s verse · {daily.reference}
               </Text>
               <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-800 dark:text-gray-200 mt-0.5">
@@ -401,7 +412,7 @@ function Stat({ icon, color, value }: { icon: keyof typeof Ionicons.glyphMap; co
   return (
     <View className="flex-row items-center" style={{ gap: 3 }}>
       <Ionicons name={icon} size={13} color={color} />
-      <Text className="text-sm font-bold text-gray-800 dark:text-gray-100">{value}</Text>
+      <Text maxFontSizeMultiplier={1.3} className="text-sm font-bold text-gray-800 dark:text-gray-100">{value}</Text>
     </View>
   );
 }

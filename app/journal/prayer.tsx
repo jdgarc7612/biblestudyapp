@@ -128,7 +128,7 @@ export default function PrayerScreen() {
             {verse ? (
               <View className="rounded-2xl bg-brand-blue/5 dark:bg-brand-blue/15 px-4 py-3 mb-4">
                 <View className="flex-row items-center mb-1">
-                  <Text className="text-[10px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mr-2">Praying from</Text>
+                  <Text className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mr-2">Praying from</Text>
                   <Pressable
                     onPress={() =>
                       router.push({
@@ -171,7 +171,7 @@ export default function PrayerScreen() {
             )}
 
             <Text className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-2">
-              What&apos;s it for? <Text className="font-normal text-gray-400 dark:text-gray-500">(optional)</Text>
+              What&apos;s it for? <Text className="font-normal text-gray-400 dark:text-gray-400">(optional)</Text>
             </Text>
             <View className="mb-5">
               <PrayerCategoryPicker
@@ -253,7 +253,7 @@ export default function PrayerScreen() {
                 </View>
                 <Text className="text-xs leading-5 text-gray-500 dark:text-gray-400 mb-2">
                   {differently ? "Many answers are a no, a wait or something better. They count too." : "Write what happened, so you remember."}{" "}
-                  <Text className="text-gray-400 dark:text-gray-500">(optional)</Text>
+                  <Text className="text-gray-400 dark:text-gray-400">(optional)</Text>
                 </Text>
                 <TextInput
                   value={note}
@@ -302,7 +302,7 @@ export default function PrayerScreen() {
           {!isNew && (
             <View className="flex-row items-center px-5 py-3 border-t border-gray-100 dark:border-gray-800">
               <Ionicons name="lock-closed" size={12} color="#9CA3AF" />
-              <Text className="text-xs text-gray-400 dark:text-gray-500 ml-1.5 flex-1">Only you can see this</Text>
+              <Text className="text-xs text-gray-400 dark:text-gray-400 ml-1.5 flex-1">Only you can see this</Text>
               {confirmDelete ? (
                 <View className="flex-row items-center" style={{ gap: 14 }}>
                   <Pressable onPress={() => setConfirmDelete(false)} hitSlop={8} className="active:opacity-60">
@@ -322,7 +322,7 @@ export default function PrayerScreen() {
               ) : (
                 <Pressable onPress={() => setConfirmDelete(true)} hitSlop={8} className="flex-row items-center active:opacity-60">
                   <Ionicons name="trash-outline" size={14} color="#9CA3AF" />
-                  <Text className="text-sm font-semibold text-gray-400 dark:text-gray-500 ml-1">Delete</Text>
+                  <Text className="text-sm font-semibold text-gray-400 dark:text-gray-400 ml-1">Delete</Text>
                 </Pressable>
               )}
             </View>

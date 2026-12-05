@@ -225,7 +225,7 @@ function Intro({ passage, onBegin }: { passage: Passage; onBegin: (method: Study
               <View className="flex-1 ml-3">
                 <View className="flex-row items-baseline justify-between">
                   <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">{mi.name}</Text>
-                  <Text className="text-[11px] text-gray-400 dark:text-gray-500 ml-2">{mi.time}</Text>
+                  <Text className="text-[11px] text-gray-400 dark:text-gray-400 ml-2">{mi.time}</Text>
                 </View>
                 <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300 mt-0.5">{mi.tagline}</Text>
               </View>
@@ -245,7 +245,7 @@ function Intro({ passage, onBegin }: { passage: Passage; onBegin: (method: Study
             <View className="flex-1 ml-3">
               <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">
                 {s.title}
-                {!s.required && <Text className="text-xs font-normal text-gray-400 dark:text-gray-500">  optional</Text>}
+                {!s.required && <Text className="text-xs font-normal text-gray-400 dark:text-gray-400">  optional</Text>}
               </Text>
               <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300">{s.prompt}</Text>
             </View>
@@ -438,7 +438,7 @@ function StepView({
               </Text>
             </Pressable>
             {!ready && (
-              <Text className="text-[11px] text-gray-400 dark:text-gray-500 text-center mt-1.5">
+              <Text className="text-[11px] text-gray-400 dark:text-gray-400 text-center mt-1.5">
                 Write a little for {needed.join(", ")} to finish
               </Text>
             )}
@@ -541,7 +541,7 @@ function HintBox({ id, entry, step, draft }: { id: string; entry: StudyEntry; st
                 {loading ? "Thinking…" : "Hint for this passage"}
               </Text>
               {!loading && (
-                <Text className="text-xs text-gray-400 dark:text-gray-500 ml-2">
+                <Text className="text-xs text-gray-400 dark:text-gray-400 ml-2">
                   {left} left · doesn&apos;t use your questions
                 </Text>
               )}
@@ -612,7 +612,7 @@ function Summary({
               </Pressable>
             </View>
             <Text style={{ fontFamily: serifFont }} className="text-[16px] leading-7 text-gray-800 dark:text-gray-200">
-              {stepText(entry, s.id) || <Text className="text-gray-400 dark:text-gray-500">Nothing written</Text>}
+              {stepText(entry, s.id) || <Text className="text-gray-400 dark:text-gray-400">Nothing written</Text>}
             </Text>
           </View>
           )
@@ -684,7 +684,7 @@ function Summary({
         ) : (
           <Pressable onPress={() => setConfirmDelete(true)} hitSlop={8} className="flex-row items-center active:opacity-60">
             <Ionicons name="trash-outline" size={14} color="#9CA3AF" />
-            <Text className="text-sm font-semibold text-gray-400 dark:text-gray-500 ml-1.5">Delete study</Text>
+            <Text className="text-sm font-semibold text-gray-400 dark:text-gray-400 ml-1.5">Delete study</Text>
           </Pressable>
         )}
       </View>
@@ -711,7 +711,7 @@ function VerseLine({
   if (!text) return null;
   return (
     <View className="rounded-2xl px-4 py-3 mb-4" style={{ backgroundColor: `${EARTH}12`, borderWidth: 1, borderColor: `${EARTH}33` }}>
-      <Text className="text-[10px] font-semibold uppercase tracking-wide mb-1" style={{ color: "#8A6A44" }}>
+      <Text className="text-xs font-semibold uppercase tracking-wide mb-1" style={{ color: "#8A6A44" }}>
         {lead}
       </Text>
       <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-800 dark:text-gray-100">

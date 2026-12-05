@@ -68,7 +68,7 @@ export function BookOverview({ book }: { book: BookMeta }) {
                 key={label}
                 className={`py-2 ${i < facts.length - 1 ? "border-b border-gray-100 dark:border-gray-800" : ""}`}
               >
-                <Text className="text-[10px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">
+                <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400">
                   {label}
                 </Text>
                 <Text className="text-sm text-gray-800 dark:text-gray-200">{value}</Text>

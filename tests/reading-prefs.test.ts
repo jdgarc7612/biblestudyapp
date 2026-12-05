@@ -67,8 +67,8 @@ test("sync keeps every bought theme and the newest shop day", () => {
 });
 
 test("reading fonts: Georgia by default, unknown ids fall back to it", () => {
-  assert.equal(getReadingFont(undefined).id, "georgia");
-  assert.equal(getReadingFont("comic-sans").id, "georgia");
+  assert.equal(getReadingFont(undefined).id, "literata");
+  assert.equal(getReadingFont("comic-sans").id, "literata");
   assert.equal(getReadingFont("literata").name, "Literata");
 });
 

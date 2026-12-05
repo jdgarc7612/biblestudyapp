@@ -126,7 +126,7 @@ export function SuggestVersesButton({
             </Pressable>
           ))}
           {suggestions ? (
-            <Text className="text-[11px] text-gray-400 dark:text-gray-500 mt-1">
+            <Text className="text-[11px] text-gray-400 dark:text-gray-400 mt-1">
               {left === 0 ? "That was today's last suggestion." : `${left} more ${left === 1 ? "suggestion" : "suggestions"} today`}
             </Text>
           ) : null}

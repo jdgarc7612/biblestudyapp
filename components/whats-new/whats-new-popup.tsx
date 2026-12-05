@@ -76,7 +76,7 @@ export function WhatsNewPopup({ appOpen }: { appOpen: boolean }) {
             >
               <Text className="text-base font-semibold text-white">Got it</Text>
             </Pressable>
-            <Text className="text-center text-xs text-gray-400 dark:text-gray-500 mt-3">
+            <Text className="text-center text-xs text-gray-400 dark:text-gray-400 mt-3">
               You can find this again in Profile, under What&apos;s new.
             </Text>
           </View>

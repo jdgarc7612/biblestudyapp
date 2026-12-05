@@ -65,7 +65,7 @@ function Stat({ value, label }: { value: string | number; label: string }) {
 
 function SectionLabel({ children }: { children: string }) {
   return (
-    <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide mt-8 mb-3">
+    <Text className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-wide mt-8 mb-3">
       {children}
     </Text>
   );
@@ -78,7 +78,7 @@ function FeedRow({ row, showName, first }: { row: ActivityRow; showName: boolean
         {showName && <Text className="font-semibold">{nameOf(row.email)} </Text>}
         {describe(row)}
       </Text>
-      <Text className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+      <Text className="text-xs text-gray-400 dark:text-gray-400 mt-0.5">
         {shortTime(row.created_at)}
         {row.platform ? ` · ${row.platform}` : ""}
       </Text>
@@ -167,7 +167,7 @@ function TesterCard({ tester, isMe }: { tester: Tester; isMe: boolean }) {
             ))}
           </View>
         ) : (
-          <Text className="text-xs text-gray-400 dark:text-gray-500 mt-3">
+          <Text className="text-xs text-gray-400 dark:text-gray-400 mt-3">
             No features recorded yet. They show once this person opens the updated app.
           </Text>
         )}
@@ -289,7 +289,7 @@ export default function TestersScreen() {
               <Stat value={activeWeek} label="active this week" />
               <Stat value={aiWeek} label="AI questions this week" />
             </View>
-            <Text className="text-xs text-gray-400 dark:text-gray-500 mt-2 leading-4">
+            <Text className="text-xs text-gray-400 dark:text-gray-400 mt-2 leading-4">
               Not counting you.
             </Text>
 
@@ -372,7 +372,7 @@ export default function TestersScreen() {
               </View>
             )}
 
-            <Text className="text-xs text-gray-400 dark:text-gray-500 mt-6 leading-5">
+            <Text className="text-xs text-gray-400 dark:text-gray-400 mt-6 leading-5">
               {loggingSince
                 ? `Features have been recorded since ${new Date(loggingSince).toLocaleDateString("en-US", {
                     month: "short",

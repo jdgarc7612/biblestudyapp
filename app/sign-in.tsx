@@ -170,7 +170,7 @@ export default function SignInScreen() {
                   )}
                   <View className="flex-row items-center mt-4" style={{ gap: 12 }}>
                     <View className="flex-1 h-px bg-gray-200 dark:bg-gray-700" />
-                    <Text className="text-xs text-gray-400 dark:text-gray-500">or use your email</Text>
+                    <Text className="text-xs text-gray-400 dark:text-gray-400">or use your email</Text>
                     <View className="flex-1 h-px bg-gray-200 dark:bg-gray-700" />
                   </View>
                 </View>
@@ -192,7 +192,7 @@ export default function SignInScreen() {
                     className={inputClass}
                   />
                   <PrimaryButton label="Email me a code" onPress={sendCode} busy={busy === "email"} />
-                  <Text className="text-xs text-gray-400 dark:text-gray-500 mt-3 leading-5">
+                  <Text className="text-xs text-gray-400 dark:text-gray-400 mt-3 leading-5">
                     {inviteOnly
                       ? "No password needed. This test is invite-only, so use the email you were invited at."
                       : "No password needed. We'll email you a short code, and a new account is made the first time."}
@@ -229,7 +229,7 @@ export default function SignInScreen() {
                 </>
               )}
 
-              <Text className="text-xs text-gray-400 dark:text-gray-500 mt-6 leading-5 text-center">
+              <Text className="text-xs text-gray-400 dark:text-gray-400 mt-6 leading-5 text-center">
                 By continuing, you agree to the{" "}
                 <Text className="text-brand-blue" onPress={() => router.push("/terms")}>
                   Terms of Use

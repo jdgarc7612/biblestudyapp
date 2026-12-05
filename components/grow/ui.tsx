@@ -44,7 +44,7 @@ export function UpNextCard({
       <View className="flex-row items-baseline justify-between mb-2">
         <Text className="text-[11px] font-bold uppercase tracking-wider text-brand-earth">Up next</Text>
         {context ? (
-          <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 ml-3 flex-shrink" numberOfLines={1}>
+          <Text className="text-xs font-semibold text-gray-400 dark:text-gray-400 ml-3 flex-shrink" numberOfLines={1}>
             {context}
           </Text>
         ) : null}

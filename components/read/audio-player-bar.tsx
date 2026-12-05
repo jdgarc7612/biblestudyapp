@@ -65,7 +65,7 @@ export function AudioPlayerBar({ title, themeColors }: { title: string; themeCol
         </Text>
         {duration > 0 && !failed ? (
           <Text
-            className="text-xs text-gray-400 dark:text-gray-500 ml-3"
+            className="text-xs text-gray-400 dark:text-gray-400 ml-3"
             style={[{ fontVariant: ["tabular-nums"] }, themeColors ? { color: themeColors.text, opacity: 0.55 } : null]}
             accessibilityLabel={`${clock((duration - time) / rate)} left at this speed`}
           >

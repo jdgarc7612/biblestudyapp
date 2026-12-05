@@ -205,7 +205,7 @@ export default function WriteEntryScreen() {
 
           <View className="flex-row items-center px-5 py-3 border-t border-gray-100 dark:border-gray-800">
             <Ionicons name="lock-closed" size={12} color="#9CA3AF" />
-            <Text className="text-xs text-gray-400 dark:text-gray-500 ml-1.5 flex-1">Only you can see this</Text>
+            <Text className="text-xs text-gray-400 dark:text-gray-400 ml-1.5 flex-1">Only you can see this</Text>
             {idRef.current || existing ? (
               confirmDelete ? (
                 <View className="flex-row items-center" style={{ gap: 14 }}>
@@ -227,7 +227,7 @@ export default function WriteEntryScreen() {
               ) : (
                 <Pressable onPress={() => setConfirmDelete(true)} hitSlop={8} className="flex-row items-center active:opacity-60">
                   <Ionicons name="trash-outline" size={14} color="#9CA3AF" />
-                  <Text className="text-sm font-semibold text-gray-400 dark:text-gray-500 ml-1">Delete</Text>
+                  <Text className="text-sm font-semibold text-gray-400 dark:text-gray-400 ml-1">Delete</Text>
                 </Pressable>
               )
             ) : null}

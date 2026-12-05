@@ -433,7 +433,7 @@ export const useAppStore = create<AppState>()(
       };
 
       return {
-      tokenBalance: 100, // mock starting balance
+      tokenBalance: 0,
       memoryDeck: [],
       memoryMethod: "smart",
       memoryLists: {},

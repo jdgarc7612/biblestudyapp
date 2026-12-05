@@ -121,7 +121,7 @@ export default function AnswerScreen() {
               <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">{answer.reference}</Text>
             </Pressable>
           ) : null}
-          <Text className="text-xs text-gray-400 dark:text-gray-500">Asked {formatAskedDate(answer.askedAt)}</Text>
+          <Text className="text-xs text-gray-400 dark:text-gray-400">Asked {formatAskedDate(answer.askedAt)}</Text>
         </View>
 
         <Text
@@ -185,7 +185,7 @@ export default function AnswerScreen() {
               className="flex-row items-center self-start active:opacity-60"
             >
               <Ionicons name="trash-outline" size={15} color="#9CA3AF" />
-              <Text className="text-sm font-semibold text-gray-400 dark:text-gray-500 ml-1.5">Delete answer</Text>
+              <Text className="text-sm font-semibold text-gray-400 dark:text-gray-400 ml-1.5">Delete answer</Text>
             </Pressable>
           )}
         </View>

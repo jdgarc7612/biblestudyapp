@@ -1,4 +1,5 @@
 import { BottomTabBar } from "@react-navigation/bottom-tabs";
+import { Label } from "@react-navigation/elements";
 import { Tabs } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Platform } from "react-native";
@@ -48,6 +49,17 @@ export default function TabLayout() {
           fontSize: 12,
           fontWeight: "600",
         },
+        // Large system text sizes: iPhone keeps tab labels fixed and shows them in its large content
+        // viewer on a long press; on Android they grow, so cap them before they break the bar.
+        ...(Platform.OS === "android"
+          ? {
+              tabBarLabel: ({ color, children }: { color: string; children: string }) => (
+                <Label tintColor={color} maxFontSizeMultiplier={1.3} style={{ fontSize: 12, fontWeight: "600" }}>
+                  {children}
+                </Label>
+              ),
+            }
+          : null),
       }}
     >
       <Tabs.Screen

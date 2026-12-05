@@ -67,7 +67,7 @@ export function PersonName({ person, sub }: { person: Pick<Person, "username" | 
 export function SectionLabel({ children, right }: { children: string; right?: ReactNode }) {
   return (
     <View className="flex-row items-center justify-between mb-2.5 mt-7">
-      <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide">{children}</Text>
+      <Text className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-wide">{children}</Text>
       {right}
     </View>
   );

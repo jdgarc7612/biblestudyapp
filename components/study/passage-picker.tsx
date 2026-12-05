@@ -110,7 +110,7 @@ export function PassagePicker({ onPick }: { onPick: (p: Passage) => void }) {
       <Label>Or choose a passage</Label>
       {(["OT", "NT"] as const).map((t) => (
         <View key={t} className="mb-5">
-          <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 mb-2">
+          <Text className="text-xs font-semibold text-gray-400 dark:text-gray-400 mb-2">
             {t === "OT" ? "Old Testament" : "New Testament"}
           </Text>
           <View className="flex-row flex-wrap" style={{ gap: 8 }}>

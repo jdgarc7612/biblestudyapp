@@ -9,7 +9,7 @@ import { Inter_600SemiBold } from "@expo-google-fonts/inter/600SemiBold";
 import { AtkinsonHyperlegibleNext_400Regular } from "@expo-google-fonts/atkinson-hyperlegible-next/400Regular";
 import { AtkinsonHyperlegibleNext_600SemiBold } from "@expo-google-fonts/atkinson-hyperlegible-next/600SemiBold";
 
-import { serifFont } from "../constants/fonts";
+import { georgiaFont, serifFont } from "../constants/fonts";
 import { getReadingFont } from "./reading-prefs";
 import { useAppStore } from "../store/useAppStore";
 
@@ -30,7 +30,7 @@ function load(family: string): Promise<void> {
   let p = pending.get(family);
   if (!p) {
     p = Font.loadAsync({ [family]: FILES[family] }).catch(() => {
-      // Offline or blocked: keep reading in Georgia and try again next time.
+      // Offline or blocked: keep reading in the app serif and try again next time.
       pending.delete(family);
     });
     pending.set(family, p);
@@ -42,7 +42,7 @@ const GEORGIA_BOLD: TextStyle = { fontWeight: "700" };
 
 /**
  * The Bible text font from Reader settings, ready to spread into a Text style. Until the chosen font
- * has downloaded (a moment, once), text shows in Georgia so nothing waits on it.
+ * has downloaded (a moment, once), text shows in the app serif so nothing waits on it.
  */
 export function useReadingFont(): { fontFamily: string; boldStyle: TextStyle; loading: boolean } {
   const font = getReadingFont(useAppStore((s) => s.readerFont));
@@ -64,7 +64,8 @@ export function useReadingFont(): { fontFamily: string; boldStyle: TextStyle; lo
   const regularReady = !!font.regular && Font.isLoaded(font.regular);
   const boldReady = !!font.bold && Font.isLoaded(font.bold);
   return {
-    fontFamily: regularReady ? font.regular! : serifFont,
+    // Georgia is on the device; any other font shows in the app's serif until it has loaded.
+    fontFamily: !font.regular ? georgiaFont : regularReady ? font.regular : serifFont,
     // A separate SemiBold face, so the browser doesn't fake a heavier bold on top of it.
     boldStyle: regularReady && boldReady ? { fontFamily: font.bold!, fontWeight: "normal" } : GEORGIA_BOLD,
     loading: needed.some((f) => !Font.isLoaded(f)),

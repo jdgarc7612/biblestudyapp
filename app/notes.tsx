@@ -118,7 +118,7 @@ export default function NotesScreen() {
         <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1">
           {tab === "saved" ? "Saved verses" : tab === "answers" ? "Saved answers" : "My notes"}
         </Text>
-        <Text className="text-sm text-gray-400 dark:text-gray-500">{counts[tab]}</Text>
+        <Text className="text-sm text-gray-400 dark:text-gray-400">{counts[tab]}</Text>
       </View>
       <View className="flex-row px-5 pt-3" style={{ gap: 8 }}>
         {(
@@ -251,7 +251,7 @@ export default function NotesScreen() {
                     >
                       <View className="flex-row items-center justify-between mb-1.5">
                         <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">{n.reference}</Text>
-                        <Text className="text-xs text-gray-400 dark:text-gray-500">{formatDate(n.updatedAt)}</Text>
+                        <Text className="text-xs text-gray-400 dark:text-gray-400">{formatDate(n.updatedAt)}</Text>
                       </View>
                       {n.answer && (
                         <>
@@ -277,7 +277,7 @@ export default function NotesScreen() {
               </View>
             ))}
 
-            <Text className="text-xs text-gray-400 dark:text-gray-500 text-center mt-6">
+            <Text className="text-xs text-gray-400 dark:text-gray-400 text-center mt-6">
               {signedIn ? "Your notes sync to your account." : "Notes are saved on this device. Sign in to keep them everywhere."}
             </Text>
           </>
@@ -383,8 +383,8 @@ function SavedList({
             <View className="flex-row items-center mb-1.5">
               <Ionicons name="bookmark" size={13} color={BLUE} />
               <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">{v.reference}</Text>
-              <Text className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 ml-2">{v.translation}</Text>
-              <Text className="text-xs text-gray-400 dark:text-gray-500 ml-auto">{formatDate(v.savedAt)}</Text>
+              <Text className="text-[11px] font-semibold text-gray-400 dark:text-gray-400 ml-2">{v.translation}</Text>
+              <Text className="text-xs text-gray-400 dark:text-gray-400 ml-auto">{formatDate(v.savedAt)}</Text>
             </View>
             <Text
               style={{ fontFamily: serifFont }}
@@ -401,12 +401,12 @@ function SavedList({
               className="self-start flex-row items-center mt-2 active:opacity-60"
             >
               <Ionicons name="close-circle-outline" size={14} color="#9CA3AF" />
-              <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 ml-1">Unsave</Text>
+              <Text className="text-xs font-semibold text-gray-400 dark:text-gray-400 ml-1">Unsave</Text>
             </Pressable>
           </Pressable>
         ))}
       </View>
-      <Text className="text-xs text-gray-400 dark:text-gray-500 text-center mt-6">
+      <Text className="text-xs text-gray-400 dark:text-gray-400 text-center mt-6">
         {signedIn ? "Saved verses sync to your account." : "Saved verses stay on this device. Sign in to keep them everywhere."}
       </Text>
     </>
@@ -473,7 +473,7 @@ function SavedAnswers({
         ))}
       </View>
       {historyLink}
-      <Text className="text-xs text-gray-400 dark:text-gray-500 text-center mt-4">
+      <Text className="text-xs text-gray-400 dark:text-gray-400 text-center mt-4">
         {signedIn ? "Saved answers sync to your account." : "Saved answers stay on this device. Sign in to keep them everywhere."}
       </Text>
     </>

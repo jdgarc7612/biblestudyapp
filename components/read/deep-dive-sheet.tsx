@@ -232,7 +232,7 @@ function StudyBody({
       </View>
 
       <View className="mt-8 pt-5 border-t border-gray-100 dark:border-gray-800 items-center">
-        <Text className="text-xs text-gray-400 dark:text-gray-500 mb-3 text-center">
+        <Text className="text-xs text-gray-400 dark:text-gray-400 mb-3 text-center">
           Want help applying this to your own situation?
         </Text>
         <Pressable

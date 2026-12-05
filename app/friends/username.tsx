@@ -137,7 +137,7 @@ export default function UsernameScreen() {
               }}
             />
           ) : (
-            <Text className="text-xs mt-1.5 text-gray-400 dark:text-gray-500">3 to 20 letters, numbers or underscores.</Text>
+            <Text className="text-xs mt-1.5 text-gray-400 dark:text-gray-400">3 to 20 letters, numbers or underscores.</Text>
           )}
 
           <Text className="text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1.5 mt-6">Name friends see (optional)</Text>
@@ -155,7 +155,7 @@ export default function UsernameScreen() {
             className={`border border-gray-200 dark:border-gray-700 rounded-2xl px-4 ${inputClass}`}
             accessibilityLabel="Name friends see"
           />
-          <Text className={`text-xs mt-1.5 ${nameProblem ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-500"}`}>
+          <Text className={`text-xs mt-1.5 ${nameProblem ? "text-red-600 dark:text-red-400" : "text-gray-400 dark:text-gray-400"}`}>
             {nameProblem ?? "Shown to friends and people in your study groups."}
           </Text>
 
@@ -228,10 +228,10 @@ function useAvailability(clean: string, enabled: boolean, mine: string | undefin
 
 function Availability({ check, onPick }: { check: Check; onPick: (idea: string) => void }) {
   if (check.status === "checking") {
-    return <Text className="text-xs mt-1.5 text-gray-400 dark:text-gray-500">Checking @{check.name}…</Text>;
+    return <Text className="text-xs mt-1.5 text-gray-400 dark:text-gray-400">Checking @{check.name}…</Text>;
   }
   if (check.status === "mine") {
-    return <Text className="text-xs mt-1.5 text-gray-400 dark:text-gray-500">This is your username now.</Text>;
+    return <Text className="text-xs mt-1.5 text-gray-400 dark:text-gray-400">This is your username now.</Text>;
   }
   if (check.status === "free") {
     return (

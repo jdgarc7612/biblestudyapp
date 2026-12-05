@@ -57,7 +57,7 @@ export function JourneyCard({
             {c.onlyYou ? (
               <View className="flex-row items-center mt-1" style={{ gap: 3 }}>
                 <Ionicons name="lock-closed" size={10} color="#9CA3AF" />
-                <Text className="text-[11px] text-gray-400 dark:text-gray-500">Only you</Text>
+                <Text className="text-[11px] text-gray-400 dark:text-gray-400">Only you</Text>
               </View>
             ) : null}
           </View>
@@ -99,7 +99,7 @@ export function JourneyCard({
             accessibilityLabel={`Badges, ${earned.length} of ${badges.length} earned. See all`}
             className="flex-row items-center justify-between mb-2 active:opacity-70"
           >
-            <Text className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500">Badges</Text>
+            <Text className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-400">Badges</Text>
             <View className="flex-row items-center" style={{ gap: 2 }}>
               <Text className="text-xs font-semibold text-brand-blue">
                 {earned.length} of {badges.length} · See all

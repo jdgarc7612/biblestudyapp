@@ -111,7 +111,7 @@ export default function InviteTestersScreen() {
       <View className="flex-row items-center px-5 py-3 border-b border-gray-100 dark:border-gray-800">
         <BackButton fallback="/profile" className="p-1 mr-2" />
         <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1">Invite testers</Text>
-        {invites && <Text className="text-sm text-gray-400 dark:text-gray-500">{invites.length}</Text>}
+        {invites && <Text className="text-sm text-gray-400 dark:text-gray-400">{invites.length}</Text>}
       </View>
 
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} className="flex-1">
@@ -164,7 +164,7 @@ export default function InviteTestersScreen() {
             </View>
           )}
 
-          <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide mt-8 mb-3">
+          <Text className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-wide mt-8 mb-3">
             Invited
           </Text>
           <View className="rounded-2xl bg-gray-50 dark:bg-gray-800">
@@ -199,12 +199,12 @@ export default function InviteTestersScreen() {
               ))
             )}
           </View>
-          <Text className="text-xs text-gray-400 dark:text-gray-500 mt-3 leading-5">
+          <Text className="text-xs text-gray-400 dark:text-gray-400 mt-3 leading-5">
             Removing someone stops their access the next time the app checks. The same list is in
             Supabase under Table Editor, beta_invites, if you ever need it.
           </Text>
 
-          <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide mt-8 mb-3">
+          <Text className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-wide mt-8 mb-3">
             The test
           </Text>
           <View className="rounded-2xl bg-gray-50 dark:bg-gray-800 px-4 py-4">

@@ -201,7 +201,7 @@ export default function PlanScreen() {
         <PlanHero plan={plan} eyebrow={`${total}-DAY STUDY`} />
         <View className="flex-row items-center mt-3">
           <Text className="text-sm text-gray-500 dark:text-gray-400">{total} days</Text>
-          <Text className="text-sm text-gray-400 dark:text-gray-500 mx-2">·</Text>
+          <Text className="text-sm text-gray-400 dark:text-gray-400 mx-2">·</Text>
           <Text className="text-sm font-medium text-brand-earth">{plan.tag}</Text>
         </View>
         {!fresh && <Text className="text-[15px] leading-6 text-gray-600 dark:text-gray-300 mt-3">{plan.summary}</Text>}
@@ -420,7 +420,7 @@ export default function PlanScreen() {
 
         {following && !finished && (
           <Pressable onPress={leavePlan} className="items-center mt-8 py-2 active:opacity-60">
-            <Text className="text-sm text-gray-400 dark:text-gray-500">Stop following this plan on Home</Text>
+            <Text className="text-sm text-gray-400 dark:text-gray-400">Stop following this plan on Home</Text>
           </Pressable>
         )}
       </ScrollView>

@@ -57,7 +57,7 @@ export function SettingCard({
       >
         <Ionicons name="compass-outline" size={18} color={EARTH_TEXT} />
         <View className="flex-1 ml-2.5">
-          <Text className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: EARTH_TEXT }}>
+          <Text className="text-xs font-semibold uppercase tracking-wide" style={{ color: EARTH_TEXT }}>
             {range}Setting
           </Text>
           <Text className="text-sm font-semibold text-gray-800 dark:text-gray-100" numberOfLines={open ? undefined : 1}>
@@ -73,7 +73,7 @@ export function SettingCard({
           </Text>
           {note.words.length > 0 && (
             <>
-              <Text className="text-[10px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mt-4 mb-2">
+              <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mt-4 mb-2">
                 Words to notice
               </Text>
               <View style={{ gap: 8 }}>

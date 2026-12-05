@@ -1,7 +1,7 @@
 import * as Haptics from "expo-haptics";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "../../components/safe-area-view";
 
@@ -14,7 +14,7 @@ import { METHODS, STITCH_METHOD } from "../../components/memory/methods";
 import { ReciteRecall } from "../../components/memory/recite-recall";
 import { ReferenceQuiz } from "../../components/memory/reference-quiz";
 import { StitchRecall } from "../../components/memory/stitch-recall";
-import { TypingRecall } from "../../components/memory/typing-recall";
+import { clearTypingDraft, TypingRecall } from "../../components/memory/typing-recall";
 import { WordBankRecall, type BlankLevel } from "../../components/memory/word-bank-recall";
 import { WordOrderRecall } from "../../components/memory/word-order-recall";
 import { getPack } from "../../data/study/memory-packs";
@@ -130,6 +130,7 @@ export default function MemorySessionScreen() {
 
   const grade = (g: Grade) => {
     if (!card || !outcomes) return;
+    clearTypingDraft(card.id);
     saveGradedCard(outcomes[g].card);
     setHistory((h) => [...h, { before: card, grade: g, accuracy: result?.accuracy }]);
     if (Platform.OS !== "web") {
@@ -185,6 +186,12 @@ export default function MemorySessionScreen() {
         : params.collection
           ? `Practice · ${getPack(params.collection)?.title ?? memoryLists[params.collection]?.name ?? "Collection"}`
           : "Practice";
+  // Typing recall: once the keyboard is up, scroll so the Check button sits above it.
+  const scrollRef = useRef<ScrollView>(null);
+  const showCheckButton = () => {
+    setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 300);
+  };
+
   // The reference quiz asks for the address, so it stays hidden until answered.
   const hideReference = method === "reference" && !result;
 
@@ -235,7 +242,9 @@ export default function MemorySessionScreen() {
           deckSize={memoryDeck.length}
         />
       ) : card ? (
+        <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : "height"}>
         <ScrollView
+          ref={scrollRef}
           contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 12, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
@@ -244,7 +253,7 @@ export default function MemorySessionScreen() {
             <Text className="text-lg font-bold text-brand-blue" accessibilityRole="header">
               {hideReference ? "Which verse is this?" : card.verseReference}
             </Text>
-            <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 ml-2">{card.translation}</Text>
+            <Text className="text-xs font-semibold text-gray-400 dark:text-gray-400 ml-2">{card.translation}</Text>
           </View>
 
           {!learning && !result && (
@@ -288,7 +297,14 @@ export default function MemorySessionScreen() {
                 onComplete={(a) => setResult({ accuracy: a, at: new Date() })}
               />
             )}
-            {method === "type" && <TypingRecall text={card.verseText} onComplete={(a) => setResult({ accuracy: a, at: new Date() })} />}
+            {method === "type" && (
+              <TypingRecall
+                text={card.verseText}
+                draftKey={card.id}
+                onInputFocus={showCheckButton}
+                onComplete={(a) => setResult({ accuracy: a, at: new Date() })}
+              />
+            )}
             {method === "listen" && (
               <ListenRecall
                 reference={card.verseReference}
@@ -322,6 +338,7 @@ export default function MemorySessionScreen() {
             {method !== "learn" && <SecondaryLink icon="sparkles-outline" iconColor={AI_PURPLE} label="Ask about this verse" onPress={askAbout} />}
           </View>
         </ScrollView>
+        </KeyboardAvoidingView>
       ) : (
         <View className="flex-1 items-center justify-center px-8">
           <Text className="text-base text-gray-500 dark:text-gray-400 text-center mb-6">This verse was removed from your deck.</Text>

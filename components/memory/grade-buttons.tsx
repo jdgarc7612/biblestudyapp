@@ -61,7 +61,7 @@ export function GradeButtons({
               }}
             >
               {isSuggested && (
-                <Text className="text-[9px] font-bold uppercase tracking-wider" style={{ color: "#FFFFFFD9" }}>
+                <Text className="text-[10px] font-bold uppercase tracking-wider" style={{ color: "#FFFFFFD9" }}>
                   Suggested
                 </Text>
               )}

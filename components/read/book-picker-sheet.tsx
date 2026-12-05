@@ -118,7 +118,7 @@ export function BookPickerSheet({
                     >
                       {book.name}
                     </Text>
-                    <Text className="text-xs text-gray-400 dark:text-gray-500 mr-2">
+                    <Text className="text-xs text-gray-400 dark:text-gray-400 mr-2">
                       {book.chapters} {book.chapters === 1 ? "chapter" : "chapters"}
                     </Text>
                     <Ionicons name={isOpen ? "chevron-up" : "chevron-down"} size={16} color="#9CA3AF" />
