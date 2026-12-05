@@ -245,6 +245,10 @@ interface AppState {
   tokensEarnedTodayDate: string | null;
   perfectRecallBonusDate: string | null;
   milestonesAchieved: string[];
+  /** Chapters read, by local date ("2026-12-05": ["john:3"]). A day with none was read before the log began. Synced. */
+  readLog: Record<string, string[]>;
+  /** Nudges sent to friends in shared studies (counts toward the Encourager badge). Synced. */
+  nudgesSent: number;
   onboardingBonusesClaimed: OnboardingBonusKey[];
 
   // AI usage: a free daily cap on live questions (stored on this device).
@@ -369,7 +373,11 @@ interface AppState {
   /** Deletes a study; only a small mark stays so a sync does not bring it back. */
   deleteStudy: (id: string) => void;
 
-  logReadEngagement: () => void;
+  /** Counts today toward the read streak and, with a chapter, adds it to the reading log. */
+  logReadEngagement: (chapter?: { book: string; chapter: number }) => void;
+  /** Keeps badges earned ("badge:<id>:<tier>") so they stay earned. */
+  recordBadges: (keys: string[]) => void;
+  noteNudgeSent: () => void;
   logMemoryEngagement: () => void;
   awardPerfectRecallBonus: () => void;
   /** Pays to restore a streak that ended after 1 or 2 missed days. False if it can't. */
@@ -452,6 +460,8 @@ export const useAppStore = create<AppState>()(
       tokensEarnedTodayDate: null,
       perfectRecallBonusDate: null,
       milestonesAchieved: [],
+      readLog: {},
+      nudgesSent: 0,
       onboardingBonusesClaimed: [],
 
       aiFreeQuestionsAskedToday: 0,
@@ -939,8 +949,14 @@ export const useAppStore = create<AppState>()(
           return { prayerRequests: { ...state.prayerRequests, [id]: deletedPrayer(prayer, Date.now()) } };
         }),
 
-      logReadEngagement: () => {
+      logReadEngagement: (chapter) => {
         const today = localDateString();
+        if (chapter) {
+          const key = `${chapter.book}:${chapter.chapter}`;
+          const log = get().readLog ?? {};
+          const day = log[today] ?? [];
+          if (!day.includes(key)) set({ readLog: { ...log, [today]: [...day, key] } });
+        }
         const state = get();
         if (state.lastReadDate === today) return;
         const result = updateStreakForToday(
@@ -962,6 +978,14 @@ export const useAppStore = create<AppState>()(
         checkMilestone("read", result.current);
         if (isFirstEver) get().claimOnboardingBonus("firstRead");
       },
+
+      recordBadges: (keys) => {
+        const have = get().milestonesAchieved;
+        const fresh = keys.filter((k) => !have.includes(k));
+        if (fresh.length > 0) set({ milestonesAchieved: [...have, ...fresh] });
+      },
+
+      noteNudgeSent: () => set({ nudgesSent: (get().nudgesSent ?? 0) + 1 }),
 
       logMemoryEngagement: () => {
         const today = localDateString();
@@ -1082,7 +1106,7 @@ export const useAppStore = create<AppState>()(
     {
       name: "biblestudyapp-storage",
       storage: createJSONStorage(() => storage),
-      version: 4,
+      version: 5,
       migrate: (persisted, version) => {
         const state = { ...(persisted as Record<string, unknown>) };
         if (version < 1) {
@@ -1119,6 +1143,22 @@ export const useAppStore = create<AppState>()(
           state.readStreakFreezesAvailable = 0;
           state.memoryStreakFreezesAvailable = 0;
           state.streakBreaks = {};
+        }
+        if (version < 5) {
+          // v4 had no reading log. The days of the streak running now count as days read, so a
+          // season badge like Advent can still be earned; the chapters read before can't be known.
+          const log: Record<string, string[]> = {};
+          const last = typeof state.lastReadDate === "string" ? state.lastReadDate : null;
+          const run = Math.min(Number(state.currentReadStreak ?? 0), 400);
+          if (last) {
+            const d = new Date(`${last}T00:00:00`);
+            for (let i = 0; i < Math.max(1, run); i++) {
+              log[localDateString(d)] = [];
+              d.setDate(d.getDate() - 1);
+            }
+          }
+          state.readLog = log;
+          state.nudgesSent = 0;
         }
         return state as unknown as AppState;
       },

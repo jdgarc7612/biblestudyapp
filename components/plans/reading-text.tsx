@@ -28,9 +28,11 @@ export function ReadingText({ reading }: { reading: PlanReading }) {
   const shown = verses.length > 0;
   useEffect(() => {
     if (!shown) return;
-    const timer = setTimeout(logReadEngagement, READ_ENGAGEMENT_SECONDS * 1000);
+    // A whole chapter also goes in the reading log; part of one doesn't finish it.
+    const whole = reading.start === undefined ? { book: reading.book, chapter: reading.chapter } : undefined;
+    const timer = setTimeout(() => logReadEngagement(whole), READ_ENGAGEMENT_SECONDS * 1000);
     return () => clearTimeout(timer);
-  }, [shown, logReadEngagement]);
+  }, [shown, logReadEngagement, reading.book, reading.chapter, reading.start]);
 
   const openInBible = () =>
     router.push({

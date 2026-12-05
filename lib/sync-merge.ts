@@ -24,7 +24,7 @@
  * - The daily Suggest verses count comes from the copy that used it most recently, higher count on the same day.
  * - Ask AI answers are combined by id, newest change wins, deletions kept as tombstones; then
  *   history is capped (all saved answers, the newest unsaved ones; see lib/ai-answers.ts).
- * - Badges and claimed bonuses are combined.
+ * - Badges and claimed bonuses are combined. The reading log is combined day by day; nudges sent take the higher count.
  * - Settings, name and tokens come from whichever copy changed last. The first time a device
  *   joins an account that already has data, the account's copy wins, so a guest's starter
  *   tokens never replace a real balance.
@@ -84,6 +84,8 @@ export const SYNCED_KEYS = [
   "lastMemoryCompletionDate",
   "memoryStreakFreezesAvailable",
   "milestonesAchieved",
+  "readLog",
+  "nudgesSent",
   "onboardingBonusesClaimed",
   "aiFreeQuestionsAskedToday",
   "aiFreeQuestionsAskedTodayDate",
@@ -195,6 +197,8 @@ export function mergeSyncData(local: SyncData, remote: SyncData, accountFirst: b
   merged.longestMemoryStreak = Math.max(local.longestMemoryStreak ?? 0, remote.longestMemoryStreak ?? 0, merged.currentMemoryStreak);
 
   merged.milestonesAchieved = union(local.milestonesAchieved, remote.milestonesAchieved);
+  merged.readLog = mergeReadLogs(local.readLog, remote.readLog);
+  merged.nudgesSent = Math.max(local.nudgesSent ?? 0, remote.nudgesSent ?? 0);
   merged.onboardingBonusesClaimed = union(local.onboardingBonusesClaimed, remote.onboardingBonusesClaimed);
 
   const ai = streakWinner(local, remote, "aiFreeQuestionsAskedTodayDate", "aiFreeQuestionsAskedToday");
@@ -206,6 +210,13 @@ export function mergeSyncData(local: SyncData, remote: SyncData, accountFirst: b
 
   merged.updatedAt = Math.max(local.updatedAt, remote.updatedAt);
   return merged;
+}
+
+/** Both copies' chapters for every day either one read. */
+export function mergeReadLogs(a: Record<string, string[]> = {}, b: Record<string, string[]> = {}): Record<string, string[]> {
+  const out: Record<string, string[]> = { ...a };
+  for (const [day, chapters] of Object.entries(b)) out[day] = union(out[day], chapters);
+  return out;
 }
 
 /** The copy with the later date; on the same date, the higher count. */

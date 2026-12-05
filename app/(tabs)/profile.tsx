@@ -20,15 +20,8 @@ import { isAccountsConfigured } from "../../lib/supabase";
 import { getSyncStatus, onSyncStatus, SyncStatus } from "../../lib/sync";
 import { useAppStore } from "../../store/useAppStore";
 import { BackButton } from "../../components/back-button";
+import { useBadges } from "../../hooks/use-badges";
 
-const BADGE_LABELS: Record<string, string> = {
-  "read-7": "7-day reader",
-  "read-30": "30-day reader",
-  "read-100": "100-day reader",
-  "memory-7": "7-day memorizer",
-  "memory-30": "30-day memorizer",
-  "memory-100": "100-day memorizer",
-};
 
 const SYNC_LABEL: Record<SyncStatus, string> = {
   off: "Saved to your account",
@@ -158,7 +151,6 @@ export default function ProfileScreen() {
   const longestReadStreak = useAppStore((state) => state.longestReadStreak);
   const currentMemoryStreak = useAppStore((state) => state.currentMemoryStreak);
   const longestMemoryStreak = useAppStore((state) => state.longestMemoryStreak);
-  const milestonesAchieved = useAppStore((state) => state.milestonesAchieved);
   const lastReadDate = useAppStore((state) => state.lastReadDate);
   const lastMemoryDate = useAppStore((state) => state.lastMemoryCompletionDate);
   const memoryDeck = useAppStore((state) => state.memoryDeck);
@@ -181,9 +173,7 @@ export default function ProfileScreen() {
     { kind: "read" as const, current: journey.readStreak, best: longestReadStreak },
     { kind: "memory" as const, current: memoryStreak, best: longestMemoryStreak },
   ];
-  const badges = milestonesAchieved
-    .filter((key) => BADGE_LABELS[key])
-    .map((key) => ({ key, label: BADGE_LABELS[key] }));
+  const badges = useBadges();
 
   // What friends see of you: your own recent shared activity, read back from your profile.
   const sharing = !!myProfile?.share_activity;
@@ -293,6 +283,7 @@ export default function ProfileScreen() {
           ]}
           streaks={streaks}
           badges={badges}
+          onSeeAll={() => router.push("/badges")}
         />
 
         {myProfile &&

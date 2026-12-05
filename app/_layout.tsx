@@ -81,6 +81,7 @@ export default function RootLayout() {
           <Stack.Screen name="listen" />
           <Stack.Screen name="shop" />
           <Stack.Screen name="reminders" />
+          <Stack.Screen name="badges" />
           <Stack.Screen name="whats-new" />
           <Stack.Screen name="memory/index" />
           <Stack.Screen name="memory/challenge" />
