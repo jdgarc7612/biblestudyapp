@@ -65,6 +65,7 @@ export function PraySection() {
         {shown.open.length === 0 ? (
           <GrowRow
             icon="add"
+            color="rose"
             title={label ? `Add a prayer for ${label.toLowerCase()}` : "Add what's on your heart"}
             sub={total === 0 ? "Mark each one answered when it is" : "Nothing here yet"}
             onPress={add}
@@ -78,6 +79,7 @@ export function PraySection() {
               <GrowRow
                 key={p.id}
                 icon="heart-outline"
+                color="rose"
                 serif
                 title={p.text}
                 sub={due ? `Check in today · ${checkIn.label}` : `${since}${cat ? ` · ${cat}` : ""}`}
@@ -112,6 +114,7 @@ function AnsweredRow({ prayer: p, showCategory, onPress }: { prayer: PrayerItem;
   return (
     <GrowRow
       icon={p.answeredDifferently ? "return-down-forward" : "checkmark"}
+      color="green"
       serif
       title={p.text}
       sub={`${p.answeredDifferently ? "Answered differently" : "Answered"} ${day(p.answeredAt ?? p.updatedAt)} · prayed ${prayedForShort(p)}${cat ? ` · ${cat}` : ""}`}

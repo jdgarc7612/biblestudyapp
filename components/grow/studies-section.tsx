@@ -172,7 +172,7 @@ function PlanList({
         return (
           <GrowRow
             key={p.id}
-            art={<PlanCover plan={p} rounded={10} style={{ width: 44, height: 44, marginRight: 12 }} />}
+            art={<PlanCover plan={p} rounded={9} style={{ width: 54, height: 54, marginRight: 12 }} />}
             title={p.title}
             sub={`${status} · ${p.tag}`}
             onPress={() => onOpen(p)}

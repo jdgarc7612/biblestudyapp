@@ -8,10 +8,9 @@ import type { ContextNote } from "../../data/study/context-notes";
 import { languageOf, strongsLabel, useLexiconEntry } from "../../lib/original-language";
 import { hasPlaces } from "../../data/study/places/geo";
 import { PlacesRow } from "./places";
+import { CARD, KICKER, SquareIcon } from "../grow/ui";
 
 const BLUE = "#4A6FA5";
-const EARTH = "#C19A6B";
-const EARTH_TEXT = "#8A6A44";
 
 if (Platform.OS === "android") UIManager.setLayoutAnimationEnabledExperimental?.(true);
 
@@ -26,6 +25,7 @@ export function SettingCard({
   onWord,
   onGoDeeper,
   places = false,
+  themeText,
 }: {
   note: ContextNote;
   bookId: string;
@@ -34,6 +34,8 @@ export function SettingCard({
   onGoDeeper?: () => void;
   /** Show the chapter's "Places and map" row, where the chapter has places. */
   places?: boolean;
+  /** The reading theme's text color, when a theme is on, so the row tints from it instead of gray. */
+  themeText?: string;
 }) {
   const [open, setOpen] = useState(false);
   const toggle = () => {
@@ -45,26 +47,31 @@ export function SettingCard({
 
   return (
     <View
-      className="rounded-2xl mt-3 mb-1 overflow-hidden"
-      style={{ backgroundColor: `${EARTH}12`, borderWidth: 1, borderColor: `${EARTH}33` }}
+      className={`${themeText ? "rounded-2xl" : CARD} mt-2 mb-1 overflow-hidden`}
+      style={themeText ? { backgroundColor: `${themeText}0F` } : undefined}
     >
       <Pressable
         onPress={toggle}
-        className="flex-row items-center px-4 py-3 active:opacity-70"
+        className="flex-row items-center pl-3.5 pr-4 py-3 active:opacity-70"
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
         accessibilityLabel={`Setting: ${note.title}`}
       >
-        <Ionicons name="compass-outline" size={18} color={EARTH_TEXT} />
-        <View className="flex-1 ml-2.5">
-          <Text className="text-xs font-semibold uppercase tracking-wide" style={{ color: EARTH_TEXT }}>
-            {range}Setting
+        <SquareIcon icon="compass" color="earth" />
+        <View className="flex-1 ml-3 mr-2">
+          <Text className={KICKER}>
+            {range ? <Text className="text-gray-500 dark:text-gray-400 font-medium">{range}</Text> : null}
+            Setting
           </Text>
-          <Text className="text-sm font-semibold text-gray-800 dark:text-gray-100" numberOfLines={open ? undefined : 1}>
+          <Text
+            className="text-[15px] font-semibold text-gray-900 dark:text-white mt-0.5"
+            style={themeText ? { color: themeText } : undefined}
+            numberOfLines={open ? undefined : 1}
+          >
             {note.title}
           </Text>
         </View>
-        <Ionicons name={open ? "chevron-up" : "chevron-down"} size={16} color="#9CA3AF" />
+        <Ionicons name={open ? "chevron-up" : "chevron-forward"} size={16} color="#9CA3AF" />
       </Pressable>
       {open && (
         <View className="px-4 pb-4">
@@ -88,7 +95,7 @@ export function SettingCard({
             <Pressable
               onPress={onGoDeeper}
               className="flex-row items-center justify-between mt-4 pt-3 active:opacity-70"
-              style={{ borderTopWidth: 1, borderTopColor: `${EARTH}33` }}
+              style={{ borderTopWidth: 1, borderTopColor: themeText ? `${themeText}1A` : "#9CA3AF33" }}
               accessibilityRole="button"
               accessibilityLabel="Go deeper: context, theology and application"
             >

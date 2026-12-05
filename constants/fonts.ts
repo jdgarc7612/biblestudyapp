@@ -17,3 +17,13 @@ export const georgiaFont = Platform.select({
   android: "serif",
   default: "Georgia, serif",
 });
+
+/**
+ * Literata semibold, for editorial titles (a greeting, a card's title). A style object, because
+ * native needs the semibold face by name while the web picks it by weight.
+ */
+export const serifTitle = Platform.select({
+  ios: { fontFamily: "Literata_600SemiBold" },
+  android: { fontFamily: "Literata_600SemiBold" },
+  default: { fontFamily: "Literata, Georgia, serif", fontWeight: "600" as const },
+});

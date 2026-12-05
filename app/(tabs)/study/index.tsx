@@ -12,8 +12,8 @@ import { nextCheckIn } from "../../../lib/journal";
 import { reviewNudgeCount } from "../../../lib/memory";
 import { useAppStore } from "../../../store/useAppStore";
 import { BackButton } from "../../../components/back-button";
+import { serifTitle } from "../../../constants/fonts";
 
-const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
 
 /** The section a link asks for: `section`, or the older `tab` ("plans" or "memory"). */
@@ -62,9 +62,11 @@ export default function GrowScreen() {
         keyboardShouldPersistTaps="handled"
       >
         <BackButton onlyAfterLink className="self-start -ml-1 mb-3" />
-        <Text className="text-3xl font-bold text-gray-900 dark:text-white mt-1 mb-4">{GROW_TAB}</Text>
+        <Text style={serifTitle} className="text-[30px] leading-10 text-gray-900 dark:text-white mt-1 mb-4">
+          {GROW_TAB}
+        </Text>
 
-        <View className="flex-row rounded-2xl bg-gray-100 dark:bg-gray-800 p-1 mb-5" accessibilityRole="tablist">
+        <View className="flex-row rounded-xl bg-[#EEF0F3] dark:bg-gray-800 p-[3px] mb-3" accessibilityRole="tablist">
           {GROW_SECTIONS.map(({ id, label }) => {
             const on = id === side;
             return (
@@ -74,17 +76,26 @@ export default function GrowScreen() {
                 accessibilityRole="tab"
                 accessibilityState={{ selected: on }}
                 accessibilityLabel={waiting[id] ? `${label}, something for today` : label}
-                className="flex-1 flex-row items-center justify-center rounded-xl py-2.5"
-                style={[{ gap: 5 }, on ? { backgroundColor: BLUE } : undefined]}
+                className={`flex-1 flex-row items-center justify-center rounded-[9px] py-2 ${on ? "bg-white dark:bg-[#33415A]" : ""}`}
+                style={[
+                  { gap: 5 },
+                  on ? { shadowColor: "#000", shadowOpacity: 0.08, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 1 } : undefined,
+                ]}
               >
-                <Text className="text-[13px] font-semibold" style={{ color: on ? "#FFFFFF" : "#6B7280" }} numberOfLines={1}>
+                <Text
+                  className={`text-[13px] font-semibold ${on ? "text-gray-900 dark:text-white" : "text-gray-500 dark:text-[#C9CED6]"}`}
+                  numberOfLines={1}
+                >
                   {label}
                 </Text>
-                {waiting[id] && <View className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: on ? "#FFFFFF" : EARTH }} />}
+                {waiting[id] && <View className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: EARTH }} />}
               </Pressable>
             );
           })}
         </View>
+        <Text className="text-[13px] leading-5 text-gray-500 dark:text-gray-400 mb-5 px-1">
+          {GROW_SECTIONS.find((s) => s.id === side)?.purpose}
+        </Text>
 
         {side === "studies" ? (
           <StudiesSection onYourStudies={() => router.setParams({ section: "journal", show: "studies" })} />

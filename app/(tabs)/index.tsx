@@ -8,7 +8,8 @@ import { BackButton } from "../../components/back-button";
 import { writeParams } from "../../components/journal/journal-card";
 import { growHref } from "../../constants/nav";
 import { AI_PURPLE } from "../../constants/ai";
-import { serifFont } from "../../constants/fonts";
+import { serifFont, serifTitle } from "../../constants/fonts";
+import { CARD, GrowList, GrowRow, KICKER, type IconColor } from "../../components/grow/ui";
 import { useAccount } from "../../lib/auth/account";
 import { chapterTitle, getBook } from "../../lib/bible";
 import { localDateString } from "../../lib/date";
@@ -285,28 +286,28 @@ export default function HomeScreen() {
   const tileProps: Record<Tile, TileProps> = {
     reading: {
       icon: "book",
-      color: BLUE,
+      color: "blue",
       title: "Keep reading",
       sub: lastRead && lastReadBook ? `Back to ${chapterTitle(lastReadBook.name, lastRead.chapter)}` : "Start Mark",
       onPress: () => (lastRead ? openChapter(lastRead.book, lastRead.chapter) : openChapter(FIRST_BOOK, 1)),
     },
     study: {
       icon: "map",
-      color: EARTH,
+      color: "blue",
       title: "Guided study",
       sub: activePlan && activeNext ? `Day ${activeNext} of ${activePlan.days.length}` : "Pick a study",
       onPress: () => (activePlan ? openPlan(activePlan, activeNext) : router.push(growHref("studies"))),
     },
     memory: {
       icon: "albums",
-      color: EARTH,
+      color: "earth",
       title: "Memory verses",
       sub: queue.length ? `${queue.length} to practice` : memoryDeck.length ? "All caught up" : "Learn a first verse",
       onPress: () => (queue.length ? router.push("/memory/review") : router.push(growHref("memory"))),
     },
     journal: {
       icon: "heart",
-      color: BLUE,
+      color: "rose",
       title: "Prayer",
       sub: praying ? `${praying} praying for` : "Listen and pray",
       onPress: () => router.push(growHref("pray")),
@@ -327,15 +328,17 @@ export default function HomeScreen() {
           keyboardShouldPersistTaps="handled"
         >
           <BackButton onlyAfterLink className="self-start -ml-1 mb-3" />
-          <View className="flex-row items-start justify-between mb-5">
+          <View className="flex-row items-start justify-between mb-6" style={{ zIndex: 10 }}>
             <View className="flex-1">
-              <Text className="text-sm font-medium text-gray-400 dark:text-gray-400">{today}</Text>
-              <Text className="text-3xl font-bold text-gray-900 dark:text-white mt-1">{getGreeting()}</Text>
+              <Text className="text-sm font-medium text-gray-500 dark:text-gray-400">{today}</Text>
+              <Text style={serifTitle} className="text-[30px] leading-10 text-gray-900 dark:text-white mt-0.5">
+                {getGreeting()}
+              </Text>
             </View>
-            <View className="items-end">
+            <View className="items-end" style={{ zIndex: 10 }}>
               <Pressable
                 onPress={() => setStatsKey((v) => !v)}
-                className="flex-row items-center rounded-full bg-gray-50 dark:bg-gray-800 px-3 py-1.5 mt-1 active:opacity-70"
+                className="flex-row items-center rounded-full bg-[#F4F5F7] dark:bg-[#1C2433] px-3 py-1.5 mt-1 active:opacity-70"
                 style={{ gap: 10 }}
                 accessibilityRole="button"
                 accessibilityLabel={`Reading streak ${readStreak} days, memory streak ${memoryStreak} days, ${tokenBalance} tokens`}
@@ -347,9 +350,12 @@ export default function HomeScreen() {
                 <Stat icon="sparkles" color={BLUE} value={tokenBalance} />
               </Pressable>
               {statsKey ? (
-                <Text maxFontSizeMultiplier={1.3} className="text-xs text-gray-500 dark:text-gray-400 mt-1.5 mr-1">
-                  Reading streak · Memory streak · Tokens
-                </Text>
+                <StatsDetails
+                  readStreak={readStreak}
+                  memoryStreak={memoryStreak}
+                  tokens={tokenBalance}
+                  onClose={() => setStatsKey(false)}
+                />
               ) : null}
             </View>
           </View>
@@ -373,32 +379,27 @@ export default function HomeScreen() {
                 },
               })
             }
-            accessibilityLabel={`Today's verse, ${daily.reference}. Study it`}
-            className="flex-row items-center rounded-2xl border border-gray-100 dark:border-gray-800 px-4 py-3.5 mt-3 active:opacity-70"
+            accessibilityRole="button"
+            accessibilityLabel={`Today's verse, ${daily.reference}. Read and study it`}
+            className={`${CARD} px-4 pt-4 pb-3.5 mt-4 active:opacity-70`}
           >
-            <View className="w-9 h-9 rounded-full bg-brand-earth/15 items-center justify-center mr-3">
-              <Ionicons name="sunny" size={16} color={EARTH} />
-            </View>
-            <View className="flex-1">
-              <Text className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400">
-                Today&apos;s verse · {daily.reference}
-              </Text>
-              <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-800 dark:text-gray-200 mt-0.5">
-                {daily.text[translation]}
-              </Text>
-            </View>
-            <Ionicons name="chevron-forward" size={16} color="#9CA3AF" />
+            <Text className={KICKER} numberOfLines={1}>
+              Today&apos;s verse · {daily.reference}
+            </Text>
+            <Text style={{ fontFamily: serifFont }} className="text-[17px] leading-7 text-gray-900 dark:text-gray-100 mt-1.5">
+              {daily.text[translation]}
+            </Text>
+            <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300 mt-2.5">Read and study ›</Text>
           </Pressable>
 
           <PrayerCheckIn />
 
-          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mt-6 mb-2.5">
-            Your other habits
-          </Text>
-          <View className="flex-row" style={{ gap: 8 }}>
-            {tiles.map((t) => (
-              <HabitTile key={t} {...tileProps[t]} />
-            ))}
+          <View className="mt-7">
+            <GrowList label="Your other habits">
+              {tiles.map((t) => (
+                <GrowRow key={t} {...tileProps[t]} />
+              ))}
+            </GrowList>
           </View>
         </ScrollView>
 
@@ -417,9 +418,53 @@ function Stat({ icon, color, value }: { icon: keyof typeof Ionicons.glyphMap; co
   );
 }
 
+/** What each number in the stats pill means, opened in place under the pill. */
+function StatsDetails({
+  readStreak,
+  memoryStreak,
+  tokens,
+  onClose,
+}: {
+  readStreak: number;
+  memoryStreak: number;
+  tokens: number;
+  onClose: () => void;
+}) {
+  const rows: { icon: keyof typeof Ionicons.glyphMap; color: string; title: string; sub: string }[] = [
+    { icon: "book", color: BLUE, title: `${readStreak}-day reading streak`, sub: "Days in a row you've read a chapter" },
+    { icon: "flame", color: EARTH, title: `${memoryStreak}-day memory streak`, sub: "Days in a row you've practiced your verses" },
+    { icon: "sparkles", color: BLUE, title: plural(tokens, "token"), sub: "Reading and practicing earn tokens. Spend them in the shop." },
+  ];
+  return (
+    <Pressable
+      onPress={onClose}
+      accessibilityRole="button"
+      accessibilityLabel="Close what these numbers mean"
+      className="absolute right-0 top-11 w-[272px] rounded-2xl bg-white dark:bg-[#1C2433] px-4 py-2"
+      style={{ shadowColor: "#0F172A", shadowOpacity: 0.14, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 8 }}
+    >
+      {rows.map((r, i) => (
+        <View key={r.icon} className={`flex-row items-start py-2.5 ${i > 0 ? "border-t border-[#E9EBEF] dark:border-[#263043]" : ""}`}>
+          <View className="w-5 items-center mt-0.5 mr-2.5">
+            <Ionicons name={r.icon} size={14} color={r.color} />
+          </View>
+          <View className="flex-1">
+            <Text maxFontSizeMultiplier={1.3} className="text-[14px] font-semibold text-gray-900 dark:text-white">
+              {r.title}
+            </Text>
+            <Text maxFontSizeMultiplier={1.3} className="text-[12.5px] leading-[18px] text-gray-500 dark:text-gray-400 mt-0.5">
+              {r.sub}
+            </Text>
+          </View>
+        </View>
+      ))}
+    </Pressable>
+  );
+}
+
 function CardShell({ children }: { children: ReactNode }) {
   return (
-    <View className="rounded-3xl bg-brand-blue/10 dark:bg-brand-blue/20 border border-brand-blue/20 px-5 pt-5 pb-4">
+    <View className={`${CARD} px-5 pt-5 pb-4`}>
       {children}
     </View>
   );
@@ -428,7 +473,7 @@ function CardShell({ children }: { children: ReactNode }) {
 function CardHeading({ heading, goalSet, onChange }: { heading: string; goalSet: boolean; onChange: () => void }) {
   return (
     <View className="flex-row items-center justify-between">
-      <Text className="flex-1 text-[11px] font-bold tracking-wider uppercase text-brand-earth" numberOfLines={1}>
+      <Text className={`flex-1 ${KICKER}`} numberOfLines={1}>
         {heading}
       </Text>
       <Pressable onPress={onChange} hitSlop={10} accessibilityRole="button" className="ml-3 active:opacity-60">
@@ -457,10 +502,12 @@ function MainCard(props: {
   return (
     <CardShell>
       <CardHeading heading={props.heading} goalSet={props.goalSet} onChange={props.onChange} />
-      <Text className="text-xl font-bold text-gray-900 dark:text-white mt-2">{props.title}</Text>
+      <Text style={serifTitle} className="text-[21px] leading-7 text-gray-900 dark:text-white mt-1.5">
+        {props.title}
+      </Text>
       <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300 mt-1.5">{props.what}</Text>
       <View className="flex-row items-center mt-3.5" style={{ gap: 10 }}>
-        <View className="flex-1 h-1.5 rounded-full bg-brand-blue/20 overflow-hidden">
+        <View className="flex-1 h-1.5 rounded-full bg-[#E3E6EB] dark:bg-[#2C3850] overflow-hidden">
           <View className="h-1.5 rounded-full" style={{ width: pct, backgroundColor: EARTH }} />
         </View>
         <Text className="text-xs font-semibold text-gray-500 dark:text-gray-400" numberOfLines={1}>
@@ -470,7 +517,7 @@ function MainCard(props: {
       <Pressable
         onPress={props.onCta}
         accessibilityRole="button"
-        className="mt-3.5 h-12 rounded-2xl items-center justify-center active:opacity-80"
+        className="mt-3.5 h-12 rounded-xl items-center justify-center active:opacity-80"
         style={{ backgroundColor: BLUE }}
       >
         <Text className="text-[15px] font-semibold text-white">{props.cta}</Text>
@@ -496,10 +543,12 @@ function FinishedCard({
 }) {
   return (
     <CardShell>
-      <Text className="text-[11px] font-bold tracking-wider uppercase text-brand-earth" numberOfLines={1}>
+      <Text className={KICKER} numberOfLines={1}>
         {heading}
       </Text>
-      <Text className="text-xl font-bold text-gray-900 dark:text-white mt-2">You finished {plan.title}</Text>
+      <Text style={serifTitle} className="text-[21px] leading-7 text-gray-900 dark:text-white mt-1.5">
+        You finished {plan.title}
+      </Text>
       <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300 mt-1.5">
         {next.length
           ? `${plural(plan.days.length, "day")} done. Here's what fits your goal next.`
@@ -512,7 +561,7 @@ function FinishedCard({
           accessibilityRole="button"
           accessibilityLabel={`${p.title}, ${plural(p.days.length, "day")}`}
           className={`flex-row items-center rounded-2xl px-3.5 py-3 active:opacity-80 ${
-            i === 0 ? "mt-3.5 bg-white/70 dark:bg-gray-900/40" : "mt-2 bg-white/40 dark:bg-gray-900/20"
+            i === 0 ? "mt-3.5 bg-white dark:bg-[#263043]" : "mt-2 bg-white/60 dark:bg-[#263043]/60"
           }`}
           style={i === 0 ? { borderWidth: 1, borderColor: BLUE } : undefined}
         >
@@ -534,7 +583,7 @@ function FinishedCard({
 
 interface TileProps {
   icon: keyof typeof Ionicons.glyphMap;
-  color: string;
+  color: IconColor;
   title: string;
   sub: string;
   onPress: () => void;
@@ -555,8 +604,8 @@ function PrayerCheckIn() {
   const answer = (how: "yes" | "differently") => router.push({ pathname: "/journal/prayer", params: { id: prayer.id, answer: how } });
 
   return (
-    <View className="rounded-2xl px-4 py-4 mt-3" style={{ backgroundColor: `${EARTH}14`, borderWidth: 1, borderColor: `${EARTH}40` }}>
-      <Text className="text-[11px] font-semibold uppercase tracking-wide mb-1.5" style={{ color: "#8A6A44" }}>
+    <View className={`${CARD} px-4 py-4 mt-4`}>
+      <Text className={`${KICKER} mb-1.5`}>
         {kept ? "Still praying" : `${due!.label} you prayed`}
       </Text>
       <Pressable onPress={() => router.push({ pathname: "/journal/prayer", params: { id: prayer.id } })} className="active:opacity-70">
@@ -590,11 +639,10 @@ function PrayerCheckIn() {
               <Pressable
                 key={b.label}
                 onPress={b.onPress}
-                className="flex-1 items-center rounded-full py-2 bg-white dark:bg-gray-800 active:opacity-70"
-                style={{ borderWidth: 1, borderColor: `${EARTH}55` }}
+                className="flex-1 items-center rounded-full py-2 bg-white dark:bg-[#263043] active:opacity-70"
                 accessibilityLabel={b.label === "Differently" ? "Answered differently" : b.label}
               >
-                <Text className="text-[13px] font-semibold" style={{ color: "#8A6A44" }}>
+                <Text className="text-[13px] font-semibold text-[#8A6A44] dark:text-[#D6B68E]">
                   {b.label}
                 </Text>
               </Pressable>
@@ -603,27 +651,6 @@ function PrayerCheckIn() {
         </>
       )}
     </View>
-  );
-}
-
-function HabitTile({ icon, color, title, sub, onPress }: TileProps) {
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={`${title}. ${sub}`}
-      className="flex-1 rounded-2xl border border-gray-100 dark:border-gray-800 px-3 py-3 active:opacity-70"
-    >
-      <View className="w-8 h-8 rounded-full items-center justify-center" style={{ backgroundColor: `${color}26` }}>
-        <Ionicons name={icon} size={15} color={color} />
-      </View>
-      <Text className="text-[13px] font-semibold text-gray-900 dark:text-white mt-2" numberOfLines={1}>
-        {title}
-      </Text>
-      <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5" numberOfLines={2}>
-        {sub}
-      </Text>
-    </Pressable>
   );
 }
 
@@ -637,8 +664,8 @@ function AskBar({ onAsk }: { onAsk: (question: string) => void }) {
     onAsk(trimmed);
   };
   return (
-    <View className="px-5 pt-2 pb-3 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800">
-      <View className="flex-row items-center rounded-2xl bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 pl-4 pr-1.5">
+    <View className="px-5 pt-2 pb-3 bg-white dark:bg-gray-900">
+      <View className="flex-row items-center rounded-2xl bg-[#F4F5F7] dark:bg-[#1C2433] pl-4 pr-1.5">
         <Ionicons name="sparkles" size={17} color={AI_PURPLE} />
         <TextInput
           value={text}

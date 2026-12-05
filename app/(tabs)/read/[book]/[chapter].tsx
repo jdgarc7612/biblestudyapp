@@ -42,7 +42,7 @@ import {
 } from "../../../../lib/audio-bible";
 import { useContextNote } from "../../../../hooks/use-context-note";
 import { useScreenReader } from "../../../../hooks/use-screen-reader";
-import { serifFont } from "../../../../constants/fonts";
+import { serifFont, serifTitle } from "../../../../constants/fonts";
 import { useReadingFont } from "../../../../lib/reading-font";
 import {
   BOOKS,
@@ -64,6 +64,7 @@ import { copyText, shareText } from "../../../../lib/share";
 import {
   chapterHighlights,
   formatVerseShare,
+  HIGHLIGHT_COLORS,
   highlightSwatch,
   isSaved,
   listSaved,
@@ -669,6 +670,9 @@ function ChapterReader({
 
   const rangeStart = selection ? Math.min(selection.anchor, selection.focus) : null;
   const rangeEnd = selection ? Math.max(selection.anchor, selection.focus) : null;
+  // The verse bar's row of actions, or the highlight colors in its place (Highlight opens them).
+  const [highlightOpen, setHighlightOpen] = useState(false);
+  useEffect(() => setHighlightOpen(false), [bookId, chapterNum, rangeStart, rangeEnd]);
 
   // Everything already done on the selected verses, for "Your activity" in the sheet.
   const journalEntries = useAppStore((state) => state.journalEntries);
@@ -743,10 +747,10 @@ function ChapterReader({
     if (!cardId) return;
     if (isSavedSelection) {
       unsaveVerse(cardId);
-      showStatus({ tone: "ok", text: "Removed from Saved" });
+      showStatus({ tone: "ok", text: "Bookmark removed" });
     } else {
       saveVerse(cardId, { reference: verseReference, translation, text: selectedText });
-      showStatus({ tone: "ok", text: "Saved. Find it next to your notes" });
+      showStatus({ tone: "ok", text: "Bookmarked. Find it next to your notes" });
     }
   };
 
@@ -877,56 +881,81 @@ function ChapterReader({
         <Pressable
           onPress={() => setActionsOpen((open) => !open)}
           hitSlop={{ top: 6, bottom: 2 }}
-          className="items-center pt-2 pb-0.5 active:opacity-60"
+          className="items-center pt-2 pb-1 active:opacity-60"
           accessibilityRole="button"
-          accessibilityLabel={
-            actionsOpen
-              ? `Hide extra actions for ${verseReference}`
-              : hasVerseActivity
-                ? `Show more actions and your activity on ${verseReference}`
-                : `Show more actions for ${verseReference}`
-          }
+          accessibilityLabel={actionsOpen ? `Hide more actions for ${verseReference}` : `Show more actions for ${verseReference}`}
           accessibilityState={{ expanded: actionsOpen }}
         >
-          <View className="flex-row items-center">
-            <View className="rounded-full bg-gray-300 dark:bg-gray-600" style={{ width: 36, height: 4 }} />
-          </View>
-          <View className="flex-row items-center mt-0.5">
-            <Ionicons name={actionsOpen ? "chevron-down" : "chevron-up"} size={12} color="#9CA3AF" />
-            <Text maxFontSizeMultiplier={1.3} className="text-xs font-semibold text-gray-400 dark:text-gray-400 ml-0.5">
-              {actionsOpen ? "Less" : "More"}
-            </Text>
-            {!actionsOpen && hasVerseActivity ? (
-              <>
-                <View className="rounded-full bg-brand-blue ml-1.5 mr-1" style={{ width: 5, height: 5 }} />
-                <Text maxFontSizeMultiplier={1.3} className="text-xs font-semibold text-brand-blue dark:text-blue-300">Your activity</Text>
-              </>
-            ) : null}
-          </View>
+          <View className="rounded-full bg-gray-300 dark:bg-gray-600" style={{ width: 36, height: 4 }} />
         </Pressable>
         )}
-      <View className="flex-row items-center px-4 pt-1 pb-3">
+      <View className={`flex-row items-center px-4 pb-2.5 ${barCompact ? "pt-1" : "pt-3"}`}>
+        <View className="flex-1 flex-row items-baseline mr-2" accessible accessibilityRole="header">
+          <Text
+            style={serifTitle}
+            className="text-[17px] text-gray-900 dark:text-white flex-shrink"
+            numberOfLines={1}
+            maxFontSizeMultiplier={1.3}
+          >
+            {verseReference}
+          </Text>
+          <Text maxFontSizeMultiplier={1.3} className="text-[11px] font-semibold text-gray-400 dark:text-gray-400 ml-2">
+            {translation}
+          </Text>
+        </View>
         <Pressable
           onPress={clearSelection}
           hitSlop={8}
-          className="p-1 mr-2 active:opacity-60"
+          className="w-7 h-7 rounded-full items-center justify-center bg-[#F4F5F7] dark:bg-[#1C2433] active:opacity-60"
           accessibilityRole="button"
           accessibilityLabel={`Clear selection of ${verseReference}`}
         >
-          <Ionicons name="close" size={20} color="#9CA3AF" />
+          <Ionicons name="close" size={16} color="#6B7280" />
         </Pressable>
-        <Pressable
-          onPress={() => openStudyPanel()}
-          className="flex-1 mr-1 active:opacity-70"
-          accessibilityRole="button"
-          accessibilityLabel={`Open the study panel for ${verseReference}`}
-        >
-          <Text className="text-sm font-semibold text-brand-blue" numberOfLines={1} maxFontSizeMultiplier={1.3}>
-            {verseReference}
-          </Text>
-          <Text className="text-xs text-gray-400 dark:text-gray-400" numberOfLines={1} maxFontSizeMultiplier={1.3}>Original words, cross-refs, context, notes</Text>
-        </Pressable>
-        <View className="flex-row" style={{ gap: 2 }}>
+      </View>
+      {highlightOpen ? (
+        <View className="flex-row items-center px-4 pb-1" style={{ gap: 10 }}>
+          <Pressable
+            onPress={() => setHighlightOpen(false)}
+            hitSlop={6}
+            className="w-9 h-9 rounded-xl items-center justify-center bg-[#F4F5F7] dark:bg-[#1C2433] active:opacity-60"
+            accessibilityRole="button"
+            accessibilityLabel={`Back to actions for ${verseReference}`}
+          >
+            <Ionicons name="chevron-back" size={18} color={BLUE} />
+          </Pressable>
+          {HIGHLIGHT_COLORS.map((c) => {
+            const on = selectionColor === c.id;
+            return (
+              <Pressable
+                key={c.id}
+                onPress={() => highlightSelection(c.id)}
+                hitSlop={4}
+                accessibilityRole="button"
+                accessibilityLabel={on ? `${verseReference} is highlighted ${c.name.toLowerCase()}` : `Highlight ${verseReference} ${c.name.toLowerCase()}`}
+                accessibilityState={{ selected: on }}
+                className="items-center justify-center rounded-full active:opacity-70"
+                style={{ width: 34, height: 34, backgroundColor: c.swatch, borderWidth: on ? 3 : 0, borderColor: BLUE }}
+              >
+                {on ? <Ionicons name="checkmark" size={17} color="#1F2937" /> : null}
+              </Pressable>
+            );
+          })}
+          <Pressable
+            onPress={() => highlightSelection(null)}
+            disabled={!selectionHasHighlight}
+            hitSlop={4}
+            accessibilityRole="button"
+            accessibilityLabel={`Remove highlight from ${verseReference}`}
+            accessibilityState={{ disabled: !selectionHasHighlight }}
+            className="items-center justify-center rounded-full border border-gray-200 dark:border-gray-700 active:opacity-70"
+            style={{ width: 34, height: 34, opacity: selectionHasHighlight ? 1 : 0.35 }}
+          >
+            <Ionicons name="close" size={17} color="#9CA3AF" />
+          </Pressable>
+        </View>
+      ) : (
+      <View className="flex-row px-3 pb-1" style={{ gap: 4 }}>
           <BarAction
             icon={isInDeck ? "albums" : "albums-outline"}
             label={isInDeck ? "In Memory" : "Memorize"}
@@ -953,7 +982,7 @@ function ChapterReader({
           />
           <BarAction
             icon="chatbubble-ellipses-outline"
-            label="Ask AI"
+            label="Ask"
             color={AI_PURPLE}
             onPress={() => goToAI()}
             accessibilityLabel={`Ask AI about ${verseReference}`}
@@ -968,20 +997,61 @@ function ChapterReader({
             accessibilityLabel={`Study ${verseReference}: original words, cross-references, context`}
           />
           )}
-        </View>
+          <BarAction
+            icon="brush-outline"
+            label="Highlight"
+            color={BLUE}
+            swatch={highlightSwatch(selectionColor)?.swatch}
+            onPress={() => setHighlightOpen(true)}
+            accessibilityLabel={
+              selectionColor
+                ? `Highlight ${verseReference}. Highlighted ${highlightSwatch(selectionColor)?.name.toLowerCase() ?? ""} now`
+                : `Highlight ${verseReference}`
+            }
+          />
+          {barCompact ? (
+          <BarAction
+            icon="ellipsis-horizontal"
+            label={actionsOpen ? "Less" : "More"}
+            color={BLUE}
+            dot={hasVerseActivity}
+            onPress={() => setActionsOpen((open) => !open)}
+            accessibilityLabel={
+              actionsOpen
+                ? `Hide more actions for ${verseReference}`
+                : hasVerseActivity
+                  ? `More for ${verseReference}: compare, bookmark, copy, share, and your activity`
+                  : `More for ${verseReference}: compare, bookmark, copy and share`
+            }
+            accessibilityState={{ selected: actionsOpen }}
+          />
+          ) : null}
       </View>
+      )}
+      {actionsOpen && barCompact ? null : (
+        <Text
+          maxFontSizeMultiplier={1.3}
+          className={`text-[12px] text-center px-4 pt-1 pb-3 ${status && !(actionsOpen || !barCompact) ? (status.tone === "ok" ? "text-green-700 dark:text-green-400" : "text-red-600 dark:text-red-400") : "text-gray-500 dark:text-gray-400"}`}
+          accessibilityLiveRegion="polite"
+        >
+          {status && !(actionsOpen || !barCompact)
+            ? status.text
+            : highlightOpen
+              ? "Pick a color, or tap the back arrow for the other actions."
+              : studyBeside
+                ? "Tap another verse to add it to the selection."
+                : "Study opens the original words, cross-references and context."}
+        </Text>
+      )}
       </View>
       {(actionsOpen || !barCompact) && cardId && rangeStart !== null && rangeEnd !== null ? (
         <VerseActionSheet
           reference={verseReference}
-          previewText={selectedText}
           translation={translation}
           bookId={bookId}
           chapter={chapterNum}
           start={rangeStart}
           end={rangeEnd}
-          highlight={selectionColor}
-          anyHighlight={selectionHasHighlight}
           saved={isSavedSelection}
           status={status}
           maxHeight={
@@ -991,7 +1061,6 @@ function ChapterReader({
                 ? Math.max(200, Math.round(paneHeight * 0.6))
                 : Math.round(windowHeight * 0.45)
           }
-          onHighlight={highlightSelection}
           onToggleSave={toggleSaved}
           onCopy={copySelection}
           onShare={shareSelection}
@@ -1342,14 +1411,9 @@ function ChapterReader({
         onLayout={(ev) => (viewportHeightRef.current = ev.nativeEvent.layout.height)}
         scrollEventThrottle={200}
       >
-        <Text
-          style={{ fontFamily: serifFont, ...(themeColors ? { color: themeColors.text } : null) }}
-          className="text-3xl text-gray-900 dark:text-white mb-1"
-        >
-          {chapterTitle(book.name, chapterNum)}
-        </Text>
+        {/* The chapter's name is in the top bar's pill, so the page opens straight on the text. */}
         {headingsAboveTitle.length > 0 ? (
-          <View className="mt-3">
+          <View>
             {headingsAboveTitle.map((h, i) => (
               <SectionHeading key={`${h.verse}-${i}`} heading={h} tight />
             ))}
@@ -1369,6 +1433,7 @@ function ChapterReader({
             bookId={bookId}
             onWord={studyWord}
             places
+            themeText={themeColors?.text}
             onGoDeeper={
               deepDiveAvailable
                 ? openDeepDive
@@ -1541,6 +1606,7 @@ function BarAction({
   accessibilityState,
   dot = false,
   filled = false,
+  swatch,
 }: {
   icon: keyof typeof Ionicons.glyphMap;
   label: string;
@@ -1550,37 +1616,43 @@ function BarAction({
   accessibilityState?: { selected?: boolean };
   dot?: boolean;
   filled?: boolean;
+  /** The selection's highlight color, shown as a small dot on the tile. */
+  swatch?: string;
 }) {
   return (
     <Pressable
       onPress={onPress}
-      hitSlop={{ top: 8, bottom: 8 }}
-      className="items-center justify-center rounded-xl px-1 py-1 active:opacity-60"
-      style={{ minWidth: 50 }}
+      hitSlop={{ top: 6, bottom: 6 }}
+      className="flex-1 items-center active:opacity-60"
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
       accessibilityState={accessibilityState}
     >
       <View
-        className="items-center justify-center rounded-full"
-        style={{ width: 30, height: 26, backgroundColor: filled ? color : "transparent" }}
+        className={`w-full items-center justify-center rounded-xl ${filled ? "" : "bg-[#F4F5F7] dark:bg-[#1C2433]"}`}
+        style={{ height: 40, maxWidth: 56, backgroundColor: filled ? color : undefined }}
       >
-        <Ionicons name={icon} size={filled ? 16 : 20} color={filled ? "#FFFFFF" : color} />
-        {dot && (
+        <Ionicons name={icon} size={19} color={filled ? "#FFFFFF" : color} />
+        {dot || swatch ? (
           <View
             style={{
               position: "absolute",
-              top: 0,
-              right: 1,
-              width: 7,
-              height: 7,
-              borderRadius: 4,
-              backgroundColor: EARTH,
+              top: 6,
+              right: 8,
+              width: swatch ? 9 : 7,
+              height: swatch ? 9 : 7,
+              borderRadius: 5,
+              backgroundColor: swatch ?? EARTH,
             }}
           />
-        )}
+        ) : null}
       </View>
-      <Text className="text-xs font-semibold mt-0.5" style={{ color }} numberOfLines={1} maxFontSizeMultiplier={1.3}>
+      <Text
+        maxFontSizeMultiplier={1.2}
+        numberOfLines={1}
+        className="text-[11px] font-semibold text-gray-600 dark:text-gray-300 mt-1"
+        style={filled || color === AI_PURPLE ? { color } : undefined}
+      >
         {label}
       </Text>
     </Pressable>

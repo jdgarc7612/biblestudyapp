@@ -8,11 +8,12 @@ export const GROW_TAB = "Grow";
 
 export type GrowSection = "studies" | "pray" | "memory" | "journal";
 
-export const GROW_SECTIONS: { id: GrowSection; label: string }[] = [
-  { id: "studies", label: "Studies" },
-  { id: "pray", label: "Pray" },
-  { id: "memory", label: "Memory" },
-  { id: "journal", label: "Journal" },
+/** Each section with the one line under the tabs that says what it's for. */
+export const GROW_SECTIONS: { id: GrowSection; label: string; purpose: string }[] = [
+  { id: "studies", label: "Studies", purpose: "Guided studies, and any passage at your own pace." },
+  { id: "pray", label: "Pray", purpose: "Bring what's on your heart, and remember how God answered." },
+  { id: "memory", label: "Memory", purpose: "Hide God's word in your heart, a verse at a time." },
+  { id: "journal", label: "Journal", purpose: "Write what you're learning, and find your notes again." },
 ];
 
 export const isGrowSection = (v: unknown): v is GrowSection => GROW_SECTIONS.some((s) => s.id === v);
