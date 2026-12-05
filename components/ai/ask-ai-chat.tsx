@@ -14,7 +14,9 @@ import { SafeAreaView } from "../../components/safe-area-view";
 
 import { NOTE_RESULT_TEXT, useAddAnswerToNote } from "../../components/ai/answer-actions";
 import { FormattedText } from "../../components/ai/formatted-text";
-import { serifFont } from "../../constants/fonts";
+import { serifFont, serifTitle } from "../../constants/fonts";
+import { CARD, KICKER, SEPARATOR, SquareIcon } from "../grow/ui";
+import { LampMark } from "./lamp-mark";
 import { AI_DAILY_QUESTION_LIMIT, isLiveAiConfigured } from "../../lib/ai-config";
 import { dailyQuestionLimit } from "../../lib/study-journal";
 import { EXTRA_QUESTION_COST } from "../../lib/rewards";
@@ -299,56 +301,51 @@ export function AskAIChat({
             contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 32, paddingBottom: 16 }}
             keyboardShouldPersistTaps="handled"
           >
-            <View className="w-14 h-14 rounded-full bg-brand-blue/10 items-center justify-center mb-5">
-              <Ionicons name="sparkles" size={24} color={AI_PURPLE} />
+            <View className="mb-5">
+              <LampMark size={60} />
             </View>
-            <Text className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+            <Text style={serifTitle} className="text-[26px] leading-8 text-gray-900 dark:text-white mb-2">
               Ask me anything about Scripture
             </Text>
-            <Text className="text-base text-gray-400 dark:text-gray-400 mb-8">
+            <Text className="text-[15px] leading-6 text-gray-500 dark:text-gray-400 mb-7">
               Answers grounded in Scripture, with the verses to read for yourself. No question is
               too basic.
             </Text>
 
-            <Text className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-wide mb-3">
-              Topics to explore
-            </Text>
-            <View className="flex-row flex-wrap mb-8" style={{ gap: 8 }}>
+            <Text className={`${KICKER} mb-2 px-1`}>Or try asking</Text>
+            <View className={`${CARD} overflow-hidden mb-7`}>
+              {STARTER_PROMPTS.map((prompt, i) => (
+                <View key={prompt}>
+                  {i > 0 ? <View className={`${SEPARATOR} ml-[58px]`} /> : null}
+                  <Pressable
+                    onPress={() => sendMessage(prompt)}
+                    disabled={!canSend}
+                    style={{ opacity: canSend ? 1 : 0.4 }}
+                    accessibilityRole="button"
+                    className="flex-row items-center pl-4 pr-3.5 py-3 active:opacity-70"
+                  >
+                    <View className="mr-3">
+                      <SquareIcon icon="chatbubble-ellipses" color="purple" />
+                    </View>
+                    <Text className="text-[15px] leading-5 text-gray-900 dark:text-gray-100 flex-1 pr-2">{prompt}</Text>
+                    <Ionicons name="chevron-forward" size={15} color="#9CA3AF" />
+                  </Pressable>
+                </View>
+              ))}
+            </View>
+
+            <Text className={`${KICKER} mb-2 px-1`}>Topics to explore</Text>
+            <View className="flex-row flex-wrap" style={{ gap: 8 }}>
               {TOPIC_PROMPTS.map(({ label, prompt }) => (
                 <Pressable
                   key={label}
                   onPress={() => sendMessage(prompt)}
                   disabled={!canSend}
-                  className="rounded-2xl px-4 py-3 active:opacity-70"
-                  style={{
-                    backgroundColor: "#4A6FA50D",
-                    borderWidth: 1,
-                    borderColor: "#4A6FA533",
-                    width: "47%",
-                    opacity: canSend ? 1 : 0.4,
-                  }}
-                >
-                  <Text className="text-sm font-semibold text-brand-blue">{label}</Text>
-                </Pressable>
-              ))}
-            </View>
-
-            <Text className="text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-wide mb-3">
-              Or try asking
-            </Text>
-            <View style={{ gap: 8 }}>
-              {STARTER_PROMPTS.map((prompt) => (
-                <Pressable
-                  key={prompt}
-                  onPress={() => sendMessage(prompt)}
-                  disabled={!canSend}
+                  accessibilityRole="button"
+                  className="rounded-full px-4 py-2 bg-[#F4F5F7] dark:bg-[#1C2433] active:opacity-70"
                   style={{ opacity: canSend ? 1 : 0.4 }}
-                  className="flex-row items-center justify-between rounded-2xl px-4 py-3 border border-gray-100 dark:border-gray-800 active:opacity-70"
                 >
-                  <Text className="text-sm text-gray-700 dark:text-gray-200 flex-1 pr-2">
-                    {prompt}
-                  </Text>
-                  <Ionicons name="arrow-forward" size={16} color="#9CA3AF" />
+                  <Text className="text-[14px] font-semibold text-gray-700 dark:text-gray-200">{label}</Text>
                 </Pressable>
               ))}
             </View>

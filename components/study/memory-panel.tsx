@@ -25,7 +25,7 @@ import { memberCardsFor } from "../../lib/memory-text";
 import { daysUntil } from "../../lib/srs";
 import { useColorScheme } from "../../hooks/use-color-scheme";
 import { useAppStore } from "../../store/useAppStore";
-import { GrowChips, GrowList, GrowRow, UpNextCard } from "../grow/ui";
+import { CARD, GrowChips, GrowList, GrowRow, SEPARATOR, SquareIcon, UpNextCard } from "../grow/ui";
 import { METHODS, methodLabel } from "../memory/methods";
 import { Sheet } from "../memory/sheet";
 
@@ -114,6 +114,7 @@ export function MemoryPanel() {
         </GrowList>
         <GrowList label="Memorize together">
           <GrowRow
+            color="earth"
             icon="people-outline"
             title="Have a code from family or friends?"
             sub="Join their challenge"
@@ -173,9 +174,11 @@ export function MemoryPanel() {
         {visible.map((card) => (
           <DeckRow key={card.id} card={card} inList onMenu={() => setMenuFor(card)} onPress={() => practice({ ids: card.id })} />
         ))}
-        {shown.length === 0 ? <GrowRow icon="albums-outline" title="No verses here yet" sub="Try another filter" /> : null}
+        {shown.length === 0 ? <GrowRow color="earth"
+            icon="albums-outline" title="No verses here yet" sub="Try another filter" /> : null}
         {shown.length > SHOWN ? (
           <GrowRow
+            color="earth"
             icon={allVerses ? "chevron-up" : "chevron-down"}
             title={allVerses ? "Show fewer" : `Show all ${shown.length}`}
             onPress={() => setAllVerses((v) => !v)}
@@ -200,7 +203,8 @@ export function MemoryPanel() {
           <PackRow key={pack.id} pack={pack} inDeck={0} onPress={() => openCollection(pack.id)} />
         ))}
         {!morePacks && packsOut.length > 0 && packsIn.length + lists.length > 0 ? (
-          <GrowRow icon="library-outline" title="More collections" sub={`${packsOut.length} to choose from`} onPress={() => setMorePacks(true)} />
+          <GrowRow color="earth"
+            icon="library-outline" title="More collections" sub={`${packsOut.length} to choose from`} onPress={() => setMorePacks(true)} />
         ) : null}
       </GrowList>
 
@@ -215,7 +219,8 @@ export function MemoryPanel() {
             />
           ))
         ) : (
-          <GrowRow icon="people-outline" title="Memorize with family or a small group" sub="Open a collection and choose Memorize together" />
+          <GrowRow color="earth"
+            icon="people-outline" title="Memorize with family or a small group" sub="Open a collection and choose Memorize together" />
         )}
       </GrowList>
 
@@ -224,9 +229,11 @@ export function MemoryPanel() {
       </GrowList>
 
       <GrowList label="Settings">
-        <GrowRow icon="options-outline" title="Default method" sub={methodLabel(memoryMethod)} onPress={() => setMethodOpen(true)} />
+        <GrowRow color="earth"
+            icon="options-outline" title="Default method" sub={methodLabel(memoryMethod)} onPress={() => setMethodOpen(true)} />
         <GrowRow
-          icon="pulse-outline"
+          color="earth"
+            icon="pulse-outline"
           title="Vibrate on mistakes"
           sub="A light pulse when an answer is wrong"
           onPress={() => setHapticOnMistake(!hapticOnMistake)}
@@ -243,7 +250,8 @@ export function MemoryPanel() {
           }
         />
         <GrowRow
-          icon="notifications-outline"
+          color="earth"
+            icon="notifications-outline"
           title="Reminders"
           sub="A nudge on days with verses due"
           onPress={() => router.push("/reminders")}
@@ -301,7 +309,7 @@ function ProgressCard({ deck, streak }: { deck: MemoryCard[]; streak: number }) 
           {`and ${summary.new} new ${summary.new === 1 ? "verse" : "verses"} waiting to be learned`}
         </Text>
       )}
-      <View className="h-px bg-gray-100 dark:bg-gray-700/60 my-4" />
+      <View className={`${SEPARATOR} my-4`} />
       <View className="flex-row items-baseline justify-between">
         <Text className="text-[13px] font-semibold text-gray-800 dark:text-gray-100">Last 7 days</Text>
         <Text className="text-xs text-gray-500 dark:text-gray-400">
@@ -353,7 +361,8 @@ function PackRow({ pack, inDeck, onPress }: { pack: MemoryPack; inDeck: number; 
   const total = pack.byVerse ? `${pack.passages[0].end - pack.passages[0].start + 1} verses` : `${pack.passages.length} verses`;
   return (
     <GrowRow
-      icon={pack.icon}
+      color="earth"
+            icon={pack.icon}
       title={pack.title}
       sub={inDeck > 0 ? `${inDeck} in your verses · ${pack.summary}` : `${total} · ${pack.summary}`}
       onPress={onPress}
@@ -367,7 +376,8 @@ function ChallengeRow({ challenge, deck, onPress }: { challenge: MemoryChallenge
   const summary = `${p.secure} of ${p.total} secure${p.due > 0 ? ` · ${p.due} due` : ""}`;
   return (
     <GrowRow
-      icon="people-outline"
+      color="earth"
+            icon="people-outline"
       title={challenge.name}
       sub={`${challenge.role === "started" ? "You started it" : "Joined from a code"} · ${summary}`}
       onPress={onPress}
@@ -399,7 +409,7 @@ export function DeckRow({
   const status = cardStatus(card);
   const style = STATUS_STYLE[status];
   return (
-    <View className={`flex-row items-center ${inList ? "" : "rounded-2xl bg-gray-50 dark:bg-gray-800"}`}>
+    <View className={`flex-row items-center ${inList ? "" : CARD}`}>
       <Pressable
         onPress={onPress}
         accessibilityRole="button"
@@ -407,8 +417,8 @@ export function DeckRow({
         className={`flex-1 pl-4 py-3 active:opacity-70 ${inList ? "flex-row items-center" : ""}`}
       >
         {inList && (
-          <View className="w-9 h-9 rounded-full bg-brand-blue/10 dark:bg-brand-blue/25 items-center justify-center mr-3">
-            <Ionicons name="albums-outline" size={16} color={BLUE} />
+          <View className="mr-3">
+            <SquareIcon icon="albums-outline" color="earth" />
           </View>
         )}
         <View className={inList ? "flex-1" : ""}>

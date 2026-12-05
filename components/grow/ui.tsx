@@ -2,20 +2,57 @@ import { Children, Fragment, type ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
-import { serifFont } from "../../constants/fonts";
+import { serifFont, serifTitle } from "../../constants/fonts";
 
 /**
  * The parts every Grow section is built from, so Studies, Pray, Memory and Journal read as one
  * app and differ only in what they hold:
  * - UpNextCard: one card on top with the next thing to do, and one blue button.
- * - GrowList: a small label with at most one text action, then grouped rows.
- * - GrowRow: a round icon (or a cover), a title, one line, and a chevron or a pill.
+ * - GrowList: a small kicker with at most one text action, then grouped rows.
+ * - GrowRow: a square colored icon (or a cover), a title, one line, and a chevron or a pill.
+ *
+ * The look is "grouped on white": a white page, soft gray cards with no borders, hairline
+ * separators, and sentence-case earth kickers.
  */
 
 export const BLUE = "#4A6FA5";
 export const EARTH = "#C19A6B";
+/** Square icon fills, one per kind of thing, the same everywhere in the app. */
+export const ICON_COLORS = {
+  blue: BLUE,
+  earth: EARTH,
+  rose: "#B07A8F",
+  green: "#3F8F6A",
+  purple: "#8B5CF6",
+} as const;
+export type IconColor = keyof typeof ICON_COLORS;
 
-export const CARD = "rounded-3xl bg-gray-50 dark:bg-gray-800/80 border border-gray-100 dark:border-gray-700/50";
+/** A grouped card: soft gray on white, deep slate in dark, no border. */
+export const CARD = "rounded-2xl bg-[#F4F5F7] dark:bg-[#1C2433]";
+/** The hairline between rows of a grouped card. */
+export const SEPARATOR = "h-px bg-[#E9EBEF] dark:bg-[#263043]";
+/** The small sentence-case label above a card or list. */
+export const KICKER = "text-[12px] font-semibold text-[#8A6A44] dark:text-[#D6B68E]";
+
+/** A rounded square with a colored fill and a white glyph. */
+export function SquareIcon({
+  icon,
+  color = "blue",
+  size = 30,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  color?: IconColor;
+  size?: number;
+}) {
+  return (
+    <View
+      className="items-center justify-center"
+      style={{ width: size, height: size, borderRadius: Math.round(size * 0.27), backgroundColor: ICON_COLORS[color] }}
+    >
+      <Ionicons name={icon} size={Math.round(size * 0.53)} color="#FFFFFF" />
+    </View>
+  );
+}
 
 export function UpNextCard({
   context,
@@ -40,21 +77,16 @@ export function UpNextCard({
   onLink?: () => void;
 }) {
   return (
-    <View className={`${CARD} px-4 pt-4 pb-4 mb-6`}>
-      <View className="flex-row items-baseline justify-between mb-2">
-        <Text className="text-[11px] font-bold uppercase tracking-wider text-brand-earth">Up next</Text>
-        {context ? (
-          <Text className="text-xs font-semibold text-gray-400 dark:text-gray-400 ml-3 flex-shrink" numberOfLines={1}>
-            {context}
-          </Text>
-        ) : null}
-      </View>
-      <Text style={{ fontFamily: serifFont }} className="text-[22px] leading-7 text-gray-900 dark:text-white">
+    <View className={`${CARD} px-4 pt-4 pb-4 mb-7`}>
+      <Text className={`${KICKER} mb-1.5`} numberOfLines={1}>
+        Up next{context ? <Text className="text-gray-500 dark:text-gray-400 font-medium"> · {context}</Text> : null}
+      </Text>
+      <Text style={serifTitle} className="text-[21px] leading-7 text-gray-900 dark:text-white">
         {title}
       </Text>
       {line ? <Text className="text-[14px] leading-5 text-gray-500 dark:text-gray-400 mt-1">{line}</Text> : null}
       {progress != null ? (
-        <View className="h-1 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden mt-3">
+        <View className="h-1 rounded-full bg-[#E3E6EB] dark:bg-[#2C3850] overflow-hidden mt-3">
           <View className="h-full rounded-full" style={{ width: `${Math.max(4, Math.min(100, progress * 100))}%`, backgroundColor: EARTH }} />
         </View>
       ) : null}
@@ -62,7 +94,7 @@ export function UpNextCard({
         <Pressable
           onPress={onAction}
           accessibilityRole="button"
-          className="flex-1 items-center justify-center rounded-2xl py-3 active:opacity-80"
+          className="flex-1 items-center justify-center rounded-xl py-3 active:opacity-80"
           style={{ backgroundColor: BLUE }}
         >
           <Text className="text-[15px] font-semibold text-white">{action}</Text>
@@ -99,10 +131,10 @@ export function GrowList({
 }) {
   const rows = Children.toArray(children).filter(Boolean);
   return (
-    <View className="mb-6">
+    <View className="mb-7">
       {label ? (
-        <View className="flex-row items-baseline justify-between mb-2 px-0.5">
-          <Text className="text-[11px] font-bold uppercase tracking-wider text-brand-earth flex-shrink" numberOfLines={1}>
+        <View className="flex-row items-baseline justify-between mb-2 px-1">
+          <Text className={`${KICKER} flex-shrink`} numberOfLines={1}>
             {label}
           </Text>
           {action && onAction ? <TextAction label={action} onPress={onAction} /> : null}
@@ -113,7 +145,7 @@ export function GrowList({
         <View className={`${CARD} overflow-hidden`}>
           {rows.map((row, i) => (
             <Fragment key={i}>
-              {i > 0 && <View className="h-px bg-gray-100 dark:bg-gray-700/60 ml-4" />}
+              {i > 0 && <View className={`${SEPARATOR} ml-[58px]`} />}
               {row}
             </Fragment>
           ))}
@@ -125,6 +157,7 @@ export function GrowList({
 
 export function GrowRow({
   icon,
+  color = "blue",
   art,
   title,
   sub,
@@ -134,6 +167,8 @@ export function GrowRow({
   accessibilityLabel,
 }: {
   icon?: keyof typeof Ionicons.glyphMap;
+  /** The icon's fill: what kind of thing the row is (blue reading, earth memory, rose prayer...). */
+  color?: IconColor;
   /** In place of the icon, like a study's cover. */
   art?: ReactNode;
   title: string;
@@ -155,8 +190,8 @@ export function GrowRow({
         className="flex-1 flex-row items-center pl-4 py-3 active:opacity-70"
       >
         {art ?? (
-          <View className="w-9 h-9 rounded-full bg-brand-blue/10 dark:bg-brand-blue/25 items-center justify-center mr-3">
-            <Ionicons name={icon ?? "ellipse-outline"} size={17} color={BLUE} />
+          <View className="mr-3">
+            <SquareIcon icon={icon ?? "ellipse-outline"} color={color} />
           </View>
         )}
         <View className="flex-1 pr-3">
@@ -188,7 +223,7 @@ export function RowPill({ label, onPress, accessibilityLabel }: { label: string;
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
       hitSlop={6}
-      className="rounded-full px-3 py-1.5 border border-gray-200 dark:border-gray-600 active:opacity-60"
+      className="rounded-full px-3 py-1.5 bg-white dark:bg-[#263043] active:opacity-60"
     >
       <Text className="text-xs font-semibold text-gray-600 dark:text-gray-300">{label}</Text>
     </Pressable>
@@ -207,7 +242,7 @@ export function GrowChips<T extends string>({ items, value, onChange }: { items:
             onPress={() => onChange(it.id)}
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
-            className={`rounded-full px-3.5 py-1.5 ${on ? "" : "border border-gray-200 dark:border-gray-700"}`}
+            className={`rounded-full px-3.5 py-1.5 ${on ? "" : "bg-[#F4F5F7] dark:bg-[#1C2433]"}`}
             style={on ? { backgroundColor: BLUE } : undefined}
           >
             <Text className={`text-[13px] font-semibold ${on ? "text-white" : "text-gray-600 dark:text-gray-300"}`}>{it.label}</Text>

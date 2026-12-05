@@ -116,7 +116,7 @@ export default function NotesScreen() {
       <View className="flex-row items-center px-5 py-3 border-b border-gray-100 dark:border-gray-800">
         <BackButton fallback="/" className="p-1 mr-2" />
         <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1">
-          {tab === "saved" ? "Saved verses" : tab === "answers" ? "Saved answers" : "My notes"}
+          {tab === "saved" ? "Bookmarks" : tab === "answers" ? "Saved answers" : "My notes"}
         </Text>
         <Text className="text-sm text-gray-400 dark:text-gray-400">{counts[tab]}</Text>
       </View>
@@ -124,7 +124,7 @@ export default function NotesScreen() {
         {(
           [
             ["notes", "Notes", "create-outline"],
-            ["saved", "Saved", "bookmark-outline"],
+            ["saved", "Bookmarks", "bookmark-outline"],
             ["answers", "Answers", "sparkles-outline"],
           ] as [Tab, string, keyof typeof Ionicons.glyphMap][]
         ).map(([id, label, icon]) => (
@@ -342,10 +342,10 @@ function SavedList({
         <View className="w-14 h-14 rounded-full bg-brand-blue/10 items-center justify-center mb-4">
           <Ionicons name="bookmark-outline" size={26} color={BLUE} />
         </View>
-        <Text className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No saved verses yet</Text>
+        <Text className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No bookmarks yet</Text>
         <Text className="text-sm text-center text-gray-500 dark:text-gray-400 leading-5 mb-6">
-          In the Reader, tap a verse, drag the bar up (or tap More), then Save. Saved verses are a
-          bookmark list; adding to Memory is separate.
+          In the Reader, tap a verse, tap More, then Bookmark. Bookmarks are a list to come back
+          to; adding to Memory is separate.
         </Text>
         <Pressable onPress={onBrowse} className="rounded-xl px-5 py-3 active:opacity-80" style={{ backgroundColor: BLUE }}>
           <Text className="text-sm font-semibold text-white">Open the Bible</Text>
@@ -360,7 +360,7 @@ function SavedList({
         <TextInput
           value={query}
           onChangeText={setQuery}
-          placeholder="Search saved verses"
+          placeholder="Search bookmarks"
           placeholderTextColor="#9CA3AF"
           className="flex-1 py-3 ml-2 text-base text-gray-900 dark:text-gray-100"
         />
@@ -368,7 +368,7 @@ function SavedList({
       <OrderChips order={order} setOrder={setOrder} />
       {entries.length === 0 && (
         <Text className="text-sm text-gray-500 dark:text-gray-400 py-6 text-center">
-          No saved verses match “{query.trim()}”.
+          No bookmarks match “{query.trim()}”.
         </Text>
       )}
       <View style={{ gap: 10 }}>
@@ -407,7 +407,7 @@ function SavedList({
         ))}
       </View>
       <Text className="text-xs text-gray-400 dark:text-gray-400 text-center mt-6">
-        {signedIn ? "Saved verses sync to your account." : "Saved verses stay on this device. Sign in to keep them everywhere."}
+        {signedIn ? "Bookmarks sync to your account." : "Bookmarks stay on this device. Sign in to keep them everywhere."}
       </Text>
     </>
   );

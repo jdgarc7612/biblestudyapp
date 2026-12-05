@@ -1,8 +1,8 @@
 /**
- * The Read tab's expanded verse sheet: what opens when the selection bar is dragged up or its
- * handle is tapped. Highlight, Compare versions, Save, Copy and Share, then "Your activity" on the
- * verses when there is any (scrolled into view when a verse's mark opened the sheet). The thin bar underneath
- * (Memorize, Note, Ask AI, Study) stays as it is.
+ * The Read tab's verse overflow: what opens from More on the verse bar (or when the bar is dragged
+ * up). Compare versions, Bookmark, Copy and Share, then "Your activity" on the verses when there is
+ * any (scrolled into view when a verse's mark opened it). The bar above it (Memorize, Note, Ask,
+ * Study, Highlight, More) stays as it is.
  */
 import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Animated, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
@@ -11,9 +11,9 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { serifFont } from "../../constants/fonts";
 import { track } from "../../lib/activity";
 import { TRANSLATIONS, useChapter, type TranslationId } from "../../lib/bible";
-import { HIGHLIGHT_COLORS, highlightSwatch, type HighlightColor } from "../../lib/verse-marks";
 import type { VerseActivityItem } from "../../lib/verse-activity";
 import { VerseActivity } from "./verse-activity";
+import { SEPARATOR, SquareIcon, type IconColor } from "../grow/ui";
 
 const BLUE = "#4A6FA5";
 const COMPARE_ORDER: TranslationId[] = ["BSB", "WEB", "KJV"];
@@ -22,18 +22,14 @@ export type SheetStatus = { tone: "ok" | "error"; text: string } | null;
 
 export function VerseActionSheet({
   reference,
-  previewText,
   translation,
   bookId,
   chapter,
   start,
   end,
-  highlight,
-  anyHighlight,
   saved,
   status,
   maxHeight,
-  onHighlight,
   onToggleSave,
   onCopy,
   onShare,
@@ -45,20 +41,14 @@ export function VerseActionSheet({
   onCompare,
 }: {
   reference: string;
-  previewText: string;
   translation: TranslationId;
   bookId: string;
   chapter: number;
   start: number;
   end: number;
-  /** The color the whole selection shares, if any. */
-  highlight: HighlightColor | null;
-  /** Some verse in the selection is highlighted (so Remove has something to clear). */
-  anyHighlight: boolean;
   saved: boolean;
   status: SheetStatus;
   maxHeight: number;
-  onHighlight: (color: HighlightColor | null) => void;
   onToggleSave: () => void;
   onCopy: () => void;
   onShare: () => void;
@@ -85,8 +75,6 @@ export function VerseActionSheet({
   // A new selection starts back on the actions.
   useEffect(() => setMode("actions"), [bookId, chapter, start, end]);
 
-  const current = highlightSwatch(highlight);
-
   return (
     <Animated.View
       style={{
@@ -107,102 +95,40 @@ export function VerseActionSheet({
             onReadIn={onReadIn}
           />
         ) : (
-          <>
-            <View className="rounded-2xl bg-gray-50 dark:bg-gray-800/70 px-4 py-3 mb-4">
-              <View className="flex-row items-center mb-1">
-                <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 flex-1" numberOfLines={1}>
-                  {reference}
-                </Text>
-                <Text className="text-[11px] font-semibold text-gray-400 dark:text-gray-400">{translation}</Text>
-              </View>
-              <Text
-                style={{ fontFamily: serifFont }}
-                className="text-[15px] leading-6 text-gray-700 dark:text-gray-200"
-                numberOfLines={2}
-              >
-                {previewText}
-              </Text>
-            </View>
-
-            <View className="flex-row items-center mb-2.5">
-              <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400">
-                Highlight
-              </Text>
-              {current ? (
-                <Text className="text-xs text-gray-500 dark:text-gray-400 ml-2">· {current.name}</Text>
-              ) : null}
-            </View>
-            <View className="flex-row items-center mb-5" style={{ gap: 12 }}>
-              {HIGHLIGHT_COLORS.map((c) => {
-                const on = highlight === c.id;
-                return (
-                  <Pressable
-                    key={c.id}
-                    onPress={() => onHighlight(c.id)}
-                    hitSlop={4}
-                    accessibilityRole="button"
-                    accessibilityLabel={on ? `${reference} is highlighted ${c.name.toLowerCase()}` : `Highlight ${reference} ${c.name.toLowerCase()}`}
-                    accessibilityState={{ selected: on }}
-                    className="items-center justify-center rounded-full active:opacity-70"
-                    style={{
-                      width: 36,
-                      height: 36,
-                      backgroundColor: c.swatch,
-                      borderWidth: on ? 3 : 0,
-                      borderColor: BLUE,
-                    }}
-                  >
-                    {on ? <Ionicons name="checkmark" size={18} color="#1F2937" /> : null}
-                  </Pressable>
-                );
-              })}
-              <Pressable
-                onPress={() => onHighlight(null)}
-                disabled={!anyHighlight}
-                hitSlop={4}
-                accessibilityRole="button"
-                accessibilityLabel={`Remove highlight from ${reference}`}
-                accessibilityState={{ disabled: !anyHighlight }}
-                className="items-center justify-center rounded-full border border-gray-200 dark:border-gray-700 active:opacity-70"
-                style={{ width: 36, height: 36, opacity: anyHighlight ? 1 : 0.35 }}
-              >
-                <Ionicons name="close" size={18} color="#9CA3AF" />
-              </Pressable>
-            </View>
-
-            <View className="flex-row justify-between">
-              <SheetAction
-                icon="git-compare-outline"
-                label="Compare"
-                onPress={() => {
-                  track("verse_compare", reference);
-                  if (onCompare) onCompare();
-                  else setMode("compare");
-                }}
-                accessibilityLabel={`Compare ${reference} in BSB, WEB and KJV`}
-              />
-              <SheetAction
-                icon={saved ? "bookmark" : "bookmark-outline"}
-                label={saved ? "Saved" : "Save"}
-                active={saved}
-                onPress={onToggleSave}
-                accessibilityLabel={saved ? `Remove ${reference} from Saved` : `Save ${reference}`}
-                accessibilityState={{ selected: saved }}
-              />
-              <SheetAction
-                icon="copy-outline"
-                label="Copy"
-                onPress={onCopy}
-                accessibilityLabel={`Copy ${reference} with its reference`}
-              />
-              <SheetAction
-                icon="share-outline"
-                label="Share"
-                onPress={onShare}
-                accessibilityLabel={`Share ${reference}`}
-              />
-            </View>
-          </>
+          <View className="rounded-2xl bg-[#F4F5F7] dark:bg-[#1C2433] overflow-hidden">
+            <SheetAction
+              icon="git-compare-outline"
+              color="blue"
+              label="Compare versions"
+              sub="BSB, WEB and KJV side by side"
+              onPress={() => {
+                track("verse_compare", reference);
+                if (onCompare) onCompare();
+                else setMode("compare");
+              }}
+              accessibilityLabel={`Compare ${reference} in BSB, WEB and KJV`}
+            />
+            <SheetAction
+              icon={saved ? "bookmark" : "bookmark-outline"}
+              color="earth"
+              label={saved ? "Bookmarked" : "Bookmark"}
+              sub={saved ? "Tap to remove the bookmark" : "Keep it with your notes"}
+              onPress={onToggleSave}
+              accessibilityLabel={saved ? `Remove the bookmark on ${reference}` : `Bookmark ${reference}`}
+              accessibilityState={{ selected: saved }}
+              divider
+            />
+            <SheetAction
+              icon="copy-outline"
+              color="blue"
+              label="Copy"
+              sub="With its reference"
+              onPress={onCopy}
+              accessibilityLabel={`Copy ${reference} with its reference`}
+              divider
+            />
+            <SheetAction icon="share-outline" color="blue" label="Share" onPress={onShare} accessibilityLabel={`Share ${reference}`} divider />
+          </View>
         )}
 
         <View style={{ minHeight: 22 }} className="items-center justify-center mt-3" accessibilityLiveRegion="polite">
@@ -242,35 +168,48 @@ export function VerseActionSheet({
 
 function SheetAction({
   icon,
+  color,
   label,
+  sub,
   onPress,
   accessibilityLabel,
   accessibilityState,
-  active = false,
+  divider = false,
 }: {
   icon: keyof typeof Ionicons.glyphMap;
+  color: IconColor;
   label: string;
+  sub?: string;
   onPress: () => void;
   accessibilityLabel: string;
   accessibilityState?: { selected?: boolean };
-  active?: boolean;
+  divider?: boolean;
 }) {
   return (
-    <Pressable
-      onPress={onPress}
-      className="items-center flex-1 active:opacity-60"
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
-      accessibilityState={accessibilityState}
-    >
-      <View
-        className={`items-center justify-center rounded-2xl ${active ? "" : "bg-brand-blue/10 dark:bg-blue-300/15"}`}
-        style={{ width: 52, height: 48, backgroundColor: active ? BLUE : undefined }}
+    <View>
+      {divider ? <View className={`${SEPARATOR} ml-[58px]`} /> : null}
+      <Pressable
+        onPress={onPress}
+        className="flex-row items-center pl-4 pr-4 py-2.5 active:opacity-60"
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel}
+        accessibilityState={accessibilityState}
       >
-        <Ionicons name={icon} size={22} color={active ? "#FFFFFF" : BLUE} />
-      </View>
-      <Text maxFontSizeMultiplier={1.3} className="text-xs font-semibold text-gray-700 dark:text-gray-200 mt-1.5">{label}</Text>
-    </Pressable>
+        <View className="mr-3">
+          <SquareIcon icon={icon} color={color} />
+        </View>
+        <View className="flex-1">
+          <Text maxFontSizeMultiplier={1.3} className="text-[15px] font-semibold text-gray-900 dark:text-white">
+            {label}
+          </Text>
+          {sub ? (
+            <Text maxFontSizeMultiplier={1.3} className="text-[12px] text-gray-500 dark:text-gray-400 mt-0.5">
+              {sub}
+            </Text>
+          ) : null}
+        </View>
+      </Pressable>
+    </View>
   );
 }
 

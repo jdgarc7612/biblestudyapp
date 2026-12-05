@@ -67,7 +67,7 @@ export function JournalSection({ show }: { show?: string }) {
 
   const notesSub = [
     noteCount ? `${noteCount} ${noteCount === 1 ? "note" : "notes"}` : "",
-    savedCount ? `${savedCount} saved ${savedCount === 1 ? "verse" : "verses"}` : "",
+    savedCount ? `${savedCount} ${savedCount === 1 ? "bookmark" : "bookmarks"}` : "",
   ].filter(Boolean);
 
   return (
@@ -80,11 +80,12 @@ export function JournalSection({ show }: { show?: string }) {
         onAction={() => router.push({ pathname: "/journal/write", params: { prompt } })}
       />
 
-      <GrowList label="Notes and saved verses">
+      <GrowList label="Notes and bookmarks">
         <GrowRow
           icon="bookmark-outline"
-          title="Notes and saved verses"
-          sub={notesSub.length ? notesSub.join(" · ") : "What you note and save while reading"}
+          color="earth"
+          title="Notes and bookmarks"
+          sub={notesSub.length ? notesSub.join(" · ") : "What you note and bookmark while reading"}
           onPress={() => router.push("/notes")}
         />
       </GrowList>
@@ -103,7 +104,7 @@ export function JournalSection({ show }: { show?: string }) {
           {panel && (
             <View className="mb-2">
               {everything.length >= SEARCH_FROM && (
-                <View className="flex-row items-center rounded-2xl bg-gray-100 dark:bg-gray-800 px-3.5 mb-3">
+                <View className="flex-row items-center rounded-xl bg-[#F4F5F7] dark:bg-[#1C2433] px-3.5 mb-3">
                   <Ionicons name="search" size={15} color="#9CA3AF" />
                   <TextInput
                     value={query}
