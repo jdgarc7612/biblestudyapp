@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { addCard, migrateCard, previewOutcomes, type MemoryCard } from "../lib/memory";
-import { canUpload, mergeSyncData, type SyncData } from "../lib/sync-merge";
+import { accountChangedSince, canUpload, mergeSyncData, serverTime, type SyncData } from "../lib/sync-merge";
 
 const NOW = new Date("2026-11-20T12:00:00-06:00");
 
@@ -110,4 +110,23 @@ test("canUpload: only after this device has read the same account's copy", () =>
   assert.equal(canUpload("user-a", "user-b"), false);
   assert.equal(canUpload(null, null), false);
   assert.equal(canUpload("user-a", "user-a"), true);
+});
+
+test("accountChangedSince: any new time on the account means another device saved", () => {
+  const seen = serverTime("2026-12-05T14:00:00.123+00:00");
+  assert.equal(seen, Date.parse("2026-12-05T14:00:00.123Z"));
+  assert.equal(accountChangedSince("2026-12-05T14:00:00.123+00:00", seen), false);
+  assert.equal(accountChangedSince("2026-12-05T14:00:00.123Z", seen), false);
+  assert.equal(accountChangedSince("2026-12-05T14:05:00.000+00:00", seen), true);
+  // A device whose clock runs behind still counts as a change.
+  assert.equal(accountChangedSince("2026-12-05T13:55:00.000+00:00", seen), true);
+  // Never read yet, or no row yet.
+  assert.equal(accountChangedSince("2026-12-05T14:00:00.123+00:00", null), true);
+  assert.equal(accountChangedSince(null, seen), false);
+  assert.equal(accountChangedSince(undefined, null), false);
+});
+
+test("serverTime reads Postgres microseconds", () => {
+  assert.equal(serverTime("2026-12-05T14:00:00.123456+00:00"), Date.parse("2026-12-05T14:00:00.123Z"));
+  assert.equal(serverTime("not a time"), null);
 });

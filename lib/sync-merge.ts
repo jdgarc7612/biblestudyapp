@@ -45,6 +45,22 @@ export function canUpload(userId: string | null, pulledFor: string | null): bool
   return !!userId && userId === pulledFor;
 }
 
+/** A Supabase timestamp as milliseconds, or null. Extra fractional digits are cut, since some browsers can't read them. */
+export function serverTime(value: unknown): number | null {
+  if (typeof value !== "string") return null;
+  const ms = Date.parse(value.replace(/(\.\d{3})\d+/, "$1"));
+  return Number.isNaN(ms) ? null : ms;
+}
+
+/**
+ * Whether the account's copy changed since this device last read or wrote it. Any different time
+ * counts, not only a later one, so a device whose clock runs behind can't slip a change past.
+ */
+export function accountChangedSince(serverAt: unknown, lastSeen: number | null): boolean {
+  const at = serverTime(serverAt);
+  return at !== null && at !== lastSeen;
+}
+
 type Store = ReturnType<typeof useAppStore.getState>;
 
 const SCALAR_KEYS = [

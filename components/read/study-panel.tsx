@@ -32,6 +32,8 @@ import { WhyNote } from "../ui/why-note";
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
 const SHOWN_AT_FIRST = 5;
+/** How long after typing stops a note draft is saved. */
+const NOTE_AUTOSAVE_MS = 400;
 
 export type StudyTab = "words" | "connections" | "book" | "note";
 
@@ -595,7 +597,14 @@ function NoteEditor({
   const draftRef = useRef(draft);
   draftRef.current = draft;
 
-  // Save when the panel closes or the tab changes, so nothing typed is lost.
+  // Save a moment after typing stops, so a refresh or a closed tab never loses the draft.
+  useEffect(() => {
+    if (!dirty) return;
+    const timer = setTimeout(() => saveVerseNote(noteId, reference, draft), NOTE_AUTOSAVE_MS);
+    return () => clearTimeout(timer);
+  }, [draft, dirty, noteId, reference, saveVerseNote]);
+
+  // And when the panel closes or the tab changes, for anything typed in the last moment.
   useEffect(() => {
     return () => {
       saveVerseNote(noteId, reference, draftRef.current);
@@ -620,7 +629,11 @@ function NoteEditor({
       />
       <View className="flex-row items-center justify-between mt-3">
         <Text className="text-xs text-gray-400 dark:text-gray-500 flex-1 mr-3">
-          {signedIn ? "Saved to your account." : "Saved on this device. Sign in to keep it everywhere."}
+          {dirty
+            ? "Saving…"
+            : signedIn
+              ? "Saved to your account."
+              : "Saved on this device. Sign in to keep it everywhere."}
         </Text>
         <Pressable
           onPress={() => saveVerseNote(noteId, reference, draft)}

@@ -20,6 +20,7 @@ import {
   PLAN_WHY,
   type HomeGoal,
 } from "../../lib/home-goal";
+import { StorageNotice } from "../../components/home/storage-notice";
 import { RestoreStreakCard } from "../../components/home/restore-streak";
 import { liveStreak } from "../../lib/journey";
 import { listPrayers, nextCheckIn, type PrayerItem } from "../../lib/journal";
@@ -342,6 +343,7 @@ export default function HomeScreen() {
             </Link>
           </View>
 
+          <StorageNotice />
           <RestoreStreakCard today={dateKey} />
 
           {card}
