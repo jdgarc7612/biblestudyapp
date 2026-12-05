@@ -44,8 +44,9 @@ environment (or in a local `.env` file) before building.
 
 - The key is a Cloudflare secret, read from the environment at request time.
 - Browsers may call the endpoint only from the sites listed in `ALLOWED_ORIGINS` in
-  `wrangler.toml` (the GitHub Pages site and the local dev server). Add a site there if the
-  web app moves.
+  `wrangler.toml`: just https://app.omeora.com in production. The local dev server and the
+  old GitHub Pages address use a separate test Worker (`npx wrangler deploy --env dev`).
+  Add a site there if the web app moves.
 - Each visitor can ask at most 10 questions a minute (`[[ratelimits]]` in `wrangler.toml`).
 - Questions, passages and chat history are size-limited before anything reaches Claude.
 - Signed-in readers get 5 free questions a day per account, counted in Supabase, so
