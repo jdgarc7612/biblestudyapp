@@ -1,4 +1,4 @@
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 
 import { closePlayer, cycleRate, stepVerse, togglePlay, useAudioBible } from "../../lib/audio-bible";

@@ -17,7 +17,7 @@ import {
 } from "react-native";
 import { WHOLE_CHAPTER } from "../../../../lib/study-journal";
 import { JournalNudge } from "../../../../components/journal/journal-card";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { SafeAreaView } from "../../../../components/safe-area-view";
 
@@ -40,7 +40,7 @@ import {
   readerFocused,
   useAudioBible,
 } from "../../../../lib/audio-bible";
-import { contextNoteForChapter } from "../../../../data/study/context-notes";
+import { useContextNote } from "../../../../hooks/use-context-note";
 import { serifFont } from "../../../../constants/fonts";
 import { useReadingFont } from "../../../../lib/reading-font";
 import {
@@ -210,7 +210,7 @@ function ChapterReader({
   }, [headingEntries, chapterVerses]);
   // A psalm's opening heading goes above its superscription, as in printed Bibles.
   const headingsAboveTitle = chapterData.title ? (sections[0]?.headings ?? []) : [];
-  const contextNote = contextNoteForChapter(bookId, chapterNum);
+  const contextNote = useContextNote(bookId, chapterNum);
   const deepDiveAvailable = !!contextNote && hasDeepDive(bookId, chapterNum);
   const [deepDiveOpen, setDeepDiveOpen] = useState(false);
 

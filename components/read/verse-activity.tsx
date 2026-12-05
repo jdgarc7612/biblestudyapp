@@ -6,7 +6,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { LayoutAnimation, Platform, Pressable, Text, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { AI_PURPLE } from "../../constants/ai";
 import type { VerseActivityItem } from "../../lib/verse-activity";

@@ -1,4 +1,4 @@
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, Text } from "react-native";
 
 /** Sign in with Apple, drawn to Apple's guidelines (black, Apple logo, standard wording). */
