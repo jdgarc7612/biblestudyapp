@@ -82,10 +82,12 @@ export function duoLayout(
 
 /**
  * Runs in the page's <head> before the app loads (see app/+html.tsx): on the Duo, asks to draw
- * into the status strip (viewport-fit=cover, plus a see-through status bar for the Home Screen app) and marks the page so CSS can keep sheets clear of the strip.
+ * into the status strip (viewport-fit=cover) and marks the page so CSS can keep sheets clear of the
+ * strip. A see-through status bar (black-translucent) was tried in PR 76: it never reached the strip
+ * and left an empty band under the tabs on the inner screen, so it is gone.
  * Plain ES5 so it can be inlined as a string.
  */
-export const DUO_HEAD_SCRIPT = `(function(){try{var s=window.screen,a=Math.min(s.width,s.height),b=Math.max(s.width,s.height);if(a!==${DUO_SCREEN.width}||b!==${DUO_SCREEN.height}||Math.round(window.devicePixelRatio||1)!==${DUO_SCREEN.scale})return;var m=document.querySelector('meta[name="viewport"]');if(m&&m.content.indexOf("viewport-fit")<0){var n=document.createElement("meta");n.name="viewport";n.content=m.content+", viewport-fit=cover";m.parentNode.replaceChild(n,m);}var t=document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')||document.createElement("meta");t.name="apple-mobile-web-app-status-bar-style";t.content="black-translucent";if(!t.parentNode)document.head.appendChild(t);document.documentElement.setAttribute("data-duo","1");}catch(e){}})();`;
+export const DUO_HEAD_SCRIPT = `(function(){try{var s=window.screen,a=Math.min(s.width,s.height),b=Math.max(s.width,s.height);if(a!==${DUO_SCREEN.width}||b!==${DUO_SCREEN.height}||Math.round(window.devicePixelRatio||1)!==${DUO_SCREEN.scale})return;var m=document.querySelector('meta[name="viewport"]');if(m&&m.content.indexOf("viewport-fit")<0){var n=document.createElement("meta");n.name="viewport";n.content=m.content+", viewport-fit=cover";m.parentNode.replaceChild(n,m);}document.documentElement.setAttribute("data-duo","1");}catch(e){}})();`;
 
 /**
  * Sheets and pop-ups open in their own layer over the whole page. On the Duo that layer is kept
