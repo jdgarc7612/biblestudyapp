@@ -1,0 +1,10 @@
+{"fixes": [
+ ["exodus", 25, 14], ["exodus", 28, 34], ["exodus", 39, 26],
+ ["numbers", 28, 22], ["numbers", 28, 30], ["numbers", 29, 5], ["numbers", 29, 11], ["numbers", 29, 16],
+ ["numbers", 29, 19], ["numbers", 29, 22], ["numbers", 29, 25], ["numbers", 29, 28], ["numbers", 29, 31],
+ ["numbers", 29, 34], ["2kings", 10, 3],
+ ["ezra", 1, 2], ["jeremiah", 12, 14], ["ezekiel", 16, 36], ["ezekiel", 34, 10], ["john", 9, 39],
+ ["hebrews", 10, 8],
+ ["judges", 16, 11], ["proverbs", 8, 33],
+ ["2chronicles", 19, 0], ["psalms", 117, 0]
+]}

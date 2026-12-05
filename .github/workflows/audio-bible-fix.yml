@@ -1,0 +1,94 @@
+name: Audio Bible verse fixes
+# Re-records the verses listed in audio-bible/fixes.json, splices them into the
+# chapter MP3s stored in Cloudflare R2 (bucket omeora-audio) and uploads the
+# changed chapters and timings back. The report is committed to this branch.
+on:
+  push:
+    branches: [claude/project-thread-paj95p]
+    paths: [audio-bible/fixes.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: audio-bible-fix
+  cancel-in-progress: false
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      BUCKET: omeora-audio
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_DEFAULT_REGION: auto
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-en-v1
+      - run: |
+          pip install -q faster-whisper num2words google-auth requests numpy
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - name: Download the chapters to fix
+        run: |
+          set -euo pipefail
+          ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          jq -r '.fixes[] | "\(.[0]) \(.[1])"' audio-bible/fixes.json | sort -u | while read -r book ch; do
+            f=$(printf '%s-%03d.mp3' "$book" "$ch")
+            mkdir -p "out/audio/bsb/$book" "out/orig/$book"
+            aws --endpoint-url "$ep" s3 cp "s3://$BUCKET/bsb/$book/$f" "out/audio/bsb/$book/$f" --only-show-errors
+            cp "out/audio/bsb/$book/$f" "out/orig/$book/$f"
+            [ -f "out/audio/bsb/$book/timings.json" ] || \
+              aws --endpoint-url "$ep" s3 cp "s3://$BUCKET/bsb/$book/timings.json" "out/audio/bsb/$book/timings.json" --only-show-errors
+          done
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GOOGLE_TTS_SA_KEY }}
+      - name: Re-record and splice
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p out/report
+          python -u scripts/audio-bible/fix.py --list audio-bible/fixes.json --audio out/audio/bsb --out out 2>&1 | tee out/report/fixes.log
+      - if: always()
+        run: rm -f gha-creds-*.json
+      - name: Upload changed chapters
+        run: |
+          set -euo pipefail
+          ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          for d in out/audio/bsb/*/; do
+            book=$(basename "$d")
+            for f in "$d"*.mp3; do
+              cmp -s "$f" "out/orig/$book/$(basename "$f")" && continue
+              aws --endpoint-url "$ep" s3 cp "$f" "s3://$BUCKET/bsb/$book/$(basename "$f")" \
+                --content-type audio/mpeg --cache-control 'public, max-age=31536000' --only-show-errors
+              echo "uploaded $book/$(basename "$f")"
+            done
+            aws --endpoint-url "$ep" s3 cp "$d/timings.json" "s3://$BUCKET/bsb/$book/timings.json" \
+              --content-type application/json --cache-control 'public, max-age=3600' --only-show-errors
+          done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-bible-fixes
+          path: |
+            out/report/
+            out/audio/bsb/
+          retention-days: 90
+          compression-level: 0
+      - name: Commit the report
+        if: always()
+        run: |
+          cp out/report/fixes.md out/report/fixes.log audio-bible/reports/ 2>/dev/null || exit 0
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add audio-bible/reports
+          git diff --cached --quiet && exit 0
+          git commit -m "Audio Bible verse fix report"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
