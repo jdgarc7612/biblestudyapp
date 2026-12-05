@@ -1,15 +1,21 @@
-import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useFocusEffect, useRouter } from "expo-router";
+import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
-import { FriendsProfileCard } from "../../components/friends/profile-card";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "../../components/safe-area-view";
 
 import { AppearancePicker } from "../../components/appearance-picker";
+import { JourneyCard } from "../../components/friends/journey-card";
+import { ActivityRow } from "../../components/friends/shared-activity";
+import { Avatar } from "../../components/friends/ui";
+import { CARD, GrowList, GrowRow } from "../../components/grow/ui";
 import { TranslationSheet } from "../../components/read/translation-picker";
 import { deleteAccount, signOut, useAccount } from "../../lib/auth/account";
 import { useBetaGate } from "../../lib/auth/beta-gate";
 import { TRANSLATIONS } from "../../lib/bible";
+import { localDateString } from "../../lib/date";
+import { loadPerson, pendingCount, useSocial, type PersonProfile } from "../../lib/friends";
+import { journeyCounts, liveStreak } from "../../lib/journey";
 import { isAccountsConfigured } from "../../lib/supabase";
 import { getSyncStatus, onSyncStatus, SyncStatus } from "../../lib/sync";
 import { useAppStore } from "../../store/useAppStore";
@@ -23,43 +29,6 @@ const BADGE_LABELS: Record<string, string> = {
   "memory-30": "30-Day Memory Streak",
   "memory-100": "100-Day Memory Streak",
 };
-
-function StreakCard({
-  icon,
-  color,
-  label,
-  current,
-  longest,
-  freezes,
-}: {
-  icon: keyof typeof Ionicons.glyphMap;
-  color: string;
-  label: string;
-  current: number;
-  longest: number;
-  freezes: number;
-}) {
-  return (
-    <View className="flex-1 rounded-2xl bg-gray-50 dark:bg-gray-800 px-4 py-4">
-      <View className="flex-row items-center mb-2" style={{ gap: 6 }}>
-        <Ionicons name={icon} size={16} color={color} />
-        <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide">
-          {label}
-        </Text>
-      </View>
-      <Text className="text-2xl font-bold text-gray-900 dark:text-white">
-        {current} {current === 1 ? "day" : "days"}
-      </Text>
-      <Text className="text-xs text-gray-400 dark:text-gray-500 mt-1">Best: {longest}d</Text>
-      <View className="flex-row items-center mt-2" style={{ gap: 4 }}>
-        <Ionicons name="snow-outline" size={12} color="#9CA3AF" />
-        <Text className="text-[11px] text-gray-400 dark:text-gray-500">
-          {freezes} freeze{freezes === 1 ? "" : "s"}
-        </Text>
-      </View>
-    </View>
-  );
-}
 
 const SYNC_LABEL: Record<SyncStatus, string> = {
   off: "Saved to your account",
@@ -76,9 +45,7 @@ function useSyncStatus() {
 
 function SectionLabel({ children }: { children: string }) {
   return (
-    <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-3">
-      {children}
-    </Text>
+    <Text className="text-[11px] font-bold uppercase tracking-wider text-brand-earth mb-2 px-0.5">{children}</Text>
   );
 }
 
@@ -124,7 +91,7 @@ function SettingsRow({
 }
 
 function Divider() {
-  return <View className="h-px bg-gray-200 dark:bg-gray-700 ml-11" />;
+  return <View className="h-px bg-gray-100 dark:bg-gray-700/60 ml-11" />;
 }
 
 function ConfirmDeleteSheet({
@@ -194,6 +161,49 @@ export default function ProfileScreen() {
   const longestMemoryStreak = useAppStore((state) => state.longestMemoryStreak);
   const memoryStreakFreezesAvailable = useAppStore((state) => state.memoryStreakFreezesAvailable);
   const milestonesAchieved = useAppStore((state) => state.milestonesAchieved);
+  const lastReadDate = useAppStore((state) => state.lastReadDate);
+  const lastMemoryDate = useAppStore((state) => state.lastMemoryCompletionDate);
+  const memoryDeck = useAppStore((state) => state.memoryDeck);
+  const planProgress = useAppStore((state) => state.planProgress);
+  const studyEntries = useAppStore((state) => state.studyEntries);
+  const prayerRequests = useAppStore((state) => state.prayerRequests);
+  const myProfile = useSocial((s) => s.social?.profile);
+  const friendCount = useSocial((s) => s.social?.friends.length ?? 0);
+  const waiting = useSocial((s) => pendingCount(s.social));
+  const [shared, setShared] = useState<PersonProfile | null>(null);
+
+  const today = localDateString();
+  const journey = journeyCounts(
+    { memoryDeck, planProgress, studyEntries, prayerRequests, currentReadStreak, lastReadDate },
+    today
+  );
+  const memoryStreak = liveStreak(currentMemoryStreak, lastMemoryDate, today);
+  const freezes = readStreakFreezesAvailable + memoryStreakFreezesAvailable;
+  const pills: { label: string; tone: "blue" | "earth" }[] = [
+    ...(journey.readStreak > 0 ? [{ label: `${journey.readStreak}-day read streak`, tone: "blue" as const }] : []),
+    ...(memoryStreak > 0 ? [{ label: `${memoryStreak}-day memory streak`, tone: "earth" as const }] : []),
+    ...(journey.readStreak === 0 && longestReadStreak > 1 ? [{ label: `Best read streak ${longestReadStreak} days`, tone: "blue" as const }] : []),
+    ...(memoryStreak === 0 && longestMemoryStreak > 1 ? [{ label: `Best memory streak ${longestMemoryStreak} days`, tone: "earth" as const }] : []),
+    ...milestonesAchieved.map((key) => ({ label: BADGE_LABELS[key] ?? key, tone: "earth" as const })),
+  ];
+
+  // What friends see of you: your own recent shared activity, read back from your profile.
+  const sharing = !!myProfile?.share_activity;
+  useFocusEffect(
+    useCallback(() => {
+      if (!user || !sharing) {
+        setShared(null);
+        return;
+      }
+      let live = true;
+      void loadPerson(user.id).then((r) => {
+        if (live && r.error === null) setShared(r.data);
+      });
+      return () => {
+        live = false;
+      };
+    }, [user, sharing])
+  );
 
   const translationName = TRANSLATIONS.find((t) => t.id === translation)?.name ?? translation;
 
@@ -228,8 +238,14 @@ export default function ProfileScreen() {
       >
         <BackButton onlyAfterLink className="self-start -ml-1 mb-3" />
         <View className="flex-row items-center mb-6">
-          <View className="w-14 h-14 rounded-full bg-brand-blue/10 items-center justify-center mr-4">
-            <Ionicons name="person" size={24} color="#4A6FA5" />
+          <View className="mr-4">
+            {myProfile ? (
+              <Avatar person={myProfile} size={60} />
+            ) : (
+              <View className="w-[60px] h-[60px] rounded-full bg-brand-blue/10 items-center justify-center">
+                <Ionicons name="person" size={26} color="#4A6FA5" />
+              </View>
+            )}
           </View>
           <View className="flex-1">
             {editingName ? (
@@ -260,75 +276,71 @@ export default function ProfileScreen() {
               </Pressable>
             )}
             <Text className="text-sm text-gray-400 dark:text-gray-500" numberOfLines={1}>
-              {user ? (user.email ?? "Signed in") : "Guest · saved on this device only"}
+              {myProfile ? `@${myProfile.username}` : user ? "Signed in" : "Guest · saved on this device only"}
             </Text>
           </View>
         </View>
 
-        <View className="flex-row mb-8" style={{ gap: 10 }}>
-          <StreakCard
-            icon="book"
-            color="#4A6FA5"
-            label="Read Streak"
-            current={currentReadStreak}
-            longest={longestReadStreak}
-            freezes={readStreakFreezesAvailable}
+        <Text className="text-[11px] font-bold uppercase tracking-wider text-brand-earth mb-2 px-0.5">Your journey</Text>
+        <JourneyCard
+          counts={[
+            { value: journey.verses, label: "memory verses" },
+            { value: journey.studies, label: "studies finished" },
+            { value: journey.answered, label: "prayers answered", onlyYou: true },
+          ]}
+          pills={pills}
+        />
+
+        {myProfile &&
+          (sharing ? (
+            <GrowList label="Shared with friends" action="Friends" onAction={() => router.push("/friends")}>
+              {(shared?.activity ?? []).length === 0 ? (
+                <GrowRow
+                  icon="people-outline"
+                  title="Nothing shared lately"
+                  sub="Your highlights, study days and memory verses show here"
+                />
+              ) : (
+                (shared?.activity ?? []).slice(0, 3).map((a) => <ActivityRow key={`${a.kind}-${a.ref}`} item={a} />)
+              )}
+            </GrowList>
+          ) : (
+            <GrowList label="Shared with friends">
+              <GrowRow
+                icon="eye-off-outline"
+                title="You're not sharing yet"
+                sub="Turn it on in Friends. Notes and prayers stay private."
+                onPress={() => router.push("/friends")}
+              />
+            </GrowList>
+          ))}
+
+        <GrowList label={myProfile ? undefined : "Friends and rewards"}>
+          {isAccountsConfigured ? (
+            <GrowRow
+              icon="people-outline"
+              title="Friends"
+              sub={
+                !user
+                  ? "Sign in to study with friends"
+                  : !myProfile
+                    ? "Choose a username so friends can find you"
+                    : `${friendCount === 1 ? "1 friend" : `${friendCount} friends`}${waiting ? ` · ${waiting} waiting` : ""}`
+              }
+              onPress={() => router.push("/friends")}
+            />
+          ) : null}
+          <GrowRow
+            icon="gift-outline"
+            title="Rewards Shop"
+            sub={`${tokenBalance} tokens${freezes ? ` · ${freezes} streak ${freezes === 1 ? "freeze" : "freezes"}` : ""}`}
+            onPress={() => router.push("/shop")}
           />
-          <StreakCard
-            icon="albums"
-            color="#C19A6B"
-            label="Memory Streak"
-            current={currentMemoryStreak}
-            longest={longestMemoryStreak}
-            freezes={memoryStreakFreezesAvailable}
-          />
-        </View>
+        </GrowList>
 
-        <Pressable
-          onPress={() => router.push("/shop")}
-          className="flex-row items-center rounded-2xl px-5 py-4 mb-8 active:opacity-80"
-          style={{ backgroundColor: "#4A6FA5" }}
-        >
-          <View className="w-9 h-9 rounded-full bg-white/20 items-center justify-center mr-3">
-            <Ionicons name="sparkles" size={16} color="#FFFFFF" />
-          </View>
-          <View className="flex-1">
-            <Text className="text-base font-semibold text-white">{tokenBalance} tokens</Text>
-            <Text className="text-xs text-white/80">Visit the Rewards Shop</Text>
-          </View>
-          <Ionicons name="chevron-forward" size={18} color="#FFFFFF" />
-        </Pressable>
-
-        <FriendsProfileCard />
-
-        <SectionLabel>Badges</SectionLabel>
-        {milestonesAchieved.length === 0 ? (
-          <View className="rounded-2xl bg-gray-50 dark:bg-gray-800 px-5 py-6 items-center">
-            <Ionicons name="ribbon-outline" size={22} color="#9CA3AF" />
-            <Text className="text-sm text-gray-400 dark:text-gray-500 mt-2 text-center">
-              Keep your streak going to earn your first badge.
-            </Text>
-          </View>
-        ) : (
-          <View className="flex-row flex-wrap" style={{ gap: 8 }}>
-            {milestonesAchieved.map((key) => (
-              <View
-                key={key}
-                className="flex-row items-center rounded-2xl px-4 py-3"
-                style={{ backgroundColor: "#C19A6B1A", borderWidth: 1, borderColor: "#C19A6B40" }}
-              >
-                <Ionicons name="ribbon" size={16} color="#C19A6B" />
-                <Text className="text-xs font-semibold text-brand-earth ml-2">
-                  {BADGE_LABELS[key] ?? key}
-                </Text>
-              </View>
-            ))}
-          </View>
-        )}
-
-        <View className="mt-8">
+        <View className="mt-2">
           <SectionLabel>Settings</SectionLabel>
-          <View className="rounded-2xl bg-gray-50 dark:bg-gray-800 mb-8">
+          <View className={`${CARD} mb-6`}>
             <SettingsRow
               icon="book-outline"
               label="Translation"
@@ -350,7 +362,7 @@ export default function ProfileScreen() {
           {isTestOrganizer && (
             <>
               <SectionLabel>Private test</SectionLabel>
-              <View className="rounded-2xl bg-gray-50 dark:bg-gray-800 mb-8">
+              <View className={`${CARD} mb-6`}>
                 <SettingsRow
                   icon="people-outline"
                   label="Invite testers"
@@ -368,7 +380,7 @@ export default function ProfileScreen() {
           )}
 
           <SectionLabel>Help and feedback</SectionLabel>
-          <View className="rounded-2xl bg-gray-50 dark:bg-gray-800 mb-8">
+          <View className={`${CARD} mb-6`}>
             <SettingsRow icon="newspaper-outline" label="What's new" onPress={() => router.push("/whats-new")} />
             <Divider />
             <SettingsRow
@@ -385,7 +397,18 @@ export default function ProfileScreen() {
           <SectionLabel>Account</SectionLabel>
           {user ? (
             <>
-              <View className="rounded-2xl bg-gray-50 dark:bg-gray-800">
+              <View className={CARD}>
+                {user.email ? (
+                  <>
+                    <View className="flex-row items-center px-4 py-3.5">
+                      <Ionicons name="mail-outline" size={18} color="#4A6FA5" />
+                      <Text className="flex-1 text-sm text-gray-500 dark:text-gray-400 ml-3" numberOfLines={1}>
+                        {user.email}
+                      </Text>
+                    </View>
+                    <Divider />
+                  </>
+                ) : null}
                 <View className="flex-row items-center px-4 py-3.5">
                   <Ionicons
                     name={syncStatus === "error" ? "cloud-offline-outline" : "cloud-done-outline"}
@@ -419,7 +442,7 @@ export default function ProfileScreen() {
               </Text>
             </>
           ) : (
-            <View className="rounded-2xl bg-gray-50 dark:bg-gray-800 px-5 py-5">
+            <View className={`${CARD} px-5 py-5`}>
               <View className="flex-row items-center mb-2" style={{ gap: 8 }}>
                 <Ionicons name="cloud-upload-outline" size={18} color="#4A6FA5" />
                 <Text className="text-base font-semibold text-gray-900 dark:text-white">

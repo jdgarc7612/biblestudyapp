@@ -23,6 +23,7 @@ create table if not exists public.profiles (
   username text not null unique check (username ~ '^[a-z0-9_]{3,20}$'),
   display_name text check (display_name is null or char_length(display_name) between 1 and 40),
   share_activity boolean not null default false,
+  journey jsonb,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -946,6 +947,8 @@ begin
   update public.profiles set share_activity = coalesce(p_on, false), updated_at = now() where user_id = me;
   if not coalesce(p_on, false) then
     delete from public.friend_activity where user_id = me;
+    -- profile-view.sql adds journey counts; they go too.
+    update public.profiles set journey = null where user_id = me;
   end if;
 end;
 $$;

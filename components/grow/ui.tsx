@@ -15,7 +15,7 @@ import { serifFont } from "../../constants/fonts";
 export const BLUE = "#4A6FA5";
 export const EARTH = "#C19A6B";
 
-const CARD = "rounded-3xl bg-gray-50 dark:bg-gray-800/80 border border-gray-100 dark:border-gray-700/50";
+export const CARD = "rounded-3xl bg-gray-50 dark:bg-gray-800/80 border border-gray-100 dark:border-gray-700/50";
 
 export function UpNextCard({
   context,
@@ -89,7 +89,8 @@ export function GrowList({
   note,
   children,
 }: {
-  label: string;
+  /** Left out for a list that follows straight on from the one above. */
+  label?: string;
   action?: string;
   onAction?: () => void;
   /** A line under the label, before the rows. */
@@ -99,12 +100,14 @@ export function GrowList({
   const rows = Children.toArray(children).filter(Boolean);
   return (
     <View className="mb-6">
-      <View className="flex-row items-baseline justify-between mb-2 px-0.5">
-        <Text className="text-[11px] font-bold uppercase tracking-wider text-brand-earth flex-shrink" numberOfLines={1}>
-          {label}
-        </Text>
-        {action && onAction ? <TextAction label={action} onPress={onAction} /> : null}
-      </View>
+      {label ? (
+        <View className="flex-row items-baseline justify-between mb-2 px-0.5">
+          <Text className="text-[11px] font-bold uppercase tracking-wider text-brand-earth flex-shrink" numberOfLines={1}>
+            {label}
+          </Text>
+          {action && onAction ? <TextAction label={action} onPress={onAction} /> : null}
+        </View>
+      ) : null}
       {note}
       {rows.length > 0 && (
         <View className={`${CARD} overflow-hidden`}>
