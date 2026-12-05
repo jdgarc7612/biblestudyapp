@@ -1,0 +1,41 @@
+2 Kings: 25 chapters, 744 clips, 114828 characters, cost cap $4.82
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:23 take 1 flagged: repeated "go up you bald head"; re-recording
+  [5 min] 43/744 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2:23 take 2 flagged: repeated "go up you bald head"; re-recording
+  3:14 take 1 flagged: skipped "as surely as the lord of hosts lives before whom i stand were it not for my regard for the presence of jehoshaphat king of judah i would not look at you or acknowledge you"; re-recording
+  [10 min] 85/744 done; 89 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  100/744 clips done, about $0.26 so far
+  [15 min] 128/744 done; 132 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  5:18 take 1 flagged: repeated "the temple of rimmen"; re-recording
+  5:18 take 2 flagged: repeated "the temple of rimmen"; re-recording
+  [20 min] 167/744 done; 173 ok, 0 throttled, 7 timeouts, 0 errors; pace 9.0/min
+  200/744 clips done, about $0.52 so far
+  [26 min] 206/744 done; 212 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  [31 min] 248/744 done; 254 ok, 0 throttled, 18 timeouts, 0 errors; pace 9.0/min
+  10:3 take 1 flagged: skipped "most worthy son of your"; re-recording
+  10:3 take 2 flagged: added "reverant warm and sincere"; re-recording
+  10:16 take 1 flagged: skipped "so he had him ride in his chariot"; re-recording
+  [36 min] 289/744 done; 298 ok, 0 throttled, 20 timeouts, 0 errors; pace 9.0/min
+  300/744 clips done, about $0.79 so far
+  11:7 take 1 flagged: added "reverand warm and sincere at a brisk natural speaking pace"; re-recording
+  11:7 take 2 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator keep it flowing do not slow down linger or draw out words"; too long (18.2s, expected about 7.4s); re-recording
+  [41 min] 332/744 done; 343 ok, 0 throttled, 20 timeouts, 0 errors; pace 9.0/min
+  14:0 take 1 flagged: repeated "two kings chapter fourteen"; added "two kings chapter fourteen"; too long (5.3s, expected about 1.8s); re-recording
+  [46 min] 377/744 done; 389 ok, 0 throttled, 20 timeouts, 0 errors; pace 9.0/min
+  400/744 clips done, about $1.04 so far
+  15:0 take 1 flagged: too long (5.7s, expected about 1.8s); re-recording
+  [51 min] 421/744 done; 434 ok, 0 throttled, 21 timeouts, 0 errors; pace 9.0/min
+  [56 min] 467/744 done; 480 ok, 0 throttled, 21 timeouts, 0 errors; pace 9.0/min
+  500/744 clips done, about $1.28 so far
+  [61 min] 512/744 done; 525 ok, 0 throttled, 21 timeouts, 0 errors; pace 9.0/min
+  [66 min] 557/744 done; 570 ok, 0 throttled, 22 timeouts, 0 errors; pace 9.0/min
+  19:19 take 1 flagged: repeated "o lord our god"; re-recording
+  600/744 clips done, about $1.53 so far
+  [71 min] 601/744 done; 615 ok, 0 throttled, 22 timeouts, 0 errors; pace 9.0/min
+  [76 min] 647/744 done; 661 ok, 0 throttled, 22 timeouts, 0 errors; pace 9.0/min
+  23:0 take 1 flagged: too long (5.7s, expected about 1.8s); re-recording
+  [81 min] 692/744 done; 707 ok, 0 throttled, 22 timeouts, 0 errors; pace 9.0/min
+  700/744 clips done, about $1.78 so far
+  [86 min] 736/744 done; 751 ok, 0 throttled, 22 timeouts, 0 errors; pace 9.0/min
+2 Kings: done. 128.0 min of audio, 14 re-recordings, 3 verses still flagged, about $1.89

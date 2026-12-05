@@ -1,0 +1,28 @@
+{
+ "book": "zechariah",
+ "name": "Zechariah",
+ "chapters": 14,
+ "clips": 225,
+ "characters": 30151,
+ "retakes": 5,
+ "requests": 230,
+ "billed_audio_seconds": 2037.5,
+ "audio_minutes": 35.4,
+ "estimated_cost_usd": 0.519,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 11,
+   "verse": 7,
+   "reasons": [
+    "repeated \"i pastored the flock\""
+   ],
+   "heard": "So I pastored the flock marked for slaughter, especially the afflicted of the flock. Then I took for myself two staffs, calling one favor and the other union, and I pastored the flock.",
+   "text": "So I pastured the flock marked for slaughter, especially the afflicted of the flock. Then I took for myself two staffs, calling one Favor and the other Union, and I pastured the flock.",
+   "takes": 1
+  }
+ ]
+}

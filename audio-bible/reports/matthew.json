@@ -1,0 +1,28 @@
+{
+ "book": "matthew",
+ "name": "Matthew",
+ "chapters": 28,
+ "clips": 1096,
+ "characters": 116004,
+ "retakes": 11,
+ "requests": 1107,
+ "billed_audio_seconds": 7777.1,
+ "audio_minutes": 138.5,
+ "estimated_cost_usd": 1.985,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 14,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 13,
+   "verse": 8,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Still other seed fell on good soil and produced a crop a hundred-fold, sixty-fold, or thirty-fold.",
+   "text": "Still other seed fell on good soil and produced a crop, a hundredfold, sixtyfold, or thirtyfold.",
+   "takes": 1
+  }
+ ]
+}

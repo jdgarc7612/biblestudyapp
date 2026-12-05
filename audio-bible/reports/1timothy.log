@@ -1,0 +1,9 @@
+1 Timothy: 6 chapters, 119 clips, 13055 characters, cost cap $0.64
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 38/119 done; 39 ok, 0 throttled, 4 timeouts, 0 errors; pace 9.0/min
+  5:0 take 1 flagged: too long (5.2s, expected about 1.8s); re-recording
+  5:2 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (13.2s, expected about 5.4s); re-recording
+  [10 min] 74/119 done; 77 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  100/119 clips done, about $0.19 so far
+  [15 min] 109/119 done; 112 ok, 0 throttled, 23 timeouts, 0 errors; pace 9.0/min
+1 Timothy: done. 15.7 min of audio, 2 re-recordings, 0 verses still flagged, about $0.23

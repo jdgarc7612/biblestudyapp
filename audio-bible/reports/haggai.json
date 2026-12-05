@@ -1,0 +1,17 @@
+{
+ "book": "haggai",
+ "name": "Haggai",
+ "chapters": 2,
+ "clips": 40,
+ "characters": 5539,
+ "retakes": 0,
+ "requests": 40,
+ "billed_audio_seconds": 377.6,
+ "audio_minutes": 6.6,
+ "estimated_cost_usd": 0.096,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

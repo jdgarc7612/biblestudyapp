@@ -1,0 +1,13 @@
+Amos: 9 chapters, 155 clips, 20295 characters, cost cap $0.93
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:6 take 1 flagged: skipped "for three transgressions of gaza even four i will not revoke my judgment because they exiled a whole population delivering them up to edom"; re-recording
+  1:11 take 1 flagged: skipped "for three transgressions of edom even four i will not revoke my judgment because he pursued his brother with the sword and stifled all compassion his anger raged continually and his fury flamed incessantly"; re-recording
+  1:6 take 2 flagged: skipped "for three transgressions of gaza even four i will not revoke my judgment because they exiled a whole population delivering them up to edom"; re-recording
+  2:4 take 1 flagged: skipped "for three transgressions of judah even four i will not revoke my judgment because they reject the law of the lord and fail to keep his statutes they are led astray by the lies in which their fathers walked"; re-recording
+  [5 min] 40/155 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:0 take 1 flagged: too long (4.4s, expected about 1.1s); re-recording
+  [10 min] 84/155 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/155 clips done, about $0.24 so far
+  6:13 take 1 flagged: wording differs (3 words); re-recording
+  [15 min] 128/155 done; 135 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Amos: done. 24.4 min of audio, 6 re-recordings, 0 verses still flagged, about $0.37

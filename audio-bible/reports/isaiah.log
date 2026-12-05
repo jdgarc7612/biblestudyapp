@@ -1,0 +1,63 @@
+Isaiah: 66 chapters, 1358 clips, 178752 characters, cost cap $7.44
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 43/1358 done; 44 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  [10 min] 88/1358 done; 89 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  100/1358 clips done, about $0.20 so far
+  [15 min] 133/1358 done; 134 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  8:3 take 1 flagged: skipped "maher shalal"; re-recording
+  8:3 take 2 flagged: skipped "maher shalal"; re-recording
+  [20 min] 177/1358 done; 180 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  200/1358 clips done, about $0.42 so far
+  [25 min] 222/1358 done; 225 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  [30 min] 268/1358 done; 271 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  300/1358 clips done, about $0.64 so far
+  [35 min] 314/1358 done; 317 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  [40 min] 359/1358 done; 362 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  20:0 take 1 flagged: too long (4.7s, expected about 1.4s); re-recording
+  400/1358 clips done, about $0.87 so far
+  [45 min] 403/1358 done; 407 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  [51 min] 449/1358 done; 453 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  23:9 take 1 flagged: skipped "the lord of hosts planned it"; re-recording
+  [56 min] 493/1358 done; 498 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  500/1358 clips done, about $1.08 so far
+  [61 min] 539/1358 done; 544 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  [66 min] 585/1358 done; 590 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  600/1358 clips done, about $1.30 so far
+  [71 min] 630/1358 done; 635 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  [76 min] 676/1358 done; 681 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  700/1358 clips done, about $1.53 so far
+  [81 min] 721/1358 done; 726 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  37:13 take 1 flagged: wording differs (4 words); re-recording
+  37:20 take 1 flagged: repeated "o lord our god"; re-recording
+  37:20 take 2 flagged: repeated "o lord our god"; re-recording
+  [86 min] 764/1358 done; 772 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  38:0 take 1 flagged: too long (4.2s, expected about 1.4s); re-recording
+  800/1358 clips done, about $1.77 so far
+  40:0 take 1 flagged: too long (4.2s, expected about 1.4s); re-recording
+  [91 min] 807/1358 done; 817 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  [96 min] 852/1358 done; 862 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  [101 min] 898/1358 done; 908 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  900/1358 clips done, about $2.00 so far
+  [106 min] 943/1358 done; 953 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  45:14 take 1 flagged: skipped "the products of egypt and the merchandise of cush along with the sabeans men of stature will come over to you and will be yours they will trudge behind you they will come over in chains and bow down to you they will confess to you god is indeed with you and there is no other there is no other god"; re-recording
+  [111 min] 987/1358 done; 998 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  1000/1358 clips done, about $2.25 so far
+  [116 min] 1033/1358 done; 1044 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  49:22 take 1 flagged: skipped "behold i will lift up my hand to the nations and raise my banner to the peoples they will bring your sons in their arms and carry your daughters on their shoulders"; re-recording
+  51:0 take 1 flagged: too long (5.5s, expected about 1.4s); re-recording
+  [121 min] 1076/1358 done; 1089 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  1100/1358 clips done, about $2.51 so far
+  [126 min] 1121/1358 done; 1134 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  55:0 take 1 flagged: too long (5.5s, expected about 1.4s); re-recording
+  [131 min] 1166/1358 done; 1180 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  58:0 take 1 flagged: repeated "isaiah chapter fifty eight"; added "isaiah chapter fifty eight"; too long (4.9s, expected about 1.4s); re-recording
+  1200/1358 clips done, about $2.76 so far
+  59:0 take 1 flagged: repeated "isaiah chapter fifty nine"; added "isaiah chapter fifty nine"; too long (4.8s, expected about 1.4s); re-recording
+  [136 min] 1209/1358 done; 1225 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  60:12 take 1 flagged: repeated "it will be utterly destroyed"; added "it will be utterly destroyed"; re-recording
+  [141 min] 1253/1358 done; 1270 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  [146 min] 1299/1358 done; 1316 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  1300/1358 clips done, about $3.01 so far
+  65:0 take 1 flagged: repeated "them who did not"; added "five i sought him who did not seek me i read with them who did not demand me i spoke openly to them who did not ask for me this is a people that walks after other gods doing works that inflict injury upon me making bread in the rocks and eating dead poison who dine for dogs that drink wine out of stone vessels who say go back for i am cure but do not come near me for this is a"; too long (53.3s, expected about 1.4s); re-recording
+  [152 min] 1344/1358 done; 1362 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+Isaiah: done. 217.6 min of audio, 17 re-recordings, 0 verses still flagged, about $3.17

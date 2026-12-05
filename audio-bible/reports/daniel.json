@@ -1,0 +1,17 @@
+{
+ "book": "daniel",
+ "name": "Daniel",
+ "chapters": 12,
+ "clips": 369,
+ "characters": 56914,
+ "retakes": 7,
+ "requests": 376,
+ "billed_audio_seconds": 3771.7,
+ "audio_minutes": 64.9,
+ "estimated_cost_usd": 0.959,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

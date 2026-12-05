@@ -1,0 +1,74 @@
+name: Audio Bible upload (R2)
+# Copies each recorded book (the audio-bsb-<book> artifacts kept by the
+# "Audio Bible (BSB)" workflow) into the Cloudflare R2 bucket omeora-audio,
+# under bsb/<book>/. Books already in the bucket are skipped unless forced.
+on:
+  push:
+    branches: [claude/project-thread-paj95p]
+    paths: [.github/workflows/audio-bible-upload.yml]
+  workflow_dispatch:
+    inputs:
+      books:
+        description: Space-separated books to upload (default all recorded books)
+        required: false
+      force:
+        description: Re-upload books that are already in the bucket
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: audio-bible-upload
+  cancel-in-progress: false
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BUCKET: omeora-audio
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_DEFAULT_REGION: auto
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      BOOKS: ${{ inputs.books }}
+      FORCE: ${{ inputs.force }}
+    steps:
+      - name: Upload recorded books
+        run: |
+          set -euo pipefail
+          [ -n "$AWS_ACCESS_KEY_ID" ] && [ -n "$AWS_SECRET_ACCESS_KEY" ] && [ -n "$R2_ACCOUNT_ID" ] \
+            || { echo "R2 secrets are missing"; exit 1; }
+          ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          s3() { aws --endpoint-url "$ep" "$@"; }
+          # newest unexpired artifact per book
+          gh api --paginate "repos/$REPO/actions/artifacts?per_page=100" \
+            -q '.artifacts[] | select(.expired|not) | select(.name|startswith("audio-bsb-")) | [.name, .id, .created_at] | @tsv' \
+            | sort -k1,1 -k3,3r | awk '!seen[$1]++ {print $1, $2}' > list.txt
+          echo "$(wc -l < list.txt) recorded books found"
+          up=0; skip=0
+          while read -r name id; do
+            book=${name#audio-bsb-}
+            if [ -n "$BOOKS" ] && ! grep -qw -- "$book" <<<"$BOOKS"; then continue; fi
+            if [ "$FORCE" != "true" ] && s3 s3api head-object --bucket "$BUCKET" --key "bsb/$book/timings.json" >/dev/null 2>&1; then
+              skip=$((skip+1)); continue
+            fi
+            rm -rf dl && mkdir dl
+            gh api "repos/$REPO/actions/artifacts/$id/zip" > dl/a.zip
+            unzip -q dl/a.zip -d dl/book && rm dl/a.zip
+            [ -f dl/book/timings.json ] || { echo "$book: no timings.json, skipped"; continue; }
+            s3 s3 cp dl/book "s3://$BUCKET/bsb/$book/" --recursive --exclude '*' --include '*.mp3' \
+              --content-type audio/mpeg --cache-control 'public, max-age=31536000' --only-show-errors
+            # timings last, so its presence means the book is complete
+            s3 s3 cp dl/book/timings.json "s3://$BUCKET/bsb/$book/timings.json" \
+              --content-type application/json --cache-control 'public, max-age=3600' --only-show-errors
+            n=$(ls dl/book/*.mp3 | wc -l)
+            echo "$book: uploaded $n chapters"
+            up=$((up+1))
+          done < list.txt
+          echo "Uploaded $up books, skipped $skip already in the bucket"
+          s3 s3 ls "s3://$BUCKET/bsb/" | wc -l | xargs echo "Books in bucket:"

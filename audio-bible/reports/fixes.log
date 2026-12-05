@@ -1,0 +1,46 @@
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+exodus 25:14 take 1: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (11.9s, expected about 5.6s)
+exodus 25:14 take 2: ok
+exodus 28:34 take 1: added "reverent warm and sincere at the"
+exodus 28:34 take 2: ok
+exodus 39:26 take 1: added "reverent warm and sincere"
+exodus 39:26 take 2: ok
+numbers 28:22 take 1: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (12.1s, expected about 4.7s)
+numbers 28:22 take 2: ok
+numbers 28:30 take 1: repeated "one male goat to"; added "reverent warm and sincere and one male goat to make atonement for you"; too long (10.1s, expected about 3.4s)
+numbers 28:30 take 2: ok
+numbers 29:5 take 1: added "reverent warm and sincere at a brisk natural speaking pace keep it flowing do not slow down linger or draw out words"; too long (15.2s, expected about 4.7s)
+numbers 29:5 take 2: ok
+numbers 29:11 take 1: ok
+numbers 29:16 take 1: wording differs (4 words)
+numbers 29:16 take 2: ok
+numbers 29:19 take 1: added "reverant warm and sincere"
+numbers 29:19 take 2: ok
+numbers 29:22 take 1: added "and reverent warm and sincere and"
+numbers 29:22 take 2: ok
+numbers 29:25 take 1: added "reverent warm and sincere and cling once closely to god reading as a modern audiobook narrator"
+numbers 29:25 take 2: ok
+numbers 29:28 take 1: wording differs (9 words)
+numbers 29:28 take 2: ok
+numbers 29:31 take 1: skipped "include one male goat"
+numbers 29:31 take 2: ok
+numbers 29:34 take 1: added "reverent warm and sincere at a brisk natural speaking pace"
+numbers 29:34 take 2: ok
+2kings 10:3 take 1: ok
+ezra 1:2 take 1: ok
+jeremiah 12:14 take 1: ok
+ezekiel 16:36 take 1: ok
+ezekiel 34:10 take 1: skipped "behold i am against the shepherds and i will demand from them my flock and remove them from tending the flock so that they can no longer feed themselves for i will deliver my flock from their mouths and it will no longer be food for them"
+ezekiel 34:10 take 2: skipped "behold i am against the shepherds and i will demand from them my flock and remove them from tending the flock so that they can no longer feed themselves for i will deliver my flock from their mouths and it will no longer be food for them"
+ezekiel 34:10 take 3: skipped "behold i am against the shepherds and i will demand from them my flock and remove them from tending the flock so that they can no longer feed themselves for i will deliver my flock from their mouths and it will no longer be food for them"
+ezekiel 34:10 take 4: ok
+john 9:39 take 1: ok
+hebrews 10:8 take 1: skipped "sacrifices and offerings burnt offerings and sin offerings you did not desire nor did you delight in them although they are offered according to the law"
+hebrews 10:8 take 2: ok
+judges 16:11 take 1: ok
+proverbs 8:33 take 1: ok
+2chronicles 19:0 take 1: too long (5.8s, expected about 2.1s)
+2chronicles 19:0 take 2: ok
+psalms 117:0 take 1: added "reverand warm and sincere"; too long (5.4s, expected about 0.7s)
+psalms 117:0 take 2: ok
+Fixes: 25 fixed, 0 still flagged, about $0.11

@@ -1,0 +1,5 @@
+Zephaniah: 3 chapters, 56 clips, 7948 characters, cost cap $0.43
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:15 take 1 flagged: repeated "a day of wrath"; added "a day of wrath"; re-recording
+  [5 min] 43/56 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Zephaniah: done. 9.5 min of audio, 1 re-recordings, 0 verses still flagged, about $0.14

@@ -1,0 +1,10 @@
+Galatians: 6 chapters, 155 clips, 16158 characters, cost cap $0.76
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/155 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2:21 take 1 flagged: repeated "bible says the"; added "the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says"; re-recording
+  [10 min] 89/155 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/155 clips done, about $0.19 so far
+  4:29 take 1 flagged: repeated "the sun born by"; re-recording
+  4:29 take 2 flagged: repeated "the sun born by"; re-recording
+  [15 min] 133/155 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Galatians: done. 19.9 min of audio, 3 re-recordings, 1 verses still flagged, about $0.29

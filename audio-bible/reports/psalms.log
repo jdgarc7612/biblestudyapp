@@ -1,0 +1,136 @@
+Psalms: 150 chapters, 2611 clips, 210895 characters, cost cap $8.76
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 34/2611 done; 35 ok, 0 throttled, 7 timeouts, 0 errors; pace 9.0/min
+  6:9 take 1 flagged: repeated "the lord accepts my prayer"; added "the lord accepts my prayer"; re-recording
+  [10 min] 68/2611 done; 70 ok, 0 throttled, 19 timeouts, 0 errors; pace 9.0/min
+  100/2611 clips done, about $0.16 so far
+  9:16 take 1 flagged: repeated "the lord is known"; added "the lord is known by the justice he brings the wicked are ensnared by the work of their hands higayon selah"; re-recording
+  [15 min] 107/2611 done; 110 ok, 0 throttled, 26 timeouts, 0 errors; pace 9.0/min
+  [20 min] 142/2611 done; 145 ok, 0 throttled, 37 timeouts, 0 errors; pace 9.0/min
+  [26 min] 180/2611 done; 183 ok, 0 throttled, 45 timeouts, 0 errors; pace 9.0/min
+  200/2611 clips done, about $0.33 so far
+  [31 min] 222/2611 done; 225 ok, 0 throttled, 48 timeouts, 0 errors; pace 9.0/min
+  [36 min] 267/2611 done; 270 ok, 0 throttled, 48 timeouts, 0 errors; pace 9.0/min
+  300/2611 clips done, about $0.49 so far
+  [41 min] 312/2611 done; 315 ok, 0 throttled, 48 timeouts, 0 errors; pace 9.0/min
+  23:0 take 1 flagged: added "the lord is my shepherd i shall not want he maketh me to lie down in green pastures he leadeth me beside the still waters he restoreth my soul he leadeth me in the paths of righteousness for his name sake yea though i walk through the valley of the shadow of death i will fear no evil for thou art with me thy rod and thy staff they comfort me thou preparest a table before me in the presence of mine enemies thou anoint my head with oil my cup is full surely goodness and mercy shall follow me all the days of my life and i will dwell in the house of the lord for ever"; too long (50.4s, expected about 1.9s); re-recording
+  [46 min] 357/2611 done; 361 ok, 0 throttled, 48 timeouts, 0 errors; pace 9.0/min
+  26:0 take 1 flagged: repeated "of david"; too long (4.3s, expected about 1.4s); re-recording
+  400/2611 clips done, about $0.66 so far
+  [51 min] 400/2611 done; 405 ok, 0 throttled, 48 timeouts, 0 errors; pace 9.0/min
+  31:14 take 1 flagged: repeated "i say you are my god"; added "i say you are my god"; re-recording
+  [56 min] 445/2611 done; 451 ok, 0 throttled, 49 timeouts, 0 errors; pace 9.0/min
+  33:0 take 1 flagged: added "reverand warm and sincere exalt with joy o ye righteous unto the lord for righteousness is coming for praise"; too long (12.4s, expected about 0.6s); re-recording
+  [61 min] 490/2611 done; 497 ok, 0 throttled, 49 timeouts, 0 errors; pace 9.0/min
+  500/2611 clips done, about $0.83 so far
+  [66 min] 532/2611 done; 539 ok, 0 throttled, 53 timeouts, 0 errors; pace 9.0/min
+  [71 min] 579/2611 done; 586 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  600/2611 clips done, about $0.98 so far
+  [76 min] 624/2611 done; 631 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  [81 min] 670/2611 done; 677 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  44:0 take 1 flagged: wording differs (3 words); re-recording
+  44:0 take 2 flagged: wording differs (4 words); re-recording
+  700/2611 clips done, about $1.16 so far
+  45:0 take 1 flagged: wording differs (4 words); re-recording
+  45:6 take 1 flagged: repeated "ever and"; re-recording
+  [87 min] 712/2611 done; 723 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  48:0 take 1 flagged: repeated "a psalm"; re-recording
+  48:0 take 2 flagged: repeated "a psalm"; re-recording
+  [92 min] 757/2611 done; 770 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  800/2611 clips done, about $1.32 so far
+  [97 min] 803/2611 done; 816 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  52:0 take 1 flagged: wording differs (5 words); re-recording
+  [102 min] 848/2611 done; 862 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  [107 min] 892/2611 done; 906 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  900/2611 clips done, about $1.50 so far
+  60:8 take 1 flagged: wording differs (3 words); re-recording
+  [112 min] 937/2611 done; 952 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  60:8 take 2 flagged: wording differs (3 words); re-recording
+  [117 min] 982/2611 done; 998 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  1000/2611 clips done, about $1.67 so far
+  [122 min] 1027/2611 done; 1043 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  [127 min] 1073/2611 done; 1089 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  1100/2611 clips done, about $1.83 so far
+  70:1 take 1 flagged: repeated "hurry o lord to help me"; added "me hurry o lord to help"; re-recording
+  [132 min] 1117/2611 done; 1134 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  [137 min] 1163/2611 done; 1180 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  1200/2611 clips done, about $1.99 so far
+  [142 min] 1209/2611 done; 1226 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  [147 min] 1254/2611 done; 1271 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  1300/2611 clips done, about $2.14 so far
+  [153 min] 1300/2611 done; 1317 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  [158 min] 1346/2611 done; 1363 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  81:0 take 1 flagged: wording differs (3 words); re-recording
+  83:0 take 1 flagged: repeated "a psalm"; re-recording
+  [163 min] 1390/2611 done; 1409 ok, 0 throttled, 54 timeouts, 0 errors; pace 9.0/min
+  1400/2611 clips done, about $2.29 so far
+  [168 min] 1434/2611 done; 1453 ok, 0 throttled, 55 timeouts, 0 errors; pace 9.0/min
+  [173 min] 1480/2611 done; 1499 ok, 0 throttled, 55 timeouts, 0 errors; pace 9.0/min
+  1500/2611 clips done, about $2.45 so far
+  [178 min] 1525/2611 done; 1544 ok, 0 throttled, 55 timeouts, 0 errors; pace 9.0/min
+  [183 min] 1569/2611 done; 1588 ok, 0 throttled, 56 timeouts, 0 errors; pace 9.0/min
+  1600/2611 clips done, about $2.60 so far
+  [188 min] 1615/2611 done; 1634 ok, 0 throttled, 57 timeouts, 0 errors; pace 9.0/min
+  [193 min] 1654/2611 done; 1673 ok, 0 throttled, 63 timeouts, 0 errors; pace 9.0/min
+  101:4 take 1 flagged: repeated "i will know nothing of evil"; added "i will know nothing of evil"; re-recording
+  [198 min] 1695/2611 done; 1715 ok, 0 throttled, 68 timeouts, 0 errors; pace 9.0/min
+  101:4 take 2 flagged: repeated "i will know nothing of evil"; added "i will know nothing of evil"; re-recording
+  1700/2611 clips done, about $2.76 so far
+  [204 min] 1740/2611 done; 1761 ok, 0 throttled, 68 timeouts, 0 errors; pace 9.0/min
+  [209 min] 1786/2611 done; 1807 ok, 0 throttled, 68 timeouts, 0 errors; pace 9.0/min
+  1800/2611 clips done, about $2.90 so far
+  [214 min] 1832/2611 done; 1853 ok, 0 throttled, 68 timeouts, 0 errors; pace 9.0/min
+  [219 min] 1877/2611 done; 1898 ok, 0 throttled, 68 timeouts, 0 errors; pace 9.0/min
+  1900/2611 clips done, about $3.03 so far
+  108:9 take 1 flagged: wording differs (3 words); re-recording
+  [224 min] 1921/2611 done; 1943 ok, 0 throttled, 68 timeouts, 0 errors; pace 9.0/min
+  108:9 take 2 flagged: wording differs (3 words); re-recording
+  [229 min] 1965/2611 done; 1988 ok, 0 throttled, 68 timeouts, 0 errors; pace 9.0/min
+  2000/2611 clips done, about $3.18 so far
+  [234 min] 2012/2611 done; 2035 ok, 0 throttled, 68 timeouts, 0 errors; pace 9.0/min
+  116:0 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (9.8s, expected about 0.7s); re-recording
+  116:4 take 1 flagged: too long (10.4s, expected about 4.6s); re-recording
+  116:0 take 2 flagged: too long (5.3s, expected about 0.7s); re-recording
+  117:0 take 1 flagged: too long (3.1s, expected about 0.7s); re-recording
+  [239 min] 2053/2611 done; 2080 ok, 0 throttled, 69 timeouts, 0 errors; pace 9.0/min
+  117:0 take 2 flagged: added "o give thanks to the lord for his mercy in durrath forever"; too long (6.9s, expected about 0.7s); re-recording
+  [244 min] 2098/2611 done; 2126 ok, 0 throttled, 69 timeouts, 0 errors; pace 9.0/min
+  2100/2611 clips done, about $3.33 so far
+  [249 min] 2144/2611 done; 2172 ok, 0 throttled, 69 timeouts, 0 errors; pace 9.0/min
+  [254 min] 2189/2611 done; 2217 ok, 0 throttled, 69 timeouts, 0 errors; pace 9.0/min
+  119:122 take 1 flagged: added "reverant warm and sincere"; re-recording
+  2200/2611 clips done, about $3.46 so far
+  [260 min] 2234/2611 done; 2263 ok, 0 throttled, 69 timeouts, 0 errors; pace 9.0/min
+  121:0 take 1 flagged: wording differs (3 words); re-recording
+  122:0 take 1 flagged: wording differs (3 words); re-recording
+  121:0 take 2 flagged: wording differs (3 words); re-recording
+  [265 min] 2278/2611 done; 2310 ok, 0 throttled, 69 timeouts, 0 errors; pace 9.0/min
+  122:0 take 2 flagged: wording differs (3 words); re-recording
+  124:0 take 1 flagged: wording differs (3 words); re-recording
+  2300/2611 clips done, about $3.60 so far
+  127:0 take 1 flagged: wording differs (3 words); re-recording
+  127:0 take 2 flagged: wording differs (3 words); re-recording
+  [270 min] 2319/2611 done; 2355 ok, 0 throttled, 69 timeouts, 0 errors; pace 9.0/min
+  128:6 take 1 flagged: repeated "peace be upon israel"; added "peace be upon israel"; re-recording
+  129:0 take 1 flagged: wording differs (3 words); re-recording
+  129:3 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (11.8s, expected about 4.4s); re-recording
+  130:0 take 1 flagged: wording differs (3 words); too long (6.2s, expected about 2.1s); re-recording
+  130:0 take 2 flagged: wording differs (3 words); re-recording
+  [275 min] 2360/2611 done; 2401 ok, 0 throttled, 69 timeouts, 0 errors; pace 9.0/min
+  133:0 take 1 flagged: wording differs (3 words); re-recording
+  2400/2611 clips done, about $3.76 so far
+  136:12 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace"; re-recording
+  [280 min] 2404/2611 done; 2447 ok, 0 throttled, 69 timeouts, 0 errors; pace 9.0/min
+  [285 min] 2450/2611 done; 2493 ok, 0 throttled, 69 timeouts, 0 errors; pace 9.0/min
+  141:0 take 1 flagged: too long (6.1s, expected about 2.0s); re-recording
+  142:0 take 1 flagged: wording differs (3 words); re-recording
+  [290 min] 2493/2611 done; 2538 ok, 0 throttled, 69 timeouts, 0 errors; pace 9.0/min
+  2500/2611 clips done, about $3.93 so far
+  [295 min] 2538/2611 done; 2583 ok, 0 throttled, 69 timeouts, 0 errors; pace 9.0/min
+  146:0 take 1 flagged: too long (2.8s, expected about 0.7s); re-recording
+  [300 min] 2583/2611 done; 2629 ok, 0 throttled, 69 timeouts, 0 errors; pace 9.0/min
+  149:0 take 1 flagged: added "reverand warm and sincere o sing to the lord a new song for his praise in the assembly of the saints let israel rejoice in whom he made let the children of zion be glad in their king let them dance with their praise about him let them praise him with tablet and harp let the lord take pleasure in their dancing let them bless his name with praise them sing with thunder"; too long (30.1s, expected about 0.7s); re-recording
+  2600/2611 clips done, about $4.09 so far
+  150:0 take 1 flagged: added "reverand warm and sincere"; too long (5.8s, expected about 0.7s); re-recording
+  150:0 take 2 flagged: repeated "praise the lord"; added "praise the lord praise the lord in his sanctuary praise him in his mighty firmament praise him for his awesome work praise him according to his mighty acts praise him with the sound of the trumpet praise him with the harp and lyre praise him with the tambrel and dance praise him with strings and with flutes praise him with the loud open cymbals praise him with the loud high cymbals every creature that has breath praise the lord"; too long (31.8s, expected about 0.7s); re-recording
+Psalms: done. 285.3 min of audio, 48 re-recordings, 5 verses still flagged, about $4.11

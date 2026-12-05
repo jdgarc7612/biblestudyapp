@@ -1,0 +1,7 @@
+Song of Songs: 8 chapters, 125 clips, 13283 characters, cost cap $0.65
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:0 take 1 flagged: repeated "song of songs chapter one"; added "song of songs chapter one"; too long (5.2s, expected about 1.8s); re-recording
+  [5 min] 44/125 done; 46 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/125 done; 92 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/125 clips done, about $0.19 so far
+Song of Songs: done. 16.9 min of audio, 1 re-recordings, 0 verses still flagged, about $0.24

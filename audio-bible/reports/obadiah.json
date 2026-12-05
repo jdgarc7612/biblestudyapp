@@ -1,0 +1,17 @@
+{
+ "book": "obadiah",
+ "name": "Obadiah",
+ "chapters": 1,
+ "clips": 22,
+ "characters": 3240,
+ "retakes": 0,
+ "requests": 22,
+ "billed_audio_seconds": 214.8,
+ "audio_minutes": 3.8,
+ "estimated_cost_usd": 0.055,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

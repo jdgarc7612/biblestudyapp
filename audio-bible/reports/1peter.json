@@ -1,0 +1,17 @@
+{
+ "book": "1peter",
+ "name": "1 Peter",
+ "chapters": 5,
+ "clips": 110,
+ "characters": 12893,
+ "retakes": 2,
+ "requests": 112,
+ "billed_audio_seconds": 894.4,
+ "audio_minutes": 15.5,
+ "estimated_cost_usd": 0.228,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

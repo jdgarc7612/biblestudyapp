@@ -1,0 +1,65 @@
+Ezekiel: 48 chapters, 1321 clips, 188298 characters, cost cap $7.83
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:0 take 1 flagged: repeated "to me saying son"; added "and he spoke to me saying son of man rise that i may speak to you then i was filled with the spirit and he put me on my feet and i should listen what he said then he spoke more to me saying son of man i send you to the people of israel to and rebellious nations that have rebelled against me they and their ancestors have rebelled against me until this very day they are people of gangorus and rebellious virtually they are vile and rebellious to me"; too long (40.4s, expected about 1.4s); re-recording
+  [5 min] 42/1321 done; 44 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  [10 min] 87/1321 done; 89 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  100/1321 clips done, about $0.24 so far
+  [15 min] 132/1321 done; 134 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  [20 min] 178/1321 done; 180 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  200/1321 clips done, about $0.48 so far
+  [25 min] 223/1321 done; 225 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  [30 min] 269/1321 done; 271 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  300/1321 clips done, about $0.71 so far
+  [35 min] 315/1321 done; 317 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  16:36 take 1 flagged: skipped "because you poured out your wealth and exposed your nakedness in your promiscuity with your lovers and with all your detestable idols and because of the blood of your children which you gave to them"; re-recording
+  [41 min] 358/1321 done; 361 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  16:36 take 2 flagged: skipped "because you poured out your wealth and exposed your nakedness in your promiscuity with your lovers and with all your detestable idols and because of the blood of your children which you gave to them"; re-recording
+  400/1321 clips done, about $0.95 so far
+  [46 min] 404/1321 done; 408 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  [51 min] 450/1321 done; 454 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  [56 min] 495/1321 done; 499 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  500/1321 clips done, about $1.20 so far
+  [61 min] 540/1321 done; 544 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  22:17 take 1 flagged: repeated "then the word of"; added "then the word of the lord came to me saying revererent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (13.3s, expected about 3.2s); re-recording
+  [66 min] 585/1321 done; 590 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  600/1321 clips done, about $1.43 so far
+  [71 min] 631/1321 done; 636 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  [76 min] 677/1321 done; 682 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  700/1321 clips done, about $1.66 so far
+  [81 min] 722/1321 done; 727 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  [86 min] 768/1321 done; 773 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  30:17 take 1 flagged: wording differs (3 words); re-recording
+  30:17 take 2 flagged: wording differs (3 words); re-recording
+  800/1321 clips done, about $1.90 so far
+  [91 min] 811/1321 done; 818 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  [96 min] 857/1321 done; 864 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  33:25 take 1 flagged: skipped "your eyes to"; re-recording
+  33:25 take 2 flagged: skipped "your eyes to"; re-recording
+  34:10 take 1 flagged: skipped "behold i am against the shepherds and i will demand from them my flock and remove them from tending the flock so that they can no longer feed themselves for i will deliver my flock from their mouths and it will no longer be food for them"; re-recording
+  [101 min] 899/1321 done; 909 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  900/1321 clips done, about $2.16 so far
+  34:10 take 2 flagged: skipped "behold i am against the shepherds and i will demand from them my flock and remove them from tending the flock so that they can no longer feed themselves for i will deliver my flock from their mouths and it will no longer be food for them"; re-recording
+  36:0 take 1 flagged: added "and you o house of israel hearken to the words of the lord for thus saith the lord i spake to the mountains to the hills to the ravines to the low valleys do ye listen o mountains of israel for i speak against you and i will do comfort for you"; too long (23.0s, expected about 1.4s); re-recording
+  [106 min] 943/1321 done; 955 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  [111 min] 988/1321 done; 1000 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  1000/1321 clips done, about $2.42 so far
+  39:1 take 1 flagged: repeated "o g"; re-recording
+  [117 min] 1033/1321 done; 1046 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  40:14 take 1 flagged: wording differs (4 words); re-recording
+  [122 min] 1077/1321 done; 1091 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  40:14 take 2 flagged: wording differs (4 words); re-recording
+  1100/1321 clips done, about $2.67 so far
+  [127 min] 1121/1321 done; 1136 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  41:19 take 1 flagged: repeated "and the face of"; re-recording
+  41:21 take 1 flagged: wording differs (4 words); re-recording
+  42:11 take 1 flagged: added "reverent warm and sincere"; re-recording
+  [132 min] 1164/1321 done; 1182 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  1200/1321 clips done, about $2.91 so far
+  [137 min] 1210/1321 done; 1228 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  45:10 take 1 flagged: wording differs (3 words); re-recording
+  45:13 take 1 flagged: repeated "sixth of an ifa"; re-recording
+  45:10 take 2 flagged: wording differs (3 words); re-recording
+  [142 min] 1252/1321 done; 1273 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  [147 min] 1298/1321 done; 1319 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  1300/1321 clips done, about $3.17 so far
+Ezekiel: done. 218.4 min of audio, 20 re-recordings, 4 verses still flagged, about $3.22

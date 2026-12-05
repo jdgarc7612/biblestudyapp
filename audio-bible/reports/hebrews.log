@@ -1,0 +1,18 @@
+Hebrews: 13 chapters, 316 clips, 36361 characters, cost cap $1.59
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/316 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:6 take 1 flagged: added "the good news has been revealed"; re-recording
+  [10 min] 89/316 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/316 clips done, about $0.20 so far
+  [15 min] 134/316 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 179/316 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:8 take 1 flagged: skipped "sacrifices and offerings burnt offerings and sin offerings you did not desire nor did you delight in them although they are offered according to the law"; re-recording
+  10:8 take 2 flagged: skipped "sacrifices and offerings burnt offerings and sin offerings you did not desire nor did you delight in them although they are offered according to the law"; re-recording
+  200/316 clips done, about $0.40 so far
+  [25 min] 222/316 done; 226 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  11:34 take 1 flagged: added "reverant warm and sincere"; re-recording
+  [30 min] 267/316 done; 272 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  300/316 clips done, about $0.60 so far
+  [35 min] 311/316 done; 316 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  13:24 take 1 flagged: repeated "those from italy send you greetings"; added "those from italy send you greetings"; re-recording
+Hebrews: done. 43.5 min of audio, 5 re-recordings, 1 verses still flagged, about $0.64

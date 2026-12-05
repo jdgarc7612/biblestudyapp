@@ -1,0 +1,68 @@
+{
+ "book": "psalms",
+ "name": "Psalms",
+ "chapters": 150,
+ "clips": 2611,
+ "characters": 210895,
+ "retakes": 48,
+ "requests": 2659,
+ "billed_audio_seconds": 16070.5,
+ "audio_minutes": 285.3,
+ "estimated_cost_usd": 4.108,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 69,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 60,
+   "verse": 8,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Moab is my wash basin. Upon Edom I toss my sandal. Over Felistia I shout in triumph.",
+   "text": "Moab is My washbasin; upon Edom I toss My sandal; over Philistia I shout in triumph.\u201d",
+   "takes": 1
+  },
+  {
+   "chapter": 108,
+   "verse": 9,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Moab is my wash basin. Upon Edom I toss my sandal. Over Felistia I shout in triumph.",
+   "text": "Moab is My washbasin; upon Edom I toss My sandal; over Philistia I shout in triumph.\u201d",
+   "takes": 1
+  },
+  {
+   "chapter": 117,
+   "verse": 0,
+   "reasons": [
+    "too long (3.1s, expected about 0.7s)"
+   ],
+   "heard": "Psalm, Chapter 117.",
+   "text": "Psalm 117.",
+   "takes": 1
+  },
+  {
+   "chapter": 122,
+   "verse": 0,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Psalm, Chapter 122, A Song of a Sense of David.",
+   "text": "Psalm 122. A song of ascents. Of David.",
+   "takes": 1
+  },
+  {
+   "chapter": 130,
+   "verse": 0,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Psalm, Chapter 130, A Song of a Sense.",
+   "text": "Psalm 130. A song of ascents.",
+   "takes": 2
+  }
+ ]
+}

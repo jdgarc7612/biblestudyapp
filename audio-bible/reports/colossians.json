@@ -1,0 +1,17 @@
+{
+ "book": "colossians",
+ "name": "Colossians",
+ "chapters": 4,
+ "clips": 99,
+ "characters": 10661,
+ "retakes": 1,
+ "requests": 100,
+ "billed_audio_seconds": 735.1,
+ "audio_minutes": 12.9,
+ "estimated_cost_usd": 0.188,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

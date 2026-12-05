@@ -1,0 +1,28 @@
+{
+ "book": "luke",
+ "name": "Luke",
+ "chapters": 24,
+ "clips": 1173,
+ "characters": 124766,
+ "retakes": 11,
+ "requests": 1184,
+ "billed_audio_seconds": 8352.6,
+ "audio_minutes": 147.9,
+ "estimated_cost_usd": 2.132,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 11,
+   "verse": 30,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "For as Jonah was assigned to the Ninevites, so the Son of Man will be assigned to this generation.",
+   "text": "For as Jonah was a sign to the Ninevites, so the Son of Man will be a sign to this generation.",
+   "takes": 1
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "book": "joshua",
+ "name": "Joshua",
+ "chapters": 24,
+ "clips": 682,
+ "characters": 88705,
+ "retakes": 29,
+ "requests": 711,
+ "billed_audio_seconds": 6000.2,
+ "audio_minutes": 101.9,
+ "estimated_cost_usd": 1.529,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 3,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 8,
+   "verse": 18,
+   "reasons": [
+    "repeated \"battle lance toward i\""
+   ],
+   "heard": "Then the Lord said to Joshua, Hold out your battle lance toward I, for into your hand I will deliver the city. So Joshua held out his battle lance toward I.",
+   "text": "Then the Lord said to Joshua, \u201cHold out your battle lance toward Ai, for into your hand I will deliver the city.\u201d So Joshua held out his battle lance toward Ai,",
+   "takes": 1
+  },
+  {
+   "chapter": 21,
+   "verse": 22,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Kibzayim and Bethhoron, four cities, together with their pasture lands.",
+   "text": "Kibzaim, and Beth-horon, four cities, together with their pasturelands.",
+   "takes": 1
+  },
+  {
+   "chapter": 21,
+   "verse": 25,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "and from the half-tribe of Manasseh, they were given Ta'anok and Gathrimun, two cities, together with their pasture lands.",
+   "text": "And from the half-tribe of Manasseh they were given Taanach and Gath-rimmon, two cities, together with their pasturelands.",
+   "takes": 1
+  }
+ ]
+}

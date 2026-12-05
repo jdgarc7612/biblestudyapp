@@ -1,0 +1,17 @@
+{
+ "book": "romans",
+ "name": "Romans",
+ "chapters": 16,
+ "clips": 448,
+ "characters": 49621,
+ "retakes": 0,
+ "requests": 448,
+ "billed_audio_seconds": 3401.4,
+ "audio_minutes": 60.7,
+ "estimated_cost_usd": 0.867,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

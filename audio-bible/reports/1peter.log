@@ -1,0 +1,8 @@
+1 Peter: 5 chapters, 110 clips, 12893 characters, cost cap $0.63
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:0 take 1 flagged: too long (4.6s, expected about 1.6s); re-recording
+  [5 min] 43/110 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:15 take 1 flagged: repeated "but respond with gentleness and respect"; added "but respond with gentleness and respect"; re-recording
+  [10 min] 88/110 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/110 clips done, about $0.21 so far
+1 Peter: done. 15.5 min of audio, 2 re-recordings, 0 verses still flagged, about $0.23

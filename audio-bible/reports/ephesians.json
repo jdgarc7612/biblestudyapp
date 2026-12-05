@@ -1,0 +1,17 @@
+{
+ "book": "ephesians",
+ "name": "Ephesians",
+ "chapters": 6,
+ "clips": 161,
+ "characters": 15886,
+ "retakes": 1,
+ "requests": 162,
+ "billed_audio_seconds": 1103.9,
+ "audio_minutes": 19.4,
+ "estimated_cost_usd": 0.282,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 22,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

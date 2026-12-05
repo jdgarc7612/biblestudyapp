@@ -1,0 +1,68 @@
+Genesis: 50 chapters, 1583 clips, 183236 characters, cost cap $7.63
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:0 take 1 flagged: too long (4.2s, expected about 1.4s); re-recording
+  [5 min] 34/1583 done; 36 ok, 0 throttled, 8 timeouts, 0 errors; pace 9.0/min
+  [10 min] 77/1583 done; 79 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  100/1583 clips done, about $0.21 so far
+  5:8 take 1 flagged: repeated "so seth lived a"; added "so seth lived a total of nine hundred twelve years and then he died"; too long (9.7s, expected about 3.8s); re-recording
+  [15 min] 122/1583 done; 125 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  [20 min] 167/1583 done; 170 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  200/1583 clips done, about $0.38 so far
+  [25 min] 212/1583 done; 215 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  9:27 take 1 flagged: skipped "may he dwell in the tents of shem and may canaan be his servant"; re-recording
+  [30 min] 257/1583 done; 261 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  10:24 take 1 flagged: wording differs (3 words); re-recording
+  11:12 take 1 flagged: wording differs (3 words); re-recording
+  300/1583 clips done, about $0.56 so far
+  [35 min] 300/1583 done; 306 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  [40 min] 345/1583 done; 351 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  14:4 take 1 flagged: wording differs (3 words); re-recording
+  [46 min] 390/1583 done; 397 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  400/1583 clips done, about $0.76 so far
+  [51 min] 436/1583 done; 443 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  [56 min] 481/1583 done; 488 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  500/1583 clips done, about $0.97 so far
+  [61 min] 526/1583 done; 533 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  [66 min] 571/1583 done; 578 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  22:21 take 1 flagged: wording differs (3 words); re-recording
+  600/1583 clips done, about $1.16 so far
+  [71 min] 616/1583 done; 624 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  [76 min] 661/1583 done; 669 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  700/1583 clips done, about $1.35 so far
+  [81 min] 706/1583 done; 714 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  [86 min] 752/1583 done; 760 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  [91 min] 798/1583 done; 806 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  800/1583 clips done, about $1.56 so far
+  [96 min] 843/1583 done; 851 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  [101 min] 889/1583 done; 897 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  900/1583 clips done, about $1.75 so far
+  [106 min] 935/1583 done; 943 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  [111 min] 980/1583 done; 988 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  1000/1583 clips done, about $1.95 so far
+  [116 min] 1026/1583 done; 1034 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  35:10 take 1 flagged: repeated "and god said to him"; added "and god said to him"; re-recording
+  [121 min] 1071/1583 done; 1080 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  1100/1583 clips done, about $2.14 so far
+  [126 min] 1116/1583 done; 1125 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  36:41 take 1 flagged: wording differs (5 words); re-recording
+  [132 min] 1161/1583 done; 1171 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  1200/1583 clips done, about $2.34 so far
+  [137 min] 1206/1583 done; 1216 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  39:20 take 1 flagged: added "in the prison joseph was"; re-recording
+  40:21 take 1 flagged: wording differs (3 words); re-recording
+  40:21 take 2 flagged: wording differs (3 words); re-recording
+  [142 min] 1248/1583 done; 1261 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  [147 min] 1294/1583 done; 1307 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  1300/1583 clips done, about $2.53 so far
+  [152 min] 1339/1583 done; 1352 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  43:7 take 1 flagged: repeated "they replied"; re-recording
+  [157 min] 1383/1583 done; 1397 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  1400/1583 clips done, about $2.74 so far
+  [162 min] 1429/1583 done; 1443 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  [167 min] 1475/1583 done; 1489 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  1500/1583 clips done, about $2.95 so far
+  [172 min] 1520/1583 done; 1534 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+  49:23 take 1 flagged: added "him in hostility they targeted"; re-recording
+  49:23 take 2 flagged: repeated "they aimed at him in hostility"; added "they aimed at him in hostility"; re-recording
+  [177 min] 1564/1583 done; 1580 ok, 0 throttled, 12 timeouts, 0 errors; pace 9.0/min
+Genesis: done. 216.7 min of audio, 15 re-recordings, 1 verses still flagged, about $3.12

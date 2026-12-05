@@ -1,0 +1,130 @@
+{
+ "book": "numbers",
+ "name": "Numbers",
+ "chapters": 36,
+ "clips": 1324,
+ "characters": 153377,
+ "retakes": 40,
+ "requests": 1364,
+ "billed_audio_seconds": 10466.9,
+ "audio_minutes": 178.1,
+ "estimated_cost_usd": 2.669,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 28,
+   "verse": 22,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "reverent, warm, and sincere as a sin offering to make atonement for you.",
+   "text": "Include one male goat as a sin offering to make atonement for you.",
+   "takes": 2
+  },
+  {
+   "chapter": 28,
+   "verse": 30,
+   "reasons": [
+    "added \"reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator\"",
+    "too long (10.3s, expected about 3.4s)"
+   ],
+   "heard": "reverent, warm, and sincere at a brisk natural speaking pace like a modern audiobook narrator. Include one male goat to make atonement for you.",
+   "text": "Include one male goat to make atonement for you.",
+   "takes": 3
+  },
+  {
+   "chapter": 29,
+   "verse": 5,
+   "reasons": [
+    "added \"reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator\"",
+    "too long (12.2s, expected about 4.7s)"
+   ],
+   "heard": "reverent, warm, and sincere at a brisk, natural speaking pace, like a modern audiobook narrator. Include one male goat as a sin offering to make atonement for you.",
+   "text": "Include one male goat as a sin offering to make atonement for you.",
+   "takes": 1
+  },
+  {
+   "chapter": 29,
+   "verse": 11,
+   "reasons": [
+    "added \"and reverent warm and sincere\""
+   ],
+   "heard": "and reverent, warm and sincere, and one male goat for a sin offering, in addition to the sin offering of atonement and the regular burnt offering with its grain offering and drink offerings.",
+   "text": "Include one male goat for a sin offering, in addition to the sin offering of atonement and the regular burnt offering with its grain offering and drink offerings.",
+   "takes": 1
+  },
+  {
+   "chapter": 29,
+   "verse": 16,
+   "reasons": [
+    "added \"and reverent warm and sincere and\""
+   ],
+   "heard": "and reverent, warm and sincere, and include one male goat as a sin offering in addition to the regular burnt offering with its grain offering and drink offering.",
+   "text": "Include one male goat as a sin offering, in addition to the regular burnt offering with its grain offering and drink offering.",
+   "takes": 1
+  },
+  {
+   "chapter": 29,
+   "verse": 19,
+   "reasons": [
+    "added \"reverent warm and sincere\""
+   ],
+   "heard": "reverent, warm, and sincere, and one male goat as a sin offering, in addition to the regular burnt offering with its grain offering and drink offering.",
+   "text": "Include one male goat as a sin offering, in addition to the regular burnt offering with its grain offering and drink offering.",
+   "takes": 3
+  },
+  {
+   "chapter": 29,
+   "verse": 22,
+   "reasons": [
+    "wording differs (5 words)"
+   ],
+   "heard": "then reverent, warm, and sincere, as a sin offering in addition to the regular burnt offering with its grain offering and drink offering.",
+   "text": "Include one male goat as a sin offering, in addition to the regular burnt offering with its grain offering and drink offering.",
+   "takes": 1
+  },
+  {
+   "chapter": 29,
+   "verse": 25,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "reverent, warm, and sincere, as a sin offering in addition to the regular burnt offering with its grain offering and drink offering.",
+   "text": "Include one male goat as a sin offering, in addition to the regular burnt offering with its grain offering and drink offering.",
+   "takes": 2
+  },
+  {
+   "chapter": 29,
+   "verse": 28,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "reverent, warm, and sincere, as a sin offering in addition to the regular burnt offering with its grain offering and drink offering.",
+   "text": "Include one male goat as a sin offering, in addition to the regular burnt offering with its grain offering and drink offering.",
+   "takes": 2
+  },
+  {
+   "chapter": 29,
+   "verse": 31,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "reverent, warm, and sincere, as a sin offering, in addition to the regular burnt offering with its grain offering and drink offering.",
+   "text": "Include one male goat as a sin offering, in addition to the regular burnt offering with its grain offering and drink offering.",
+   "takes": 2
+  },
+  {
+   "chapter": 29,
+   "verse": 34,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "Reverant, warm, and sincere. As a sin offering, in addition to the regular burnt offering with its grain offering and drink offering.",
+   "text": "Include one male goat as a sin offering, in addition to the regular burnt offering with its grain offering and drink offering.",
+   "takes": 3
+  }
+ ]
+}

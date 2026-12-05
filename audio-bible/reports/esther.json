@@ -1,0 +1,17 @@
+{
+ "book": "esther",
+ "name": "Esther",
+ "chapters": 10,
+ "clips": 177,
+ "characters": 27849,
+ "retakes": 2,
+ "requests": 179,
+ "billed_audio_seconds": 1744.9,
+ "audio_minutes": 30.6,
+ "estimated_cost_usd": 0.444,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

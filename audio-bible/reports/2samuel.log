@@ -1,0 +1,40 @@
+2 Samuel: 24 chapters, 719 clips, 98244 characters, cost cap $4.14
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:8 take 1 flagged: wording differs (3 words); re-recording
+  2:14 take 1 flagged: repeated "let them get up joab replied"; added "let them get up joab replied"; re-recording
+  [5 min] 42/719 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:9 take 1 flagged: skipped "do not"; re-recording
+  [10 min] 87/719 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/719 clips done, about $0.22 so far
+  4:0 take 1 flagged: too long (5.5s, expected about 1.8s); re-recording
+  4:8 take 1 flagged: repeated "head of ish bashoth"; re-recording
+  4:8 take 2 flagged: repeated "the head of ishbusheth"; re-recording
+  [15 min] 130/719 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:1 take 1 flagged: added "the king had been"; re-recording
+  [20 min] 175/719 done; 183 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/719 clips done, about $0.46 so far
+  [26 min] 221/719 done; 229 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [31 min] 266/719 done; 274 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/719 clips done, about $0.69 so far
+  13:0 take 1 flagged: repeated "two samuel chapter thirteen"; added "two samuel chapter thirteen"; too long (5.3s, expected about 1.9s); re-recording
+  [36 min] 310/719 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:4 take 1 flagged: wording differs (3 words); re-recording
+  [41 min] 355/719 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/719 clips done, about $0.92 so far
+  [46 min] 400/719 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 446/719 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  17:28 take 1 flagged: added "and other things"; re-recording
+  [56 min] 490/719 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/719 clips done, about $1.17 so far
+  18:27 take 1 flagged: repeated "the watchman said"; added "the watchman said"; re-recording
+  [61 min] 535/719 done; 547 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 581/719 done; 593 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/719 clips done, about $1.43 so far
+  [71 min] 627/719 done; 639 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 672/719 done; 684 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:31 take 1 flagged: wording differs (4 words); re-recording
+  23:34 take 1 flagged: wording differs (3 words); re-recording
+  24:6 take 1 flagged: wording differs (3 words); re-recording
+  700/719 clips done, about $1.61 so far
+  [81 min] 714/719 done; 729 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+2 Samuel: done. 112.8 min of audio, 14 re-recordings, 1 verses still flagged, about $1.66

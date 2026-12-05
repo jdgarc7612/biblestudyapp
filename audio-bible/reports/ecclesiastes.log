@@ -1,0 +1,11 @@
+Ecclesiastes: 12 chapters, 234 clips, 26423 characters, cost cap $1.19
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 42/234 done; 43 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  [10 min] 88/234 done; 89 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  100/234 clips done, about $0.19 so far
+  [15 min] 132/234 done; 133 ok, 0 throttled, 3 timeouts, 0 errors; pace 9.0/min
+  8:16 take 1 flagged: added "the night i was not able to see"; re-recording
+  [20 min] 173/234 done; 175 ok, 0 throttled, 5 timeouts, 0 errors; pace 9.0/min
+  200/234 clips done, about $0.39 so far
+  [25 min] 220/234 done; 222 ok, 0 throttled, 5 timeouts, 0 errors; pace 9.0/min
+Ecclesiastes: done. 32.1 min of audio, 1 re-recordings, 0 verses still flagged, about $0.46

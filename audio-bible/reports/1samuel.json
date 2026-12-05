@@ -1,0 +1,28 @@
+{
+ "book": "1samuel",
+ "name": "1 Samuel",
+ "chapters": 31,
+ "clips": 841,
+ "characters": 118437,
+ "retakes": 8,
+ "requests": 849,
+ "billed_audio_seconds": 7649.8,
+ "audio_minutes": 134.3,
+ "estimated_cost_usd": 1.948,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 2,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 19,
+   "verse": 23,
+   "reasons": [
+    "repeated \"to nyath in rama\""
+   ],
+   "heard": "So Saul went to Nyath in Rama. But the Spirit of God came upon even Saul, and he walked along prophesying until he came to Nyath in Rama.",
+   "text": "So Saul went to Naioth in Ramah. But the Spirit of God came upon even Saul, and he walked along prophesying until he came to Naioth in Ramah.",
+   "takes": 1
+  }
+ ]
+}

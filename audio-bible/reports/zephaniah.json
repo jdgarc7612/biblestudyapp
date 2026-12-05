@@ -1,0 +1,17 @@
+{
+ "book": "zephaniah",
+ "name": "Zephaniah",
+ "chapters": 3,
+ "clips": 56,
+ "characters": 7948,
+ "retakes": 1,
+ "requests": 57,
+ "billed_audio_seconds": 555.2,
+ "audio_minutes": 9.5,
+ "estimated_cost_usd": 0.141,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

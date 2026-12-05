@@ -1,0 +1,148 @@
+name: Audio Bible (BSB)
+# Records the books listed in audio-bible/request.json with Gemini TTS, checks
+# every verse with Whisper and re-records failures. Each book's MP3s and timings
+# are kept as a workflow artifact; the reports are committed back to this branch.
+on:
+  push:
+    branches: [claude/project-thread-paj95p]
+    paths: [audio-bible/request.json]
+  workflow_dispatch:
+    inputs:
+      books:
+        description: JSON list of books to record (default audio-bible/request.json)
+        required: false
+      round:
+        description: How many runs in a row so far (stops chaining after 6)
+        required: false
+        default: '1'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: audio-bible-bsb
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      books: ${{ steps.p.outputs.books }}
+      parallel: ${{ steps.p.outputs.parallel }}
+      rpm: ${{ steps.p.outputs.rpm }}
+      commit_audio: ${{ steps.p.outputs.commit_audio }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          books='${{ inputs.books }}'
+          [ -n "$books" ] || books=$(jq -c .books audio-bible/request.json)
+          echo "books=$(echo "$books" | jq -c .)" >> "$GITHUB_OUTPUT"
+          echo "parallel=$(jq -r '.parallel // 4' audio-bible/request.json)" >> "$GITHUB_OUTPUT"
+          echo "rpm=$(jq -r '((.rpm // 100) / (.parallel // 4))' audio-bible/request.json)" >> "$GITHUB_OUTPUT"
+          echo "commit_audio=$(jq -r '.commit_audio // false' audio-bible/request.json)" >> "$GITHUB_OUTPUT"
+  record:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
+      matrix:
+        book: ${{ fromJSON(needs.plan.outputs.books) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-en-v1
+      - run: |
+          pip install -q faster-whisper num2words google-auth requests numpy
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - name: Restore progress from an earlier stopped run
+        if: matrix.book != 'diagnose'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=work-${{ matrix.book }}&per_page=1" \
+                --jq '[.artifacts[] | select(.expired | not)][0].archive_download_url // empty')
+          if [ -n "$url" ]; then
+            mkdir -p "out/work/${{ matrix.book }}"
+            gh api "$url" > work.zip && unzip -q work.zip -d "out/work/${{ matrix.book }}" && rm work.zip
+            echo "restored $(ls out/work/${{ matrix.book }} | wc -l) files"
+          fi
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GOOGLE_TTS_SA_KEY }}
+      - name: Record and check
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p out/report
+          if [ "${{ matrix.book }}" = "diagnose" ]; then
+            python -u scripts/audio-bible/diagnose.py 2>&1 | tee out/report/diagnose.log
+          else
+            python -u scripts/audio-bible/record.py --book "${{ matrix.book }}" --out out --rpm "${{ needs.plan.outputs.rpm }}" --deadline 315 2>&1 | tee "out/report/${{ matrix.book }}.log"
+          fi
+      - if: always()
+        run: rm -f gha-creds-*.json
+      - if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-bsb-${{ matrix.book }}
+          path: out/audio/bsb/${{ matrix.book }}
+          retention-days: 90
+          compression-level: 0
+      - if: (failure() || cancelled()) && matrix.book != 'diagnose'
+        uses: actions/upload-artifact@v4
+        with:
+          name: work-${{ matrix.book }}
+          path: out/work/${{ matrix.book }}
+          retention-days: 14
+          compression-level: 1
+          if-no-files-found: ignore
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: report-${{ matrix.book }}
+          path: out/report
+          retention-days: 90
+  report:
+    needs: [plan, record]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: report-*
+          path: audio-bible/reports
+          merge-multiple: true
+      - if: needs.plan.outputs.commit_audio == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: audio-bsb-*
+          path: audio-bible/pilot
+      - run: python3 scripts/audio-bible/summarize.py audio-bible/reports
+      - name: Commit reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add audio-bible/reports
+          [ -d audio-bible/pilot ] && git add audio-bible/pilot
+          git commit -m "Audio Bible: recording reports [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push && break; sleep 5; done
+      - name: Carry on with books that stopped early
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          left=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/jobs?per_page=100" \
+                 --jq '[.jobs[] | select(.name | startswith("record (")) | select(.conclusion != "success")
+                        | .name | sub("^record \\(";"") | sub("\\)$";"") | select(. != "diagnose")]')
+          round=${{ inputs.round || '1' }}
+          echo "unfinished: $left (round $round)"
+          if [ "$left" != "[]" ] && [ "$round" -lt 6 ]; then
+            gh api -X POST "repos/${{ github.repository }}/actions/workflows/audio-bible-bsb.yml/dispatches" \
+              -f ref="$GITHUB_REF_NAME" -f "inputs[books]=$left" -f "inputs[round]=$((round + 1))"
+          fi

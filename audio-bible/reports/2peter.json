@@ -1,0 +1,17 @@
+{
+ "book": "2peter",
+ "name": "2 Peter",
+ "chapters": 3,
+ "clips": 64,
+ "characters": 8571,
+ "retakes": 0,
+ "requests": 64,
+ "billed_audio_seconds": 555.3,
+ "audio_minutes": 9.8,
+ "estimated_cost_usd": 0.141,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 6,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

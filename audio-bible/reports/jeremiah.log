@@ -1,0 +1,60 @@
+Jeremiah: 52 chapters, 1416 clips, 208961 characters, cost cap $8.68
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:0 take 1 flagged: too long (4.4s, expected about 1.4s); re-recording
+  [5 min] 43/1416 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/1416 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1416 clips done, about $0.24 so far
+  [15 min] 135/1416 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 181/1416 done; 183 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/1416 clips done, about $0.48 so far
+  8:1 take 1 flagged: skipped "the bones of the priests"; re-recording
+  [25 min] 225/1416 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [31 min] 271/1416 done; 274 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/1416 clips done, about $0.72 so far
+  [36 min] 317/1416 done; 320 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:14 take 1 flagged: skipped "as for all my evil neighbors who attack the inheritance that i bequeathed to my people israel i am about to uproot them from their land and i will uproot the house of judah from among them"; re-recording
+  12:14 take 2 flagged: skipped "as for all my evil neighbors who attack the inheritance that i bequeathed to my people israel i am about to uproot them from their land and i will uproot the house of judah from among them"; re-recording
+  [41 min] 361/1416 done; 366 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1416 clips done, about $0.98 so far
+  [46 min] 407/1416 done; 412 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 452/1416 done; 457 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 498/1416 done; 503 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1416 clips done, about $1.23 so far
+  [61 min] 544/1416 done; 549 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 590/1416 done; 595 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/1416 clips done, about $1.48 so far
+  25:0 take 1 flagged: too long (5.3s, expected about 1.5s); re-recording
+  [71 min] 635/1416 done; 641 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 680/1416 done; 686 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/1416 clips done, about $1.73 so far
+  [81 min] 725/1416 done; 731 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 770/1416 done; 776 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1416 clips done, about $1.98 so far
+  [91 min] 816/1416 done; 822 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [96 min] 861/1416 done; 867 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1416 clips done, about $2.23 so far
+  [101 min] 906/1416 done; 912 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [107 min] 952/1416 done; 958 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [112 min] 997/1416 done; 1003 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1416 clips done, about $2.49 so far
+  39:13 take 1 flagged: wording differs (5 words); re-recording
+  39:13 take 2 flagged: wording differs (5 words); re-recording
+  [117 min] 1040/1416 done; 1048 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  40:13 take 1 flagged: wording differs (3 words); re-recording
+  [122 min] 1084/1416 done; 1093 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1100/1416 clips done, about $2.75 so far
+  44:0 take 1 flagged: too long (5.7s, expected about 1.5s); re-recording
+  [127 min] 1129/1416 done; 1139 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [132 min] 1175/1416 done; 1185 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  47:2 take 1 flagged: skipped "see how the waters are rising from the north and becoming an overflowing torrent they will overflow the land and its fullness the cities and their inhabitants the people will cry out and all who dwell in the land will wail"; re-recording
+  1200/1416 clips done, about $3.02 so far
+  [137 min] 1220/1416 done; 1231 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [142 min] 1266/1416 done; 1277 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  50:21 take 1 flagged: skipped "do all that i have commanded you"; re-recording
+  1300/1416 clips done, about $3.27 so far
+  [147 min] 1311/1416 done; 1323 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [152 min] 1357/1416 done; 1369 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  51:62 take 1 flagged: skipped "and say"; re-recording
+  1400/1416 clips done, about $3.51 so far
+  [157 min] 1401/1416 done; 1414 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Jeremiah: done. 243.9 min of audio, 12 re-recordings, 2 verses still flagged, about $3.55

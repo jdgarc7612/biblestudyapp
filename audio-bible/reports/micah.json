@@ -1,0 +1,17 @@
+{
+ "book": "micah",
+ "name": "Micah",
+ "chapters": 7,
+ "clips": 112,
+ "characters": 15186,
+ "retakes": 3,
+ "requests": 115,
+ "billed_audio_seconds": 1053.3,
+ "audio_minutes": 18.5,
+ "estimated_cost_usd": 0.268,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

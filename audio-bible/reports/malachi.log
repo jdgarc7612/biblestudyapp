@@ -1,0 +1,6 @@
+Malachi: 4 chapters, 59 clips, 8934 characters, cost cap $0.47
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:0 take 1 flagged: added "the burden of malachi the word of god against israel"; too long (7.1s, expected about 1.4s); re-recording
+  3:8 take 1 flagged: wording differs (5 words); re-recording
+  [5 min] 42/59 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Malachi: done. 10.7 min of audio, 2 re-recordings, 0 verses still flagged, about $0.16

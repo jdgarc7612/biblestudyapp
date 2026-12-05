@@ -1,0 +1,17 @@
+{
+ "book": "2timothy",
+ "name": "2 Timothy",
+ "chapters": 4,
+ "clips": 87,
+ "characters": 9068,
+ "retakes": 1,
+ "requests": 88,
+ "billed_audio_seconds": 639.2,
+ "audio_minutes": 11.2,
+ "estimated_cost_usd": 0.163,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

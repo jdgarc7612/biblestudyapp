@@ -1,0 +1,58 @@
+Exodus: 40 chapters, 1253 clips, 151386 characters, cost cap $6.32
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/1253 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/1253 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1253 clips done, about $0.21 so far
+  [15 min] 136/1253 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 181/1253 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:22 take 1 flagged: repeated "just as the lord had said"; added "just as the lord had said"; re-recording
+  200/1253 clips done, about $0.41 so far
+  [25 min] 225/1253 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 271/1253 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  11:5 take 1 flagged: repeated "the first born of"; re-recording
+  300/1253 clips done, about $0.64 so far
+  [35 min] 315/1253 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:37 take 1 flagged: skipped "and children"; re-recording
+  [41 min] 360/1253 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1253 clips done, about $0.86 so far
+  [46 min] 406/1253 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:13 take 1 flagged: repeated "the camp"; added "the camp the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed the camp was closed"; re-recording
+  [51 min] 451/1253 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 496/1253 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1253 clips done, about $1.07 so far
+  [61 min] 542/1253 done; 547 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 587/1253 done; 592 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/1253 clips done, about $1.26 so far
+  [71 min] 633/1253 done; 638 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 678/1253 done; 683 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  25:5 take 1 flagged: added "reverent warm and sincere"; re-recording
+  700/1253 clips done, about $1.46 so far
+  25:14 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator keep it flowing do not slow down linger or draw out words"; too long (17.1s, expected about 5.6s); re-recording
+  25:14 take 2 flagged: added "reverant warm and sincere"; re-recording
+  [81 min] 721/1253 done; 729 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 767/1253 done; 775 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1253 clips done, about $1.64 so far
+  [91 min] 813/1253 done; 821 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  28:34 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace"; re-recording
+  28:34 take 2 flagged: added "reverent warm and sincere"; re-recording
+  [96 min] 857/1253 done; 867 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  29:40 take 1 flagged: repeated "a quarter hen of"; re-recording
+  30:4 take 1 flagged: skipped "to hold the poles used to carry it"; re-recording
+  29:40 take 2 flagged: repeated "a quarter hen of"; re-recording
+  [101 min] 899/1253 done; 912 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1253 clips done, about $1.85 so far
+  [107 min] 945/1253 done; 958 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [112 min] 991/1253 done; 1004 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1253 clips done, about $2.06 so far
+  [117 min] 1036/1253 done; 1049 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [122 min] 1081/1253 done; 1094 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1100/1253 clips done, about $2.26 so far
+  [127 min] 1127/1253 done; 1140 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  38:27 take 1 flagged: repeated "the one hundred talents"; re-recording
+  [132 min] 1172/1253 done; 1186 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  38:27 take 2 flagged: repeated "the one hundred talents"; re-recording
+  39:26 take 1 flagged: added "and reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator keep it flowing do not slow down linger or draw out words"; too long (21.7s, expected about 9.6s); re-recording
+  1200/1253 clips done, about $2.45 so far
+  39:26 take 2 flagged: added "reverent warm and sincere as"; re-recording
+  [137 min] 1215/1253 done; 1232 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Exodus: done. 174.8 min of audio, 16 re-recordings, 4 verses still flagged, about $2.55

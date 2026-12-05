@@ -1,0 +1,38 @@
+{
+ "book": "jeremiah",
+ "name": "Jeremiah",
+ "chapters": 52,
+ "clips": 1416,
+ "characters": 208961,
+ "retakes": 12,
+ "requests": 1428,
+ "billed_audio_seconds": 13961.3,
+ "audio_minutes": 243.9,
+ "estimated_cost_usd": 3.551,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 12,
+   "verse": 14,
+   "reasons": [
+    "skipped \"as for all my evil neighbors who attack the inheritance that i bequeathed to my people israel i am about to uproot them from their land and i will uproot the house of judah from among them\""
+   ],
+   "heard": "This is what the Lord says,",
+   "text": "This is what the Lord says: \u201cAs for all My evil neighbors who attack the inheritance that I bequeathed to My people Israel, I am about to uproot them from their land, and I will uproot the house of Judah from among them.",
+   "takes": 1
+  },
+  {
+   "chapter": 39,
+   "verse": 13,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "So Nebu Zaradan, captain of the guard, Nebu Shazban the Rabsaurus, Nergal Sherezer the Rab Mag, and all the captains of the king of Babylon.",
+   "text": "So Nebuzaradan captain of the guard, Nebushazban the Rabsaris, Nergal-sharezer the Rabmag, and all the captains of the king of Babylon",
+   "takes": 3
+  }
+ ]
+}

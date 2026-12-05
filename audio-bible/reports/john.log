@@ -1,0 +1,42 @@
+John: 21 chapters, 899 clips, 93679 characters, cost cap $3.95
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:6 take 1 flagged: repeated "his name was john"; added "his name was john"; re-recording
+  [5 min] 43/899 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1:49 take 1 flagged: skipped "nathanael answered"; re-recording
+  2:24 take 1 flagged: repeated "for he knew them all"; added "them for he knew"; re-recording
+  [10 min] 87/899 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/899 clips done, about $0.18 so far
+  [15 min] 132/899 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:26 take 1 flagged: added "just as john heard this"; re-recording
+  [20 min] 176/899 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/899 clips done, about $0.35 so far
+  [25 min] 222/899 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 268/899 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/899 clips done, about $0.52 so far
+  [36 min] 314/899 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:14 take 1 flagged: skipped "even if i testify about myself my testimony is valid because i know where i came from and where i am going but you do not know where i came from or where i am going"; re-recording
+  [41 min] 358/899 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/899 clips done, about $0.70 so far
+  [46 min] 404/899 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:39 take 1 flagged: skipped "for judgment i have come into this world so that the blind may see and those who see may become blind"; re-recording
+  [51 min] 448/899 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:6 take 1 flagged: repeated "but they did not"; added "but they did not understand what he was telling them"; re-recording
+  9:39 take 2 flagged: skipped "for judgment i have come into this world so that the blind may see and those who see may become blind"; re-recording
+  [56 min] 491/899 done; 500 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/899 clips done, about $0.88 so far
+  [61 min] 536/899 done; 545 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 582/899 done; 591 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  13:0 take 1 flagged: too long (4.9s, expected about 1.2s); re-recording
+  600/899 clips done, about $1.06 so far
+  [71 min] 627/899 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:0 take 1 flagged: repeated "john chapter fourteen"; added "john chapter fourteen"; too long (4.2s, expected about 1.2s); re-recording
+  [76 min] 671/899 done; 682 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/899 clips done, about $1.25 so far
+  [81 min] 716/899 done; 727 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 762/899 done; 773 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  18:40 take 1 flagged: repeated "now barabbas was an insurrectionist"; added "was an insurrectionist"; re-recording
+  800/899 clips done, about $1.45 so far
+  [91 min] 807/899 done; 819 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [96 min] 853/899 done; 865 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [101 min] 898/899 done; 910 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+John: done. 114.7 min of audio, 11 re-recordings, 1 verses still flagged, about $1.65

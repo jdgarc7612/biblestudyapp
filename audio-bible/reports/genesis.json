@@ -1,0 +1,28 @@
+{
+ "book": "genesis",
+ "name": "Genesis",
+ "chapters": 50,
+ "clips": 1583,
+ "characters": 183236,
+ "retakes": 15,
+ "requests": 1598,
+ "billed_audio_seconds": 12249.7,
+ "audio_minutes": 216.7,
+ "estimated_cost_usd": 3.124,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 12,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 40,
+   "verse": 21,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Farrow restored the chief cup bearer to his position, so that he once again placed the cup in Farrow's hand.",
+   "text": "Pharaoh restored the chief cupbearer to his position, so that he once again placed the cup in Pharaoh\u2019s hand.",
+   "takes": 1
+  }
+ ]
+}

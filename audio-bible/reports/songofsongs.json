@@ -1,0 +1,17 @@
+{
+ "book": "songofsongs",
+ "name": "Song of Songs",
+ "chapters": 8,
+ "clips": 125,
+ "characters": 13283,
+ "retakes": 1,
+ "requests": 126,
+ "billed_audio_seconds": 945.5,
+ "audio_minutes": 16.9,
+ "estimated_cost_usd": 0.241,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

@@ -1,0 +1,6 @@
+Philippians: 4 chapters, 108 clips, 11283 characters, cost cap $0.56
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 43/108 done; 44 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 86/108 done; 87 ok, 0 throttled, 3 timeouts, 0 errors; pace 9.0/min
+  100/108 clips done, about $0.18 so far
+Philippians: done. 13.8 min of audio, 0 re-recordings, 0 verses still flagged, about $0.20

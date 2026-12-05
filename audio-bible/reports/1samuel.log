@@ -1,0 +1,37 @@
+1 Samuel: 31 chapters, 841 clips, 118437 characters, cost cap $4.96
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 43/841 done; 44 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/841 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/841 clips done, about $0.23 so far
+  [15 min] 135/841 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 181/841 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/841 clips done, about $0.46 so far
+  [25 min] 226/841 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 270/841 done; 271 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/841 clips done, about $0.70 so far
+  [35 min] 317/841 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:51 take 1 flagged: wording differs (3 words); re-recording
+  [41 min] 362/841 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  15:33 take 1 flagged: skipped "as your sword has made women childless so your mother will be childless among women and samuel hacked agag to pieces before the lord at gilgal"; re-recording
+  400/841 clips done, about $0.93 so far
+  [46 min] 407/841 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  17:1 take 1 flagged: wording differs (4 words); re-recording
+  [51 min] 452/841 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 497/841 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/841 clips done, about $1.16 so far
+  19:23 take 1 flagged: repeated "to nyath in rama"; re-recording
+  [61 min] 536/841 done; 541 ok, 1 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  19:23 take 2 flagged: repeated "to nyoth in rama"; re-recording
+  [66 min] 580/841 done; 586 ok, 1 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  21:14 take 1 flagged: repeated "why have you brought him to me"; added "why have you brought him to me"; re-recording
+  600/841 clips done, about $1.39 so far
+  22:10 take 1 flagged: skipped "he also gave him the sword of goliath the philistine"; re-recording
+  [71 min] 623/841 done; 631 ok, 1 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 669/841 done; 677 ok, 1 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/841 clips done, about $1.62 so far
+  [81 min] 715/841 done; 723 ok, 1 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  26:3 take 1 flagged: added "there saul was not"; re-recording
+  [86 min] 759/841 done; 768 ok, 1 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [91 min] 799/841 done; 808 ok, 2 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/841 clips done, about $1.86 so far
+1 Samuel: done. 134.3 min of audio, 8 re-recordings, 1 verses still flagged, about $1.95

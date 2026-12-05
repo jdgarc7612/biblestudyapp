@@ -1,0 +1,28 @@
+{
+ "book": "ezra",
+ "name": "Ezra",
+ "chapters": 10,
+ "clips": 290,
+ "characters": 36321,
+ "retakes": 8,
+ "requests": 298,
+ "billed_audio_seconds": 2524.0,
+ "audio_minutes": 43.3,
+ "estimated_cost_usd": 0.643,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 1,
+   "verse": 2,
+   "reasons": [
+    "skipped \"the lord the god of heaven who has given me all the kingdoms of the earth has appointed me to build a house for him at jerusalem in judah\""
+   ],
+   "heard": "This is what Cyrus, King of Persia says,",
+   "text": "\u201cThis is what Cyrus king of Persia says: \u2018The Lord, the God of heaven, who has given me all the kingdoms of the earth, has appointed me to build a house for Him at Jerusalem in Judah.",
+   "takes": 1
+  }
+ ]
+}

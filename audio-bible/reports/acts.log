@@ -1,0 +1,44 @@
+Acts: 28 chapters, 1031 clips, 121038 characters, cost cap $5.07
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/1031 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/1031 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1031 clips done, about $0.19 so far
+  [15 min] 135/1031 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 180/1031 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/1031 clips done, about $0.38 so far
+  [25 min] 225/1031 done; 226 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 271/1031 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/1031 clips done, about $0.57 so far
+  [35 min] 316/1031 done; 317 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [40 min] 362/1031 done; 363 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1031 clips done, about $0.75 so far
+  [45 min] 407/1031 done; 408 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [50 min] 452/1031 done; 453 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  13:11 take 1 flagged: repeated "is the one who"; added "the lord is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who is the one who"; re-recording
+  [56 min] 496/1031 done; 498 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1031 clips done, about $0.95 so far
+  15:0 take 1 flagged: too long (4.3s, expected about 1.2s); re-recording
+  [61 min] 541/1031 done; 544 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 586/1031 done; 589 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/1031 clips done, about $1.13 so far
+  17:0 take 1 flagged: too long (4.7s, expected about 1.2s); re-recording
+  [71 min] 631/1031 done; 635 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 676/1031 done; 680 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/1031 clips done, about $1.33 so far
+  [81 min] 722/1031 done; 726 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  21:0 take 1 flagged: too long (4.7s, expected about 1.2s); re-recording
+  [86 min] 766/1031 done; 771 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1031 clips done, about $1.53 so far
+  [91 min] 812/1031 done; 817 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:0 take 1 flagged: too long (4.8s, expected about 1.2s); re-recording
+  23:20 take 1 flagged: repeated "answered the"; re-recording
+  [96 min] 856/1031 done; 863 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  24:0 take 1 flagged: too long (4.4s, expected about 1.2s); re-recording
+  900/1031 clips done, about $1.73 so far
+  [101 min] 900/1031 done; 908 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  25:11 take 1 flagged: repeated "appeal to caesar i"; added "i appeal to caesar i appeal to caesar i appeal to caesar i appeal to caesar i appeal to caesar i appeal to caesar i appeal to caesar i appeal to caesar i appeal to caesar i appeal to caesar i appeal to caesar i appeal to caesar i appeal to caesar i appeal to caesar i appeal to caesar i appeal to caesar"; re-recording
+  [106 min] 944/1031 done; 953 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  27:9 take 1 flagged: skipped "by now"; re-recording
+  [111 min] 989/1031 done; 999 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1031 clips done, about $1.93 so far
+Acts: done. 138.6 min of audio, 9 re-recordings, 0 verses still flagged, about $2.00

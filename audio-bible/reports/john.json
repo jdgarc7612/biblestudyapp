@@ -1,0 +1,28 @@
+{
+ "book": "john",
+ "name": "John",
+ "chapters": 21,
+ "clips": 899,
+ "characters": 93679,
+ "retakes": 11,
+ "requests": 910,
+ "billed_audio_seconds": 6472.6,
+ "audio_minutes": 114.7,
+ "estimated_cost_usd": 1.652,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 9,
+   "verse": 39,
+   "reasons": [
+    "skipped \"for judgment i have come into this world so that the blind may see and those who see may become blind\""
+   ],
+   "heard": "Then Jesus declared,",
+   "text": "Then Jesus declared, \u201cFor judgment I have come into this world, so that the blind may see and those who see may become blind.\u201d",
+   "takes": 1
+  }
+ ]
+}

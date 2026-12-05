@@ -1,0 +1,17 @@
+{
+ "book": "2thessalonians",
+ "name": "2 Thessalonians",
+ "chapters": 3,
+ "clips": 50,
+ "characters": 5547,
+ "retakes": 0,
+ "requests": 50,
+ "billed_audio_seconds": 365.7,
+ "audio_minutes": 6.5,
+ "estimated_cost_usd": 0.093,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

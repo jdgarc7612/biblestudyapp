@@ -1,0 +1,37 @@
+Leviticus: 27 chapters, 886 clips, 114155 characters, cost cap $4.79
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  3:0 take 1 flagged: repeated "leviticus chapter three"; added "leviticus chapter three"; too long (4.7s, expected about 1.5s); re-recording
+  [5 min] 43/886 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 88/886 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/886 clips done, about $0.21 so far
+  [15 min] 134/886 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 180/886 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/886 clips done, about $0.41 so far
+  [25 min] 225/886 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  11:0 take 1 flagged: too long (5.1s, expected about 1.6s); re-recording
+  [30 min] 270/886 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  11:17 take 1 flagged: repeated "the great owl"; added "the great owl"; re-recording
+  300/886 clips done, about $0.62 so far
+  [35 min] 314/886 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 360/886 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/886 clips done, about $0.84 so far
+  [46 min] 405/886 done; 409 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:39 take 1 flagged: repeated "the priest is to"; added "the priest is to return and inspect the house if the mildew has spread on the walls the priest is to return and inspect the house if the mildew has spread on the walls the priest is to return and inspect the house if the mildew has spread on the walls the priest is to return and inspect the house if the mildew has spread on the walls the priest is to return and inspect the house if the mildew has spread on the walls the priest is to return and inspect the house if the mildew has spread on the walls the priest is to return and inspect the house if the mildew has spread on the walls the priest is to return and inspect the house if the mildew has spread on the walls"; re-recording
+  14:44 take 1 flagged: added "reverant warm and sincere at"; re-recording
+  [51 min] 448/886 done; 454 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 494/886 done; 500 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/886 clips done, about $1.06 so far
+  [61 min] 540/886 done; 546 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  19:0 take 1 flagged: repeated "leviticus chapter nineteen"; added "leviticus chapter nineteen"; too long (5.0s, expected about 1.6s); re-recording
+  [66 min] 585/886 done; 592 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/886 clips done, about $1.27 so far
+  [71 min] 630/886 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 676/886 done; 683 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/886 clips done, about $1.48 so far
+  [81 min] 721/886 done; 728 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  24:20 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; re-recording
+  [86 min] 766/886 done; 774 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/886 clips done, about $1.68 so far
+  [91 min] 812/886 done; 820 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [96 min] 857/886 done; 865 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Leviticus: done. 128.7 min of audio, 7 re-recordings, 0 verses still flagged, about $1.87
