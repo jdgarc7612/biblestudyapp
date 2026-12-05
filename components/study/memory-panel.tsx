@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, Switch, Text, TextInput, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
@@ -23,6 +23,7 @@ import {
 import { challengeProgress, type MemoryChallenge } from "../../lib/memory-challenge";
 import { memberCardsFor } from "../../lib/memory-text";
 import { daysUntil } from "../../lib/srs";
+import { useColorScheme } from "../../hooks/use-color-scheme";
 import { useAppStore } from "../../store/useAppStore";
 import { GrowChips, GrowList, GrowRow, UpNextCard } from "../grow/ui";
 import { METHODS, methodLabel } from "../memory/methods";
@@ -53,6 +54,9 @@ export function MemoryPanel() {
   const memoryChallenges = useAppStore((s) => s.memoryChallenges);
   const memoryMethod = useAppStore((s) => s.memoryMethod);
   const setMemoryMethod = useAppStore((s) => s.setMemoryMethod);
+  const hapticOnMistake = useAppStore((s) => s.hapticOnMistake);
+  const setHapticOnMistake = useAppStore((s) => s.setHapticOnMistake);
+  const dark = useColorScheme() === "dark";
   const streak = useAppStore((s) => s.currentMemoryStreak);
   const createMemoryList = useAppStore((s) => s.createMemoryList);
 
@@ -221,6 +225,23 @@ export function MemoryPanel() {
 
       <GrowList label="Settings">
         <GrowRow icon="options-outline" title="Default method" sub={methodLabel(memoryMethod)} onPress={() => setMethodOpen(true)} />
+        <GrowRow
+          icon="pulse-outline"
+          title="Vibrate on mistakes"
+          sub="A light pulse when an answer is wrong"
+          onPress={() => setHapticOnMistake(!hapticOnMistake)}
+          accessibilityLabel={`Vibrate on mistakes, ${hapticOnMistake ? "on" : "off"}. A light pulse when an answer is wrong.`}
+          right={
+            <Switch
+              value={hapticOnMistake}
+              onValueChange={setHapticOnMistake}
+              trackColor={{ false: dark ? "#374151" : "#D1D5DB", true: "#4A6FA5" }}
+              thumbColor="#FFFFFF"
+              {...({ activeThumbColor: "#FFFFFF" } as object)}
+              accessibilityLabel="Vibrate on mistakes"
+            />
+          }
+        />
         <GrowRow
           icon="notifications-outline"
           title="Reminders"

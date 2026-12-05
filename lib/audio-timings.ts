@@ -16,3 +16,18 @@ export function verseStart(timings: ChapterAudioTimings | null, verse: number): 
   const entry = timings?.[2].find((v) => v[0] === verse);
   return entry ? Math.max(0, entry[1] - 0.12) : null;
 }
+
+/**
+ * Where a run of verses starts and ends in its chapter's recording, for playing just those verses
+ * (Memory's Listen). Null when either verse has no timing.
+ */
+export function rangeBounds(
+  timings: ChapterAudioTimings | null,
+  startVerse: number,
+  endVerse: number
+): { from: number; to: number } | null {
+  const from = verseStart(timings, startVerse);
+  const last = timings?.[2].find((v) => v[0] === Math.max(startVerse, endVerse));
+  if (from === null || !last) return null;
+  return { from, to: last[2] + 0.15 };
+}

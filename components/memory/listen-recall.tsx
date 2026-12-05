@@ -1,9 +1,21 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useFocusEffect } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
 import { analyticsEvent } from "../../lib/analytics";
+import {
+  hasAudio,
+  pauseRange,
+  playRange,
+  prefetchTimings,
+  resumeRange,
+  setRangeLoop,
+  setRangeRate,
+  stopRange,
+  useAudioBible,
+} from "../../lib/audio-bible";
 import { speechChunks } from "../../lib/memory-reference";
 import { useSpeechSupport } from "../../hooks/use-speech-support";
 import { playChunks, type Playback, type SpeechFailure } from "../../lib/speech";
@@ -12,18 +24,33 @@ const BLUE = "#4A6FA5";
 
 type Status = "idle" | "playing" | "paused" | "done";
 
+/** The verses of a card, for playing the Audio Bible's recording of just those verses. */
+export interface CardAudio {
+  book: string;
+  chapter: number;
+  start: number;
+  end: number;
+  translation: string;
+}
+
+/** The Audio Bible reads the BSB, so only a BSB card can use it; others use the device's voice. */
+export const canUseRecording = (audio?: CardAudio) => !!audio && audio.translation === "BSB" && hasAudio(audio.book);
+
 /**
- * Hear the passage read aloud by the device (never on its own: the person presses Play), as
- * often as they like, saying it along. Then check the words, or say it back from memory.
+ * Hear the passage read aloud (never on its own: the person presses Play), as often as they
+ * like, saying it along. A BSB verse plays the Audio Bible's recording of just its verses; other
+ * translations use the device's voice. Then check the words, or say it back from memory.
  */
 export function ListenRecall({
   reference,
   text,
+  audio,
   onComplete,
   onRecite,
 }: {
   reference: string;
   text: string;
+  audio?: CardAudio;
   onComplete: () => void;
   onRecite: () => void;
 }) {
@@ -33,19 +60,73 @@ export function ListenRecall({
   const [plays, setPlays] = useState(0);
   const [loop, setLoop] = useState(false);
   const [slow, setSlow] = useState(false);
-  const [error, setError] = useState<SpeechFailure | null>(null);
+  const [error, setError] = useState<SpeechFailure | "recording" | null>(null);
   const [revealed, setRevealed] = useState(false);
   const playback = useRef<Playback | null>(null);
   const loopRef = useRef(loop);
   loopRef.current = loop;
   const support = useSpeechSupport();
   const [tryAnyway, setTryAnyway] = useState(false);
-  const available = support === "ready" || support === "checking" || tryAnyway;
+  const [recordingFailed, setRecordingFailed] = useState(false);
+  const recording = canUseRecording(audio) && !recordingFailed;
+  const recordingVerse = useAudioBible((s) => (recording ? s.verse : null));
+  const recordingLoading = useAudioBible((s) => recording && s.loading);
+  const usingRecording = useRef(false);
+  const available = recording || support === "ready" || support === "checking" || tryAnyway;
+  const multiVerse = !!audio && audio.end > audio.start;
 
-  useEffect(() => () => playback.current?.stop(), []);
+  useEffect(() => {
+    if (audio && canUseRecording(audio)) void prefetchTimings(audio.book);
+  }, [audio?.book]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Starts speaking inside this press: the browser only allows sound that a press asked for.
+  useEffect(
+    () => () => {
+      playback.current?.stop();
+      stopRange();
+    },
+    []
+  );
+
+  // Leaving the screen (Open in Read, Ask) stops the sound.
+  useFocusEffect(
+    useCallback(
+      () => () => {
+        playback.current?.stop();
+        playback.current = null;
+        stopRange();
+        usingRecording.current = false;
+        setStatus((s) => (s === "playing" || s === "paused" ? "idle" : s));
+      },
+      []
+    )
+  );
+
+  // Starts the sound inside this press: the browser only allows sound that a press asked for.
   const start = (from: number, rate = slow ? 0.8 : 1) => {
+    if (recording && audio) {
+      const started = playRange(audio.book, audio.chapter, audio.start, audio.end, {
+        rate,
+        loop: loopRef.current,
+        onLoop: () => setPlays((n) => n + 1),
+        onEnd: () => {
+          setPlays((n) => n + 1);
+          setStatus("done");
+        },
+        onFail: () => {
+          usingRecording.current = false;
+          setRecordingFailed(true);
+          setStatus("idle");
+          setError("recording");
+        },
+      });
+      if (started) {
+        usingRecording.current = true;
+        setError(null);
+        setStatus("playing");
+        return;
+      }
+    }
+    usingRecording.current = false;
     setError(null);
     setStatus("playing");
     playback.current = playChunks(chunks, from, {
@@ -66,31 +147,41 @@ export function ListenRecall({
     });
   };
   const pause = () => {
-    playback.current?.pause();
+    if (usingRecording.current) pauseRange();
+    else playback.current?.pause();
     setStatus("paused");
   };
   const resume = () => {
     setError(null);
     setStatus("playing");
-    if (playback.current) playback.current.resume();
+    if (usingRecording.current) resumeRange();
+    else if (playback.current) playback.current.resume();
     else start(part);
   };
   const halt = () => {
     playback.current?.stop();
+    stopRange();
+    usingRecording.current = false;
     if (status === "playing") setStatus("paused");
   };
 
   const playing = status === "playing";
   const statusText = error
-    ? error === "no-voice"
+    ? error === "recording"
+      ? "Couldn't play the recording. Press play to hear your device read it."
+      : error === "no-voice"
       ? "This browser has no voice to read aloud with."
       : error === "blocked"
         ? "Your browser didn't start reading. Press play again, and check the sound is on."
         : "Your device couldn't read this aloud just now."
-    : playing
+    : playing && usingRecording.current
+      ? recordingLoading
+        ? "Loading the recording…"
+        : `Playing${multiVerse && recordingVerse ? `, verse ${recordingVerse}` : ""}${loop ? ", on repeat" : ""}`
+      : playing
       ? `Playing${chunks.length > 1 ? `, part ${part + 1} of ${chunks.length}` : ""}${loop ? ", on repeat" : ""}`
       : status === "paused"
-        ? `Paused${chunks.length > 1 ? ` at part ${part + 1} of ${chunks.length}` : ""}`
+        ? `Paused${!usingRecording.current && chunks.length > 1 ? ` at part ${part + 1} of ${chunks.length}` : ""}`
         : plays > 0
           ? `Played ${plays === 1 ? "once" : `${plays} times`}`
           : "Press play to hear it read aloud";
@@ -124,12 +215,20 @@ export function ListenRecall({
                 {statusText}
               </Text>
             </View>
-            {error && (
+            {error && error !== "recording" && (
               <Text className="text-[13px] text-gray-500 dark:text-gray-400 text-center mt-1.5 leading-5">
                 Recite works the same way without sound.
               </Text>
             )}
-            {chunks.length > 1 && (
+            {recording && multiVerse && audio && (
+              <View className="flex-row w-full mt-3" style={{ gap: 4 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+                {Array.from({ length: audio.end - audio.start + 1 }, (_, i) => {
+                  const filled = status !== "idle" && status !== "done" && recordingVerse !== null && audio.start + i <= recordingVerse;
+                  return <View key={i} className="flex-1 h-1 rounded-full" style={{ backgroundColor: filled ? BLUE : `${BLUE}26` }} />;
+                })}
+              </View>
+            )}
+            {!recording && chunks.length > 1 && (
               <View className="flex-row w-full mt-3" style={{ gap: 4 }} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
                 {chunks.map((_, i) => {
                   const filled = status !== "idle" && status !== "done" && i <= part;
@@ -144,7 +243,10 @@ export function ListenRecall({
                 icon="repeat"
                 label="Loop"
                 on={loop}
-                onPress={() => setLoop((v) => !v)}
+                onPress={() => {
+                  setRangeLoop(!loop);
+                  setLoop((v) => !v);
+                }}
                 spoken="Loop playback"
               />
               <Toggle
@@ -154,7 +256,8 @@ export function ListenRecall({
                 onPress={() => {
                   const next = !slow;
                   setSlow(next);
-                  if (playing) start(part, next ? 0.8 : 1);
+                  if (usingRecording.current) setRangeRate(next ? 0.8 : 1);
+                  else if (playing) start(part, next ? 0.8 : 1);
                   else if (status === "paused") {
                     // Resume then starts this piece again at the new speed.
                     playback.current?.stop();
@@ -164,6 +267,9 @@ export function ListenRecall({
                 spoken="Read more slowly"
               />
             </View>
+            <Text className="text-xs text-gray-500 dark:text-gray-400 text-center mt-3">
+              {recording ? "Read by the BSB Audio Bible" : "Read by your device's voice"}
+            </Text>
           </>
         ) : (
           <View className="items-center py-2">

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useFocusEffect } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
@@ -6,6 +7,8 @@ import { serifFont } from "../../constants/fonts";
 import { speechChunks } from "../../lib/memory-reference";
 import { useSpeechSupport } from "../../hooks/use-speech-support";
 import { playChunks, type Playback } from "../../lib/speech";
+import { playRange, prefetchTimings, stopRange } from "../../lib/audio-bible";
+import { canUseRecording, type CardAudio } from "./listen-recall";
 
 /**
  * Say the passage aloud from memory, start to finish (nothing is recorded or transcribed),
@@ -14,10 +17,13 @@ import { playChunks, type Playback } from "../../lib/speech";
 export function ReciteRecall({
   reference,
   text,
+  audio,
   onComplete,
 }: {
   reference: string;
   text: string;
+  /** A BSB card's verses: "Hear it to check" plays the Audio Bible's recording. */
+  audio?: CardAudio;
   onComplete: () => void;
 }) {
   const [cue, setCue] = useState(false);
@@ -29,17 +35,59 @@ export function ReciteRecall({
   const chunks = useMemo(() => speechChunks(text), [text]);
   const firstWords = text.trim().split(/\s+/).slice(0, 3).join(" ");
 
-  useEffect(() => () => playback.current?.stop(), []);
+  const [recordingFailed, setRecordingFailed] = useState(false);
+  const recording = canUseRecording(audio) && !recordingFailed;
 
-  // Starts speaking inside this press: the browser only allows sound that a press asked for.
+  useEffect(() => {
+    if (audio && canUseRecording(audio)) void prefetchTimings(audio.book);
+  }, [audio?.book]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(
+    () => () => {
+      playback.current?.stop();
+      stopRange();
+    },
+    []
+  );
+
+  // Leaving the screen stops the sound.
+  useFocusEffect(
+    useCallback(
+      () => () => {
+        playback.current?.stop();
+        stopRange();
+        setHearing(false);
+      },
+      []
+    )
+  );
+
+  // Starts the sound inside this press: the browser only allows sound that a press asked for.
   const hear = () => {
     if (hearing) {
       playback.current?.stop();
+      stopRange();
       setHearing(false);
       return;
     }
     setSilent(false);
     setHearing(true);
+    if (
+      recording &&
+      audio &&
+      playRange(audio.book, audio.chapter, audio.start, audio.end, {
+        rate: 1,
+        loop: false,
+        onLoop: () => {},
+        onEnd: () => setHearing(false),
+        onFail: () => {
+          setHearing(false);
+          setRecordingFailed(true);
+        },
+      })
+    ) {
+      return;
+    }
     playback.current = playChunks(chunks, 0, {
       rate: 1,
       onChunk: () => {},
@@ -57,7 +105,7 @@ export function ReciteRecall({
         <Text style={{ fontFamily: serifFont }} className="text-xl leading-9 text-gray-900 dark:text-gray-100" accessibilityLiveRegion="polite">
           {text}
         </Text>
-        {(support === "ready" || support === "checking") && (
+        {(recording || support === "ready" || support === "checking") && (
           <Pressable
             onPress={hear}
             accessibilityRole="button"
@@ -69,7 +117,7 @@ export function ReciteRecall({
             <Text className="text-sm font-semibold text-brand-blue ml-1.5">{hearing ? "Stop" : "Hear it to check"}</Text>
           </Pressable>
         )}
-        {(silent || support === "no-voices") && (
+        {(silent || (!recording && support === "no-voices")) && (
           <View className="flex-row items-center mt-3" accessibilityLiveRegion="polite">
             <Ionicons name="volume-mute-outline" size={15} color="#9CA3AF" />
             <Text className="text-[13px] text-gray-500 dark:text-gray-400 ml-1.5 flex-shrink">

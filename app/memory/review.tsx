@@ -1,4 +1,3 @@
-import * as Haptics from "expo-haptics";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
@@ -36,6 +35,9 @@ import {
   type SessionKind,
 } from "../../lib/memory";
 import type { Grade } from "../../lib/srs";
+import { gradeHaptic } from "../../lib/haptics";
+import { sessionRecap, type SessionRecap } from "../../lib/session-recap";
+import { formatWait, formatWaitSpoken } from "../../lib/srs";
 import { suggestGradeFromAccuracy } from "../../lib/verse-diff";
 import { useAppStore } from "../../store/useAppStore";
 import { AI_PURPLE } from "../../constants/ai";
@@ -133,9 +135,7 @@ export default function MemorySessionScreen() {
     clearTypingDraft(card.id);
     saveGradedCard(outcomes[g].card);
     setHistory((h) => [...h, { before: card, grade: g, accuracy: result?.accuracy }]);
-    if (Platform.OS !== "web") {
-      void Haptics.impactAsync(g === "again" ? Haptics.ImpactFeedbackStyle.Medium : Haptics.ImpactFeedbackStyle.Light);
-    }
+    gradeHaptic(g === "again");
     setIndex((i) => i + 1);
     resetCard();
   };
@@ -234,6 +234,10 @@ export default function MemorySessionScreen() {
         <Complete
           kind={kind}
           reviewed={history.length}
+          recap={sessionRecap(
+            history.map((h) => ({ id: h.before.id, grade: h.grade })),
+            (id) => memoryDeck.find((c) => c.id === id)?.srs.due
+          )}
           queueEmpty={queue.length === 0}
           stillDue={memoryDeck.filter((c) => isDue(c)).length}
           streak={currentStreak}
@@ -245,7 +249,7 @@ export default function MemorySessionScreen() {
         <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : "height"}>
         <ScrollView
           ref={scrollRef}
-          contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 12, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }}
+          contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 12, paddingBottom: method === "type" ? 96 : 48, maxWidth: 720, width: "100%", alignSelf: "center" }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
@@ -274,6 +278,7 @@ export default function MemorySessionScreen() {
               label="Level"
               options={TIERS.map((t, i) => ({ id: i as LetterTier, label: t.label }))}
               value={tier}
+              note={TIERS[tier].hint}
               onChange={(v) => { setTier(v); setAttempt((a) => a + 1); }}
             />
           )}
@@ -287,7 +292,7 @@ export default function MemorySessionScreen() {
               <WordBankRecall text={card.verseText} seed={card.id} level={level} onComplete={(a) => setResult({ accuracy: a, at: new Date() })} />
             )}
             {method === "firstLetter" && (
-              <FirstLetterRecall text={card.verseText} seed={card.id} tier={tier} onComplete={(a) => setResult({ accuracy: a, at: new Date() })} />
+              <FirstLetterRecall text={card.verseText} tier={tier} onComplete={(a) => setResult({ accuracy: a, at: new Date() })} />
             )}
             {method === "wordOrder" && (
               <WordOrderRecall
@@ -309,6 +314,7 @@ export default function MemorySessionScreen() {
               <ListenRecall
                 reference={card.verseReference}
                 text={card.verseText}
+                audio={card}
                 onComplete={() => setResult({ at: new Date() })}
                 onRecite={() => {
                   setChosen("recite");
@@ -317,7 +323,7 @@ export default function MemorySessionScreen() {
               />
             )}
             {method === "recite" && (
-              <ReciteRecall reference={card.verseReference} text={card.verseText} onComplete={() => setResult({ at: new Date() })} />
+              <ReciteRecall reference={card.verseReference} text={card.verseText} audio={card} onComplete={() => setResult({ at: new Date() })} />
             )}
             {method === "reference" && (
               <ReferenceQuiz card={card} deck={memoryDeck} onComplete={(a) => setResult({ accuracy: a, at: new Date() })} />
@@ -387,11 +393,14 @@ function Segments<T extends string | number>({
   label,
   options,
   value,
+  note,
   onChange,
 }: {
   label: string;
   options: { id: T; label: string }[];
   value: T;
+  /** A few words on what the chosen option means. */
+  note?: string;
   onChange: (v: T) => void;
 }) {
   return (
@@ -417,6 +426,7 @@ function Segments<T extends string | number>({
           );
         })}
       </View>
+      {note ? <Text className="text-xs text-gray-500 dark:text-gray-400 ml-3 flex-shrink">{note}</Text> : null}
     </View>
   );
 }
@@ -430,9 +440,17 @@ function SecondaryLink({ icon, iconColor = "#9CA3AF", label, onPress }: { icon: 
   );
 }
 
+const GRADE_NAMES: [keyof SessionRecap["counts"], string][] = [
+  ["again", "Again"],
+  ["hard", "Hard"],
+  ["good", "Good"],
+  ["easy", "Easy"],
+];
+
 function Complete({
   kind,
   reviewed,
+  recap,
   queueEmpty,
   stillDue,
   streak,
@@ -442,6 +460,7 @@ function Complete({
 }: {
   kind: SessionKind;
   reviewed: number;
+  recap: SessionRecap;
   queueEmpty: boolean;
   stillDue: number;
   streak: number;
@@ -461,14 +480,38 @@ function Complete({
       <Text className="text-base text-gray-500 dark:text-gray-400 text-center leading-6">
         {caughtUp
           ? "Nothing is due right now. Practicing won't push any verse further out."
-          : `You went over ${reviewed} ${reviewed === 1 ? "verse" : "verses"}.`}
+          : `You went over ${reviewed} ${reviewed === 1 ? "verse" : "verses"}${
+              recap.total ? `, and ${recap.solid} of ${recap.total} felt solid` : ""
+            }.`}
       </Text>
 
+      {!caughtUp && recap.total > 0 && (
+        <View
+          className="flex-row justify-center mt-6"
+          style={{ gap: 18 }}
+          accessible
+          accessibilityLabel={`Your grades: ${GRADE_NAMES.map(([g, name]) => `${name} ${recap.counts[g]}`).join(", ")}`}
+        >
+          {GRADE_NAMES.map(([g, name]) => (
+            <View key={g} className="items-center">
+              <Text className="text-lg font-semibold text-gray-800 dark:text-gray-100">{recap.counts[g]}</Text>
+              <Text className="text-xs text-gray-500 dark:text-gray-400">{name}</Text>
+            </View>
+          ))}
+        </View>
+      )}
+
       {!caughtUp && (
-        <View className="flex-row w-full mt-8" style={{ gap: 10 }}>
-          <Stat value={reviewed} label="Reviewed" />
-          <Stat value={stillDue} label="Still due" />
-          <Stat value={streak} label="Day streak" />
+        <View className="flex-row w-full mt-6" style={{ gap: 10 }}>
+          <Stat value={String(streak)} label="Day streak" spoken={`${streak} day streak`} />
+          <Stat value={String(stillDue)} label="Still due" spoken={`${stillDue} still due`} />
+          {recap.nextDue ? (
+            <Stat
+              value={formatWait(new Date(), recap.nextDue)}
+              label="Next back in"
+              spoken={`The first of these comes back in ${formatWaitSpoken(new Date(), recap.nextDue)}`}
+            />
+          ) : null}
         </View>
       )}
 
@@ -484,9 +527,9 @@ function Complete({
   );
 }
 
-function Stat({ value, label }: { value: number; label: string }) {
+function Stat({ value, label, spoken }: { value: string; label: string; spoken: string }) {
   return (
-    <View className="flex-1 rounded-2xl bg-gray-50 dark:bg-gray-800 py-4 items-center" accessible accessibilityLabel={`${value} ${label}`}>
+    <View className="flex-1 rounded-2xl bg-gray-50 dark:bg-gray-800 py-4 items-center" accessible accessibilityLabel={spoken}>
       <Text className="text-2xl font-bold text-gray-900 dark:text-white">{value}</Text>
       <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{label}</Text>
     </View>

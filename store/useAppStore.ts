@@ -158,6 +158,8 @@ interface AppState {
   memoryDeck: MemoryCard[];
   /** The method Memory sessions start with ("smart" picks per card); a session can switch. */
   memoryMethod: MemoryMethod;
+  /** A light pulse on a wrong answer in Memory, and on a grade tap. This device only; on by default. */
+  hapticOnMistake: boolean;
   /** The person's own named lists of memory verses, keyed "list-...". */
   memoryLists: Record<string, MemoryList>;
   /** Verses learned alongside family or a group (lib/memory-challenge.ts). Progress stays per person. */
@@ -284,6 +286,7 @@ interface AppState {
   restoreMemoryCard: (card: MemoryCard) => void;
   setCardCollections: (id: string, collections: string[]) => void;
   setMemoryMethod: (method: MemoryMethod) => void;
+  setHapticOnMistake: (on: boolean) => void;
   /** Records that a Review session was finished today. */
   markMemoryReviewDone: () => void;
   dismissMemoryNudge: () => void;
@@ -436,6 +439,7 @@ export const useAppStore = create<AppState>()(
       tokenBalance: 0,
       memoryDeck: [],
       memoryMethod: "smart",
+      hapticOnMistake: true,
       memoryLists: {},
       memoryChallenges: {},
       memoryReviewDoneDate: null,
@@ -575,6 +579,7 @@ export const useAppStore = create<AppState>()(
         })),
 
       setMemoryMethod: (method) => set({ memoryMethod: method }),
+      setHapticOnMistake: (on) => set({ hapticOnMistake: on }),
 
       markMemoryReviewDone: () => {
         if (get().memoryReviewDoneDate !== localDateString()) {

@@ -109,7 +109,7 @@ export function LearnFlow({
       )}
 
       {step === 1 && <WordBankRecall text={card.verseText} seed={`${card.id}-learn`} level="light" onComplete={() => setStepDone(true)} />}
-      {step === 2 && <FirstLetterRecall text={card.verseText} seed={`${card.id}-learn`} tier={1} onComplete={() => setStepDone(true)} />}
+      {step === 2 && <FirstLetterRecall text={card.verseText} tier={0} onComplete={() => setStepDone(true)} />}
 
       {step === 3 && !recite && (
         <View>

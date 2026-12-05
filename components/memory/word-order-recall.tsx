@@ -3,6 +3,7 @@ import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
+import { errorHaptic } from "../../lib/haptics";
 import { cutTiles, orderAccuracy, scrambleTiles, tileMarks, type Tile } from "../../lib/word-order";
 import { ResultLine } from "./word-bank-recall";
 
@@ -37,7 +38,9 @@ export function WordOrderRecall({
 
   const check = () => {
     setChecked(true);
-    onComplete(orderAccuracy(placed, tiles));
+    const accuracy = orderAccuracy(placed, tiles);
+    if (accuracy < 1) errorHaptic();
+    onComplete(accuracy);
   };
 
   return (

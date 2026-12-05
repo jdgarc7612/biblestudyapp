@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-import { verseAt, verseStart } from "../lib/audio-timings";
+import { rangeBounds, verseAt, verseStart } from "../lib/audio-timings";
 import type { BookAudioTimings, ChapterAudioTimings } from "../lib/audio-bible-types";
 
 const books: { id: string; chapters: number }[] = JSON.parse(readFileSync("data/bible/books.json", "utf8"));
@@ -21,6 +21,13 @@ test("verseAt follows the reading and is null during the heading", () => {
 test("verseStart starts a breath early", () => {
   assert.equal(verseStart(sample, 2), 8.58);
   assert.equal(verseStart(sample, 9), null);
+});
+
+test("rangeBounds covers a run of verses, ending just after the last one", () => {
+  assert.deepEqual(rangeBounds(sample, 2, 3), { from: 8.58, to: 19.65 });
+  assert.deepEqual(rangeBounds(sample, 1, 1), { from: 2.88, to: 8.15 });
+  assert.equal(rangeBounds(sample, 2, 9), null);
+  assert.equal(rangeBounds(null, 1, 1), null);
 });
 
 test("every book's audio timings match the BSB text, verse for verse", () => {
