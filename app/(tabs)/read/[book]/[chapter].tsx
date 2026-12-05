@@ -726,10 +726,16 @@ function ChapterReader({
   // Where the verse bar goes: under the chapter as on other phones, or in the Duo's side panel.
   // With the panel hidden, or holding a second translation, Ask AI or Go Deeper, it stays under the chapter.
   // Upright, the compact bar stays under the chapter as on other phones, and Study opens below.
+  // Sideways, a verse opens its study in the side panel with the compact bar docked under it,
+  // unless the panel is hidden or holds a second translation, Ask AI or Go Deeper.
+  const studyBeside =
+    inRow && !paneHidden && !!selection && (sheetOpen || !(parallel || aiParams || deepDiveOpen));
   const barInMain =
     !split ||
     (split === "column" && !(selection && sheetOpen)) ||
-    (inRow && (paneHidden || !!parallel || !!aiParams || deepDiveOpen));
+    (inRow && (paneHidden || (!studyBeside && (!!parallel || !!aiParams || deepDiveOpen))));
+  // The compact bar (pull up for more), under the chapter or under the study beside it.
+  const barCompact = barInMain || studyBeside;
 
   const chapterNav = (
       <View
@@ -773,7 +779,7 @@ function ChapterReader({
         style={[NO_SELECT, actionsOpen ? styles.sheetShadow : null, themeColors ? { backgroundColor: themeColors.background } : null]}
       >
       <View {...dragResponder.panHandlers}>
-        {!barInMain ? null : (
+        {!barCompact ? null : (
         <Pressable
           onPress={() => setActionsOpen((open) => !open)}
           hitSlop={{ top: 6, bottom: 2 }}
@@ -858,6 +864,7 @@ function ChapterReader({
             onPress={() => goToAI()}
             accessibilityLabel={`Ask AI about ${verseReference}`}
           />
+          {studyBeside ? null : (
           <BarAction
             icon="school"
             label="Study"
@@ -866,10 +873,11 @@ function ChapterReader({
             onPress={() => openStudyPanel()}
             accessibilityLabel={`Study ${verseReference}: original words, cross-references, context`}
           />
+          )}
         </View>
       </View>
       </View>
-      {(actionsOpen || !barInMain) && cardId && rangeStart !== null && rangeEnd !== null ? (
+      {(actionsOpen || !barCompact) && cardId && rangeStart !== null && rangeEnd !== null ? (
         <VerseActionSheet
           reference={verseReference}
           previewText={selectedText}
@@ -882,7 +890,13 @@ function ChapterReader({
           anyHighlight={selectionHasHighlight}
           saved={isSavedSelection}
           status={status}
-          maxHeight={!barInMain ? Math.max(200, paneHeight - 96) : Math.round(windowHeight * 0.45)}
+          maxHeight={
+            !barCompact
+              ? Math.max(200, paneHeight - 96)
+              : studyBeside
+                ? Math.max(200, Math.round(paneHeight * 0.6))
+                : Math.round(windowHeight * 0.45)
+          }
           onHighlight={highlightSelection}
           onToggleSave={toggleSaved}
           onCopy={copySelection}
@@ -898,11 +912,12 @@ function ChapterReader({
       </View>
   ) : null;
 
-  const renderStudyPanel = (inline: boolean) =>
+  const renderStudyPanel = (inline: boolean, beside = false) =>
     selection && cardId && rangeStart !== null && rangeEnd !== null ? (
         <StudyPanel
-          visible={sheetOpen}
+          visible={sheetOpen || beside}
           onClose={() => setSheetOpen(false)}
+          hideClose={beside}
           bookId={bookId}
           chapter={chapterNum}
           start={rangeStart}
@@ -964,7 +979,7 @@ function ChapterReader({
   // below the fold when a verse is studied, so reading keeps the full screen otherwise.
   const studyInPane = !!selection && sheetOpen;
   const paneShown = (inRow && !paneHidden) || (split === "column" && studyInPane);
-  const aiShown = inRow && !!aiParams && !studyInPane;
+  const aiShown = inRow && !!aiParams && !studyBeside;
   const mainStyle = !paneShown
     ? { flex: 1 }
     : split === "row"
@@ -992,7 +1007,12 @@ function ChapterReader({
           />
         </View>
       ) : null}
-      {aiShown ? null : studyInPane ? (
+      {aiShown ? null : studyBeside ? (
+        <View style={{ flex: 1 }}>
+          <View style={{ flex: 1 }}>{renderStudyPanel(true, true)}</View>
+          {selectionBar}
+        </View>
+      ) : studyInPane ? (
         renderStudyPanel(true)
       ) : inRow && deepDiveOpen && deepDiveAvailable && contextNote ? (
         renderDeepDive(true)
@@ -1009,9 +1029,6 @@ function ChapterReader({
           onVerse={(v) => setSelection({ anchor: v, focus: v })}
           onClose={() => setParallel(null)}
         />
-      ) : selection ? (
-        // Sideways, the verse menu sits at the bottom of the panel, within reach of the thumb.
-        <View style={{ flex: 1, justifyContent: "flex-end" }}>{selectionBar}</View>
       ) : (
         <ScrollView contentContainerStyle={{ padding: 24 }}>
           <Text className="text-xs font-semibold tracking-wide uppercase text-brand-earth mb-1">Study</Text>

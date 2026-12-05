@@ -49,6 +49,8 @@ export interface OpenTarget {
 interface Props {
   visible: boolean;
   onClose: () => void;
+  /** No close button: the verse bar beside it closes the verse (the Duo's side panel). */
+  hideClose?: boolean;
   bookId: string;
   chapter: number;
   start: number;
@@ -103,9 +105,11 @@ export function StudyPanel(props: Props) {
                 <Text className="text-xs font-semibold tracking-wide uppercase text-brand-earth">
                   Study
                 </Text>
-                <Pressable onPress={props.onClose} hitSlop={10} accessibilityLabel={props.inline ? "Back to the verse menu" : "Close"}>
-                  <Ionicons name="close" size={22} color="#9CA3AF" />
-                </Pressable>
+                {props.hideClose ? null : (
+                  <Pressable onPress={props.onClose} hitSlop={10} accessibilityLabel={props.inline ? "Back to the verse menu" : "Close"}>
+                    <Ionicons name="close" size={22} color="#9CA3AF" />
+                  </Pressable>
+                )}
               </View>
               <Text className="text-lg font-bold text-gray-900 dark:text-white mb-2">
                 {props.reference}
