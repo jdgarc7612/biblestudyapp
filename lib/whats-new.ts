@@ -1,4 +1,4 @@
-import type { Ionicons } from "@expo/vector-icons";
+import type Ionicons from "@expo/vector-icons/Ionicons";
 
 /**
  * What's new: a short list of updates worth telling people about, newest release first.

@@ -5,7 +5,7 @@
  */
 import { useEffect, useRef } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
 import { TRANSLATIONS, useChapter, type TranslationId } from "../../lib/bible";

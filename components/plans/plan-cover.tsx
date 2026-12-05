@@ -1,7 +1,7 @@
 import { Image } from "expo-image";
 import type { ReactNode } from "react";
 import { Text, View, type StyleProp, type ViewStyle } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
 import { planCover, planCoverLabel } from "../../lib/plan-covers";

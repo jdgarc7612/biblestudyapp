@@ -11,7 +11,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "../../components/safe-area-view";
 
 import { FormattedText } from "../../components/ai/formatted-text";
@@ -26,7 +26,7 @@ import { isLiveAiConfigured } from "../../lib/ai-config";
 import { useAccount } from "../../lib/auth/account";
 import { formatReference, getBook, useChapter } from "../../lib/bible";
 import { useCrossReferences, useCrossReferenceText, type CrossReference } from "../../lib/cross-references";
-import { contextNoteFor } from "../../data/study/context-notes";
+import { useContextNote } from "../../hooks/use-context-note";
 import { localDateString } from "../../lib/date";
 import {
   hintsLeft,
@@ -760,7 +760,7 @@ function QuietMinute({ translation }: { translation: StudyEntry["translation"] }
 /** The chapter's Setting card, to help interpret what it meant to its first readers. */
 function SettingFor({ entry }: { entry: StudyEntry }) {
   const router = useRouter();
-  const note = contextNoteFor(entry.book, entry.chapter, entry.start, Math.min(entry.end, 200));
+  const note = useContextNote(entry.book, entry.chapter, entry.start, Math.min(entry.end, 200));
   return (
     <View className="mb-4">
       {note && (

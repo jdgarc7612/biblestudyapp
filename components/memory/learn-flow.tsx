@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
-import { contextNoteFor } from "../../data/study/context-notes";
+import { useContextNote } from "../../hooks/use-context-note";
 import type { MemoryCard } from "../../lib/memory";
 import { FirstLetterRecall } from "./first-letter-recall";
 import { FlashcardRecall } from "./flashcard-recall";
@@ -31,7 +31,7 @@ export function LearnFlow({
   const [stepDone, setStepDone] = useState(false);
   const [recite, setRecite] = useState<"type" | "say" | null>(null);
   const [finished, setFinished] = useState(false);
-  const note = contextNoteFor(card.book, card.chapter, card.start, card.end);
+  const note = useContextNote(card.book, card.chapter, card.start, card.end);
   const [showNote, setShowNote] = useState(false);
 
   const next = () => {

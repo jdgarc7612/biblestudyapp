@@ -1,7 +1,7 @@
 import { Link, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import { LayoutAnimation, Platform, Pressable, ScrollView, Text, UIManager, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "../../../components/safe-area-view";
 
 import { BookOverview } from "../../../components/read/book-overview";

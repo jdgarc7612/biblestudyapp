@@ -1,6 +1,6 @@
 import { useRouter } from "expo-router";
 import { Pressable, Text } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 
 import type { Passage } from "../../lib/study-journal";
 import { EARTH } from "./journal-ui";

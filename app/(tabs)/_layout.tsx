@@ -1,6 +1,6 @@
 import { BottomTabBar } from "@react-navigation/bottom-tabs";
 import { Tabs } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Platform } from "react-native";
 
 import { DuoTabRail } from "../../components/duo-tab-rail";

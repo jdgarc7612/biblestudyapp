@@ -11,11 +11,12 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
 import { getBookIntro } from "../../data/study/book-intros";
-import { contextNoteFor, type ContextNote } from "../../data/study/context-notes";
+import type { ContextNote } from "../../data/study/context-notes";
+import { useContextNote } from "../../hooks/use-context-note";
 import { formatReference, getBook, type TranslationId } from "../../lib/bible";
 import { notesCovering } from "../../lib/notes";
 import { studiesCovering } from "../../lib/study-journal";
@@ -89,7 +90,7 @@ export function StudyPanel(props: Props) {
     if (props.visible) setTab(props.initialTab ?? "words");
   }, [props.visible, props.initialTab]);
 
-  const contextNote = contextNoteFor(props.bookId, props.chapter, props.start, props.end);
+  const contextNote = useContextNote(props.bookId, props.chapter, props.start, props.end);
   const tabs: { id: StudyTab; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
     { id: "words", label: book.testament === "NT" ? "Greek" : "Hebrew", icon: "language-outline" },
     { id: "connections", label: "Cross-refs", icon: "git-network-outline" },
