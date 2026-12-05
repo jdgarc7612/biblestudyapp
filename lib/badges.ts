@@ -255,6 +255,11 @@ export function badgeStates(facts: BadgeFacts, stored: Record<string, number> = 
   });
 }
 
+/** The level a badge's tip shows, as words for beside a small badge ("30 days"), or null. */
+export function badgeLevel(b: BadgeState): string | null {
+  return b.label ? `${b.label.number} ${b.label.unit}` : null;
+}
+
 // ---- Facts -------------------------------------------------------------------------------------
 
 /** "john:3" */

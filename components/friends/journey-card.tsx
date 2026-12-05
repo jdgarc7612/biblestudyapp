@@ -2,7 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Pressable, Text, View } from "react-native";
 
 import { serifFont } from "../../constants/fonts";
-import type { BadgeState } from "../../lib/badges";
+import { badgeLevel, type BadgeState } from "../../lib/badges";
 import { BadgeArt } from "../badges/badge-art";
 import { CARD } from "../grow/ui";
 
@@ -112,14 +112,31 @@ export function JourneyCard({
               Read a chapter, write a prayer or add a memory verse to earn your first badge.
             </Text>
           ) : (
-            <View className="flex-row" style={{ gap: 6 }}>
-              {earned.slice(0, 6).map((b) => (
-                <View key={b.def.id} className="flex-1 items-center" style={{ maxWidth: 64 }} accessible accessibilityLabel={b.def.name}>
-                  <BadgeArt badge={b} size={46} />
-                  <Text className="text-[10.5px] leading-[13px] text-center text-gray-500 dark:text-gray-400 mt-1" numberOfLines={2}>
-                    {b.def.name}
-                  </Text>
-                </View>
+            <View className="flex-row" style={{ gap: 8 }}>
+              {earned.slice(0, 4).map((b) => {
+                const level = badgeLevel(b);
+                return (
+                  <View
+                    key={b.def.id}
+                    className="flex-1 items-center"
+                    accessible
+                    accessibilityLabel={level ? `${b.def.name}, ${level}` : b.def.name}
+                  >
+                    <BadgeArt badge={b} size={58} />
+                    <Text className="text-[12px] leading-[15px] font-semibold text-center text-gray-800 dark:text-gray-100 mt-1.5" numberOfLines={2}>
+                      {b.def.name}
+                    </Text>
+                    {level ? (
+                      <Text className="text-[11px] leading-[14px] text-center text-gray-500 dark:text-gray-400 mt-0.5" numberOfLines={1}>
+                        {level}
+                      </Text>
+                    ) : null}
+                  </View>
+                );
+              })}
+              {/* Keep four columns when fewer are earned, so each badge stays the same width. */}
+              {Array.from({ length: Math.max(0, 4 - earned.length) }, (_, i) => (
+                <View key={`gap-${i}`} className="flex-1" />
               ))}
             </View>
           )}
