@@ -24,6 +24,8 @@ create table if not exists public.profiles (
   display_name text check (display_name is null or char_length(display_name) between 1 and 40),
   share_activity boolean not null default false,
   journey jsonb,
+  -- The profile photo's path in the public avatars bucket, under the person's own folder.
+  avatar_path text check (avatar_path is null or avatar_path ~ '^[0-9a-f-]{36}/[0-9]{10,16}\.jpg$'),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -307,7 +309,8 @@ stable
 security definer
 set search_path = ''
 as $$
-  select jsonb_build_object('user_id', p.user_id, 'username', p.username, 'display_name', p.display_name)
+  select jsonb_build_object('user_id', p.user_id, 'username', p.username, 'display_name', p.display_name,
+                            'avatar', p.avatar_path)
   from public.profiles p where p.user_id = u;
 $$;
 
@@ -328,7 +331,7 @@ declare
 begin
   return jsonb_build_object(
     'profile', (select jsonb_build_object('username', username, 'display_name', display_name,
-                  'share_activity', share_activity)
+                  'share_activity', share_activity, 'avatar', avatar_path)
                 from public.profiles where user_id = me),
     'friends', coalesce((
       select jsonb_agg(public.st_person(other) || jsonb_build_object('since', f.accepted_at)
@@ -989,9 +992,10 @@ end;
 $$;
 
 -- Friends' recent activity (last 30 days), newest first, 40 at a time.
+drop function if exists public.friend_feed(timestamptz);
 create or replace function public.friend_feed(p_before timestamptz default null)
-returns table (id bigint, user_id uuid, username text, display_name text, kind text, ref text, color text,
-               created_at timestamptz)
+returns table (id bigint, user_id uuid, username text, display_name text, avatar text, kind text, ref text,
+               color text, created_at timestamptz)
 language plpgsql
 stable
 security definer
@@ -1001,7 +1005,7 @@ declare
   me uuid := public.st_me();
 begin
   return query
-  select a.id, a.user_id, p.username, p.display_name, a.kind, a.ref, a.color, a.created_at
+  select a.id, a.user_id, p.username, p.display_name, p.avatar_path, a.kind, a.ref, a.color, a.created_at
   from public.friend_activity a
   join public.profiles p on p.user_id = a.user_id and p.share_activity
   where public.st_friends(me, a.user_id) and not public.st_blocked(me, a.user_id)

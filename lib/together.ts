@@ -10,6 +10,8 @@ export interface Person {
   user_id: string;
   username: string;
   display_name: string | null;
+  /** The profile photo's path in the avatars bucket (supabase/avatars.sql), if they've added one. */
+  avatar?: string | null;
 }
 
 export const NUDGE_KINDS = ["praying", "keep_going", "loved_answer", "caught_up"] as const;

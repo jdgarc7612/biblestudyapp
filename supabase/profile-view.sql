@@ -76,7 +76,7 @@ begin
   end if;
 
   result := jsonb_build_object('user_id', p.user_id, 'username', p.username, 'display_name', p.display_name,
-                               'relation', rel);
+                               'avatar', p.avatar_path, 'relation', rel);
   if rel in ('friend', 'self') then
     result := result || jsonb_build_object('sharing', p.share_activity);
     if p.share_activity then

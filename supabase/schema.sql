@@ -622,6 +622,8 @@ create table if not exists public.profiles (
   display_name text check (display_name is null or char_length(display_name) between 1 and 40),
   share_activity boolean not null default false,
   journey jsonb,
+  -- The profile photo's path in the public avatars bucket, under the person's own folder.
+  avatar_path text check (avatar_path is null or avatar_path ~ '^[0-9a-f-]{36}/[0-9]{10,16}\.jpg$'),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -905,7 +907,8 @@ stable
 security definer
 set search_path = ''
 as $$
-  select jsonb_build_object('user_id', p.user_id, 'username', p.username, 'display_name', p.display_name)
+  select jsonb_build_object('user_id', p.user_id, 'username', p.username, 'display_name', p.display_name,
+                            'avatar', p.avatar_path)
   from public.profiles p where p.user_id = u;
 $$;
 
@@ -926,7 +929,7 @@ declare
 begin
   return jsonb_build_object(
     'profile', (select jsonb_build_object('username', username, 'display_name', display_name,
-                  'share_activity', share_activity)
+                  'share_activity', share_activity, 'avatar', avatar_path)
                 from public.profiles where user_id = me),
     'friends', coalesce((
       select jsonb_agg(public.st_person(other) || jsonb_build_object('since', f.accepted_at)
@@ -1587,9 +1590,10 @@ end;
 $$;
 
 -- Friends' recent activity (last 30 days), newest first, 40 at a time.
+drop function if exists public.friend_feed(timestamptz);
 create or replace function public.friend_feed(p_before timestamptz default null)
-returns table (id bigint, user_id uuid, username text, display_name text, kind text, ref text, color text,
-               created_at timestamptz)
+returns table (id bigint, user_id uuid, username text, display_name text, avatar text, kind text, ref text,
+               color text, created_at timestamptz)
 language plpgsql
 stable
 security definer
@@ -1599,7 +1603,7 @@ declare
   me uuid := public.st_me();
 begin
   return query
-  select a.id, a.user_id, p.username, p.display_name, a.kind, a.ref, a.color, a.created_at
+  select a.id, a.user_id, p.username, p.display_name, p.avatar_path, a.kind, a.ref, a.color, a.created_at
   from public.friend_activity a
   join public.profiles p on p.user_id = a.user_id and p.share_activity
   where public.st_friends(me, a.user_id) and not public.st_blocked(me, a.user_id)
@@ -1906,7 +1910,7 @@ begin
   end if;
 
   result := jsonb_build_object('user_id', p.user_id, 'username', p.username, 'display_name', p.display_name,
-                               'relation', rel);
+                               'avatar', p.avatar_path, 'relation', rel);
   if rel in ('friend', 'self') then
     result := result || jsonb_build_object('sharing', p.share_activity);
     if p.share_activity then
@@ -1928,3 +1932,58 @@ revoke execute on function public.set_journey(integer, integer, integer) from pu
 grant execute on function public.set_journey(integer, integer, integer) to authenticated;
 revoke execute on function public.person_profile(uuid) from public, anon;
 grant execute on function public.person_profile(uuid) to authenticated;
+
+-- ---------------------------------------------------------------------------------------------
+-- avatars.sql
+-- ---------------------------------------------------------------------------------------------
+
+-- Profile photos. Run after study-together.sql and profile-view.sql.
+--
+-- Each photo is a small square JPEG the app makes (384 px, under 512 KB) at
+-- avatars/<user id>/<time>.jpg. The bucket is public so a photo loads wherever the name shows;
+-- only its owner can list, add or remove files in their own folder (removing needs listing). profiles.avatar_path says which
+-- file is current, and st_person, my_social, person_profile and friend_feed return it as "avatar".
+
+alter table public.profiles add column if not exists avatar_path text
+  check (avatar_path is null or avatar_path ~ '^[0-9a-f-]{36}/[0-9]{10,16}\.jpg$');
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('avatars', 'avatars', true, 524288, array['image/jpeg'])
+on conflict (id) do update
+  set public = true, file_size_limit = 524288, allowed_mime_types = array['image/jpeg'];
+
+drop policy if exists "avatars: see your own folder" on storage.objects;
+create policy "avatars: see your own folder" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "avatars: add to your own folder" on storage.objects;
+create policy "avatars: add to your own folder" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+drop policy if exists "avatars: remove from your own folder" on storage.objects;
+create policy "avatars: remove from your own folder" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'avatars' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+-- Sets (or, with null, removes) your photo. The path has to be in your own folder.
+create or replace function public.set_avatar(p_path text)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  me uuid := public.st_me();
+begin
+  if p_path is not null and split_part(p_path, '/', 1) <> me::text then
+    raise exception 'not your photo';
+  end if;
+  update public.profiles set avatar_path = p_path, updated_at = now() where user_id = me;
+  return p_path;
+end;
+$$;
+
+revoke execute on function public.set_avatar(text) from public, anon;
+grant execute on function public.set_avatar(text) to authenticated;

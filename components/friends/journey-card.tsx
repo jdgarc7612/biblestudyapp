@@ -11,8 +11,40 @@ export interface JourneyCount {
   onlyYou?: boolean;
 }
 
-/** "Your journey": a few counts that say something, then small pills for streaks and badges. */
-export function JourneyCard({ counts, pills = [] }: { counts: JourneyCount[]; pills?: { label: string; tone: "blue" | "earth" }[] }) {
+export interface JourneyStreak {
+  kind: "read" | "memory";
+  /** The streak running now, 0 when it has ended. */
+  current: number;
+  /** The longest ever, shown when the current one has ended. */
+  best: number;
+}
+
+/** Earned badges, with the milestone each marks. */
+export interface JourneyBadge {
+  key: string;
+  label: string;
+}
+
+const STREAK_LOOK = {
+  read: { icon: "book" as const, color: "#4A6FA5", name: "reading streak" },
+  memory: { icon: "flame" as const, color: "#C19A6B", name: "memory streak" },
+};
+
+const plural = (n: number) => `${n} ${n === 1 ? "day" : "days"}`;
+
+/**
+ * "Your journey": a few counts that say something, then your two streaks side by side, then the
+ * badges you've earned on their own row, so a streak and the badge it earned never look alike.
+ */
+export function JourneyCard({
+  counts,
+  streaks = [],
+  badges = [],
+}: {
+  counts: JourneyCount[];
+  streaks?: JourneyStreak[];
+  badges?: JourneyBadge[];
+}) {
   return (
     <View className={`${CARD} px-4 pt-4 pb-4 mb-6`}>
       <View className="flex-row" style={{ gap: 8 }}>
@@ -31,19 +63,46 @@ export function JourneyCard({ counts, pills = [] }: { counts: JourneyCount[]; pi
           </View>
         ))}
       </View>
-      {pills.length > 0 && (
-        <View className="flex-row flex-wrap border-t border-gray-100 dark:border-gray-700/60 pt-3 mt-3.5" style={{ gap: 6 }}>
-          {pills.map((p) => (
-            <View
-              key={p.label}
-              className="rounded-full px-2.5 py-1"
-              style={{ backgroundColor: p.tone === "blue" ? "#4A6FA51F" : "#C19A6B29" }}
-            >
-              <Text className="text-[12.5px] font-semibold" style={{ color: p.tone === "blue" ? "#4A6FA5" : "#9A7448" }}>
-                {p.label}
-              </Text>
-            </View>
-          ))}
+      {streaks.length > 0 && (
+        <View className="flex-row border-t border-gray-100 dark:border-gray-700/60 pt-3.5 mt-3.5" style={{ gap: 8 }}>
+          {streaks.map((st) => {
+            const look = STREAK_LOOK[st.kind];
+            const ended = st.current === 0 && st.best > 1;
+            return (
+              <View
+                key={st.kind}
+                className="flex-1 flex-row items-center"
+                style={{ gap: 10 }}
+                accessible
+                accessibilityLabel={`${look.name}, ${plural(st.current)}${ended ? `, best ${plural(st.best)}` : ""}`}
+              >
+                <View className="w-9 h-9 rounded-full items-center justify-center" style={{ backgroundColor: `${look.color}1F` }}>
+                  <Ionicons name={look.icon} size={16} color={look.color} />
+                </View>
+                <View className="flex-1">
+                  <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">{plural(st.current)}</Text>
+                  <Text className="text-xs text-gray-500 dark:text-gray-400" numberOfLines={1}>
+                    {ended ? `${look.name} · best ${st.best}` : look.name}
+                  </Text>
+                </View>
+              </View>
+            );
+          })}
+        </View>
+      )}
+      {badges.length > 0 && (
+        <View className="border-t border-gray-100 dark:border-gray-700/60 pt-3 mt-3.5">
+          <Text className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2">Badges</Text>
+          <View className="flex-row flex-wrap" style={{ gap: 6 }}>
+            {badges.map((b) => (
+              <View key={b.key} className="flex-row items-center rounded-full pl-1.5 pr-2.5 py-1" style={{ backgroundColor: "#C19A6B29", gap: 4 }}>
+                <Ionicons name="ribbon" size={13} color="#9A7448" />
+                <Text className="text-[12.5px] font-semibold" style={{ color: "#9A7448" }}>
+                  {b.label}
+                </Text>
+              </View>
+            ))}
+          </View>
         </View>
       )}
     </View>

@@ -7,7 +7,7 @@ import { SafeAreaView } from "../../components/safe-area-view";
 import { AppearancePicker } from "../../components/appearance-picker";
 import { JourneyCard } from "../../components/friends/journey-card";
 import { ActivityRow } from "../../components/friends/shared-activity";
-import { Avatar } from "../../components/friends/ui";
+import { MyAvatar } from "../../components/friends/my-avatar";
 import { CARD, GrowList, GrowRow } from "../../components/grow/ui";
 import { TranslationSheet } from "../../components/read/translation-picker";
 import { deleteAccount, signOut, useAccount } from "../../lib/auth/account";
@@ -22,12 +22,12 @@ import { useAppStore } from "../../store/useAppStore";
 import { BackButton } from "../../components/back-button";
 
 const BADGE_LABELS: Record<string, string> = {
-  "read-7": "7-Day Reading Streak",
-  "read-30": "30-Day Reading Streak",
-  "read-100": "100-Day Reading Streak",
-  "memory-7": "7-Day Memory Streak",
-  "memory-30": "30-Day Memory Streak",
-  "memory-100": "100-Day Memory Streak",
+  "read-7": "7-day reader",
+  "read-30": "30-day reader",
+  "read-100": "100-day reader",
+  "memory-7": "7-day memorizer",
+  "memory-30": "30-day memorizer",
+  "memory-100": "100-day memorizer",
 };
 
 const SYNC_LABEL: Record<SyncStatus, string> = {
@@ -169,6 +169,7 @@ export default function ProfileScreen() {
   const friendCount = useSocial((s) => s.social?.friends.length ?? 0);
   const waiting = useSocial((s) => pendingCount(s.social));
   const [shared, setShared] = useState<PersonProfile | null>(null);
+  const [photoError, setPhotoError] = useState<string | null>(null);
 
   const today = localDateString();
   const journey = journeyCounts(
@@ -176,13 +177,13 @@ export default function ProfileScreen() {
     today
   );
   const memoryStreak = liveStreak(currentMemoryStreak, lastMemoryDate, today);
-  const pills: { label: string; tone: "blue" | "earth" }[] = [
-    ...(journey.readStreak > 0 ? [{ label: `${journey.readStreak}-day read streak`, tone: "blue" as const }] : []),
-    ...(memoryStreak > 0 ? [{ label: `${memoryStreak}-day memory streak`, tone: "earth" as const }] : []),
-    ...(journey.readStreak === 0 && longestReadStreak > 1 ? [{ label: `Best read streak ${longestReadStreak} days`, tone: "blue" as const }] : []),
-    ...(memoryStreak === 0 && longestMemoryStreak > 1 ? [{ label: `Best memory streak ${longestMemoryStreak} days`, tone: "earth" as const }] : []),
-    ...milestonesAchieved.map((key) => ({ label: BADGE_LABELS[key] ?? key, tone: "earth" as const })),
+  const streaks = [
+    { kind: "read" as const, current: journey.readStreak, best: longestReadStreak },
+    { kind: "memory" as const, current: memoryStreak, best: longestMemoryStreak },
   ];
+  const badges = milestonesAchieved
+    .filter((key) => BADGE_LABELS[key])
+    .map((key) => ({ key, label: BADGE_LABELS[key] }));
 
   // What friends see of you: your own recent shared activity, read back from your profile.
   const sharing = !!myProfile?.share_activity;
@@ -237,7 +238,7 @@ export default function ProfileScreen() {
         <View className="flex-row items-center mb-6">
           <View className="mr-4">
             {myProfile ? (
-              <Avatar person={myProfile} size={60} />
+              <MyAvatar profile={myProfile} size={60} onError={setPhotoError} />
             ) : (
               <View className="w-[60px] h-[60px] rounded-full bg-brand-blue/10 items-center justify-center">
                 <Ionicons name="person" size={26} color="#4A6FA5" />
@@ -278,6 +279,11 @@ export default function ProfileScreen() {
           </View>
         </View>
 
+        {photoError ? (
+          <Text className="text-[13px] text-red-600 dark:text-red-400 -mt-3 mb-4" accessibilityLiveRegion="polite">
+            {photoError}
+          </Text>
+        ) : null}
         <Text className="text-[11px] font-bold uppercase tracking-wider text-brand-earth mb-2 px-0.5">Your journey</Text>
         <JourneyCard
           counts={[
@@ -285,7 +291,8 @@ export default function ProfileScreen() {
             { value: journey.studies, label: "studies finished" },
             { value: journey.answered, label: "prayers answered", onlyYou: true },
           ]}
-          pills={pills}
+          streaks={streaks}
+          badges={badges}
         />
 
         {myProfile &&
