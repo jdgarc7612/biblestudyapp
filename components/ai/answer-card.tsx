@@ -36,7 +36,7 @@ export function AnswerCard({ entry, onPress }: { entry: AnswerEntry; onPress: ()
         {entry.saved ? (
           <Ionicons name="bookmark" size={12} color={BLUE} style={{ marginLeft: 6 }} accessibilityLabel="Saved" />
         ) : null}
-        <Text className="text-xs text-gray-400 dark:text-gray-500 ml-auto">{formatAskedDate(entry.askedAt)}</Text>
+        <Text className="text-xs text-gray-400 dark:text-gray-400 ml-auto">{formatAskedDate(entry.askedAt)}</Text>
       </View>
       <Text className="text-[15px] font-semibold leading-5 text-gray-900 dark:text-white mb-1.5" numberOfLines={2}>
         {displayQuestion(entry)}

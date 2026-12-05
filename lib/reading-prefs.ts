@@ -110,10 +110,11 @@ export const READING_FONTS: ReadingFont[] = [
   },
 ];
 
-export const DEFAULT_READING_FONT: ReadingFontId = "georgia";
+/** New readers start in Literata, the app's own serif; a saved choice is kept. */
+export const DEFAULT_READING_FONT: ReadingFontId = "literata";
 
 export function getReadingFont(id: string | null | undefined): ReadingFont {
-  return READING_FONTS.find((f) => f.id === id) ?? READING_FONTS[0];
+  return READING_FONTS.find((f) => f.id === id) ?? READING_FONTS.find((f) => f.id === DEFAULT_READING_FONT)!;
 }
 
 export function clampTextSize(index: number | null | undefined): number {

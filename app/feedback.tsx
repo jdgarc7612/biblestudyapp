@@ -150,7 +150,7 @@ export default function FeedbackScreen() {
                 </>
               )}
 
-              <Text className="text-xs text-gray-400 dark:text-gray-500 mt-3 leading-5">
+              <Text className="text-xs text-gray-400 dark:text-gray-400 mt-3 leading-5">
                 {user
                   ? "Linked to your account so we can follow up, and sent with the screen you were on and your app version."
                   : "Sent with the screen you were on and your app version."}{" "}

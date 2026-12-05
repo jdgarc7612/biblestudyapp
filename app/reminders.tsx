@@ -234,7 +234,7 @@ export default function RemindersScreen() {
                     );
                   })}
                 </View>
-                <Text className="text-xs text-gray-400 dark:text-gray-500 mt-2 px-1 leading-5">
+                <Text className="text-xs text-gray-400 dark:text-gray-400 mt-2 px-1 leading-5">
                   Times are in your time zone ({deviceTimeZone().replace(/_/g, " ")}). Reminders set for the same time arrive together.
                 </Text>
 

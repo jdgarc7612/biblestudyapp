@@ -2,6 +2,7 @@ import { type ErrorBoundaryProps, Stack, useNavigationContainerRef, usePathname,
 import Head from "expo-router/head";
 import { useEffect } from "react";
 import { Image, Pressable, Text, View } from "react-native";
+import * as SplashScreen from "expo-splash-screen";
 import "../global.css";
 
 import { AiConsentSheet } from "../components/ai-consent-sheet";
@@ -15,6 +16,7 @@ import { useGateView } from "../hooks/use-gate-view";
 import { trackScreen } from "../lib/activity";
 import { logClientError } from "../lib/client-errors";
 import { initAnalytics, pageView } from "../lib/analytics";
+import { useAppFonts } from "../lib/app-fonts";
 import { useReminders } from "../hooks/use-reminders";
 import { initAccount } from "../lib/auth/account";
 import { initBetaGate } from "../lib/auth/beta-gate";
@@ -86,7 +88,11 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   );
 }
 
+// Hold the splash while the app's serif loads (at most a moment; see lib/app-fonts.ts).
+SplashScreen.preventAutoHideAsync().catch(() => {});
+
 export default function RootLayout() {
+  const fontsReady = useAppFonts();
   const pathname = usePathname();
   const gate = useGateView();
   const open = gate === "open";
@@ -119,6 +125,12 @@ export default function RootLayout() {
     if (navRef.isReady()) record();
     return unsubscribe;
   }, [navRef]);
+
+  useEffect(() => {
+    if (fontsReady) SplashScreen.hideAsync().catch(() => {});
+  }, [fontsReady]);
+
+  if (!fontsReady) return null;
 
   return (
     <>

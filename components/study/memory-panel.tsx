@@ -393,7 +393,7 @@ export function DeckRow({
         <View className={inList ? "flex-1" : ""}>
           <View className="flex-row items-center">
             <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">{card.verseReference}</Text>
-            <Text className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 ml-1.5">{card.translation}</Text>
+            <Text className="text-[11px] font-semibold text-gray-400 dark:text-gray-400 ml-1.5">{card.translation}</Text>
           </View>
           <Text style={{ fontFamily: serifFont }} className="text-[14px] text-gray-600 dark:text-gray-300 mt-1" numberOfLines={1}>
             {card.verseText}

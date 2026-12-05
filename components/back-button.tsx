@@ -65,7 +65,7 @@ export function BackButton({
         >
           <Ionicons name="chevron-back" size={label ? 20 : 24} color={BLUE} />
           {label ? (
-            <Text numberOfLines={1} className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-0.5 shrink">
+            <Text numberOfLines={1} maxFontSizeMultiplier={1.3} className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-0.5 shrink">
               {label}
             </Text>
           ) : null}
@@ -95,7 +95,7 @@ function ForwardButton({ label, named, onPress }: { label: string; named: boolea
         style={{ maxWidth: 150 }}
       >
         {named ? (
-          <Text numberOfLines={1} className="text-sm font-semibold text-brand-blue dark:text-blue-300 mr-0.5 shrink">
+          <Text numberOfLines={1} maxFontSizeMultiplier={1.3} className="text-sm font-semibold text-brand-blue dark:text-blue-300 mr-0.5 shrink">
             {label}
           </Text>
         ) : null}

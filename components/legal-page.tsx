@@ -34,7 +34,7 @@ export function LegalPage({
               <Text className="text-[11px] font-semibold text-brand-earth uppercase tracking-wide">Draft</Text>
             </View>
           )}
-          <Text className="text-sm text-gray-400 dark:text-gray-500">
+          <Text className="text-sm text-gray-400 dark:text-gray-400">
             Last updated {LEGAL_UPDATED}
             {OPERATOR ? ` · Omeora is run by ${OPERATOR}` : ""}
           </Text>

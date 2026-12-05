@@ -80,7 +80,7 @@ export function ReadingSettingsSheet({
             ) : null}
           </View>
 
-          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">
+          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mb-2">
             Text size · {size.label}
           </Text>
           <View className="flex-row items-center rounded-2xl bg-gray-50 dark:bg-gray-800 px-2 py-1.5 mb-5">
@@ -131,7 +131,7 @@ export function ReadingSettingsSheet({
             </Pressable>
           </View>
 
-          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">
+          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mb-2">
             Font
           </Text>
           <View className="flex-row flex-wrap mb-5" style={{ gap: 8 }}>
@@ -154,14 +154,14 @@ export function ReadingSettingsSheet({
             })}
           </View>
 
-          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">
+          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mb-2">
             Appearance
           </Text>
           <View className="mb-5">
             <AppearancePicker />
           </View>
 
-          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">
+          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mb-2">
             Reading theme
           </Text>
           <View className="flex-row" style={{ gap: 8 }}>
@@ -202,14 +202,14 @@ export function ReadingSettingsSheet({
                   </View>
                   <Text className="text-[11px] font-semibold text-gray-700 dark:text-gray-200 mt-1.5">{theme.name}</Text>
                   {!isOwned ? (
-                    <Text className="text-[10px] text-gray-400 dark:text-gray-500">{theme.cost} tokens</Text>
+                    <Text className="text-xs text-gray-400 dark:text-gray-400">{theme.cost} tokens</Text>
                   ) : null}
                 </Pressable>
               );
             })}
           </View>
 
-          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mt-5 mb-1">
+          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mt-5 mb-1">
             Reading aids
           </Text>
           <AidRow

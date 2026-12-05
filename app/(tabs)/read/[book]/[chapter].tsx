@@ -41,6 +41,7 @@ import {
   useAudioBible,
 } from "../../../../lib/audio-bible";
 import { useContextNote } from "../../../../hooks/use-context-note";
+import { useScreenReader } from "../../../../hooks/use-screen-reader";
 import { serifFont } from "../../../../constants/fonts";
 import { useReadingFont } from "../../../../lib/reading-font";
 import {
@@ -184,6 +185,7 @@ function ChapterReader({
   const textSize = TEXT_SIZES[readerTextSize] ?? TEXT_SIZES[2];
   const boldStart = useAppStore((state) => state.readerBoldStart);
   const readingFont = useReadingFont();
+  const screenReader = useScreenReader();
   const [readingOpen, setReadingOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const book = getBook(bookId)!;
@@ -891,13 +893,13 @@ function ChapterReader({
           </View>
           <View className="flex-row items-center mt-0.5">
             <Ionicons name={actionsOpen ? "chevron-down" : "chevron-up"} size={12} color="#9CA3AF" />
-            <Text className="text-[10px] font-semibold text-gray-400 dark:text-gray-500 ml-0.5">
+            <Text maxFontSizeMultiplier={1.3} className="text-xs font-semibold text-gray-400 dark:text-gray-400 ml-0.5">
               {actionsOpen ? "Less" : "More"}
             </Text>
             {!actionsOpen && hasVerseActivity ? (
               <>
                 <View className="rounded-full bg-brand-blue ml-1.5 mr-1" style={{ width: 5, height: 5 }} />
-                <Text className="text-[10px] font-semibold text-brand-blue dark:text-blue-300">Your activity</Text>
+                <Text maxFontSizeMultiplier={1.3} className="text-xs font-semibold text-brand-blue dark:text-blue-300">Your activity</Text>
               </>
             ) : null}
           </View>
@@ -919,10 +921,10 @@ function ChapterReader({
           accessibilityRole="button"
           accessibilityLabel={`Open the study panel for ${verseReference}`}
         >
-          <Text className="text-sm font-semibold text-brand-blue" numberOfLines={1}>
+          <Text className="text-sm font-semibold text-brand-blue" numberOfLines={1} maxFontSizeMultiplier={1.3}>
             {verseReference}
           </Text>
-          <Text className="text-[10px] text-gray-400 dark:text-gray-500" numberOfLines={1}>Original words, cross-refs, context, notes</Text>
+          <Text className="text-xs text-gray-400 dark:text-gray-400" numberOfLines={1} maxFontSizeMultiplier={1.3}>Original words, cross-refs, context, notes</Text>
         </Pressable>
         <View className="flex-row" style={{ gap: 2 }}>
           <BarAction
@@ -1158,6 +1160,95 @@ function ChapterReader({
     </View>
   ) : null;
 
+  // ── One verse, as the chapter text draws it ──────────────────
+  const readingTextStyle = {
+    fontFamily: readingFont.fontFamily,
+    fontSize: textSize.fontSize,
+    lineHeight: textSize.lineHeight,
+    ...(themeColors ? { color: themeColors.text } : null),
+  };
+
+  const verseLook = (verse: number) => {
+    const noted = notedRanges.some((r) => r && verse === r.end);
+    // In the Memory deck (earth wash), not the Saved list.
+    const inMemory = savedRanges.some((r) => r && verse >= r.start && verse <= r.end);
+    const highlight = highlightSwatch(highlightColors.get(verse));
+    const bookmarked = bookmarkEnds.has(verse);
+    const answerIds = answerMarks.get(verse);
+    const inSelection = rangeStart !== null && rangeEnd !== null && verse >= rangeStart && verse <= rangeEnd;
+    const memoryMark = !!highlight && inMemory && !inSelection;
+    return {
+      noted,
+      bookmarked,
+      answerIds,
+      inSelection,
+      memoryMark,
+      hasMarks: memoryMark || noted || bookmarked || !!answerIds,
+      style: inSelection
+        ? { backgroundColor: "#4A6FA533" }
+        : audioVerse === verse
+          ? { backgroundColor: `${themeColors?.accent ?? BLUE}2B` }
+          : highlight
+            ? { backgroundColor: highlight.wash }
+            : inMemory
+              ? { backgroundColor: "#C19A6B33" }
+              : undefined,
+    };
+  };
+
+  const verseBody = (v: { verse: number; text: string }) => (
+    <>
+      <Text
+        className="font-bold text-brand-earth"
+        style={{ fontSize: Math.round(textSize.fontSize * 0.67), ...(themeColors ? { color: themeColors.accent } : null) }}
+      >
+        {v.verse}{" "}
+      </Text>
+      {boldPieces?.get(v.verse)?.map((piece, i) =>
+        i % 2 ? (
+          <Text key={i} style={readingFont.boldStyle}>
+            {piece}
+          </Text>
+        ) : (
+          piece
+        )
+      ) ?? v.text}
+    </>
+  );
+
+  const verseMarks = (verse: number, look: ReturnType<typeof verseLook>, standalone: boolean) => (
+    <>
+      {look.memoryMark ? (
+        <VerseMark standalone={standalone} label="In Memory. Show your activity on this verse" onPress={() => openVerseActivity(verse, "memory")}>
+          <Ionicons name="albums" size={14} color={EARTH} />
+        </VerseMark>
+      ) : null}
+      {look.noted ? (
+        <VerseMark standalone={standalone} label="You have a note here. Show your activity on this verse" onPress={() => openVerseActivity(verse, "note")}>
+          <Text className="text-brand-blue" style={{ fontSize: 14 }}>✎</Text>
+        </VerseMark>
+      ) : null}
+      {look.bookmarked ? (
+        <VerseMark standalone={standalone} label="Saved. Show your activity on this verse" onPress={() => openVerseActivity(verse)}>
+          <Ionicons name="bookmark" size={14} color={BLUE} />
+        </VerseMark>
+      ) : null}
+      {look.answerIds ? (
+        <VerseMark
+          standalone={standalone}
+          label={
+            look.answerIds.length === 1
+              ? "Show your Ask AI answer on this verse"
+              : `Show your ${look.answerIds.length} Ask AI answers on this verse`
+          }
+          onPress={() => openVerseActivity(verse, "answer")}
+        >
+          <Ionicons name="sparkles" size={14} color={AI_PURPLE} />
+        </VerseMark>
+      ) : null}
+    </>
+  );
+
   return (
     <SafeAreaView
       className="flex-1 bg-white dark:bg-gray-900"
@@ -1236,7 +1327,15 @@ function ChapterReader({
       <Animated.View style={{ flex: 1, opacity: fade, transform: [{ translateX: slideX }] }}>
       <ScrollView
         ref={scrollRef}
-        contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 24, paddingBottom: 24 }}
+        // A comfortable line for Scripture on wide screens (about 65 characters), centered.
+        contentContainerStyle={{
+          paddingHorizontal: 24,
+          paddingTop: 24,
+          paddingBottom: 24,
+          width: "100%",
+          maxWidth: 680,
+          alignSelf: "center",
+        }}
         showsVerticalScrollIndicator={false}
         onScroll={handleScroll}
         onScrollBeginDrag={() => (userScrolledAtRef.current = Date.now())}
@@ -1307,84 +1406,60 @@ function ChapterReader({
                 {headings.map((h, i) => (
                   <SectionHeading key={`${h.verse}-${i}`} heading={h} tight={si === 0 || i > 0} />
                 ))}
-        <Text
-          style={{
-            fontFamily: readingFont.fontFamily,
-            fontSize: textSize.fontSize,
-            lineHeight: textSize.lineHeight,
-            ...(themeColors ? { color: themeColors.text } : null),
-          }}
-          className="text-gray-900 dark:text-gray-100"
-        >
+        {screenReader ? (
+          // VoiceOver and TalkBack: one verse per stop, so a swipe lands on a single verse and a
+          // double tap selects it. The marks follow as their own buttons.
+          <View>
+            {section.verses.map((v) => {
+              const look = verseLook(v.verse);
+              return (
+                <View key={v.verse} className="mb-2">
+                  <Text
+                    accessible
+                    accessibilityRole="button"
+                    accessibilityLabel={`Verse ${v.verse}. ${v.text}`}
+                    accessibilityState={{ selected: look.inSelection }}
+                    onPress={(ev) => handleVersePress(v.verse, ev)}
+                    style={[readingTextStyle, look.style]}
+                    className="text-gray-900 dark:text-gray-100"
+                  >
+                    {verseBody(v)}
+                  </Text>
+                  {look.hasMarks ? (
+                    <View className="flex-row" style={{ gap: 4 }}>
+                      {verseMarks(v.verse, look, true)}
+                    </View>
+                  ) : null}
+                </View>
+              );
+            })}
+          </View>
+        ) : (
+        <Text style={readingTextStyle} className="text-gray-900 dark:text-gray-100">
           {section.verses.map((v) => {
-            const noted = notedRanges.some((r) => r && v.verse === r.end);
-            // In the Memory deck (earth wash), not the Saved list.
-            const inMemory = savedRanges.some((r) => r && v.verse >= r.start && v.verse <= r.end);
-            const highlight = highlightSwatch(highlightColors.get(v.verse));
-            const bookmarked = bookmarkEnds.has(v.verse);
-            const answerIds = answerMarks.get(v.verse);
-            const inSelection =
-              rangeStart !== null && rangeEnd !== null && v.verse >= rangeStart && v.verse <= rangeEnd;
+            const look = verseLook(v.verse);
             return (
               <Text
                 key={v.verse}
                 onPress={(ev) => handleVersePress(v.verse, ev)}
-                style={
-                  inSelection
-                    ? { backgroundColor: "#4A6FA533" }
-                    : audioVerse === v.verse
-                      ? { backgroundColor: `${themeColors?.accent ?? BLUE}2B` }
-                      : highlight
-                      ? { backgroundColor: highlight.wash }
-                      : inMemory
-                        ? { backgroundColor: "#C19A6B33" }
-                        : undefined
-                }
-              >
-                <Text
-                  className="font-bold text-brand-earth"
-                  style={{ fontSize: Math.round(textSize.fontSize * 0.67), ...(themeColors ? { color: themeColors.accent } : null) }}
-                >
-                  {v.verse}{" "}
-                </Text>
-                {boldPieces?.get(v.verse)?.map((piece, i) =>
-                  i % 2 ? (
-                    <Text key={i} style={readingFont.boldStyle}>
-                      {piece}
-                    </Text>
-                  ) : (
-                    piece
-                  )
-                ) ?? v.text}
-                {highlight && inMemory && !inSelection ? (
-                  <VerseMark label="In Memory. Show your activity on this verse" onPress={() => openVerseActivity(v.verse, "memory")}>
-                    <Ionicons name="albums" size={11} color={EARTH} />
-                  </VerseMark>
-                ) : null}
-                {noted ? (
-                  <VerseMark label="You have a note here. Show your activity on this verse" onPress={() => openVerseActivity(v.verse, "note")}>
-                    <Text className="text-brand-blue">✎</Text>
-                  </VerseMark>
-                ) : null}
-                {bookmarked ? (
-                  <VerseMark label="Saved. Show your activity on this verse" onPress={() => openVerseActivity(v.verse)}>
-                    <Ionicons name="bookmark" size={11} color={BLUE} />
-                  </VerseMark>
-                ) : null}
-                {answerIds ? (
-                  <VerseMark
-                    label={
-                      answerIds.length === 1 ? "Show your Ask AI answer on this verse" : `Show your ${answerIds.length} Ask AI answers on this verse`
+                style={look.style}
+                // The web can't tell when a screen reader is on, so each verse is always its own
+                // checkable stop there; the text still flows as one paragraph.
+                {...(Platform.OS === "web"
+                  ? {
+                      accessibilityRole: "checkbox" as const,
+                      accessibilityLabel: `Verse ${v.verse}. ${v.text}`,
+                      accessibilityState: { checked: look.inSelection },
                     }
-                    onPress={() => openVerseActivity(v.verse, "answer")}
-                  >
-                    <Ionicons name="sparkles" size={11} color={AI_PURPLE} />
-                  </VerseMark>
-                ) : null}{" "}
+                  : null)}
+              >
+                {verseBody(v)}
+                {verseMarks(v.verse, look, false)}{" "}
               </Text>
             );
           })}
         </Text>
+        )}
               </View>
             );
           })}
@@ -1408,7 +1483,7 @@ function ChapterReader({
               label={`Journal about ${book.short} ${chapterNum}`}
               className="mt-10"
             />
-            <Text className="text-[11px] text-gray-300 dark:text-gray-600 mt-8">
+            <Text className="text-[11px] text-gray-300 dark:text-gray-400 mt-8">
               {translation} · Public domain
             </Text>
           </>
@@ -1505,7 +1580,7 @@ function BarAction({
           />
         )}
       </View>
-      <Text className="text-[10px] font-semibold mt-0.5" style={{ color }} numberOfLines={1}>
+      <Text className="text-xs font-semibold mt-0.5" style={{ color }} numberOfLines={1} maxFontSizeMultiplier={1.3}>
         {label}
       </Text>
     </Pressable>
@@ -1545,10 +1620,35 @@ function SectionHeading({ heading, tight = false }: { heading: ChapterHeading; t
 }
 
 /**
- * A small mark after a verse (Ask AI, note, bookmark, Memory). It sits inline in the verse's text,
- * so on the web its padding widens the tap target without moving the lines around it.
+ * A small mark after a verse (Ask AI, note, bookmark, Memory). It sits inline in the verse's text.
+ * Its tap area is at least 32 px wide: padding on the web, and on phones (where inline text can't
+ * take padding) a wider space on each side of the icon.
  */
-function VerseMark({ label, onPress, children }: { label: string; onPress: () => void; children: ReactNode }) {
+function VerseMark({
+  label,
+  onPress,
+  children,
+  standalone = false,
+}: {
+  label: string;
+  onPress: () => void;
+  children: ReactNode;
+  /** Its own button below the verse (screen reader layout) rather than inline in the text. */
+  standalone?: boolean;
+}) {
+  if (standalone) {
+    return (
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        className="items-center justify-center active:opacity-60"
+        style={{ minWidth: 44, minHeight: 44 }}
+      >
+        {children}
+      </Pressable>
+    );
+  }
   return (
     <Text
       onPress={(ev) => {
@@ -1559,10 +1659,11 @@ function VerseMark({ label, onPress, children }: { label: string; onPress: () =>
       accessibilityRole="button"
       accessibilityLabel={label}
       className="text-xs"
-      style={Platform.OS === "web" ? ({ paddingHorizontal: 4, paddingVertical: 6, cursor: "pointer" } as object) : undefined}
+      style={Platform.OS === "web" ? ({ paddingHorizontal: 9, paddingVertical: 6, cursor: "pointer" } as object) : undefined}
     >
-      {" "}
+      {Platform.OS === "web" ? " " : "\u2003"}
       {children}
+      {Platform.OS === "web" ? null : "\u2002"}
     </Text>
   );
 }

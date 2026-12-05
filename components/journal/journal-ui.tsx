@@ -129,7 +129,7 @@ export function QuotedVerse({
   if (!text) return null;
   return (
     <View className="rounded-2xl px-4 py-3" style={{ backgroundColor: `${EARTH}12`, borderWidth: 1, borderColor: `${EARTH}33` }}>
-      <Text className="text-[10px] font-semibold uppercase tracking-wide mb-1" style={{ color: "#8A6A44" }}>
+      <Text className="text-xs font-semibold uppercase tracking-wide mb-1" style={{ color: "#8A6A44" }}>
         {lead}
       </Text>
       <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-800 dark:text-gray-100">

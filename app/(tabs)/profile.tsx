@@ -75,7 +75,7 @@ function SettingsRow({
         <ActivityIndicator size="small" color={color} />
       ) : (
         <>
-          {value ? <Text className="text-sm text-gray-400 dark:text-gray-500 mr-1">{value}</Text> : null}
+          {value ? <Text className="text-sm text-gray-400 dark:text-gray-400 mr-1">{value}</Text> : null}
           {!danger && <Ionicons name="chevron-forward" size={16} color="#9CA3AF" />}
         </>
       )}
@@ -315,7 +315,7 @@ export default function ProfileScreen() {
                 <Ionicons name="pencil" size={14} color="#9CA3AF" />
               </Pressable>
             )}
-            <Text className="text-sm text-gray-400 dark:text-gray-500" numberOfLines={1}>
+            <Text className="text-sm text-gray-400 dark:text-gray-400" numberOfLines={1}>
               {myProfile ? `@${myProfile.username}` : user ? "Signed in" : "Guest · saved on this device only"}
             </Text>
           </View>
@@ -484,7 +484,7 @@ export default function ProfileScreen() {
                   }}
                 />
               </View>
-              <Text className="text-xs text-gray-400 dark:text-gray-500 mt-3 leading-5">
+              <Text className="text-xs text-gray-400 dark:text-gray-400 mt-3 leading-5">
                 Signing out keeps your progress in your account and clears it from this device.
               </Text>
             </>

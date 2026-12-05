@@ -113,7 +113,7 @@ export function VerseActionSheet({
                 <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 flex-1" numberOfLines={1}>
                   {reference}
                 </Text>
-                <Text className="text-[11px] font-semibold text-gray-400 dark:text-gray-500">{translation}</Text>
+                <Text className="text-[11px] font-semibold text-gray-400 dark:text-gray-400">{translation}</Text>
               </View>
               <Text
                 style={{ fontFamily: serifFont }}
@@ -125,7 +125,7 @@ export function VerseActionSheet({
             </View>
 
             <View className="flex-row items-center mb-2.5">
-              <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">
+              <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400">
                 Highlight
               </Text>
               {current ? (
@@ -269,7 +269,7 @@ function SheetAction({
       >
         <Ionicons name={icon} size={22} color={active ? "#FFFFFF" : BLUE} />
       </View>
-      <Text className="text-xs font-semibold text-gray-700 dark:text-gray-200 mt-1.5">{label}</Text>
+      <Text maxFontSizeMultiplier={1.3} className="text-xs font-semibold text-gray-700 dark:text-gray-200 mt-1.5">{label}</Text>
     </Pressable>
   );
 }
@@ -330,7 +330,7 @@ function CompareVersions({
             >
               <View className="flex-row items-center mb-1.5">
                 <Text className="text-xs font-bold text-brand-earth mr-2">{id}</Text>
-                <Text className="text-[11px] text-gray-400 dark:text-gray-500 flex-1" numberOfLines={1}>
+                <Text className="text-[11px] text-gray-400 dark:text-gray-400 flex-1" numberOfLines={1}>
                   {info?.name}
                 </Text>
                 {reading ? (

@@ -98,7 +98,7 @@ export function ParallelChapter({
         <Text style={{ fontFamily: serifFont }} className="text-2xl text-gray-900 dark:text-white">
           {title}
         </Text>
-        <Text className="text-xs text-gray-400 dark:text-gray-500 mt-1 mb-4">{info?.name ?? translation}</Text>
+        <Text className="text-xs text-gray-400 dark:text-gray-400 mt-1 mb-4">{info?.name ?? translation}</Text>
         {state.loading ? (
           <ActivityIndicator color={BLUE} style={{ marginVertical: 24 }} />
         ) : state.error ? (

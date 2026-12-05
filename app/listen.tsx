@@ -185,7 +185,7 @@ function Progress({ stage, onStage }: { stage: Stage; onStage: (s: Stage) => voi
       {STAGES.map((s, i) => (
         <Pressable key={s.id} onPress={() => i < at && onStage(s.id)} disabled={i >= at} hitSlop={6} className="items-center">
           <View className="w-2 h-2 rounded-full mb-1" style={{ backgroundColor: i <= at ? BLUE : "#D1D5DB" }} />
-          <Text className={`text-[11px] ${i === at ? "font-semibold text-gray-700 dark:text-gray-200" : "text-gray-400 dark:text-gray-500"}`}>{s.label}</Text>
+          <Text className={`text-[11px] ${i === at ? "font-semibold text-gray-700 dark:text-gray-200" : "text-gray-400 dark:text-gray-400"}`}>{s.label}</Text>
         </Pressable>
       ))}
     </View>
@@ -288,7 +288,7 @@ function Start({
       </View>
 
       <PrimaryButton label="Begin" icon="ear-outline" onPress={onBegin} />
-      <Text className="text-xs text-center text-gray-400 dark:text-gray-500 mt-3">Saved privately to your Journal</Text>
+      <Text className="text-xs text-center text-gray-400 dark:text-gray-400 mt-3">Saved privately to your Journal</Text>
     </Scroll>
   );
 }
@@ -384,7 +384,7 @@ function ReadTwice({ passage, translation, onDone }: { passage: Passage; transla
         >
           {verses.map((v) => (
             <Text key={v.verse}>
-              <Text className="text-[11px] text-gray-400 dark:text-gray-500">{v.verse} </Text>
+              <Text className="text-[11px] text-gray-400 dark:text-gray-400">{v.verse} </Text>
               {v.text}{" "}
             </Text>
           ))}
@@ -452,7 +452,7 @@ function Notice({ id, passage, translation, onNext }: { id: string; passage: Pas
             const firstOfVerse = i === 0 || tokens[i - 1].verse !== t.verse;
             return (
               <Text key={i}>
-                {firstOfVerse && <Text className="text-[11px] text-gray-400 dark:text-gray-500">{t.verse} </Text>}
+                {firstOfVerse && <Text className="text-[11px] text-gray-400 dark:text-gray-400">{t.verse} </Text>}
                 <Text
                   onPress={() => tap(i)}
                   accessibilityRole="button"
@@ -509,7 +509,7 @@ function Notice({ id, passage, translation, onNext }: { id: string; passage: Pas
           accessibilityLabel="Why it might matter for you today"
         />
       </View>
-      <Text className="text-xs leading-5 text-gray-400 dark:text-gray-500 mb-6">
+      <Text className="text-xs leading-5 text-gray-400 dark:text-gray-400 mb-6">
         God speaks through his Word, so stay with what the passage says and test what you sense against it.
       </Text>
       <PrimaryButton label="Pray it back" icon="heart-outline" onPress={onNext} disabled={!phrase.trim() || !why.trim()} />
@@ -636,7 +636,7 @@ function Keep({ id, onEdit, onMissing }: { id: string; onEdit: () => void; onMis
       </Pressable>
 
       <Text className="text-[15px] font-semibold text-gray-900 dark:text-white mb-2">
-        Carry it <Text className="text-xs font-normal text-gray-400 dark:text-gray-500">(optional)</Text>
+        Carry it <Text className="text-xs font-normal text-gray-400 dark:text-gray-400">(optional)</Text>
       </Text>
       <View className="rounded-2xl border border-gray-200 dark:border-gray-700 px-4 mb-5">
         <TextInput

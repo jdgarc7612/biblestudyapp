@@ -70,7 +70,7 @@ export default function ReadScreen() {
         <BackButton onlyAfterLink pills className="self-start mb-3" />
         <View className="flex-row items-end justify-between mb-6">
           <View className="flex-1 pr-3">
-            <Text className="text-sm font-medium text-gray-400 dark:text-gray-500">
+            <Text className="text-sm font-medium text-gray-400 dark:text-gray-400">
               {getTranslation(translation).name}
             </Text>
             <Text className="text-3xl font-bold text-gray-900 dark:text-white mt-1">The Bible</Text>
@@ -148,7 +148,7 @@ export default function ReadScreen() {
                   >
                     {book.name}
                   </Text>
-                  <Text className="text-xs text-gray-400 dark:text-gray-500 mr-2">
+                  <Text className="text-xs text-gray-400 dark:text-gray-400 mr-2">
                     {book.chapters} {book.chapters === 1 ? "chapter" : "chapters"}
                   </Text>
                   <Ionicons name={isOpen ? "chevron-up" : "chevron-down"} size={16} color="#9CA3AF" />

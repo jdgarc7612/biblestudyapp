@@ -220,7 +220,7 @@ function Prayers({ detail }: { detail: GroupDetail }) {
             className="rounded-xl border border-gray-200 dark:border-gray-700 px-3 py-2.5 text-[15px] leading-6 text-gray-900 dark:text-gray-100"
             accessibilityLabel="Prayer request"
           />
-          <Text className="text-xs text-gray-400 dark:text-gray-500 mt-1">Only people in this study see it.</Text>
+          <Text className="text-xs text-gray-400 dark:text-gray-400 mt-1">Only people in this study see it.</Text>
           <View className="flex-row justify-end mt-2" style={{ gap: 8 }}>
             <PillButton label="Cancel" onPress={() => { setAdding(false); setText(""); }} />
             <PillButton
@@ -268,7 +268,7 @@ function Prayers({ detail }: { detail: GroupDetail }) {
                   </Pressable>
                 )}
                 {p.prayed > 0 && (
-                  <Text className="text-xs text-gray-400 dark:text-gray-500">{p.prayed === 1 ? "1 praying" : `${p.prayed} praying`}</Text>
+                  <Text className="text-xs text-gray-400 dark:text-gray-400">{p.prayed === 1 ? "1 praying" : `${p.prayed} praying`}</Text>
                 )}
                 {mine ? (
                   <>
@@ -276,13 +276,13 @@ function Prayers({ detail }: { detail: GroupDetail }) {
                       <Text className="text-xs font-semibold text-brand-blue dark:text-blue-300">{p.answered_at ? "Not answered yet" : "Mark answered"}</Text>
                     </Pressable>
                     <Pressable onPress={() => run(p.id, () => updatePrayer(detail.id, p.id, "delete"))} hitSlop={6} className="active:opacity-60">
-                      <Text className="text-xs text-gray-400 dark:text-gray-500">Delete</Text>
+                      <Text className="text-xs text-gray-400 dark:text-gray-400">Delete</Text>
                     </Pressable>
                   </>
                 ) : (
                   who && (
                     <Pressable onPress={() => setReportFor({ person: who, content: p.text })} hitSlop={6} className="active:opacity-60">
-                      <Text className="text-xs text-gray-400 dark:text-gray-500">Report</Text>
+                      <Text className="text-xs text-gray-400 dark:text-gray-400">Report</Text>
                     </Pressable>
                   )
                 )}
@@ -309,7 +309,7 @@ function LeaveGroup({ groupId }: { groupId: string }) {
   return (
     <>
       <Pressable onPress={() => setConfirm(true)} className="items-center pt-3 pb-1 active:opacity-60">
-        <Text className="text-xs text-gray-400 dark:text-gray-500">Leave this group</Text>
+        <Text className="text-xs text-gray-400 dark:text-gray-400">Leave this group</Text>
       </Pressable>
       <Sheet visible={confirm} onClose={() => setConfirm(false)}>
         <Text className="text-lg font-bold text-gray-900 dark:text-white">Leave this group?</Text>

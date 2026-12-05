@@ -56,7 +56,7 @@ export function WordOrderRecall({
         }
       >
         {placed.length === 0 && (
-          <Text className="text-sm text-gray-400 dark:text-gray-500 self-center px-2">The verse builds here</Text>
+          <Text className="text-sm text-gray-400 dark:text-gray-400 self-center px-2">The verse builds here</Text>
         )}
         {placed.map((tile, i) => {
           if (checked) {

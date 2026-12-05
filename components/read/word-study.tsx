@@ -148,7 +148,7 @@ export function WordStudy(props: Props) {
         />
       ) : null}
 
-      <Text className="text-[11px] text-gray-300 dark:text-gray-600 mt-4 leading-4">
+      <Text className="text-[11px] text-gray-300 dark:text-gray-400 mt-4 leading-4">
         Word links from the Berean interlinear (public domain). Lexicon from STEPBible.org (CC BY) and
         Strong&apos;s, BDB and Thayer&apos;s (public domain).
       </Text>
@@ -241,7 +241,7 @@ function WordCard({
               {entry.r.map(([w, n]) => (
                 <View key={w} className="flex-row items-center rounded-full bg-white dark:bg-gray-800 px-3 py-1.5">
                   <Text className="text-xs font-semibold text-gray-800 dark:text-gray-200">{w}</Text>
-                  <Text className="text-xs text-gray-400 dark:text-gray-500 ml-1">{n}</Text>
+                  <Text className="text-xs text-gray-400 dark:text-gray-400 ml-1">{n}</Text>
                 </View>
               ))}
             </View>
@@ -282,7 +282,7 @@ function WordCard({
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <View className="mb-4">
-      <Text className="text-[10px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-1.5">
+      <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mb-1.5">
         {label}
       </Text>
       {children}

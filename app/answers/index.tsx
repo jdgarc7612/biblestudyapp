@@ -46,7 +46,7 @@ export default function AnswersScreen() {
       <View className="flex-row items-center px-5 py-3 border-b border-gray-100 dark:border-gray-800">
         <BackButton fallback="/ai" className="p-1 mr-2" />
         <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1">Your answers</Text>
-        <Text className="text-sm text-gray-400 dark:text-gray-500">{all.length}</Text>
+        <Text className="text-sm text-gray-400 dark:text-gray-400">{all.length}</Text>
       </View>
 
       <ScrollView
@@ -138,7 +138,7 @@ export default function AnswersScreen() {
               </View>
             )}
 
-            <Text className="text-xs text-gray-400 dark:text-gray-500 text-center mt-6 leading-5">
+            <Text className="text-xs text-gray-400 dark:text-gray-400 text-center mt-6 leading-5">
               Opening an answer never uses a question.{"\n"}
               {signedIn
                 ? "Saved answers and your latest 100 others sync to your account."

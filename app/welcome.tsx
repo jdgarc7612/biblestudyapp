@@ -25,6 +25,8 @@ export default function WelcomeScreen() {
   const user = useAccount((s) => s.user);
   const endsOn = useBetaGate((s) => s.status?.endsOn ?? null);
   const lastDay = formatTestDay(endsOn);
+  // Height of the sign-in bar under the page, so the last of the page scrolls clear of it.
+  const [barHeight, setBarHeight] = useState(64);
 
   if (view === "loading" || view === "open") {
     return (
@@ -38,7 +40,12 @@ export default function WelcomeScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900">
       <ScrollView
-        contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 24, paddingTop: 40, paddingBottom: 32 }}
+        contentContainerStyle={{
+          flexGrow: 1,
+          paddingHorizontal: 24,
+          paddingTop: 40,
+          paddingBottom: view === "welcome" ? barHeight + 24 : 32,
+        }}
       >
         <View className="w-full self-center flex-1" style={{ maxWidth: 440 }}>
           <Brand />
@@ -60,7 +67,7 @@ export default function WelcomeScreen() {
                     needed.
                   </Text>
                   {lastDay ? (
-                    <Text className="text-sm text-gray-400 dark:text-gray-500">
+                    <Text className="text-sm text-gray-400 dark:text-gray-400">
                       The test runs through {lastDay}.
                     </Text>
                   ) : null}
@@ -74,7 +81,7 @@ export default function WelcomeScreen() {
                   If you were invited, use that email, or ask Josh to add you.
                 </Notice>
                 {user?.email ? (
-                  <Text className="text-sm text-gray-400 dark:text-gray-500 mb-6">
+                  <Text className="text-sm text-gray-400 dark:text-gray-400 mb-6">
                     You&apos;re signed in as {user.email}.
                   </Text>
                 ) : null}
@@ -96,7 +103,7 @@ export default function WelcomeScreen() {
                   <AccountActions showSignOut />
                 ) : (
                   <Pressable onPress={() => router.push("/sign-in")} hitSlop={8} className="self-start mt-2">
-                    <Text className="text-sm text-gray-400 dark:text-gray-500">Organizer? Sign in</Text>
+                    <Text className="text-sm text-gray-400 dark:text-gray-400">Organizer? Sign in</Text>
                   </Pressable>
                 )}
               </>
@@ -105,17 +112,20 @@ export default function WelcomeScreen() {
 
           <View className="flex-row justify-center mt-10" style={{ gap: 20 }}>
             <Pressable onPress={() => router.push("/privacy")} hitSlop={8}>
-              <Text className="text-xs text-gray-400 dark:text-gray-500">Privacy Policy</Text>
+              <Text className="text-xs text-gray-400 dark:text-gray-400">Privacy Policy</Text>
             </Pressable>
             <Pressable onPress={() => router.push("/terms")} hitSlop={8}>
-              <Text className="text-xs text-gray-400 dark:text-gray-500">Terms of Use</Text>
+              <Text className="text-xs text-gray-400 dark:text-gray-400">Terms of Use</Text>
             </Pressable>
           </View>
         </View>
       </ScrollView>
       {view === "welcome" && (
         // The way in stays in reach while visitors read what Omeora offers.
-        <View className="px-6 pt-3 pb-4 border-t border-gray-100 dark:border-gray-800">
+        <View
+          onLayout={(ev) => setBarHeight(ev.nativeEvent.layout.height)}
+          className="px-6 pt-3 pb-4 border-t border-gray-100 dark:border-gray-800"
+        >
           <View className="w-full self-center" style={{ maxWidth: 440 }}>
             <PrimaryButton label="Sign in with your invite email" onPress={() => router.push("/sign-in")} />
           </View>
@@ -193,7 +203,7 @@ function AppSummary() {
           );
         })}
       </View>
-      <Text className="text-sm text-gray-400 dark:text-gray-500 text-center mt-6 leading-5">
+      <Text className="text-sm text-gray-400 dark:text-gray-400 text-center mt-6 leading-5">
         Build a daily habit with streaks and rewards. Your notes and progress follow you to any
         device you sign in on.
       </Text>

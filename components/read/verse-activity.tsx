@@ -100,7 +100,7 @@ export function VerseActivity({
   return (
     <View className="mt-3">
       <View className="flex-row items-baseline mb-2">
-        <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500">Your activity</Text>
+        <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400">Your activity</Text>
         <Text className="text-xs text-gray-500 dark:text-gray-400 ml-2 flex-1" numberOfLines={1}>
           · {summary}
         </Text>
@@ -138,7 +138,7 @@ export function VerseActivity({
                   >
                     {headline(item)}
                   </Text>
-                  <Text className="text-[11px] text-gray-400 dark:text-gray-500 mt-0.5" numberOfLines={1}>
+                  <Text className="text-[11px] text-gray-400 dark:text-gray-400 mt-0.5" numberOfLines={1}>
                     {meta(item)}
                   </Text>
                 </View>

@@ -19,7 +19,7 @@ const EARTH = "#C19A6B";
 function SectionTitle({ children, first = false }: { children: string; first?: boolean }) {
   return (
     <Text
-      className={`text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-3 ${first ? "" : "mt-6"}`}
+      className={`text-xs font-semibold text-gray-400 dark:text-gray-400 uppercase tracking-wide mb-3 ${first ? "" : "mt-6"}`}
     >
       {children}
     </Text>
@@ -158,7 +158,7 @@ export default function ShopScreen() {
           </View>
           <View className="flex-1 mr-2">
             <Text className="text-sm font-semibold text-gray-900 dark:text-white">Extra question today</Text>
-            <Text className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+            <Text className="text-xs text-gray-400 dark:text-gray-400 mt-0.5">
               {questionBoughtToday
                 ? "Added. You can buy another tomorrow."
                 : syncedUserId
@@ -182,7 +182,7 @@ export default function ShopScreen() {
         </View>
 
         <SectionTitle>Reading themes</SectionTitle>
-        <Text className="text-xs text-gray-400 dark:text-gray-500 -mt-1 mb-3">
+        <Text className="text-xs text-gray-400 dark:text-gray-400 -mt-1 mb-3">
           Colors for the page in Read, in light and dark mode. Switch any time in Reader settings, the gear in Read.
         </Text>
         <View style={{ gap: 8 }} className="mb-8">
@@ -197,7 +197,7 @@ export default function ShopScreen() {
                 <ThemeSwatch theme={theme} dark={dark} />
                 <View className="flex-1 mr-2">
                   <Text className="text-sm font-semibold text-gray-900 dark:text-white">{theme.name}</Text>
-                  <Text className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">{theme.description}</Text>
+                  <Text className="text-xs text-gray-400 dark:text-gray-400 mt-0.5">{theme.description}</Text>
                 </View>
                 <PriceButton
                   label={active ? "In use" : owned ? "Use" : `${theme.cost} tokens`}
@@ -223,7 +223,7 @@ export default function ShopScreen() {
           className="rounded-2xl px-5 py-4 items-center border border-gray-100 dark:border-gray-800"
           style={{ opacity: 0.5 }}
         >
-          <Text className="text-sm font-semibold text-gray-400 dark:text-gray-500">
+          <Text className="text-sm font-semibold text-gray-400 dark:text-gray-400">
             Support Omeora — coming soon
           </Text>
         </Pressable>

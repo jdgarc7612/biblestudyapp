@@ -36,7 +36,7 @@ export function ReaderTitlePill({
           className="h-full justify-center pl-4 pr-3 active:opacity-60"
           style={{ maxWidth: 190 }}
         >
-          <Text numberOfLines={1} className="text-[15px] font-semibold text-gray-900 dark:text-white" style={textStyle}>
+          <Text numberOfLines={1} maxFontSizeMultiplier={1.3} className="text-[15px] font-semibold text-gray-900 dark:text-white" style={textStyle}>
             {title}
           </Text>
         </Pressable>
@@ -50,7 +50,7 @@ export function ReaderTitlePill({
           accessibilityLabel={`Translation: ${translation}. Change translation`}
           className="h-full justify-center pl-3 pr-4 active:opacity-60"
         >
-          <Text className="text-[13px] font-bold tracking-wide text-gray-600 dark:text-gray-300" style={themeColors ? { color: themeColors.accent } : undefined}>
+          <Text maxFontSizeMultiplier={1.3} className="text-[13px] font-bold tracking-wide text-gray-600 dark:text-gray-300" style={themeColors ? { color: themeColors.accent } : undefined}>
             {translation}
           </Text>
         </Pressable>

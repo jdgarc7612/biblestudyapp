@@ -389,7 +389,7 @@ function CrossReferences(props: {
           Ask how these connect
         </Text>
       </Pressable>
-      <Text className="text-[11px] text-gray-300 dark:text-gray-600 mt-4">
+      <Text className="text-[11px] text-gray-300 dark:text-gray-400 mt-4">
         Cross-references from OpenBible.info (CC BY), based on the Treasury of Scripture Knowledge.
       </Text>
     </View>
@@ -452,7 +452,7 @@ function ContextNoteView({
 }) {
   return (
     <View className="mb-6">
-      <Text className="text-[10px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-1">
+      <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mb-1">
         Setting
       </Text>
       <Text style={{ fontFamily: serifFont }} className="text-xl leading-8 text-gray-900 dark:text-white mb-2">
@@ -510,7 +510,7 @@ function BookIntroView({
   return (
     <View>
       {showHeading ? (
-        <Text className="text-[10px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-1 pt-5 border-t border-gray-100 dark:border-gray-800">
+        <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mb-1 pt-5 border-t border-gray-100 dark:border-gray-800">
           About {book.name}
         </Text>
       ) : null}
@@ -527,14 +527,14 @@ function BookIntroView({
             key={label}
             className={`py-2.5 ${i < facts.length - 1 ? "border-b border-gray-100 dark:border-gray-700" : ""}`}
           >
-            <Text className="text-[10px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-0.5">
+            <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mb-0.5">
               {label}
             </Text>
             <Text className="text-sm text-gray-800 dark:text-gray-200">{value}</Text>
           </View>
         ))}
       </View>
-      <Text className="text-[10px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">
+      <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mb-2">
         Big themes
       </Text>
       <View className="flex-row flex-wrap mb-5" style={{ gap: 6 }}>
@@ -629,7 +629,7 @@ function NoteEditor({
         style={{ minHeight: 130, fontFamily: serifFont, lineHeight: 24 }}
       />
       <View className="flex-row items-center justify-between mt-3">
-        <Text className="text-xs text-gray-400 dark:text-gray-500 flex-1 mr-3">
+        <Text className="text-xs text-gray-400 dark:text-gray-400 flex-1 mr-3">
           {dirty
             ? "Saving…"
             : signedIn
@@ -649,7 +649,7 @@ function NoteEditor({
       </View>
       {others.length > 0 && (
         <View className="mt-6">
-          <Text className="text-[10px] font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-500 mb-2">
+          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mb-2">
             Your other notes on these verses
           </Text>
           <View style={{ gap: 8 }}>

@@ -222,7 +222,7 @@ function FriendsTab() {
             results.map((r) => (
               <Row key={r.user_id} person={{ ...r, display_name: null }}>
                 {r.relation === "friend" ? (
-                  <Text className="text-sm text-gray-400 dark:text-gray-500">Friends</Text>
+                  <Text className="text-sm text-gray-400 dark:text-gray-400">Friends</Text>
                 ) : r.relation === "sent" ? (
                   <PillButton label="Requested" busy={busy === r.user_id} onPress={() => run(r.user_id, () => removeFriend(r.user_id))} accessibilityLabel={`Cancel request to @${r.username}`} />
                 ) : (
