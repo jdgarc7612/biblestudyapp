@@ -6,6 +6,7 @@ import { analyticsEvent } from "../lib/analytics";
 import { AI_DAILY_QUESTION_LIMIT } from "../lib/ai-config";
 import { DEFAULT_TRANSLATION, TranslationId } from "../lib/bible-types";
 import { localDateString } from "../lib/date";
+import { withBadgeEvent, type BadgeEventKind } from "../lib/badge-log";
 import {
   DAILY_ROUTINE_TOKEN_CAP,
   DAILY_SESSION_TOKENS,
@@ -249,6 +250,11 @@ interface AppState {
   readLog: Record<string, string[]>;
   /** Nudges sent to friends in shared studies (counts toward the Encourager badge). Synced. */
   nudgesSent: number;
+  /**
+   * Small things counted for badges, by kind, each a list of unique keys (so the same chapter's
+   * quick check on the same day counts once). Kinds are in lib/badges.ts BADGE_EVENTS. Synced.
+   */
+  badgeLog: Record<string, string[]>;
   onboardingBonusesClaimed: OnboardingBonusKey[];
 
   // AI usage: a free daily cap on live questions (stored on this device).
@@ -378,6 +384,8 @@ interface AppState {
   /** Keeps badges earned ("badge:<id>:<tier>") so they stay earned. */
   recordBadges: (keys: string[]) => void;
   noteNudgeSent: () => void;
+  /** Counts one thing toward a badge, once per key. */
+  noteBadgeEvent: (kind: BadgeEventKind, key: string) => void;
   logMemoryEngagement: () => void;
   awardPerfectRecallBonus: () => void;
   /** Pays to restore a streak that ended after 1 or 2 missed days. False if it can't. */
@@ -462,6 +470,7 @@ export const useAppStore = create<AppState>()(
       milestonesAchieved: [],
       readLog: {},
       nudgesSent: 0,
+      badgeLog: {},
       onboardingBonusesClaimed: [],
 
       aiFreeQuestionsAskedToday: 0,
@@ -932,7 +941,10 @@ export const useAppStore = create<AppState>()(
         set((state) => {
           const prayer = state.prayerRequests[id];
           if (!prayer || prayer.deleted || prayer.answeredAt) return state;
-          return { prayerRequests: { ...state.prayerRequests, [id]: withCheckIn(prayer, Date.now()) } };
+          return {
+            prayerRequests: { ...state.prayerRequests, [id]: withCheckIn(prayer, Date.now()) },
+            badgeLog: withBadgeEvent(state.badgeLog, "prayer-day", localDateString()),
+          };
         }),
 
       setPrayerCategory: (id, category) =>
@@ -987,6 +999,11 @@ export const useAppStore = create<AppState>()(
 
       noteNudgeSent: () => set({ nudgesSent: (get().nudgesSent ?? 0) + 1 }),
 
+      noteBadgeEvent: (kind, key) => {
+        const next = withBadgeEvent(get().badgeLog, kind, key);
+        if (next !== get().badgeLog) set({ badgeLog: next });
+      },
+
       logMemoryEngagement: () => {
         const today = localDateString();
         const state = get();
@@ -1011,6 +1028,7 @@ export const useAppStore = create<AppState>()(
 
       awardPerfectRecallBonus: () => {
         const today = localDateString();
+        set({ badgeLog: withBadgeEvent(get().badgeLog, "perfect-recall", today) });
         if (get().perfectRecallBonusDate === today) return;
         set({ perfectRecallBonusDate: today });
         earnRoutineTokens(PERFECT_RECALL_BONUS);

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import { badgeSvg } from "../lib/badge-art";
+import { withBadgeEvent } from "../lib/badge-log";
 import {
   BADGES,
   badgeFacts,
@@ -22,6 +23,7 @@ const empty: BadgeSources = {
   longestReadStreak: 0,
   longestMemoryStreak: 0,
   memoryDeck: [],
+  memoryChallenges: {},
   planProgress: {},
   studyEntries: {},
   prayerRequests: {},
@@ -32,6 +34,7 @@ const empty: BadgeSources = {
   onboardingBonusesClaimed: [],
   readLog: {},
   nudgesSent: 0,
+  badgeLog: {},
   friends: 0,
   groupPlans: [],
   joinedAt: null,
@@ -39,8 +42,8 @@ const empty: BadgeSources = {
 
 const byId = (states: ReturnType<typeof badgeStates>, id: string) => states.find((s) => s.def.id === id)!;
 
-test("28 fixed badges plus one per study, each with an id of its own", () => {
-  assert.equal(BADGES.length, 28);
+test("35 fixed badges plus one per study, each with an id of its own", () => {
+  assert.equal(BADGES.length, 35);
   assert.equal(new Set(BADGES.map((b) => b.id)).size, BADGES.length);
 });
 
@@ -126,4 +129,21 @@ test("badge art draws the metal tip only when there's a number", () => {
   assert.match(withNumber, /#B9C6D6/);
   const plain = badgeSvg({ id: "b", glyph: "dove", color: "#B4664D", tier: 0 });
   assert.doesNotMatch(plain, /<text/);
+});
+
+test("small badge counts keep each thing once, and days of prayer come from the prayers too", () => {
+  let log = withBadgeEvent({}, "original-word", "G26");
+  log = withBadgeEvent(log, "original-word", "G26");
+  log = withBadgeEvent(log, "original-word", "H7225");
+  log = withBadgeEvent(log, "prayer-day", "2026-12-03");
+  const prayer = { createdAt: new Date("2026-12-01T12:00:00").getTime(), updatedAt: 0, answeredAt: null };
+  const states = badgeStates(
+    badgeFacts({ ...empty, badgeLog: log, prayerRequests: { p1: prayer as never } }, "2026-12-05")
+  );
+  assert.equal(byId(states, "original-words").value, 2);
+  assert.equal(byId(states, "pray-without-ceasing").value, 2);
+});
+
+test("reading logs from two devices combine day by day, and so do badge counts", () => {
+  assert.deepEqual(mergeReadLogs({ "cited-verse": ["a"] }, { "cited-verse": ["a", "b"] }), { "cited-verse": ["a", "b"] });
 });

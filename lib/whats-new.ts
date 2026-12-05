@@ -39,7 +39,7 @@ export const RELEASES: WhatsNewRelease[] = [
       {
         id: "badges",
         icon: "shield-outline",
-        title: "29 badges to earn",
+        title: "36 badges to earn",
         line: "For reading, study, memory, prayer and friends, growing to gold.",
         href: "/badges",
       },

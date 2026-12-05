@@ -2,13 +2,16 @@
  * Badges: what each one is for, how far along someone is, and which tier they've earned.
  *
  * Everything here is worked out from what the app already keeps (streaks, studies, memory verses,
- * prayers, journal, Ask AI history, friends) plus the dated log of chapters read (`readLog`).
+ * prayers, journal, Ask AI history, friends) plus the dated log of chapters read (`readLog`) and a
+ * few small counts kept only for badges (`badgeLog`, see lib/badge-log.ts).
  * Earned tiers are also kept in `milestonesAchieved` as "badge:<id>:<tier>", so a badge stays
  * earned if, say, a journal entry is later deleted.
  */
 import { BOOKS } from "./bible";
 import { localDateString } from "./date";
 import { listEntries, listPrayers, type JournalEntry, type PrayerRequest } from "./journal";
+import type { MemoryCard } from "./memory";
+import { challengeProgress, type MemoryChallenge } from "./memory-challenge";
 import { doneDays, getPlan, nextDay } from "./plans";
 import { listStudies, STUDY_METHODS, type StudyEntry } from "./study-journal";
 
@@ -65,6 +68,20 @@ export interface BadgeFacts {
   nudgesSent: number;
   /** Whole years since the account was made, or 0 for a guest. */
   years: number;
+  /** Chapters whose quick check was passed. */
+  quickChecks: number;
+  /** Days a memory review was finished without a miss. */
+  perfectRecalls: number;
+  /** Memory challenges with every verse learned. */
+  challengesFinished: number;
+  /** Listen and pray times finished. */
+  stillTimes: number;
+  /** Days with prayer in Omeora: writing, checking in on or marking a prayer answered, or Listen and pray. */
+  prayerDays: number;
+  /** Verses opened from an Ask AI answer's citations. */
+  citedOpened: number;
+  /** Hebrew and Greek words looked up. */
+  originalWords: number;
   // From the dated log of chapters read
   booksRead: number;
   gospels: boolean;
@@ -102,6 +119,7 @@ export const BADGES: BadgeDef[] = [
   { id: "whole-book", area: "reading", glyph: "book", name: "Whole books", goals: [1, 5, 20], unit: "books", what: (g) => `Read every chapter of ${g} ${plural(g, "book", "books")} of the Bible`, value: (f) => f.booksRead },
   { id: "gospels", area: "reading", glyph: "book", name: "The Gospels", goals: [1], what: () => "Read all of Matthew, Mark, Luke and John", value: (f) => yes(f.gospels), ref: "John 20:31" },
   { id: "psalms-proverbs", area: "reading", glyph: "book", name: "Psalms and Proverbs", goals: [1], what: () => "Read all 150 Psalms and 31 Proverbs", value: (f) => yes(f.psalmsProverbs) },
+  { id: "read-with-care", area: "reading", glyph: "book", name: "Read with care", goals: [10, 50, 100], unit: "chapters", what: (g) => `Pass the quick check after ${g} chapters`, value: (f) => f.quickChecks, ref: "2 Timothy 2:15" },
   { id: "through-bible", area: "reading", glyph: "book", name: "Through the Bible", goals: [1, 2], what: (g) => (g === 1 ? "Read the whole New Testament" : "Read the whole Bible"), value: (f) => (f.wholeBible ? 2 : f.newTestament ? 1 : 0), ref: "2 Timothy 3:16" },
   // Studies
   { id: "studies-finished", area: "studies", glyph: "book", name: "Studies finished", goals: [5, 10, 25], unit: "studies", what: (g) => `Finish ${g} guided studies`, value: (f) => f.finishedPlans.length },
@@ -111,18 +129,24 @@ export const BADGES: BadgeDef[] = [
   { id: "memory-streak", area: "memory", glyph: "sprout", name: "Memory streak", goals: [7, 30, 100], unit: "days", what: (g) => `Practice memory verses ${g} days in a row`, value: (f) => f.longestMemory },
   { id: "verses-hidden", area: "memory", glyph: "sprout", name: "Verses hidden", goals: [10, 25, 50, 100], unit: "verses", what: (g) => `Add ${g} verses to memorize`, value: (f) => f.verses, ref: "Psalm 119:11" },
   { id: "whole-passage", area: "memory", glyph: "sprout", name: "A whole passage", goals: [1], what: () => "Memorize a passage of 5 or more verses, like Psalm 23", value: (f) => yes(f.longestPassage >= 5) },
+  { id: "perfect-recall", area: "memory", glyph: "sprout", name: "Perfect recall", goals: [10], unit: "reviews", what: (g) => `Finish a memory review without a miss on ${g} days`, value: (f) => f.perfectRecalls },
+  { id: "challenge-finished", area: "memory", glyph: "sprout", name: "Challenge finished", goals: [1], what: () => "Learn every verse of a memory challenge with friends", value: (f) => yes(f.challengesFinished > 0), ref: "Colossians 3:16" },
   // Prayer
   { id: "first-prayer", area: "prayer", glyph: "dove", name: "First prayer", goals: [1], what: () => "Write your first prayer", value: (f) => yes(f.prayers > 0) },
   { id: "answered", area: "prayer", glyph: "dove", name: "Answered", goals: [1, 10, 25], unit: "answered", what: (g) => (g === 1 ? "Mark your first answered prayer" : `Mark ${g} prayers answered`), value: (f) => f.answered, ref: "Psalm 66:19" },
   { id: "your-will", area: "prayer", glyph: "dove", name: "Your will be done", goals: [1], what: () => "Record a prayer God answered differently than you asked", value: (f) => yes(f.answeredDifferently > 0), ref: "Luke 22:42" },
+  { id: "be-still", area: "prayer", glyph: "dove", name: "Be still", goals: [1, 10, 30], unit: "times", what: (g) => (g === 1 ? "Finish your first Listen and pray" : `Finish Listen and pray ${g} times`), value: (f) => f.stillTimes, ref: "Psalm 46:10" },
+  { id: "pray-without-ceasing", area: "prayer", glyph: "dove", name: "Pray without ceasing", goals: [7, 30, 100], unit: "days", what: (g) => `Pray in Omeora on ${g} different days`, value: (f) => f.prayerDays, ref: "1 Thessalonians 5:17" },
   // Journal and notes
   { id: "first-entry", area: "journal", glyph: "journal", name: "First entry", goals: [1], what: () => "Write your first journal entry", value: (f) => yes(f.entries > 0) },
   { id: "journal", area: "journal", glyph: "journal", name: "Journal", goals: [10, 50, 100], unit: "entries", what: (g) => `Write ${g} journal entries`, value: (f) => f.entries },
   { id: "margins", area: "journal", glyph: "journal", name: "In the margins", goals: [25, 100], unit: "notes", what: (g) => `Write ${g} verse notes`, value: (f) => f.notes },
   { id: "highlighter", area: "journal", glyph: "journal", name: "Highlighter", goals: [10], unit: "books", what: (g) => `Highlight verses in ${g} different books`, value: (f) => f.highlightBooks },
   // Ask AI
-  { id: "first-question", area: "ai", glyph: "ask", name: "First question", goals: [1], what: () => "Ask Omeora your first question", value: (f) => yes(f.aiAsked > 0), ref: "Acts 17:11" },
+  { id: "first-question", area: "ai", glyph: "ask", name: "First question", goals: [1], what: () => "Ask Omeora your first question", value: (f) => yes(f.aiAsked > 0), ref: "Matthew 7:7" },
   { id: "kept-answers", area: "ai", glyph: "ask", name: "Kept answers", goals: [10], unit: "saved", what: (g) => `Save ${g} answers worth coming back to`, value: (f) => f.aiSaved },
+  { id: "bereans", area: "ai", glyph: "ask", name: "Like the Bereans", goals: [25], unit: "verses", what: (g) => `Open ${g} verses that answers cite, to see for yourself`, value: (f) => f.citedOpened, ref: "Acts 17:11" },
+  { id: "original-words", area: "ai", glyph: "ask", name: "Original words", goals: [10], unit: "words", what: (g) => `Look up ${g} Hebrew or Greek words`, value: (f) => f.originalWords },
   // Friends
   { id: "first-friend", area: "friends", glyph: "together", name: "First friend", goals: [1], what: () => "Add your first friend", value: (f) => yes(f.friends > 0) },
   { id: "together", area: "friends", glyph: "together", name: "Better together", goals: [1], what: () => "Finish a guided study with friends", value: (f) => yes(f.studiedTogether > 0), ref: "Ecclesiastes 4:9" },
@@ -288,7 +312,8 @@ export interface BadgeSources {
   lastReadDate: string | null;
   longestReadStreak: number;
   longestMemoryStreak: number;
-  memoryDeck: { start: number; end: number }[];
+  memoryDeck: MemoryCard[];
+  memoryChallenges: Record<string, Pick<MemoryChallenge, "verses">>;
   planProgress: Record<string, { done: Record<number, string> } & Record<string, unknown>>;
   studyEntries: Record<string, StudyEntry>;
   prayerRequests: Record<string, PrayerRequest>;
@@ -299,6 +324,7 @@ export interface BadgeSources {
   onboardingBonusesClaimed: string[];
   readLog: Record<string, string[]>;
   nudgesSent: number;
+  badgeLog: Record<string, string[]>;
   friends: number;
   /** Plan ids of the studies you're doing in a group. */
   groupPlans: string[];
@@ -323,6 +349,17 @@ export function badgeFacts(s: BadgeSources, today: string = localDateString()): 
   ).size;
   const answers = Object.values(s.aiAnswers ?? {});
   const joined = s.joinedAt ? localDateString(new Date(s.joinedAt)) : null;
+  const log = s.badgeLog ?? {};
+  const count = (kind: string) => (log[kind] ?? []).length;
+  const deck = s.memoryDeck ?? [];
+  const still = studies.filter((e) => e.method === "prayerful");
+  const day = (t: number | null | undefined) => (t ? localDateString(new Date(t)) : null);
+  const prayerDays = new Set<string>(log["prayer-day"] ?? []);
+  const prayerTimes = [...prayers.open, ...answered].flatMap((p) => [p.createdAt, p.answeredAt, p.checkedAt]);
+  for (const t of [...prayerTimes, ...still.map((e) => e.finishedAt)]) {
+    const d = day(t);
+    if (d) prayerDays.add(d);
+  }
   return {
     readAny: !!s.lastReadDate,
     longestRead: s.longestReadStreak ?? 0,
@@ -331,7 +368,7 @@ export function badgeFacts(s: BadgeSources, today: string = localDateString()): 
     passageStudies: studies.length,
     methodsUsed: new Set(studies.map((e) => e.method ?? "soap")).size,
     verses: (s.memoryDeck ?? []).length,
-    longestPassage: Math.max(0, ...(s.memoryDeck ?? []).map((c) => c.end - c.start + 1)),
+    longestPassage: Math.max(0, ...deck.map((c) => c.end - c.start + 1)),
     prayers: prayers.open.length + answered.length,
     answered: answered.length,
     answeredDifferently: answered.filter((p) => p.answeredDifferently).length,
@@ -343,6 +380,16 @@ export function badgeFacts(s: BadgeSources, today: string = localDateString()): 
     friends: s.friends,
     studiedTogether: finishedPlans.filter((id) => s.groupPlans.includes(id)).length,
     nudgesSent: s.nudgesSent ?? 0,
+    quickChecks: count("quick-check"),
+    perfectRecalls: count("perfect-recall"),
+    challengesFinished: Object.values(s.memoryChallenges ?? {}).filter((c) => {
+      const p = challengeProgress(c, deck);
+      return p.total > 0 && p.secure === p.total;
+    }).length,
+    stillTimes: still.length,
+    prayerDays: prayerDays.size,
+    citedOpened: count("cited-verse"),
+    originalWords: count("original-word"),
     years: joined ? wholeYears(joined, today) : 0,
     ...readingLogFacts(s.readLog ?? {}),
   };

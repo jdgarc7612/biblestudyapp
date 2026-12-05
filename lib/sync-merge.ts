@@ -86,6 +86,7 @@ export const SYNCED_KEYS = [
   "milestonesAchieved",
   "readLog",
   "nudgesSent",
+  "badgeLog",
   "onboardingBonusesClaimed",
   "aiFreeQuestionsAskedToday",
   "aiFreeQuestionsAskedTodayDate",
@@ -199,6 +200,7 @@ export function mergeSyncData(local: SyncData, remote: SyncData, accountFirst: b
   merged.milestonesAchieved = union(local.milestonesAchieved, remote.milestonesAchieved);
   merged.readLog = mergeReadLogs(local.readLog, remote.readLog);
   merged.nudgesSent = Math.max(local.nudgesSent ?? 0, remote.nudgesSent ?? 0);
+  merged.badgeLog = mergeReadLogs(local.badgeLog, remote.badgeLog);
   merged.onboardingBonusesClaimed = union(local.onboardingBonusesClaimed, remote.onboardingBonusesClaimed);
 
   const ai = streakWinner(local, remote, "aiFreeQuestionsAskedTodayDate", "aiFreeQuestionsAskedToday");

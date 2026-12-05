@@ -24,6 +24,8 @@ export function useBadges(): BadgeState[] {
   const onboardingBonusesClaimed = useAppStore((s) => s.onboardingBonusesClaimed);
   const readLog = useAppStore((s) => s.readLog);
   const nudgesSent = useAppStore((s) => s.nudgesSent);
+  const badgeLog = useAppStore((s) => s.badgeLog);
+  const memoryChallenges = useAppStore((s) => s.memoryChallenges);
   const milestonesAchieved = useAppStore((s) => s.milestonesAchieved);
   const recordBadges = useAppStore((s) => s.recordBadges);
   const friends = useSocial((s) => s.social?.friends.length ?? 0);
@@ -36,6 +38,7 @@ export function useBadges(): BadgeState[] {
       longestReadStreak,
       longestMemoryStreak,
       memoryDeck,
+      memoryChallenges,
       planProgress: planProgress as never,
       studyEntries,
       prayerRequests,
@@ -46,6 +49,7 @@ export function useBadges(): BadgeState[] {
       onboardingBonusesClaimed,
       readLog,
       nudgesSent,
+      badgeLog,
       friends,
       groupPlans: Object.keys(groups ?? {}),
       joinedAt,
@@ -66,6 +70,8 @@ export function useBadges(): BadgeState[] {
     onboardingBonusesClaimed,
     readLog,
     nudgesSent,
+    badgeLog,
+    memoryChallenges,
     friends,
     groups,
     joinedAt,

@@ -206,6 +206,10 @@ export function ChapterQuickCheck({
     if (last) {
       const score = questions.reduce((n, item, i) => n + (picks[i] === item.answer ? 1 : 0), 0);
       track("quick_check", `${bookId} ${chapter} ${score}/${questions.length}`);
+      // All but one right passes, for the Read with care badge.
+      if (score >= questions.length - 1) {
+        useAppStore.getState().noteBadgeEvent("quick-check", `${localDateString()}|${bookId}:${chapter}`);
+      }
       setStage("done");
     } else {
       setIndex(index + 1);
