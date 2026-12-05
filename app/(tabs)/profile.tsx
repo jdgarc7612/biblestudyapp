@@ -156,10 +156,8 @@ export default function ProfileScreen() {
   const tokenBalance = useAppStore((state) => state.tokenBalance);
   const currentReadStreak = useAppStore((state) => state.currentReadStreak);
   const longestReadStreak = useAppStore((state) => state.longestReadStreak);
-  const readStreakFreezesAvailable = useAppStore((state) => state.readStreakFreezesAvailable);
   const currentMemoryStreak = useAppStore((state) => state.currentMemoryStreak);
   const longestMemoryStreak = useAppStore((state) => state.longestMemoryStreak);
-  const memoryStreakFreezesAvailable = useAppStore((state) => state.memoryStreakFreezesAvailable);
   const milestonesAchieved = useAppStore((state) => state.milestonesAchieved);
   const lastReadDate = useAppStore((state) => state.lastReadDate);
   const lastMemoryDate = useAppStore((state) => state.lastMemoryCompletionDate);
@@ -178,7 +176,6 @@ export default function ProfileScreen() {
     today
   );
   const memoryStreak = liveStreak(currentMemoryStreak, lastMemoryDate, today);
-  const freezes = readStreakFreezesAvailable + memoryStreakFreezesAvailable;
   const pills: { label: string; tone: "blue" | "earth" }[] = [
     ...(journey.readStreak > 0 ? [{ label: `${journey.readStreak}-day read streak`, tone: "blue" as const }] : []),
     ...(memoryStreak > 0 ? [{ label: `${memoryStreak}-day memory streak`, tone: "earth" as const }] : []),
@@ -333,7 +330,7 @@ export default function ProfileScreen() {
           <GrowRow
             icon="gift-outline"
             title="Rewards Shop"
-            sub={`${tokenBalance} tokens${freezes ? ` · ${freezes} streak ${freezes === 1 ? "freeze" : "freezes"}` : ""}`}
+            sub={`${tokenBalance} tokens`}
             onPress={() => router.push("/shop")}
           />
         </GrowList>

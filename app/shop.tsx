@@ -8,7 +8,7 @@ import { claimShopQuestion } from "../lib/ai-client";
 import { localDateString } from "../lib/date";
 import { READING_THEMES, type ReadingTheme } from "../lib/reading-prefs";
 import { useAppStore } from "../store/useAppStore";
-import { EXTRA_QUESTION_COST, StreakKind, STREAK_FREEZE_COST } from "../lib/rewards";
+import { EXTRA_QUESTION_COST } from "../lib/rewards";
 import { BackButton } from "../components/back-button";
 import { useColorScheme } from "../hooks/use-color-scheme";
 import { serifFont } from "../constants/fonts";
@@ -63,48 +63,6 @@ function PriceButton({
   );
 }
 
-function FreezeRow({
-  kind,
-  label,
-  color,
-  available,
-  onBuy,
-  disabled,
-}: {
-  kind: StreakKind;
-  label: string;
-  color: string;
-  available: number;
-  onBuy: (kind: StreakKind) => void;
-  disabled: boolean;
-}) {
-  return (
-    <View className="flex-row items-center rounded-2xl bg-gray-50 dark:bg-gray-800 px-4 py-4 mb-3">
-      <View
-        className="w-10 h-10 rounded-full items-center justify-center mr-3"
-        style={{ backgroundColor: `${color}1A` }}
-      >
-        <Ionicons name="snow" size={18} color={color} />
-      </View>
-      <View className="flex-1">
-        <Text className="text-sm font-semibold text-gray-900 dark:text-white">
-          {label} Streak Freeze
-        </Text>
-        <Text className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
-          Protects one missed day · {available} in inventory
-        </Text>
-      </View>
-      <PriceButton
-        label={`${STREAK_FREEZE_COST} tokens`}
-        accessibilityLabel={`Buy a ${label} Streak Freeze for ${STREAK_FREEZE_COST} tokens`}
-        color={color}
-        onPress={() => onBuy(kind)}
-        disabled={disabled}
-      />
-    </View>
-  );
-}
-
 /** A small page of Bible text in the theme's colors, so you can see it before buying. */
 function ThemeSwatch({ theme, dark }: { theme: ReadingTheme; dark: boolean }) {
   const colors = dark ? theme.dark : theme.light;
@@ -127,9 +85,6 @@ function ThemeSwatch({ theme, dark }: { theme: ReadingTheme; dark: boolean }) {
 export default function ShopScreen() {
   const dark = useColorScheme() === "dark";
   const tokenBalance = useAppStore((state) => state.tokenBalance);
-  const readStreakFreezesAvailable = useAppStore((state) => state.readStreakFreezesAvailable);
-  const memoryStreakFreezesAvailable = useAppStore((state) => state.memoryStreakFreezesAvailable);
-  const purchaseStreakFreeze = useAppStore((state) => state.purchaseStreakFreeze);
   const aiShopBonusDate = useAppStore((state) => state.aiShopBonusDate);
   const markExtraQuestionBought = useAppStore((state) => state.markExtraQuestionBought);
   const readingTheme = useAppStore((state) => state.readingTheme);
@@ -144,11 +99,6 @@ export default function ShopScreen() {
   const showToast = (text: string) => {
     setToast(text);
     setTimeout(() => setToast(null), 2400);
-  };
-
-  const handleBuyFreeze = (kind: StreakKind) => {
-    const ok = purchaseStreakFreeze(kind);
-    showToast(ok ? "Streak freeze added" : "Not enough tokens");
   };
 
   const questionBoughtToday = aiShopBonusDate === localDateString();
@@ -183,8 +133,6 @@ export default function ShopScreen() {
     const ok = purchaseReadingTheme(theme.id);
     showToast(ok ? `${theme.name} is yours. It's on in Read now.` : "Not enough tokens");
   };
-
-  const canAfford = tokenBalance >= STREAK_FREEZE_COST;
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top", "bottom"]}>
@@ -232,24 +180,6 @@ export default function ShopScreen() {
             busy={buyingQuestion}
           />
         </View>
-
-        <SectionTitle>Streak Freezes</SectionTitle>
-        <FreezeRow
-          kind="read"
-          label="Read"
-          color={BLUE}
-          available={readStreakFreezesAvailable}
-          onBuy={handleBuyFreeze}
-          disabled={!canAfford}
-        />
-        <FreezeRow
-          kind="memory"
-          label="Memory"
-          color={EARTH}
-          available={memoryStreakFreezesAvailable}
-          onBuy={handleBuyFreeze}
-          disabled={!canAfford}
-        />
 
         <SectionTitle>Reading themes</SectionTitle>
         <Text className="text-xs text-gray-400 dark:text-gray-500 -mt-1 mb-3">
