@@ -80,7 +80,7 @@ export default function WelcomeScreen() {
                 ) : null}
                 <PrimaryButton
                   label="Use a different email"
-                  onPress={() => void signOut()}
+                  onPress={() => void signOut({ force: true })}
                 />
                 <AccountActions showSignOut={false} />
               </>
@@ -253,7 +253,8 @@ function AccountActions({ showSignOut }: { showSignOut: boolean }) {
         <Pressable
           onPress={async () => {
             setBusy("signout");
-            await signOut();
+            // The gate keeps people out of the app, so there's no new work here to lose.
+            await signOut({ force: true });
             setBusy(null);
           }}
           disabled={!!busy}

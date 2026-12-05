@@ -3,15 +3,25 @@ import { AppState } from "react-native";
 
 import { useAppStore } from "../store/useAppStore";
 import { getSupabase } from "./supabase";
-import { mergeSyncData, snapshot, SYNCED_KEYS, SyncData } from "./sync-merge";
+import { canUpload, mergeSyncData, snapshot, SYNCED_KEYS, SyncData } from "./sync-merge";
 
 // ---------------------------------------------------------------------------
 // Talking to Supabase
 
 const PUSH_DELAY_MS = 2500;
 const PULL_THROTTLE_MS = 60_000;
+/** Waits before trying a failed read of the account again; returning to the app also tries. */
+const PULL_RETRY_MS = [5_000, 15_000, 60_000];
 
 let userId: string | null = null;
+/** The account whose copy this device has read and merged; nothing is sent before that. */
+let pulledFor: string | null = null;
+let pulling: { forUser: string; done: Promise<boolean> } | null = null;
+let retryTimer: ReturnType<typeof setTimeout> | null = null;
+let retryStep = 0;
+/** A change the account hasn't received yet, and a count so a change made mid-send isn't lost. */
+let unsent = false;
+let changeCount = 0;
 let applyingRemote = false;
 let pushTimer: ReturnType<typeof setTimeout> | null = null;
 let lastPullAt = 0;
@@ -44,24 +54,50 @@ function whenHydrated(): Promise<void> {
   });
 }
 
-async function push(): Promise<void> {
+/**
+ * Sends this device's copy to the account. True when it got there or there was nothing to send.
+ * Does nothing until this device has read the account's copy (see canUpload).
+ */
+async function push(): Promise<boolean> {
   const supabase = getSupabase();
-  if (!supabase || !userId) return;
+  if (pushTimer) clearTimeout(pushTimer);
   pushTimer = null;
+  if (!supabase || !userId) return true;
+  if (!canUpload(userId, pulledFor)) return !unsent;
+  const sending = changeCount;
   setStatus("syncing");
   const { error } = await supabase.from("user_data").upsert({
     user_id: userId,
     data: snapshot(useAppStore.getState()),
     updated_at: new Date().toISOString(),
   });
-  setStatus(error ? "error" : "synced");
+  if (error) {
+    setStatus("error");
+    return false;
+  }
+  if (changeCount === sending) unsent = false;
+  setStatus("synced");
+  return true;
 }
 
-/** Reads the account's copy, merges it into this device, and writes the result back. */
-export async function pullAndMerge(): Promise<void> {
-  const supabase = getSupabase();
-  if (!supabase || !userId) return;
+/**
+ * Reads the account's copy, merges it into this device, and writes the result back.
+ * True when both steps worked. A failed read is tried again a few times (see PULL_RETRY_MS).
+ */
+export function pullAndMerge(): Promise<boolean> {
+  if (!userId) return Promise.resolve(false);
+  if (pulling && pulling.forUser === userId) return pulling.done;
   const forUser = userId;
+  const done = doPull(forUser).finally(() => {
+    if (pulling?.done === done) pulling = null;
+  });
+  pulling = { forUser, done };
+  return done;
+}
+
+async function doPull(forUser: string): Promise<boolean> {
+  const supabase = getSupabase();
+  if (!supabase) return false;
   lastPullAt = Date.now();
   await whenHydrated();
   setStatus("syncing");
@@ -70,9 +106,11 @@ export async function pullAndMerge(): Promise<void> {
     .select("data")
     .eq("user_id", forUser)
     .maybeSingle();
-  if (error || userId !== forUser) {
+  if (userId !== forUser) return false; // signed out or switched accounts meanwhile
+  if (error) {
     setStatus("error");
-    return;
+    scheduleRetry();
+    return false;
   }
 
   const state = useAppStore.getState();
@@ -88,7 +126,26 @@ export async function pullAndMerge(): Promise<void> {
     // A new account: this device's guest progress becomes the account's.
     useAppStore.setState({ syncedUserId: forUser });
   }
-  await push();
+  pulledFor = forUser;
+  clearRetry();
+  // The merged copy is new to the account until it's sent.
+  unsent = true;
+  return push();
+}
+
+function scheduleRetry() {
+  if (retryTimer || retryStep >= PULL_RETRY_MS.length) return;
+  const delay = PULL_RETRY_MS[retryStep++];
+  retryTimer = setTimeout(() => {
+    retryTimer = null;
+    if (userId && !canUpload(userId, pulledFor)) void pullAndMerge();
+  }, delay);
+}
+
+function clearRetry() {
+  if (retryTimer) clearTimeout(retryTimer);
+  retryTimer = null;
+  retryStep = 0;
 }
 
 function schedulePush() {
@@ -96,18 +153,25 @@ function schedulePush() {
   pushTimer = setTimeout(() => void push(), PUSH_DELAY_MS);
 }
 
-/** Sends any change still waiting, e.g. just before signing out. */
-export async function flushSync(): Promise<void> {
-  if (pushTimer) {
-    clearTimeout(pushTimer);
-    await push();
-  }
+/**
+ * Sends any change still waiting, e.g. just before signing out. True when the account has
+ * everything from this device; false when something couldn't be sent (offline, or the
+ * account's copy was never read).
+ */
+export async function flushSync(): Promise<boolean> {
+  if (!userId || !getSupabase()) return true;
+  if (!canUpload(userId, pulledFor)) return pullAndMerge();
+  if (pushTimer || unsent) return push();
+  return true;
 }
 
 /** Called whenever the signed-in account changes (null when signed out). */
 export async function setSyncUser(id: string | null): Promise<void> {
   if (id === userId) return;
   userId = id;
+  pulledFor = null;
+  unsent = false;
+  clearRetry();
   if (pushTimer) clearTimeout(pushTimer);
   pushTimer = null;
   if (id) await pullAndMerge();
@@ -122,8 +186,13 @@ export function startSync() {
   void whenHydrated().then(watchChanges);
 
   AppState.addEventListener("change", (s) => {
-    if (s === "active" && userId && Date.now() - lastPullAt > PULL_THROTTLE_MS) void pullAndMerge();
-    if (s !== "active") void flushSync();
+    if (s === "active" && userId) {
+      // Until the account's copy has been read, try on every return to the app.
+      const needsPull = !canUpload(userId, pulledFor);
+      if (needsPull) retryStep = 0;
+      if (needsPull || Date.now() - lastPullAt > PULL_THROTTLE_MS) void pullAndMerge();
+    }
+    if (s !== "active" && (pushTimer || unsent)) void push();
   });
 }
 
@@ -133,7 +202,10 @@ function watchChanges() {
     const changed = SYNCED_KEYS.some((key) => state[key] !== prev[key]);
     if (!changed) return;
     useAppStore.setState({ syncUpdatedAt: Date.now() });
-    if (userId) schedulePush();
+    if (!userId) return;
+    changeCount++;
+    unsent = true;
+    schedulePush();
   });
 }
 

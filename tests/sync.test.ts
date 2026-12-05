@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { addCard, migrateCard, previewOutcomes, type MemoryCard } from "../lib/memory";
-import { mergeSyncData, type SyncData } from "../lib/sync-merge";
+import { canUpload, mergeSyncData, type SyncData } from "../lib/sync-merge";
 
 const NOW = new Date("2026-11-20T12:00:00-06:00");
 
@@ -103,4 +103,11 @@ test("a real gap between the two copies still resets the streak", () => {
   const merged = mergeSyncData(browser, account, true);
   assert.equal(merged.currentReadStreak, 1);
   assert.equal(merged.longestReadStreak, 11);
+});
+
+test("canUpload: only after this device has read the same account's copy", () => {
+  assert.equal(canUpload("user-a", null), false);
+  assert.equal(canUpload("user-a", "user-b"), false);
+  assert.equal(canUpload(null, null), false);
+  assert.equal(canUpload("user-a", "user-a"), true);
 });
