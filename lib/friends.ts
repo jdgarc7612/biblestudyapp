@@ -7,6 +7,7 @@ import { create } from "zustand";
 
 import { useAppStore } from "../store/useAppStore";
 import { localDateString } from "./date";
+import { journeyCounts, sharedJourney, type SharedJourney } from "./journey";
 import { getPlan } from "./plans";
 import { getSupabase } from "./supabase";
 import {
@@ -93,6 +94,16 @@ export interface GroupDetail extends GroupRef {
   nudges_sent_today: string[];
 }
 
+/** One person's profile as you may see it (supabase/profile-view.sql). */
+export interface PersonProfile extends Person {
+  relation: "self" | "friend" | "sent" | "received" | "none";
+  /** Friends and you only: whether they share their activity. */
+  sharing?: boolean;
+  /** Only when they share: a few counts (never prayers) and their recent shared activity. */
+  journey?: SharedJourney | null;
+  activity?: Pick<FeedItem, "kind" | "ref" | "color" | "created_at">[];
+}
+
 export interface FeedItem {
   id: number;
   user_id: string;
@@ -157,6 +168,7 @@ export async function refreshSocial(): Promise<string | null> {
   const byPlan: Record<string, GroupRef> = {};
   for (const g of groups.data ?? []) byPlan[g.plan_id] = g;
   useSocial.setState({ social: social.data, groups: byPlan, loadedFor: user });
+  void publishJourney();
   return null;
 }
 
@@ -301,12 +313,34 @@ export async function pushProgress(planId: string) {
 
 export async function setShareActivity(on: boolean) {
   const r = await call<unknown>("set_share_activity", { p_on: on });
-  if (!r.error) await refreshSocial();
+  if (!r.error) {
+    lastJourney = "";
+    await refreshSocial();
+    void publishJourney();
+  }
   return r.error;
 }
 
 export async function loadFeed(before?: string) {
   return call<FeedItem[]>("friend_feed", { p_before: before ?? null });
+}
+
+/** A person's profile: just who they are, unless you're friends and they share. Null when hidden. */
+export async function loadPerson(userId: string) {
+  return call<PersonProfile | null>("person_profile", { p_user: userId });
+}
+
+let lastJourney = "";
+
+/** Keeps your journey counts on your profile for friends, while you share your activity. */
+export async function publishJourney() {
+  if (!currentUser || !useSocial.getState().social?.profile?.share_activity) return;
+  const j = sharedJourney(journeyCounts(useAppStore.getState(), localDateString()));
+  const key = `${currentUser}:${j.verses}:${j.studies}:${j.readStreak}`;
+  if (key === lastJourney) return;
+  lastJourney = key;
+  const r = await call<unknown>("set_journey", { p_verses: j.verses, p_studies: j.studies, p_streak: j.readStreak });
+  if (r.error) lastJourney = "";
 }
 
 async function postChange(change: ActivityChange) {
@@ -343,6 +377,15 @@ export function startTogetherWatch() {
     }
     if (sharing && state.memoryDeck !== prev.memoryDeck && state.memoryDeck.length > prev.memoryDeck.length) {
       changes.push(...memoryChanges(new Set(prev.memoryDeck.map((c) => c.id)), state.memoryDeck, today));
+    }
+    if (
+      sharing &&
+      (state.memoryDeck !== prev.memoryDeck ||
+        state.planProgress !== prev.planProgress ||
+        state.studyEntries !== prev.studyEntries ||
+        state.currentReadStreak !== prev.currentReadStreak)
+    ) {
+      void publishJourney();
     }
     // A big batch (a sync, a pack) isn't one moment worth showing friends.
     if (changes.length > 0 && changes.length <= 6) {

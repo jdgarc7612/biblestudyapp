@@ -352,10 +352,18 @@ function FriendsTab() {
 }
 
 function Row({ person, children }: { person: Person; children: React.ReactNode }) {
+  const router = useRouter();
   return (
     <View className="flex-row items-center py-2.5" style={{ gap: 8 }}>
-      <Avatar person={person} />
-      <PersonName person={person} />
+      <Pressable
+        onPress={() => router.push({ pathname: "/friends/[id]", params: { id: person.user_id } })}
+        accessibilityRole="button"
+        accessibilityLabel={`${person.display_name || `@${person.username}`}'s profile`}
+        className="flex-1 flex-row items-center active:opacity-70"
+      >
+        <Avatar person={person} />
+        <PersonName person={person} />
+      </Pressable>
       {children}
     </View>
   );

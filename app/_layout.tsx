@@ -90,6 +90,7 @@ export default function RootLayout() {
           <Stack.Screen name="friends/index" />
           <Stack.Screen name="friends/username" />
           <Stack.Screen name="friends/blocked" />
+          <Stack.Screen name="friends/[id]" />
           <Stack.Screen name="together/join" />
         </Stack.Protected>
         <Stack.Protected guard={gate !== "not-invited"}>

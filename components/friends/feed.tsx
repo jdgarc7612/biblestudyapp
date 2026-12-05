@@ -3,55 +3,11 @@ import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, Switch, Text, View } from "react-native";
 
-import { serifFont } from "../../constants/fonts";
-import { formatReference, getBook, loadBook, parseVerseRangeId } from "../../lib/bible";
 import { loadFeed, setShareActivity, useSocial, type FeedItem } from "../../lib/friends";
-import { getPlan } from "../../lib/plans";
 import { personShort, timeAgo } from "../../lib/together";
 import { highlightSwatch } from "../../lib/verse-marks";
-import { useAppStore } from "../../store/useAppStore";
+import { describe, useOpenActivity, VerseText } from "./shared-activity";
 import { Avatar, BLUE, EARTH, Notice } from "./ui";
-
-/** "John 3:16" from a verse range id, or null. */
-function referenceOf(ref: string) {
-  const r = parseVerseRangeId(ref);
-  const book = r ? getBook(r.book) : undefined;
-  return r && book ? { ...r, label: formatReference(book.name, r.chapter, r.start, r.end) } : null;
-}
-
-function describe(item: FeedItem): string {
-  if (item.kind === "highlight") return `highlighted ${referenceOf(item.ref)?.label ?? "a verse"}`;
-  if (item.kind === "memory_verse") return `is memorizing ${referenceOf(item.ref)?.label ?? "a verse"}`;
-  const [planId, day] = item.ref.split("/");
-  const title = getPlan(planId)?.title ?? "a guided study";
-  return item.kind === "plan_done" ? `finished ${title}` : `finished Day ${day} of ${title}`;
-}
-
-/** The verse itself, in your translation, for highlights and memory verses (kept short). */
-function VerseText({ id }: { id: string }) {
-  const translation = useAppStore((s) => s.translation);
-  const [text, setText] = useState<string | null>(null);
-  useEffect(() => {
-    const r = parseVerseRangeId(id);
-    if (!r) return;
-    let live = true;
-    loadBook(translation, r.book)
-      .then((book) => {
-        const verses = book.c[r.chapter - 1]?.slice(r.start - 1, Math.min(r.end, r.start + 2)) ?? [];
-        if (live) setText(verses.join(" ") + (r.end > r.start + 2 ? " …" : ""));
-      })
-      .catch(() => {});
-    return () => {
-      live = false;
-    };
-  }, [id, translation]);
-  if (!text) return null;
-  return (
-    <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-700 dark:text-gray-300 mt-1.5" numberOfLines={4}>
-      {text}
-    </Text>
-  );
-}
 
 /** Friends' activity, with your own sharing switch at the top. */
 export function FriendFeed() {
@@ -88,15 +44,7 @@ export function FriendFeed() {
     setError(problem);
   };
 
-  const open = (item: FeedItem) => {
-    if (item.kind === "highlight" || item.kind === "memory_verse") {
-      const r = parseVerseRangeId(item.ref);
-      if (r) router.push({ pathname: "/read/[book]/[chapter]", params: { book: r.book, chapter: String(r.chapter), v: String(r.start) } });
-    } else {
-      const [planId] = item.ref.split("/");
-      if (getPlan(planId)) router.push({ pathname: "/study/plans/[id]", params: { id: planId } });
-    }
-  };
+  const open = useOpenActivity();
 
   return (
     <View>
@@ -151,7 +99,14 @@ export function FriendFeed() {
                 accessibilityRole="button"
                 className="flex-row rounded-2xl border border-gray-100 dark:border-gray-800 px-4 py-3.5 active:opacity-70"
               >
-                <Avatar person={item} size={36} />
+                <Pressable
+                  onPress={() => router.push({ pathname: "/friends/[id]", params: { id: item.user_id } })}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${personShort(item)}'s profile`}
+                  hitSlop={6}
+                >
+                  <Avatar person={item} size={36} />
+                </Pressable>
                 <View className="flex-1 ml-3">
                   <Text className="text-[15px] leading-5 text-gray-900 dark:text-white">
                     <Text className="font-semibold">{personShort(item)}</Text> {describe(item)}
