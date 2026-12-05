@@ -9,12 +9,26 @@ export interface DiffResult {
   accuracy: number;
 }
 
+/**
+ * Words of a passage. Dashes join words in the Bible text ("love—it"), so they split too, and
+ * a bit of punctuation standing alone (a lone dash) isn't a word to remember.
+ */
 function tokenize(text: string): string[] {
-  return text.trim().split(/\s+/).filter(Boolean);
+  return text
+    .trim()
+    .split(/[\s—–]+/)
+    .filter((word) => normalize(word) !== "");
 }
 
+/**
+ * A word reduced to what has to match: lowercase letters and digits. Apostrophes are dropped
+ * whatever their shape (' ’ ‘ ʼ), so "God's" on a keyboard matches "God’s" in the text.
+ */
 export function normalize(word: string): string {
-  return word.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
+  return word
+    .toLowerCase()
+    .replace(/['’‘ʼ]/g, "")
+    .replace(/[^\p{L}\p{N}]/gu, "");
 }
 
 export function diffVerse(expectedText: string, typedText: string): DiffResult {

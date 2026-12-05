@@ -118,16 +118,22 @@ export async function verifyEmailCode(email: string, code: string): Promise<stri
   return message !== error.message ? message : "That code didn't work. Check it, or send a new one.";
 }
 
-/** Signs out and leaves this device as a fresh guest. Progress stays in the account. */
-export async function signOut(): Promise<void> {
+/**
+ * Signs out and leaves this device as a fresh guest. Progress stays in the account.
+ * Returns "unsaved" (and changes nothing) when this device's latest changes couldn't be sent
+ * first, unless `force` is set, so signing out never quietly throws away work.
+ */
+export async function signOut(options?: { force?: boolean }): Promise<"signed-out" | "unsaved"> {
   const supabase = getSupabase();
-  if (!supabase) return;
-  await flushSync();
+  if (!supabase) return "signed-out";
+  const saved = await flushSync();
+  if (!saved && !options?.force) return "unsaved";
   await flushActivity();
   await forgetThisDevice(); // reminders for this account stop coming to this device
   await setSyncUser(null);
   await supabase.auth.signOut();
   useAppStore.getState().resetLocalData();
+  return "signed-out";
 }
 
 /** Deletes the account and everything synced to it, then clears this device. */

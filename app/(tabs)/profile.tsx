@@ -132,6 +132,56 @@ function ConfirmDeleteSheet({
   );
 }
 
+/** Shown when sign-out stopped because this device's latest changes didn't reach the account. */
+function UnsavedSignOutSheet({
+  visible,
+  onCancel,
+  onRetry,
+  onForce,
+  busy,
+}: {
+  visible: boolean;
+  onCancel: () => void;
+  onRetry: () => void;
+  onForce: () => void;
+  busy: boolean;
+}) {
+  return (
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={onCancel}>
+      <Pressable className="flex-1 justify-end" style={{ backgroundColor: "#00000066" }} onPress={onCancel}>
+        <Pressable className="bg-white dark:bg-gray-900 rounded-t-3xl px-6 pt-5" style={{ paddingBottom: 36 }}>
+          <View className="self-center w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700 mb-5" />
+          <Text className="text-lg font-bold text-gray-900 dark:text-white mb-2">Not saved yet</Text>
+          <Text className="text-sm text-gray-500 dark:text-gray-400 leading-5 mb-6">
+            Your latest changes haven&apos;t reached your account yet. Check your connection and try
+            again. If you sign out anyway, those changes will be cleared from this device.
+          </Text>
+          <Pressable
+            onPress={onRetry}
+            disabled={busy}
+            className="items-center justify-center rounded-2xl active:opacity-80"
+            style={{ height: 50, backgroundColor: "#4A6FA5" }}
+          >
+            {busy ? (
+              <ActivityIndicator color="#FFFFFF" />
+            ) : (
+              <Text className="text-base font-semibold text-white">Try again</Text>
+            )}
+          </Pressable>
+          <Pressable
+            onPress={onForce}
+            disabled={busy}
+            className="items-center justify-center mt-2"
+            style={{ height: 48 }}
+          >
+            <Text className="text-base font-semibold text-red-600 dark:text-red-400">Sign out anyway</Text>
+          </Pressable>
+        </Pressable>
+      </Pressable>
+    </Modal>
+  );
+}
+
 export default function ProfileScreen() {
   const router = useRouter();
   const user = useAccount((s) => s.user);
@@ -144,6 +194,7 @@ export default function ProfileScreen() {
   const [translationOpen, setTranslationOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [busy, setBusy] = useState<null | "signout" | "delete">(null);
+  const [unsaved, setUnsaved] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const displayName = useAppStore((state) => state.displayName);
   const tokenBalance = useAppStore((state) => state.tokenBalance);
@@ -204,10 +255,11 @@ export default function ProfileScreen() {
     if (name) setDisplayName(name);
     setEditingName(false);
   };
-  const handleSignOut = async () => {
+  const handleSignOut = async (force = false) => {
     setBusy("signout");
-    await signOut();
+    const result = await signOut({ force });
     setBusy(null);
+    setUnsaved(result === "unsaved");
   };
   const handleDelete = async () => {
     setDeleteError(null);
@@ -418,7 +470,7 @@ export default function ProfileScreen() {
                 <SettingsRow
                   icon="log-out-outline"
                   label="Sign out"
-                  onPress={handleSignOut}
+                  onPress={() => void handleSignOut()}
                   busy={busy === "signout"}
                 />
                 <Divider />
@@ -463,6 +515,13 @@ export default function ProfileScreen() {
         </View>
       </ScrollView>
       <TranslationSheet visible={translationOpen} onClose={() => setTranslationOpen(false)} />
+      <UnsavedSignOutSheet
+        visible={unsaved}
+        onCancel={() => setUnsaved(false)}
+        onRetry={() => void handleSignOut()}
+        onForce={() => void handleSignOut(true)}
+        busy={busy === "signout"}
+      />
       <ConfirmDeleteSheet
         visible={confirmDelete}
         onCancel={() => setConfirmDelete(false)}

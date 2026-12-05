@@ -36,6 +36,15 @@ import { combineStreaks } from "./rewards";
 import { mergeByUpdatedAt } from "./verse-marks";
 import type { useAppStore } from "../store/useAppStore";
 
+/**
+ * Whether this device may send its copy to the account. Only after a successful read of the
+ * account's copy for this same account, so a failed first read can't replace the account's data
+ * with a near-empty copy from this device.
+ */
+export function canUpload(userId: string | null, pulledFor: string | null): boolean {
+  return !!userId && userId === pulledFor;
+}
+
 type Store = ReturnType<typeof useAppStore.getState>;
 
 const SCALAR_KEYS = [

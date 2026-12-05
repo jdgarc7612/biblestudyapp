@@ -19,7 +19,6 @@ import {
 } from "../../lib/reflect";
 import { AI_PURPLE } from "../../constants/ai";
 
-const EARTH = "#C19A6B";
 
 /**
  * Reflect with AI: under a reader's answers, one tap sends what they wrote (and the passage) for a
