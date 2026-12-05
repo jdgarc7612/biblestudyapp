@@ -725,7 +725,11 @@ function ChapterReader({
 
   // Where the verse bar goes: under the chapter as on other phones, or in the Duo's side panel.
   // With the panel hidden, or holding a second translation, Ask AI or Go Deeper, it stays under the chapter.
-  const barInMain = !split || (inRow && (paneHidden || !!parallel || !!aiParams || deepDiveOpen));
+  // Upright, the compact bar stays under the chapter as on other phones, and Study opens below.
+  const barInMain =
+    !split ||
+    (split === "column" && !(selection && sheetOpen)) ||
+    (inRow && (paneHidden || !!parallel || !!aiParams || deepDiveOpen));
 
   const chapterNav = (
       <View
@@ -957,9 +961,9 @@ function ChapterReader({
     ) : null;
 
   // iPhone Duo, open: the half beside the chapter. Sideways it is always there; upright it opens
-  // below the fold when a verse is selected, so reading keeps the full screen otherwise.
-  const paneShown = (inRow && !paneHidden) || (split === "column" && !!selection);
+  // below the fold when a verse is studied, so reading keeps the full screen otherwise.
   const studyInPane = !!selection && sheetOpen;
+  const paneShown = (inRow && !paneHidden) || (split === "column" && studyInPane);
   const aiShown = inRow && !!aiParams && !studyInPane;
   const mainStyle = !paneShown
     ? { flex: 1 }
@@ -1006,7 +1010,8 @@ function ChapterReader({
           onClose={() => setParallel(null)}
         />
       ) : selection ? (
-        selectionBar
+        // Sideways, the verse menu sits at the bottom of the panel, within reach of the thumb.
+        <View style={{ flex: 1, justifyContent: "flex-end" }}>{selectionBar}</View>
       ) : (
         <ScrollView contentContainerStyle={{ padding: 24 }}>
           <Text className="text-xs font-semibold tracking-wide uppercase text-brand-earth mb-1">Study</Text>
