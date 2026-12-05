@@ -151,7 +151,10 @@ function NudgeSheet({ groupId, member, onClose }: { groupId: string; member: Gro
     const r = await sendNudge(groupId, member.user_id, kind);
     setBusy(null);
     if (r.error) setError(r.error);
-    else onClose();
+    else {
+      useAppStore.getState().noteNudgeSent();
+      onClose();
+    }
   };
   return (
     <Sheet visible onClose={onClose}>

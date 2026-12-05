@@ -14,6 +14,8 @@ export interface AccountUser {
   id: string;
   email: string | null;
   provider: string | null;
+  /** When the account was made (ISO). */
+  createdAt?: string | null;
 }
 
 interface AccountState {
@@ -85,7 +87,7 @@ export function initAccount() {
     if (event === "SIGNED_IN" && u) reportSignIn(u);
     useAccount.setState({
       ready: true,
-      user: u ? { id: u.id, email: u.email ?? null, provider: u.app_metadata?.provider ?? null } : null,
+      user: u ? { id: u.id, email: u.email ?? null, provider: u.app_metadata?.provider ?? null, createdAt: u.created_at ?? null } : null,
     });
     // Supabase asks that no other Supabase call runs inside this callback, so defer the sync.
     setTimeout(() => {

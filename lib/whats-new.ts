@@ -32,6 +32,27 @@ export interface WhatsNewRelease {
 
 export const RELEASES: WhatsNewRelease[] = [
   {
+    id: "2026-12-05-badges",
+    date: "2026-12-05",
+    title: "Badges for your walk",
+    items: [
+      {
+        id: "badges",
+        icon: "shield-outline",
+        title: "36 badges to earn",
+        line: "For reading, study, memory, prayer and friends, growing to gold.",
+        href: "/badges",
+      },
+      {
+        id: "reading-log",
+        icon: "book-outline",
+        title: "Chapters you've read",
+        line: "Omeora keeps the chapters you read, for badges like The Gospels.",
+        href: "/badges",
+      },
+    ],
+  },
+  {
     id: "2026-12-04-prayer",
     date: "2026-12-04",
     title: "Grow, and prayer that listens first",

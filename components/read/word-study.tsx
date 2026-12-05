@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 import { serifFont } from "../../constants/fonts";
+import { useAppStore } from "../../store/useAppStore";
 import { track } from "../../lib/activity";
 import { formatReference, getBook, type TranslationId } from "../../lib/bible";
 import { useCrossReferenceText, type CrossReference } from "../../lib/cross-references";
@@ -43,6 +44,10 @@ export function WordStudy(props: Props) {
   const lang = languageOf(props.bookId);
   const { verses, loading, error } = useOriginalWords(props.bookId, props.chapter, props.start, props.end);
   const [selected, setSelected] = useState<{ strongs: number; word: OriginalWord } | null>(null);
+  // Each Hebrew or Greek word looked up counts once toward the Original words badge.
+  useEffect(() => {
+    if (selected) useAppStore.getState().noteBadgeEvent("original-word", `${lang}${selected.strongs}`);
+  }, [selected?.strongs, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Open on the word a context note pointed to, or else on the verse's least common key word.
   useEffect(() => {

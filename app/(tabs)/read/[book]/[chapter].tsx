@@ -227,10 +227,10 @@ function ChapterReader({
     engagementLoggedRef.current = false;
     const timer = setTimeout(() => {
       engagementLoggedRef.current = true;
-      logReadEngagement();
+      logReadEngagement({ book: bookId, chapter: chapterNum });
     }, READ_ENGAGEMENT_SECONDS * 1000);
     return () => clearTimeout(timer);
-  }, [chapterNum, logReadEngagement]);
+  }, [bookId, chapterNum, logReadEngagement]);
 
   const verseSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
@@ -260,7 +260,7 @@ function ChapterReader({
     const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
     if (contentOffset.y + layoutMeasurement.height >= contentSize.height - 40) {
       engagementLoggedRef.current = true;
-      logReadEngagement();
+      logReadEngagement({ book: bookId, chapter: chapterNum });
     }
   };
 

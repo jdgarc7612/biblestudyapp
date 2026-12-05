@@ -5,6 +5,8 @@ import { Ionicons } from "@expo/vector-icons";
 
 import { Sheet } from "../memory/sheet";
 import { serifFont } from "../../constants/fonts";
+import { localDateString } from "../../lib/date";
+import { useAppStore } from "../../store/useAppStore";
 import {
   findReferences,
   getCachedBook,
@@ -211,7 +213,15 @@ export function FormattedText({
   const { check, count } = useVerseCheck(text, onReferencePress ? translation : undefined);
   const [preview, setPreview] = useState<FoundReference | null>(null);
   const isMissing = check && !check.pending ? (ref: FoundReference) => referenceExists(ref, count) === false : undefined;
-  const onPress = onReferencePress && translation ? setPreview : onReferencePress;
+  const open = onReferencePress && translation ? setPreview : onReferencePress;
+  // Opening a verse an answer cites counts toward the Like the Bereans badge.
+  const onPress = open
+    ? (ref: FoundReference) => {
+        const verses = ref.verse ? `:${ref.verse}${ref.endVerse ? `-${ref.endVerse}` : ""}` : "";
+        useAppStore.getState().noteBadgeEvent("cited-verse", `${localDateString()}|${ref.book.id}.${ref.chapter}${verses}`);
+        open(ref);
+      }
+    : undefined;
   const note = check ? verseCheckNote(check) : "";
   const allReal = !!check && !check.missing.length;
 
