@@ -1,12 +1,18 @@
 import { Image } from "expo-image";
 import { useMemo } from "react";
+import { View } from "react-native";
 
-import { badgeDataUri } from "../../lib/badge-art";
+import { badgeDataUri, MEDALLION } from "../../lib/badge-art";
 import { AREA_COLOR, tierMetal, type BadgeState } from "../../lib/badges";
+import { planCover } from "../../lib/plan-covers";
 
-/** One badge's art at the given width (the shield is 7:6 tall). Greyed out until earned. */
+/**
+ * One badge's art at the given width (the shield is 7:6 tall). Greyed out until earned. A finished
+ * guided study's badge shows that study's cover in a round frame on the shield.
+ */
 export function BadgeArt({ badge, size }: { badge: BadgeState; size: number }) {
   const { def, tier, label } = badge;
+  const cover = def.id.startsWith("study-") ? planCover(def.id.slice("study-".length)) : null;
   const uri = useMemo(
     () =>
       badgeDataUri({
@@ -17,15 +23,29 @@ export function BadgeArt({ badge, size }: { badge: BadgeState; size: number }) {
         metal: def.goals.length > 1 && tier > 0 ? tierMetal(tier, def.goals.length) : undefined,
         label,
         locked: tier === 0,
+        medallion: !!cover,
       }),
-    [def, tier, label]
+    [def, tier, label, cover]
   );
+  const unit = size / 120;
   return (
-    <Image
-      source={{ uri }}
-      style={{ width: size, height: (size * 140) / 120, opacity: tier === 0 ? 0.55 : 1 }}
-      contentFit="contain"
-      accessible={false}
-    />
+    <View style={{ width: size, height: size * (140 / 120), opacity: tier === 0 ? 0.55 : 1 }}>
+      <Image source={{ uri }} style={{ width: size, height: (size * 140) / 120 }} contentFit="contain" accessible={false} />
+      {cover ? (
+        <Image
+          source={cover}
+          contentFit="cover"
+          accessible={false}
+          style={{
+            position: "absolute",
+            left: (MEDALLION.cx - MEDALLION.r) * unit,
+            top: (MEDALLION.cy - MEDALLION.r) * unit,
+            width: MEDALLION.r * 2 * unit,
+            height: MEDALLION.r * 2 * unit,
+            borderRadius: MEDALLION.r * unit,
+          }}
+        />
+      ) : null}
+    </View>
   );
 }

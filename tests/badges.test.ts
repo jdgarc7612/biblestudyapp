@@ -147,3 +147,7 @@ test("small badge counts keep each thing once, and days of prayer come from the 
 test("reading logs from two devices combine day by day, and so do badge counts", () => {
   assert.deepEqual(mergeReadLogs({ "cited-verse": ["a"] }, { "cited-verse": ["a", "b"] }), { "cited-verse": ["a", "b"] });
 });
+
+test("each badge has art of its own", () => {
+  assert.equal(new Set(BADGES.map((b) => b.glyph)).size, BADGES.length);
+});

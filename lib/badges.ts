@@ -19,11 +19,35 @@ export type BadgeArea = "reading" | "studies" | "memory" | "prayer" | "journal" 
 export type BadgeGlyph =
   | "lamp"
   | "book"
+  | "bible"
+  | "shelf"
+  | "lyre"
+  | "lens"
+  | "summit"
+  | "laurel"
+  | "highlight"
+  | "signpost"
   | "sprout"
+  | "heart"
+  | "cards"
+  | "target"
+  | "flag"
+  | "hands"
   | "dove"
+  | "olive"
+  | "stillwater"
+  | "candle"
+  | "quill"
   | "journal"
+  | "margin"
+  | "marker"
   | "ask"
+  | "bookmark"
+  | "scroll"
+  | "letters"
+  | "pair"
   | "together"
+  | "megaphone"
   | "wreath"
   | "cross"
   | "sunrise"
@@ -115,42 +139,42 @@ const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 export const BADGES: BadgeDef[] = [
   // Reading
   { id: "read-streak", area: "reading", glyph: "lamp", name: "Reading streak", goals: [7, 30, 100, 365], unit: "days", what: (g) => `Read ${g} days in a row`, value: (f) => f.longestRead, ref: "Psalm 119:105" },
-  { id: "first-chapter", area: "reading", glyph: "lamp", name: "First chapter", goals: [1], what: () => "Read your first chapter in Omeora", value: (f) => yes(f.readAny) },
-  { id: "whole-book", area: "reading", glyph: "book", name: "Whole books", goals: [1, 5, 20], unit: "books", what: (g) => `Read every chapter of ${g} ${plural(g, "book", "books")} of the Bible`, value: (f) => f.booksRead },
-  { id: "gospels", area: "reading", glyph: "book", name: "The Gospels", goals: [1], what: () => "Read all of Matthew, Mark, Luke and John", value: (f) => yes(f.gospels), ref: "John 20:31" },
-  { id: "psalms-proverbs", area: "reading", glyph: "book", name: "Psalms and Proverbs", goals: [1], what: () => "Read all 150 Psalms and 31 Proverbs", value: (f) => yes(f.psalmsProverbs) },
-  { id: "read-with-care", area: "reading", glyph: "book", name: "Read with care", goals: [10, 50, 100], unit: "chapters", what: (g) => `Pass the quick check after ${g} chapters`, value: (f) => f.quickChecks, ref: "2 Timothy 2:15" },
-  { id: "through-bible", area: "reading", glyph: "book", name: "Through the Bible", goals: [1, 2], what: (g) => (g === 1 ? "Read the whole New Testament" : "Read the whole Bible"), value: (f) => (f.wholeBible ? 2 : f.newTestament ? 1 : 0), ref: "2 Timothy 3:16" },
+  { id: "first-chapter", area: "reading", glyph: "book", name: "First chapter", goals: [1], what: () => "Read your first chapter in Omeora", value: (f) => yes(f.readAny) },
+  { id: "whole-book", area: "reading", glyph: "bible", name: "Whole books", goals: [1, 5, 20], unit: "books", what: (g) => `Read every chapter of ${g} ${plural(g, "book", "books")} of the Bible`, value: (f) => f.booksRead },
+  { id: "gospels", area: "reading", glyph: "shelf", name: "The Gospels", goals: [1], what: () => "Read all of Matthew, Mark, Luke and John", value: (f) => yes(f.gospels), ref: "John 20:31" },
+  { id: "psalms-proverbs", area: "reading", glyph: "lyre", name: "Psalms and Proverbs", goals: [1], what: () => "Read all 150 Psalms and 31 Proverbs", value: (f) => yes(f.psalmsProverbs) },
+  { id: "read-with-care", area: "reading", glyph: "lens", name: "Read with care", goals: [10, 50, 100], unit: "chapters", what: (g) => `Pass the quick check after ${g} chapters`, value: (f) => f.quickChecks, ref: "2 Timothy 2:15" },
+  { id: "through-bible", area: "reading", glyph: "summit", name: "Through the Bible", goals: [1, 2], what: (g) => (g === 1 ? "Read the whole New Testament" : "Read the whole Bible"), value: (f) => (f.wholeBible ? 2 : f.newTestament ? 1 : 0), ref: "2 Timothy 3:16" },
   // Studies
-  { id: "studies-finished", area: "studies", glyph: "book", name: "Studies finished", goals: [5, 10, 25], unit: "studies", what: (g) => `Finish ${g} guided studies`, value: (f) => f.finishedPlans.length },
-  { id: "passage-studies", area: "studies", glyph: "book", name: "Passage studies", goals: [5, 15, 40], unit: "studies", what: (g) => `Finish ${g} passage studies`, value: (f) => f.passageStudies },
-  { id: "every-method", area: "studies", glyph: "book", name: "Every method", goals: [Object.keys(STUDY_METHODS).length], what: () => "Finish a passage study with each study method", value: (f) => f.methodsUsed },
+  { id: "studies-finished", area: "studies", glyph: "laurel", name: "Studies finished", goals: [5, 10, 25], unit: "studies", what: (g) => `Finish ${g} guided studies`, value: (f) => f.finishedPlans.length },
+  { id: "passage-studies", area: "studies", glyph: "highlight", name: "Passage studies", goals: [5, 15, 40], unit: "studies", what: (g) => `Finish ${g} passage studies`, value: (f) => f.passageStudies },
+  { id: "every-method", area: "studies", glyph: "signpost", name: "Every method", goals: [Object.keys(STUDY_METHODS).length], what: () => "Finish a passage study with each study method", value: (f) => f.methodsUsed },
   // Memory
   { id: "memory-streak", area: "memory", glyph: "sprout", name: "Memory streak", goals: [7, 30, 100], unit: "days", what: (g) => `Practice memory verses ${g} days in a row`, value: (f) => f.longestMemory },
-  { id: "verses-hidden", area: "memory", glyph: "sprout", name: "Verses hidden", goals: [10, 25, 50, 100], unit: "verses", what: (g) => `Add ${g} verses to memorize`, value: (f) => f.verses, ref: "Psalm 119:11" },
-  { id: "whole-passage", area: "memory", glyph: "sprout", name: "A whole passage", goals: [1], what: () => "Memorize a passage of 5 or more verses, like Psalm 23", value: (f) => yes(f.longestPassage >= 5) },
-  { id: "perfect-recall", area: "memory", glyph: "sprout", name: "Perfect recall", goals: [10], unit: "reviews", what: (g) => `Finish a memory review without a miss on ${g} days`, value: (f) => f.perfectRecalls },
-  { id: "challenge-finished", area: "memory", glyph: "sprout", name: "Challenge finished", goals: [1], what: () => "Learn every verse of a memory challenge with friends", value: (f) => yes(f.challengesFinished > 0), ref: "Colossians 3:16" },
+  { id: "verses-hidden", area: "memory", glyph: "heart", name: "Verses hidden", goals: [10, 25, 50, 100], unit: "verses", what: (g) => `Add ${g} verses to memorize`, value: (f) => f.verses, ref: "Psalm 119:11" },
+  { id: "whole-passage", area: "memory", glyph: "cards", name: "A whole passage", goals: [1], what: () => "Memorize a passage of 5 or more verses, like Psalm 23", value: (f) => yes(f.longestPassage >= 5) },
+  { id: "perfect-recall", area: "memory", glyph: "target", name: "Perfect recall", goals: [10], unit: "reviews", what: (g) => `Finish a memory review without a miss on ${g} days`, value: (f) => f.perfectRecalls },
+  { id: "challenge-finished", area: "memory", glyph: "flag", name: "Challenge finished", goals: [1], what: () => "Learn every verse of a memory challenge with friends", value: (f) => yes(f.challengesFinished > 0), ref: "Colossians 3:16" },
   // Prayer
-  { id: "first-prayer", area: "prayer", glyph: "dove", name: "First prayer", goals: [1], what: () => "Write your first prayer", value: (f) => yes(f.prayers > 0) },
+  { id: "first-prayer", area: "prayer", glyph: "hands", name: "First prayer", goals: [1], what: () => "Write your first prayer", value: (f) => yes(f.prayers > 0) },
   { id: "answered", area: "prayer", glyph: "dove", name: "Answered", goals: [1, 10, 25], unit: "answered", what: (g) => (g === 1 ? "Mark your first answered prayer" : `Mark ${g} prayers answered`), value: (f) => f.answered, ref: "Psalm 66:19" },
-  { id: "your-will", area: "prayer", glyph: "dove", name: "Your will be done", goals: [1], what: () => "Record a prayer God answered differently than you asked", value: (f) => yes(f.answeredDifferently > 0), ref: "Luke 22:42" },
-  { id: "be-still", area: "prayer", glyph: "dove", name: "Be still", goals: [1, 10, 30], unit: "times", what: (g) => (g === 1 ? "Finish your first Listen and pray" : `Finish Listen and pray ${g} times`), value: (f) => f.stillTimes, ref: "Psalm 46:10" },
-  { id: "pray-without-ceasing", area: "prayer", glyph: "dove", name: "Pray without ceasing", goals: [7, 30, 100], unit: "days", what: (g) => `Pray in Omeora on ${g} different days`, value: (f) => f.prayerDays, ref: "1 Thessalonians 5:17" },
+  { id: "your-will", area: "prayer", glyph: "olive", name: "Your will be done", goals: [1], what: () => "Record a prayer God answered differently than you asked", value: (f) => yes(f.answeredDifferently > 0), ref: "Luke 22:42" },
+  { id: "be-still", area: "prayer", glyph: "stillwater", name: "Be still", goals: [1, 10, 30], unit: "times", what: (g) => (g === 1 ? "Finish your first Listen and pray" : `Finish Listen and pray ${g} times`), value: (f) => f.stillTimes, ref: "Psalm 46:10" },
+  { id: "pray-without-ceasing", area: "prayer", glyph: "candle", name: "Pray without ceasing", goals: [7, 30, 100], unit: "days", what: (g) => `Pray in Omeora on ${g} different days`, value: (f) => f.prayerDays, ref: "1 Thessalonians 5:17" },
   // Journal and notes
-  { id: "first-entry", area: "journal", glyph: "journal", name: "First entry", goals: [1], what: () => "Write your first journal entry", value: (f) => yes(f.entries > 0) },
+  { id: "first-entry", area: "journal", glyph: "quill", name: "First entry", goals: [1], what: () => "Write your first journal entry", value: (f) => yes(f.entries > 0) },
   { id: "journal", area: "journal", glyph: "journal", name: "Journal", goals: [10, 50, 100], unit: "entries", what: (g) => `Write ${g} journal entries`, value: (f) => f.entries },
-  { id: "margins", area: "journal", glyph: "journal", name: "In the margins", goals: [25, 100], unit: "notes", what: (g) => `Write ${g} verse notes`, value: (f) => f.notes },
-  { id: "highlighter", area: "journal", glyph: "journal", name: "Highlighter", goals: [10], unit: "books", what: (g) => `Highlight verses in ${g} different books`, value: (f) => f.highlightBooks },
+  { id: "margins", area: "journal", glyph: "margin", name: "In the margins", goals: [25, 100], unit: "notes", what: (g) => `Write ${g} verse notes`, value: (f) => f.notes },
+  { id: "highlighter", area: "journal", glyph: "marker", name: "Highlighter", goals: [10], unit: "books", what: (g) => `Highlight verses in ${g} different books`, value: (f) => f.highlightBooks },
   // Ask AI
   { id: "first-question", area: "ai", glyph: "ask", name: "First question", goals: [1], what: () => "Ask Omeora your first question", value: (f) => yes(f.aiAsked > 0), ref: "Matthew 7:7" },
-  { id: "kept-answers", area: "ai", glyph: "ask", name: "Kept answers", goals: [10], unit: "saved", what: (g) => `Save ${g} answers worth coming back to`, value: (f) => f.aiSaved },
-  { id: "bereans", area: "ai", glyph: "ask", name: "Like the Bereans", goals: [25], unit: "verses", what: (g) => `Open ${g} verses that answers cite, to see for yourself`, value: (f) => f.citedOpened, ref: "Acts 17:11" },
-  { id: "original-words", area: "ai", glyph: "ask", name: "Original words", goals: [10], unit: "words", what: (g) => `Look up ${g} Hebrew or Greek words`, value: (f) => f.originalWords },
+  { id: "kept-answers", area: "ai", glyph: "bookmark", name: "Kept answers", goals: [10], unit: "saved", what: (g) => `Save ${g} answers worth coming back to`, value: (f) => f.aiSaved },
+  { id: "bereans", area: "ai", glyph: "scroll", name: "Like the Bereans", goals: [25], unit: "verses", what: (g) => `Open ${g} verses that answers cite, to see for yourself`, value: (f) => f.citedOpened, ref: "Acts 17:11" },
+  { id: "original-words", area: "ai", glyph: "letters", name: "Original words", goals: [10], unit: "words", what: (g) => `Look up ${g} Hebrew or Greek words`, value: (f) => f.originalWords },
   // Friends
-  { id: "first-friend", area: "friends", glyph: "together", name: "First friend", goals: [1], what: () => "Add your first friend", value: (f) => yes(f.friends > 0) },
+  { id: "first-friend", area: "friends", glyph: "pair", name: "First friend", goals: [1], what: () => "Add your first friend", value: (f) => yes(f.friends > 0) },
   { id: "together", area: "friends", glyph: "together", name: "Better together", goals: [1], what: () => "Finish a guided study with friends", value: (f) => yes(f.studiedTogether > 0), ref: "Ecclesiastes 4:9" },
-  { id: "encourager", area: "friends", glyph: "together", name: "Encourager", goals: [10], unit: "nudges", what: (g) => `Send friends ${g} nudges in your studies`, value: (f) => f.nudgesSent, ref: "1 Thessalonians 5:11" },
+  { id: "encourager", area: "friends", glyph: "megaphone", name: "Encourager", goals: [10], unit: "nudges", what: (g) => `Send friends ${g} nudges in your studies`, value: (f) => f.nudgesSent, ref: "1 Thessalonians 5:11" },
   // Seasons
   { id: "advent", area: "seasons", glyph: "wreath", name: "Advent", goals: [1], what: () => "Read every day from December 1 to 24", value: (f) => yes(f.advent) },
   { id: "holy-week", area: "seasons", glyph: "cross", name: "Holy Week", goals: [1], what: () => "Read every day from Palm Sunday to Easter", value: (f) => yes(f.holyWeek) },
