@@ -76,6 +76,14 @@
           "color": "#4A6FA5",
           "defaultChannel": "reminders"
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Omeora uses your photos only when you choose one for your profile picture.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
       ]
     ],
     "experiments": {

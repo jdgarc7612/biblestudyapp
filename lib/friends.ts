@@ -26,6 +26,7 @@ export interface MyProfile {
   username: string;
   display_name: string | null;
   share_activity: boolean;
+  avatar?: string | null;
 }
 
 export interface GroupInvite {
@@ -109,6 +110,7 @@ export interface FeedItem {
   user_id: string;
   username: string;
   display_name: string | null;
+  avatar?: string | null;
   kind: ActivityKind;
   ref: string;
   color: string | null;

@@ -2,6 +2,9 @@ import { Ionicons } from "@expo/vector-icons";
 import { useState, type ReactNode } from "react";
 import { ActivityIndicator, Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 
+import { Image } from "expo-image";
+
+import { avatarUrl } from "../../lib/avatar";
 import { blockUser, removeFriend, reportUser } from "../../lib/friends";
 import { initial, personLabel, REPORT_REASONS, type Person, type ReportReason } from "../../lib/together";
 
@@ -11,7 +14,25 @@ export const EARTH = "#C19A6B";
 /** Warm, quiet colors for avatar circles, picked by username so each person keeps theirs. */
 const AVATAR_TONES = ["#4A6FA5", "#C19A6B", "#6B8F71", "#9A6B8F", "#B5735A", "#5A8DA8"];
 
-export function Avatar({ person, size = 40 }: { person: Pick<Person, "username" | "display_name">; size?: number }) {
+export function Avatar({
+  person,
+  size = 40,
+}: {
+  person: Pick<Person, "username" | "display_name" | "avatar">;
+  size?: number;
+}) {
+  if (person.avatar) {
+    return (
+      <Image
+        source={{ uri: avatarUrl(person.avatar) }}
+        style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: "#4A6FA51A" }}
+        contentFit="cover"
+        transition={150}
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+      />
+    );
+  }
   let hash = 0;
   for (const ch of person.username) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
   const tone = AVATAR_TONES[hash % AVATAR_TONES.length];
@@ -114,7 +135,7 @@ export function Sheet({ visible, onClose, children }: { visible: boolean; onClos
   );
 }
 
-function SheetRow({ icon, label, onPress, danger }: { icon: keyof typeof Ionicons.glyphMap; label: string; onPress: () => void; danger?: boolean }) {
+export function SheetRow({ icon, label, onPress, danger }: { icon: keyof typeof Ionicons.glyphMap; label: string; onPress: () => void; danger?: boolean }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button" className="flex-row items-center py-3.5 active:opacity-60">
       <Ionicons name={icon} size={19} color={danger ? "#DC2626" : "#6B7280"} />

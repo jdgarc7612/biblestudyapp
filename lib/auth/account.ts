@@ -6,6 +6,7 @@ import { analyticsEvent } from "../analytics";
 import { setSocialUser, startTogetherWatch } from "../friends";
 import { friendlySignInError } from "../beta";
 import { forgetThisDevice } from "../push";
+import { removeAllMyPhotos } from "../avatar";
 import { getSupabase } from "../supabase";
 import { flushSync, setSyncUser, startSync } from "../sync";
 
@@ -131,6 +132,8 @@ export async function signOut(): Promise<void> {
 export async function deleteAccount(): Promise<string | null> {
   const supabase = getSupabase();
   if (!supabase) return "Sign-in isn't switched on yet.";
+  const userId = (await supabase.auth.getSession()).data.session?.user.id;
+  if (userId) await removeAllMyPhotos(userId).catch(() => undefined);
   const { error } = await supabase.rpc("delete_my_account");
   if (error) return "Your account couldn't be deleted just now. Please try again.";
   await setSyncUser(null);
