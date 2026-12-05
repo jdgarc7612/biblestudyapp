@@ -28,3 +28,18 @@ test("a word that's really missing still counts", () => {
 test("a dash standing alone isn't a word", () => {
   assert.equal(diffVerse("Grace — and peace", "grace and peace").accuracy, 1);
 });
+
+test("a hyphenated word counts whether it's typed with a hyphen, a space or run together (James 1:15)", () => {
+  const verse =
+    "Then after desire has conceived, it gives birth to sin; and sin, when it is full-grown, gives birth to death.";
+  const typed = "Then after desire has conceived it gives birth to sin and sin when it is";
+  for (const word of ["full grown", "full-grown", "fullgrown", "Full Grown"]) {
+    assert.equal(diffVerse(verse, `${typed} ${word} gives birth to death`).accuracy, 1, word);
+  }
+  assert.equal(diffVerse("his mother-in-law", "his mother in law").accuracy, 1);
+});
+
+test("leaving out half of a hyphenated word still counts as a miss", () => {
+  assert.ok(diffVerse("when it is full-grown, gives", "when it is full gives").accuracy < 1);
+  assert.ok(diffVerse("when it is full-grown, gives", "when it is grown gives").accuracy < 1);
+});
