@@ -354,10 +354,13 @@ async function requireReader(
     token,
     accountDay(request.headers.get("X-Timezone"))
   );
-  let check = await quota.recordExtra();
+  // The database only counts this request while today is under the limit, so refused requests
+  // never use up a slot. A count over the limit means the day was already full.
+  const limit = extraLimit(env);
+  let check = await quota.recordExtra(limit);
   // Until supabase/ai-guards.sql has been run there is no count, so only check the sign-in.
   if (check === "missing") check = await quota.used();
-  else if (typeof check === "number" && check > extraLimit(env)) {
+  else if (typeof check === "number" && check > limit) {
     return json({ error: "That's all of today's study help. More tomorrow.", code: "daily_limit" }, 429, cors);
   }
   if (check === "signed_out") return json({ error: `Please sign in again to ${what}.`, code: "signed_out" }, 401, cors);

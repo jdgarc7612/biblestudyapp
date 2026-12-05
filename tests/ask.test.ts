@@ -53,3 +53,21 @@ test("a missing or overlong question is refused", () => {
   assert.throws(() => validateAsk({ question: "  " }), BadRequest);
   assert.throws(() => validateAsk({ question: "x".repeat(1501) }), BadRequest);
 });
+
+test("joined turns are capped again after they're merged", () => {
+  const ask = validateAsk({
+    question: "Keep going?",
+    history: [
+      { role: "user", content: "u".repeat(2500) },
+      { role: "user", content: "v".repeat(2500) },
+      { role: "assistant", content: "a".repeat(6000) },
+      { role: "assistant", content: "b".repeat(6000) },
+      { role: "assistant", content: "c".repeat(6000) },
+    ],
+  });
+  assert.equal(ask.history.length, 2);
+  assert.equal(ask.history[0].content.length, MAX_USER_HISTORY_CHARS);
+  assert.equal(ask.history[1].content.length, MAX_ASSISTANT_HISTORY_CHARS);
+  assert.ok(ask.history[0].content.startsWith("u"));
+  assert.ok(ask.history[1].content.startsWith("a"));
+});
