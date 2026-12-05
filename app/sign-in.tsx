@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -11,9 +12,10 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "../components/safe-area-view";
 
 import { AppleButton } from "../components/account/apple-button";
+import { useColorScheme } from "../hooks/use-color-scheme";
 import { useGateView } from "../hooks/use-gate-view";
 import { rememberGivenName, sendEmailCode, useAccount, verifyEmailCode } from "../lib/auth/account";
 import { isNativeAppleSignInAvailable, signInWithApple } from "../lib/auth/apple";
@@ -27,6 +29,7 @@ export default function SignInScreen() {
   const user = useAccount((s) => s.user);
   // During the private test, sign-in is the way in: email codes only, at the invited address.
   const inviteOnly = useGateView() !== "open";
+  const dark = useColorScheme() === "dark";
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
   const [step, setStep] = useState<"email" | "code">("email");
@@ -44,7 +47,11 @@ export default function SignInScreen() {
   // Once signed in (by any route), close this screen.
   useEffect(() => {
     if (!user) return;
-    if (router.canGoBack()) router.back();
+    // A new account picks the username friends will find them by (they can skip it).
+    if (useAccount.getState().justSignedUp) {
+      useAccount.setState({ justSignedUp: false });
+      router.replace({ pathname: "/friends/username", params: { welcome: "1" } });
+    } else if (router.canGoBack()) router.back();
     else router.replace("/");
   }, [user, router]);
 
@@ -109,9 +116,17 @@ export default function SignInScreen() {
             </Pressable>
           </View>
 
-          <View className="w-14 h-14 rounded-full bg-brand-blue/10 items-center justify-center mb-5">
-            <Ionicons name="cloud-done-outline" size={26} color="#4A6FA5" />
-          </View>
+          <Image
+            source={
+              dark
+                ? require("../assets/images/omeora-mark-dark.png")
+                : require("../assets/images/omeora-mark-light.png")
+            }
+            accessibilityRole="image"
+            accessibilityLabel="Omeora"
+            resizeMode="contain"
+            style={{ width: 56, height: 56, marginLeft: -6, marginBottom: 18 }}
+          />
           <Text className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
             {inviteOnly ? "Sign in to Omeora" : "Keep your progress safe"}
           </Text>

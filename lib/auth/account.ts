@@ -2,7 +2,11 @@ import { create } from "zustand";
 
 import { useAppStore } from "../../store/useAppStore";
 import { flushActivity, setActivityUser } from "../activity";
+import { analyticsEvent } from "../analytics";
+import { setSocialUser, startTogetherWatch } from "../friends";
 import { friendlySignInError } from "../beta";
+import { forgetThisDevice } from "../push";
+import { removeAllMyPhotos } from "../avatar";
 import { getSupabase } from "../supabase";
 import { flushSync, setSyncUser, startSync } from "../sync";
 
@@ -10,15 +14,19 @@ export interface AccountUser {
   id: string;
   email: string | null;
   provider: string | null;
+  /** When the account was made (ISO). */
+  createdAt?: string | null;
 }
 
 interface AccountState {
   /** False until the saved sign-in (if any) has been checked. */
   ready: boolean;
   user: AccountUser | null;
+  /** True right after a brand-new account's first sign-in (sign-in then offers a username). */
+  justSignedUp: boolean;
 }
 
-export const useAccount = create<AccountState>(() => ({ ready: false, user: null }));
+export const useAccount = create<AccountState>(() => ({ ready: false, user: null, justSignedUp: false }));
 
 let initialized = false;
 let pendingGivenName: string | undefined;
@@ -39,6 +47,30 @@ function fillInName(meta: Record<string, unknown> | undefined) {
   if (fromProvider && store.displayName === "You") store.setDisplayName(fromProvider);
 }
 
+const reportedSignIns = new Set<string>();
+
+/**
+ * Tells Google Analytics (web only) about a fresh sign-in: sign_up for a new account, login
+ * otherwise. Only the sign-in method is sent, never the email or account id. Supabase repeats
+ * SIGNED_IN when a tab comes back into focus, so only a sign-in from the last few minutes counts.
+ */
+function reportSignIn(u: {
+  id: string;
+  created_at?: string;
+  email_confirmed_at?: string;
+  last_sign_in_at?: string;
+  app_metadata?: { provider?: string };
+}) {
+  if (reportedSignIns.has(u.id) || !u.last_sign_in_at) return;
+  const signedInAt = Date.parse(u.last_sign_in_at);
+  if (!Number.isFinite(signedInAt) || Date.now() - signedInAt > 5 * 60_000) return;
+  reportedSignIns.add(u.id);
+  const firstAt = Date.parse(u.email_confirmed_at ?? u.created_at ?? "");
+  const isNew = Number.isFinite(firstAt) && Math.abs(signedInAt - firstAt) < 2 * 60_000;
+  analyticsEvent(isNew ? "sign_up" : "login", { method: u.app_metadata?.provider ?? "email" });
+  if (isNew) useAccount.setState({ justSignedUp: true });
+}
+
 /** Restores any saved sign-in and keeps sync pointed at the signed-in account. Call once. */
 export function initAccount() {
   if (initialized) return;
@@ -49,15 +81,18 @@ export function initAccount() {
     return;
   }
   startSync();
-  supabase.auth.onAuthStateChange((_event, session) => {
+  startTogetherWatch();
+  supabase.auth.onAuthStateChange((event, session) => {
     const u = session?.user;
+    if (event === "SIGNED_IN" && u) reportSignIn(u);
     useAccount.setState({
       ready: true,
-      user: u ? { id: u.id, email: u.email ?? null, provider: u.app_metadata?.provider ?? null } : null,
+      user: u ? { id: u.id, email: u.email ?? null, provider: u.app_metadata?.provider ?? null, createdAt: u.created_at ?? null } : null,
     });
     // Supabase asks that no other Supabase call runs inside this callback, so defer the sync.
     setTimeout(() => {
       setActivityUser(u?.id ?? null);
+      setSocialUser(u?.id ?? null);
       void setSyncUser(u?.id ?? null).then(() => {
         if (u) fillInName(u.user_metadata);
       });
@@ -83,21 +118,30 @@ export async function verifyEmailCode(email: string, code: string): Promise<stri
   return message !== error.message ? message : "That code didn't work. Check it, or send a new one.";
 }
 
-/** Signs out and leaves this device as a fresh guest. Progress stays in the account. */
-export async function signOut(): Promise<void> {
+/**
+ * Signs out and leaves this device as a fresh guest. Progress stays in the account.
+ * Returns "unsaved" (and changes nothing) when this device's latest changes couldn't be sent
+ * first, unless `force` is set, so signing out never quietly throws away work.
+ */
+export async function signOut(options?: { force?: boolean }): Promise<"signed-out" | "unsaved"> {
   const supabase = getSupabase();
-  if (!supabase) return;
-  await flushSync();
+  if (!supabase) return "signed-out";
+  const saved = await flushSync();
+  if (!saved && !options?.force) return "unsaved";
   await flushActivity();
+  await forgetThisDevice(); // reminders for this account stop coming to this device
   await setSyncUser(null);
   await supabase.auth.signOut();
   useAppStore.getState().resetLocalData();
+  return "signed-out";
 }
 
 /** Deletes the account and everything synced to it, then clears this device. */
 export async function deleteAccount(): Promise<string | null> {
   const supabase = getSupabase();
   if (!supabase) return "Sign-in isn't switched on yet.";
+  const userId = (await supabase.auth.getSession()).data.session?.user.id;
+  if (userId) await removeAllMyPhotos(userId).catch(() => undefined);
   const { error } = await supabase.rpc("delete_my_account");
   if (error) return "Your account couldn't be deleted just now. Please try again.";
   await setSyncUser(null);

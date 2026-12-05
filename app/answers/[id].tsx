@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "../../components/safe-area-view";
 
 import { formatAskedDate } from "../../components/ai/answer-card";
 import { NOTE_RESULT_TEXT, useAddAnswerToNote, useOpenAnswerPassage } from "../../components/ai/answer-actions";
@@ -12,6 +12,8 @@ import { displayQuestion, plainAnswer } from "../../lib/ai-answers";
 import type { FoundReference } from "../../lib/bible";
 import { writeClipboard } from "../../lib/clipboard";
 import { useAppStore } from "../../store/useAppStore";
+import { BackButton } from "../../components/back-button";
+import { useBack } from "../../hooks/use-back";
 
 const BLUE = "#4A6FA5";
 
@@ -22,6 +24,7 @@ export default function AnswerScreen() {
   const answer = useAppStore((s) => (id ? s.aiAnswers[id] : undefined));
   const setSaved = useAppStore((s) => s.setAiAnswerSaved);
   const deleteAnswer = useAppStore((s) => s.deleteAiAnswer);
+  const savedTranslation = useAppStore((s) => s.translation);
   const addToNote = useAddAnswerToNote();
   const openPassage = useOpenAnswerPassage();
   const [status, setStatus] = useState<string | null>(null);
@@ -36,7 +39,7 @@ export default function AnswerScreen() {
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => setStatus(null), 2600);
   };
-  const goBack = () => (router.canGoBack() ? router.back() : router.replace("/answers"));
+  const { goBack } = useBack("/answers");
   const openReference = (ref: FoundReference) =>
     router.push({
       pathname: "/read/[book]/[chapter]",
@@ -91,9 +94,7 @@ export default function AnswerScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
       <View className="flex-row items-center px-5 py-3 border-b border-gray-100 dark:border-gray-800">
-        <Pressable onPress={goBack} hitSlop={12} accessibilityLabel="Back" className="p-1 mr-2 active:opacity-60">
-          <Ionicons name="chevron-back" size={24} color={BLUE} />
-        </Pressable>
+        <BackButton fallback="/answers" className="p-1 mr-2" />
         <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1">Answer</Text>
         <Pressable
           onPress={actions[0].onPress}
@@ -135,6 +136,7 @@ export default function AnswerScreen() {
           className="text-base text-gray-800 dark:text-gray-200"
           style={{ lineHeight: 25 }}
           onReferencePress={openReference}
+          translation={answer.translation ?? savedTranslation}
         />
 
         <View className="flex-row flex-wrap mt-8" style={{ gap: 8 }}>

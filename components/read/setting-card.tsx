@@ -6,6 +6,8 @@ import { serifFont } from "../../constants/fonts";
 import { track } from "../../lib/activity";
 import type { ContextNote } from "../../data/study/context-notes";
 import { languageOf, strongsLabel, useLexiconEntry } from "../../lib/original-language";
+import { hasPlaces } from "../../data/study/places/geo";
+import { PlacesRow } from "./places";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -15,19 +17,23 @@ if (Platform.OS === "android") UIManager.setLayoutAnimationEnabledExperimental?.
 
 /**
  * "Setting" card above a chapter: one line until opened, then the historical and cultural
- * background and a word or two from the Hebrew or Greek worth noticing.
+ * background, a word or two from the Hebrew or Greek worth noticing, and (in the Gospels and
+ * Acts so far) a "Places and map" row that opens only when tapped.
  */
 export function SettingCard({
   note,
   bookId,
   onWord,
   onGoDeeper,
+  places = false,
 }: {
   note: ContextNote;
   bookId: string;
   onWord: (verse: number, strongs: number) => void;
   /** Opens the chapter's Go Deeper study; the button shows only when this is given. */
   onGoDeeper?: () => void;
+  /** Show the chapter's "Places and map" row, where the chapter has places. */
+  places?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const toggle = () => {
@@ -77,6 +83,7 @@ export function SettingCard({
               </View>
             </>
           )}
+          {places && hasPlaces(bookId, note.chapter) ? <PlacesRow bookId={bookId} chapter={note.chapter} /> : null}
           {onGoDeeper ? (
             <Pressable
               onPress={onGoDeeper}

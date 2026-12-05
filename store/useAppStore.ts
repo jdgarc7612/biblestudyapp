@@ -2,15 +2,21 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 import { track } from "../lib/activity";
+import { analyticsEvent } from "../lib/analytics";
 import { AI_DAILY_QUESTION_LIMIT } from "../lib/ai-config";
 import { DEFAULT_TRANSLATION, TranslationId } from "../lib/bible-types";
 import { localDateString } from "../lib/date";
+import { withBadgeEvent, type BadgeEventKind } from "../lib/badge-log";
 import {
   DAILY_ROUTINE_TOKEN_CAP,
   DAILY_SESSION_TOKENS,
+  EXTRA_QUESTION_COST,
   ONBOARDING_BONUS,
   PERFECT_RECALL_BONUS,
-  STREAK_FREEZE_COST,
+  RESTORE_COST_PER_DAY,
+  restoreOffer,
+  restoredStreak,
+  type StreakBreak,
   STREAK_MILESTONES,
   StreakKind,
   updateStreakForToday,
@@ -31,18 +37,50 @@ import {
   setAnswerSaved,
   type AiAnswer,
 } from "../lib/ai-answers";
+import { verseSuggestionsLeft } from "../lib/verse-suggest";
+import { REFLECTIONS_PER_ITEM, type PlanReflection, type Reflection } from "../lib/reflect";
 import storage from "../lib/storage";
+import {
+  clampTextSize,
+  DEFAULT_READING_FONT,
+  DEFAULT_TEXT_SIZE,
+  getReadingFont,
+  getReadingTheme,
+  type ReadingFontId,
+  type ReadingThemeId,
+} from "../lib/reading-prefs";
+import { DEFAULT_APPEARANCE, normalizeAppearance, type Appearance } from "../lib/appearance";
+import type { HomeGoal } from "../lib/home-goal";
 import {
   canFinish,
   dailyQuestionLimit,
   deletedStudy,
   hintsLeft,
   makeStudyId,
-  newSoapEntry,
+  methodInfo,
+  newStudyEntry,
+  stepText,
+  withStepText,
   type Passage,
-  type SoapStep,
   type StudyEntry,
+  type StudyMethod,
+  type StudyStep,
 } from "../lib/study-journal";
+import {
+  deletedEntry,
+  deletedPrayer,
+  makeJournalId,
+  newJournalEntry,
+  newPrayer,
+  withCategory,
+  withAnswer,
+  withCheckIn,
+  withVerse,
+  type JournalEntry,
+  type JournalVerse,
+  type PrayerCategory,
+  type PrayerRequest,
+} from "../lib/journal";
 import {
   applyHighlight,
   type HighlightColor,
@@ -111,6 +149,8 @@ export interface PlanAnswer {
 export interface ReadingLocation {
   book: string;
   chapter: number;
+  /** The verse near the top of the screen when reading stopped (an estimate). */
+  verse?: number;
 }
 
 interface AppState {
@@ -137,6 +177,22 @@ interface AppState {
   // Reading
   translation: TranslationId;
   lastRead: ReadingLocation | null;
+  /** Bible text size in Read (lib/reading-prefs.ts TEXT_SIZES index). This device only. */
+  readerTextSize: number;
+  /** Bold the first letters of each word in Read (lib/reading-prefs.ts boldStartSegments). This device only. */
+  readerBoldStart: boolean;
+  /** Bible text font in Read (lib/reading-prefs.ts READING_FONTS). This device only. */
+  readerFont: ReadingFontId;
+  /** Offer a quick check at the end of each chapter in Read (lib/quick-check.ts). This device only. */
+  chapterQuickCheck: boolean;
+  /** Dark, light or Auto (lib/appearance.ts). This device only. */
+  appearance: Appearance;
+  /** The reading theme in use (lib/reading-prefs.ts). Synced. */
+  readingTheme: ReadingThemeId;
+  /** Reading themes bought in the Rewards Shop. Synced. */
+  ownedReadingThemes: ReadingThemeId[];
+  /** What brings them here (lib/home-goal.ts): sets the main card on Home. Synced. Null until asked. */
+  homeGoal: HomeGoal | "skipped" | null;
 
   // Study notes, keyed by verse range id ("john-3-16-17").
   verseNotes: Record<string, VerseNote>;
@@ -151,16 +207,30 @@ interface AppState {
   planProgress: Record<string, PlanProgress>;
   /** Keyed "planId/day/question" (day and question from 1), see lib/plans.ts. */
   planAnswers: Record<string, PlanAnswer>;
+  /** Reflect with AI on a plan day's answers, keyed "plan-id/day" (lib/reflect.ts). */
+  planReflections: Record<string, PlanReflection>;
+  /** Studies saved for later from their info page, keyed by plan id. Unsaving keeps a dated record so it syncs. */
+  savedPlans: Record<string, { saved: boolean; updatedAt: number }>;
 
   /** Study journal entries (lib/study-journal.ts), keyed "study-...". Private, synced. */
   studyEntries: Record<string, StudyEntry>;
   /** Local date a study was last finished, which adds a bonus Ask AI question that day. */
   aiStudyBonusDate: string | null;
+  /** Suggest verses on journal entries: the day of the last tap and how many that day (lib/verse-suggest.ts). */
+  verseSuggestDate: string | null;
+  verseSuggestUsed: number;
+  /** Local date an extra Ask AI question was bought in the Rewards Shop (one a day). */
+  aiShopBonusDate: string | null;
+
+  /** Journal (lib/journal.ts): free entries and prayers. Private, synced, never logged or sent to AI. */
+  journalEntries: Record<string, JournalEntry>;
+  prayerRequests: Record<string, PrayerRequest>;
 
   // Read streak
   currentReadStreak: number;
   longestReadStreak: number;
   lastReadDate: string | null;
+  /** No longer used: Restore streak replaced freezes (kept so older synced copies still load). */
   readStreakFreezesAvailable: number;
 
   // Memory streak
@@ -168,12 +238,23 @@ interface AppState {
   longestMemoryStreak: number;
   lastMemoryCompletionDate: string | null;
   memoryStreakFreezesAvailable: number;
+  /** Streaks that ended today after a gap you can still restore (this device only). */
+  streakBreaks: Partial<Record<StreakKind, StreakBreak | null>>;
 
   // Earning caps / anti-gaming
   tokensEarnedToday: number;
   tokensEarnedTodayDate: string | null;
   perfectRecallBonusDate: string | null;
   milestonesAchieved: string[];
+  /** Chapters read, by local date ("2026-12-05": ["john:3"]). A day with none was read before the log began. Synced. */
+  readLog: Record<string, string[]>;
+  /** Nudges sent to friends in shared studies (counts toward the Encourager badge). Synced. */
+  nudgesSent: number;
+  /**
+   * Small things counted for badges, by kind, each a list of unique keys (so the same chapter's
+   * quick check on the same day counts once). Kinds are in lib/badges.ts BADGE_EVENTS. Synced.
+   */
+  badgeLog: Record<string, string[]>;
   onboardingBonusesClaimed: OnboardingBonusKey[];
 
   // AI usage: a free daily cap on live questions (stored on this device).
@@ -222,6 +303,20 @@ interface AppState {
   setDisplayName: (name: string) => void;
   setTranslation: (translation: TranslationId) => void;
   setLastRead: (location: ReadingLocation) => void;
+  setReaderTextSize: (index: number) => void;
+  setReaderBoldStart: (on: boolean) => void;
+  setReaderFont: (id: ReadingFontId) => void;
+  setChapterQuickCheck: (on: boolean) => void;
+  setAppearance: (appearance: Appearance) => void;
+  setReadingTheme: (id: ReadingThemeId) => void;
+  setHomeGoal: (goal: HomeGoal | "skipped") => void;
+  /** Buys a reading theme with tokens and starts using it. False if it can't be bought. */
+  purchaseReadingTheme: (id: ReadingThemeId) => boolean;
+  /**
+   * Records today's extra Ask AI question. With `charge`, spends the tokens (false if there aren't
+   * enough); without, only marks the day (it was already bought on another device).
+   */
+  markExtraQuestionBought: (charge: boolean) => boolean;
   /** Saves (or, with empty text, deletes) the note on a verse range. */
   saveVerseNote: (id: string, reference: string, text: string) => void;
   setLastStudy: (location: StudyLocation) => void;
@@ -230,6 +325,31 @@ interface AppState {
   /** Adds a verse or range to Saved. Never touches the Memory deck. */
   saveVerse: (id: string, entry: Pick<SavedVerse, "reference" | "translation" | "text">) => void;
   unsaveVerse: (id: string) => void;
+  /**
+   * Saves a journal entry's writing and verse; with no id, makes a new one (only if there's
+   * something written). Returns the entry's id, or null when nothing was made.
+   */
+  saveJournalEntry: (id: string | null, text: string, verse?: JournalVerse | null) => string | null;
+  deleteJournalEntry: (id: string) => void;
+  /**
+   * Saves a prayer's words; with no id, adds a new one, optionally with the passage it was prayed
+   * from and what stood out. Returns its id, or null if empty.
+   */
+  savePrayer: (
+    id: string | null,
+    text: string,
+    category?: PrayerCategory | null,
+    from?: { verse?: JournalVerse; heard?: string }
+  ) => string | null;
+  /** Ties a prayer to a passage or, with null, to none. */
+  setPrayerVerse: (id: string, verse: JournalVerse | null) => void;
+  /** Checks on a prayer that's still being prayed: it comes back for its next check-in later. */
+  checkInPrayer: (id: string) => void;
+  /** Files a prayer under a category or, with null, under none. */
+  setPrayerCategory: (id: string, category: PrayerCategory | null) => void;
+  /** Marks a prayer answered (with a note on how, and whether differently) or, with null, back to still praying. */
+  setPrayerAnswered: (id: string, answered: { note?: string; differently?: boolean } | null) => void;
+  deletePrayer: (id: string) => void;
   /** Makes a plan the active one, starting it fresh if it's new or already finished. */
   startPlan: (id: string, totalDays: number) => void;
   /** Starts a plan over from day 1. */
@@ -238,23 +358,40 @@ interface AppState {
   setPlanDayDone: (id: string, day: number, done: boolean, totalDays: number) => void;
   /** Stops following the active plan on Home; its progress is kept. */
   leavePlan: () => void;
+  /** Saves a study for later, or takes it off the saved list. */
+  toggleSavedPlan: (id: string) => void;
   /** Saves (or, with empty text, deletes) an answer to a reflection question. */
   savePlanAnswer: (id: string, text: string) => void;
-  /** Starts a new SOAP study of a passage and returns its id. */
-  startStudy: (passage: Passage) => string;
+  /** Keeps a plan day's AI reflection and counts it. False when none are left. */
+  savePlanReflection: (id: string, reflection: Reflection) => boolean;
+  /** Keeps a study's AI reflection and counts it. False when none are left. */
+  saveStudyReflection: (id: string, reflection: Reflection) => boolean;
+  /** Starts a new study of a passage with a method (SOAP by default) and returns its id. */
+  startStudy: (passage: Passage, method?: StudyMethod) => string;
   /** Saves writing in one step of a study. */
-  saveStudyStep: (id: string, step: SoapStep, text: string) => void;
+  saveStudyStep: (id: string, step: StudyStep, text: string) => void;
+  /** Counts one Suggest verses tap for today. False when none are left (lib/verse-suggest.ts). */
+  recordVerseSuggestion: () => boolean;
   /** Keeps an AI hint on the study and counts it. False when none are left. */
-  recordStudyHint: (id: string, step: SoapStep, hint: string) => boolean;
+  recordStudyHint: (id: string, step: StudyStep, hint: string) => boolean;
   /** Finishes a study. Returns true when this earned today's bonus Ask AI question. */
   finishStudy: (id: string) => boolean;
   /** Deletes a study; only a small mark stays so a sync does not bring it back. */
   deleteStudy: (id: string) => void;
 
-  logReadEngagement: () => void;
+  /** Counts today toward the read streak and, with a chapter, adds it to the reading log. */
+  logReadEngagement: (chapter?: { book: string; chapter: number }) => void;
+  /** Keeps badges earned ("badge:<id>:<tier>") so they stay earned. */
+  recordBadges: (keys: string[]) => void;
+  noteNudgeSent: () => void;
+  /** Counts one thing toward a badge, once per key. */
+  noteBadgeEvent: (kind: BadgeEventKind, key: string) => void;
   logMemoryEngagement: () => void;
   awardPerfectRecallBonus: () => void;
-  purchaseStreakFreeze: (kind: StreakKind) => boolean;
+  /** Pays to restore a streak that ended after 1 or 2 missed days. False if it can't. */
+  restoreStreak: (kind: StreakKind) => boolean;
+  /** Turns down today's restore offer, so the streak starts over. */
+  dismissStreakRestore: (kind: StreakKind) => void;
   claimOnboardingBonus: (key: OnboardingBonusKey) => void;
   aiQuestionsRemainingToday: () => number;
   recordAiQuestionAsked: () => void;
@@ -307,6 +444,14 @@ export const useAppStore = create<AppState>()(
 
       translation: DEFAULT_TRANSLATION,
       lastRead: null,
+      readerTextSize: DEFAULT_TEXT_SIZE,
+      readerBoldStart: false,
+      readerFont: DEFAULT_READING_FONT,
+      chapterQuickCheck: true,
+      appearance: DEFAULT_APPEARANCE,
+      readingTheme: "default",
+      ownedReadingThemes: [],
+      homeGoal: null,
 
       currentReadStreak: 0,
       longestReadStreak: 0,
@@ -317,11 +462,15 @@ export const useAppStore = create<AppState>()(
       longestMemoryStreak: 0,
       lastMemoryCompletionDate: null,
       memoryStreakFreezesAvailable: 0,
+      streakBreaks: {},
 
       tokensEarnedToday: 0,
       tokensEarnedTodayDate: null,
       perfectRecallBonusDate: null,
       milestonesAchieved: [],
+      readLog: {},
+      nudgesSent: 0,
+      badgeLog: {},
       onboardingBonusesClaimed: [],
 
       aiFreeQuestionsAskedToday: 0,
@@ -336,9 +485,17 @@ export const useAppStore = create<AppState>()(
       activePlanId: null,
       planProgress: {},
       planAnswers: {},
+      planReflections: {},
+      savedPlans: {},
 
       studyEntries: {},
       aiStudyBonusDate: null,
+      verseSuggestDate: null,
+      verseSuggestUsed: 0,
+      aiShopBonusDate: null,
+
+      journalEntries: {},
+      prayerRequests: {},
 
       deletedCardIds: [],
       syncedUserId: null,
@@ -366,6 +523,7 @@ export const useAppStore = create<AppState>()(
         if (result.added) {
           get().claimOnboardingBonus("firstCard");
           track("memorize_add", card.id);
+          analyticsEvent("verse_memorized", { verses: 1 });
         }
         return result.added;
       },
@@ -383,6 +541,7 @@ export const useAppStore = create<AppState>()(
         if (added > 0) {
           get().claimOnboardingBonus("firstCard");
           track("memorize_add", `${added} verses`);
+          analyticsEvent("verse_memorized", { verses: added });
         }
         return added;
       },
@@ -414,7 +573,10 @@ export const useAppStore = create<AppState>()(
       setMemoryMethod: (method) => set({ memoryMethod: method }),
 
       markMemoryReviewDone: () => {
-        if (get().memoryReviewDoneDate !== localDateString()) track("memory_review_done");
+        if (get().memoryReviewDoneDate !== localDateString()) {
+          track("memory_review_done");
+          analyticsEvent("memory_practice_complete");
+        }
         set({ memoryReviewDoneDate: localDateString() });
       },
       dismissMemoryNudge: () => set({ memoryNudgeDismissedDate: localDateString() }),
@@ -500,6 +662,37 @@ export const useAppStore = create<AppState>()(
       },
 
       setLastRead: (location) => set({ lastRead: location }),
+      setReaderTextSize: (index) => set({ readerTextSize: clampTextSize(index) }),
+      setReaderBoldStart: (on) => set({ readerBoldStart: on }),
+      setReaderFont: (id) => set({ readerFont: getReadingFont(id).id }),
+      setChapterQuickCheck: (on) => set({ chapterQuickCheck: on }),
+      setAppearance: (appearance) => set({ appearance: normalizeAppearance(appearance) }),
+      setReadingTheme: (id) => {
+        const theme = getReadingTheme(id);
+        if (theme.cost > 0 && !get().ownedReadingThemes.includes(theme.id)) return;
+        set({ readingTheme: theme.id });
+      },
+      setHomeGoal: (goal) => {
+        track("home_goal", goal);
+        set({ homeGoal: goal });
+      },
+      purchaseReadingTheme: (id) => {
+        const theme = getReadingTheme(id);
+        const state = get();
+        if (theme.cost === 0 || state.ownedReadingThemes.includes(theme.id)) return false;
+        if (!state.spendTokens(theme.cost)) return false;
+        track("shop_theme", theme.id);
+        set((s) => ({ ownedReadingThemes: [...s.ownedReadingThemes, theme.id], readingTheme: theme.id }));
+        return true;
+      },
+      markExtraQuestionBought: (charge) => {
+        const today = localDateString();
+        if (get().aiShopBonusDate === today) return false;
+        if (charge && !get().spendTokens(EXTRA_QUESTION_COST)) return false;
+        if (charge) track("shop_question", today);
+        set({ aiShopBonusDate: today });
+        return true;
+      },
 
       setLastStudy: (location) => set({ lastStudy: location }),
 
@@ -545,6 +738,12 @@ export const useAppStore = create<AppState>()(
 
       leavePlan: () => set({ activePlanId: null }),
 
+      toggleSavedPlan: (id) => {
+        const saved = !get().savedPlans[id]?.saved;
+        if (saved) track("plan_save", id);
+        set((state) => ({ savedPlans: { ...state.savedPlans, [id]: { saved, updatedAt: Date.now() } } }));
+      },
+
       savePlanAnswer: (id, text) =>
         set((state) => {
           const trimmed = text.trim();
@@ -559,11 +758,37 @@ export const useAppStore = create<AppState>()(
           };
         }),
 
-      startStudy: (passage) => {
+      savePlanReflection: (id, reflection) => {
+        const existing = get().planReflections[id];
+        const used = existing?.used ?? 0;
+        if (used >= REFLECTIONS_PER_ITEM) return false;
+        set((state) => ({
+          planReflections: {
+            ...state.planReflections,
+            [id]: { ...reflection, used: used + 1, updatedAt: Date.now() },
+          },
+        }));
+        return true;
+      },
+
+      saveStudyReflection: (id, reflection) => {
+        const entry = get().studyEntries[id];
+        const used = entry?.reflectionsUsed ?? 0;
+        if (!entry || entry.deleted || used >= REFLECTIONS_PER_ITEM) return false;
+        set((state) => ({
+          studyEntries: {
+            ...state.studyEntries,
+            [id]: { ...entry, reflection, reflectionsUsed: used + 1, updatedAt: Date.now() },
+          },
+        }));
+        return true;
+      },
+
+      startStudy: (passage, method) => {
         const id = makeStudyId();
-        const entry = newSoapEntry(passage, get().translation);
-        // The passage only; never what's written.
-        track("study_start", entry.reference);
+        const entry = newStudyEntry(passage, get().translation, method ?? "soap");
+        // The passage and method only; never what's written.
+        track("study_start", `${entry.reference} · ${methodInfo(entry.method).name}`);
         set((state) => ({ studyEntries: { ...state.studyEntries, [id]: entry } }));
         return id;
       },
@@ -573,9 +798,18 @@ export const useAppStore = create<AppState>()(
           const entry = state.studyEntries[id];
           if (!entry || entry.deleted) return state;
           const trimmed = text.trim();
-          if (entry[step] === trimmed) return state;
-          return { studyEntries: { ...state.studyEntries, [id]: { ...entry, [step]: trimmed, updatedAt: Date.now() } } };
+          if (stepText(entry, step) === trimmed) return state;
+          return { studyEntries: { ...state.studyEntries, [id]: { ...withStepText(entry, step, trimmed), updatedAt: Date.now() } } };
         }),
+
+      recordVerseSuggestion: () => {
+        const state = get();
+        const today = localDateString();
+        if (verseSuggestionsLeft(state.verseSuggestDate, state.verseSuggestUsed, today) <= 0) return false;
+        // Counted only: the entry's text is never tracked.
+        set({ verseSuggestDate: today, verseSuggestUsed: (state.verseSuggestDate === today ? state.verseSuggestUsed : 0) + 1 });
+        return true;
+      },
 
       recordStudyHint: (id, step, hint) => {
         const entry = get().studyEntries[id];
@@ -596,7 +830,7 @@ export const useAppStore = create<AppState>()(
         if (!entry || entry.deleted || !canFinish(entry)) return false;
         const today = localDateString();
         const earned = state.aiStudyBonusDate !== today;
-        if (!entry.finishedAt) track("study_finish", entry.reference);
+        if (!entry.finishedAt) track("study_finish", `${entry.reference} · ${methodInfo(entry.method).name}`);
         set({
           studyEntries: { ...state.studyEntries, [id]: { ...entry, finishedAt: entry.finishedAt ?? Date.now(), updatedAt: Date.now() } },
           aiStudyBonusDate: today,
@@ -648,8 +882,93 @@ export const useAppStore = create<AppState>()(
           return { savedVerses: { ...state.savedVerses, [id]: { ...existing, removed: true, updatedAt: Date.now() } } };
         }),
 
-      logReadEngagement: () => {
+      // Journal: nothing here is tracked, so no journal text or verse ever reaches activity.
+      saveJournalEntry: (id, text, verse) => {
+        const trimmed = text.trim();
+        const existing = id ? get().journalEntries[id] : undefined;
+        if (!existing || existing.deleted) {
+          if (!trimmed) return null;
+          const newId = makeJournalId("entry");
+          set((state) => ({ journalEntries: { ...state.journalEntries, [newId]: newJournalEntry(trimmed, verse ?? undefined) } }));
+          return newId;
+        }
+        const sameVerse = verse === undefined || JSON.stringify(verse ?? null) === JSON.stringify(existing.verse ?? null);
+        if (existing.text === trimmed && sameVerse) return id;
+        const next: JournalEntry = { ...existing, text: trimmed, updatedAt: Date.now() };
+        if (verse === null) delete next.verse;
+        else if (verse) next.verse = verse;
+        set((state) => ({ journalEntries: { ...state.journalEntries, [id!]: next } }));
+        return id;
+      },
+
+      deleteJournalEntry: (id) =>
+        set((state) => {
+          const entry = state.journalEntries[id];
+          if (!entry || entry.deleted) return state;
+          return { journalEntries: { ...state.journalEntries, [id]: deletedEntry(entry, Date.now()) } };
+        }),
+
+      savePrayer: (id, text, category, from) => {
+        const trimmed = text.trim();
+        const existing = id ? get().prayerRequests[id] : undefined;
+        if (!existing || existing.deleted) {
+          if (!trimmed) return null;
+          const newId = makeJournalId("prayer");
+          set((state) => ({ prayerRequests: { ...state.prayerRequests, [newId]: newPrayer(trimmed, Date.now(), category, from) } }));
+          return newId;
+        }
+        if (!trimmed || existing.text === trimmed) return id;
+        set((state) => ({ prayerRequests: { ...state.prayerRequests, [id!]: { ...existing, text: trimmed, updatedAt: Date.now() } } }));
+        return id;
+      },
+
+      setPrayerAnswered: (id, answered) =>
+        set((state) => {
+          const prayer = state.prayerRequests[id];
+          if (!prayer || prayer.deleted) return state;
+          const now = Date.now();
+          return { prayerRequests: { ...state.prayerRequests, [id]: withAnswer(prayer, answered ? { at: now, ...answered } : null, now) } };
+        }),
+
+      setPrayerVerse: (id, verse) =>
+        set((state) => {
+          const prayer = state.prayerRequests[id];
+          if (!prayer || prayer.deleted) return state;
+          return { prayerRequests: { ...state.prayerRequests, [id]: withVerse(prayer, verse, Date.now()) } };
+        }),
+
+      checkInPrayer: (id) =>
+        set((state) => {
+          const prayer = state.prayerRequests[id];
+          if (!prayer || prayer.deleted || prayer.answeredAt) return state;
+          return {
+            prayerRequests: { ...state.prayerRequests, [id]: withCheckIn(prayer, Date.now()) },
+            badgeLog: withBadgeEvent(state.badgeLog, "prayer-day", localDateString()),
+          };
+        }),
+
+      setPrayerCategory: (id, category) =>
+        set((state) => {
+          const prayer = state.prayerRequests[id];
+          if (!prayer || prayer.deleted || (prayer.category ?? null) === category) return state;
+          return { prayerRequests: { ...state.prayerRequests, [id]: withCategory(prayer, category, Date.now()) } };
+        }),
+
+      deletePrayer: (id) =>
+        set((state) => {
+          const prayer = state.prayerRequests[id];
+          if (!prayer || prayer.deleted) return state;
+          return { prayerRequests: { ...state.prayerRequests, [id]: deletedPrayer(prayer, Date.now()) } };
+        }),
+
+      logReadEngagement: (chapter) => {
         const today = localDateString();
+        if (chapter) {
+          const key = `${chapter.book}:${chapter.chapter}`;
+          const log = get().readLog ?? {};
+          const day = log[today] ?? [];
+          if (!day.includes(key)) set({ readLog: { ...log, [today]: [...day, key] } });
+        }
         const state = get();
         if (state.lastReadDate === today) return;
         const result = updateStreakForToday(
@@ -657,7 +976,6 @@ export const useAppStore = create<AppState>()(
             current: state.currentReadStreak,
             longest: state.longestReadStreak,
             lastDate: state.lastReadDate,
-            freezesAvailable: state.readStreakFreezesAvailable,
           },
           today
         );
@@ -666,11 +984,24 @@ export const useAppStore = create<AppState>()(
           currentReadStreak: result.current,
           longestReadStreak: result.longest,
           lastReadDate: result.lastDate,
-          readStreakFreezesAvailable: result.freezesAvailable,
+          streakBreaks: { ...state.streakBreaks, read: result.broke },
         });
         earnRoutineTokens(DAILY_SESSION_TOKENS);
         checkMilestone("read", result.current);
         if (isFirstEver) get().claimOnboardingBonus("firstRead");
+      },
+
+      recordBadges: (keys) => {
+        const have = get().milestonesAchieved;
+        const fresh = keys.filter((k) => !have.includes(k));
+        if (fresh.length > 0) set({ milestonesAchieved: [...have, ...fresh] });
+      },
+
+      noteNudgeSent: () => set({ nudgesSent: (get().nudgesSent ?? 0) + 1 }),
+
+      noteBadgeEvent: (kind, key) => {
+        const next = withBadgeEvent(get().badgeLog, kind, key);
+        if (next !== get().badgeLog) set({ badgeLog: next });
       },
 
       logMemoryEngagement: () => {
@@ -682,7 +1013,6 @@ export const useAppStore = create<AppState>()(
             current: state.currentMemoryStreak,
             longest: state.longestMemoryStreak,
             lastDate: state.lastMemoryCompletionDate,
-            freezesAvailable: state.memoryStreakFreezesAvailable,
           },
           today
         );
@@ -690,7 +1020,7 @@ export const useAppStore = create<AppState>()(
           currentMemoryStreak: result.current,
           longestMemoryStreak: result.longest,
           lastMemoryCompletionDate: result.lastDate,
-          memoryStreakFreezesAvailable: result.freezesAvailable,
+          streakBreaks: { ...state.streakBreaks, memory: result.broke },
         });
         earnRoutineTokens(DAILY_SESSION_TOKENS);
         checkMilestone("memory", result.current);
@@ -698,24 +1028,53 @@ export const useAppStore = create<AppState>()(
 
       awardPerfectRecallBonus: () => {
         const today = localDateString();
+        set({ badgeLog: withBadgeEvent(get().badgeLog, "perfect-recall", today) });
         if (get().perfectRecallBonusDate === today) return;
         set({ perfectRecallBonusDate: today });
         earnRoutineTokens(PERFECT_RECALL_BONUS);
       },
 
-      purchaseStreakFreeze: (kind) => {
-        const ok = get().spendTokens(STREAK_FREEZE_COST);
-        if (!ok) return false;
+      restoreStreak: (kind) => {
+        const today = localDateString();
+        const state = get();
+        const fields =
+          kind === "read"
+            ? { current: state.currentReadStreak, lastDate: state.lastReadDate }
+            : { current: state.currentMemoryStreak, lastDate: state.lastMemoryCompletionDate };
+        const offer = restoreOffer(fields, state.streakBreaks[kind], today);
+        if (!offer || !get().spendTokens(offer.cost)) return false;
+        const back = restoredStreak(fields, offer, today);
+        const breaks = { ...state.streakBreaks, [kind]: null };
         if (kind === "read") {
-          set((state) => ({
-            readStreakFreezesAvailable: state.readStreakFreezesAvailable + 1,
+          set((s) => ({
+            currentReadStreak: back.current,
+            lastReadDate: back.lastDate,
+            longestReadStreak: Math.max(s.longestReadStreak, back.current),
+            streakBreaks: breaks,
           }));
         } else {
-          set((state) => ({
-            memoryStreakFreezesAvailable: state.memoryStreakFreezesAvailable + 1,
+          set((s) => ({
+            currentMemoryStreak: back.current,
+            lastMemoryCompletionDate: back.lastDate,
+            longestMemoryStreak: Math.max(s.longestMemoryStreak, back.current),
+            streakBreaks: breaks,
           }));
         }
+        checkMilestone(kind, back.current);
         return true;
+      },
+
+      dismissStreakRestore: (kind) => {
+        const state = get();
+        const breaks = { ...state.streakBreaks, [kind]: null };
+        // Before today's activity, the old count is what makes the offer; it goes to 0 so the
+        // next day you log starts a new streak.
+        const today = localDateString();
+        if (kind === "read") {
+          set({ streakBreaks: breaks, ...(state.lastReadDate !== today ? { currentReadStreak: 0 } : {}) });
+        } else {
+          set({ streakBreaks: breaks, ...(state.lastMemoryCompletionDate !== today ? { currentMemoryStreak: 0 } : {}) });
+        }
       },
 
       claimOnboardingBonus: (key) => {
@@ -733,7 +1092,7 @@ export const useAppStore = create<AppState>()(
           state.aiFreeQuestionsAskedTodayDate === localDateString()
             ? state.aiFreeQuestionsAskedToday
             : 0;
-        return Math.max(0, dailyQuestionLimit(AI_DAILY_QUESTION_LIMIT, state.aiStudyBonusDate, localDateString()) - askedToday);
+        return Math.max(0, dailyQuestionLimit(AI_DAILY_QUESTION_LIMIT, state.aiStudyBonusDate, localDateString(), state.aiShopBonusDate) - askedToday);
       },
 
       recordAiQuestionAsked: () => {
@@ -756,6 +1115,8 @@ export const useAppStore = create<AppState>()(
         for (const [key, value] of Object.entries(fresh)) {
           if (typeof value !== "function") (data as Record<string, unknown>)[key] = value;
         }
+        // Light or dark belongs to the device, not the account, so it stays after signing out.
+        delete (data as Record<string, unknown>).appearance;
         set(data);
       },
       };
@@ -763,7 +1124,7 @@ export const useAppStore = create<AppState>()(
     {
       name: "biblestudyapp-storage",
       storage: createJSONStorage(() => storage),
-      version: 3,
+      version: 5,
       migrate: (persisted, version) => {
         const state = { ...(persisted as Record<string, unknown>) };
         if (version < 1) {
@@ -792,6 +1153,30 @@ export const useAppStore = create<AppState>()(
           const kept = answersFromChat(chat);
           state.aiAnswers = kept;
           state.chatMessages = chat.map((m) => (m.role === "assistant" && kept[m.id] ? { ...m, answerId: m.id } : m));
+        }
+        if (version < 4) {
+          // v3 sold streak freezes. Restore streak replaced them: each one held comes back as its price.
+          const held = Number(state.readStreakFreezesAvailable ?? 0) + Number(state.memoryStreakFreezesAvailable ?? 0);
+          if (held > 0) state.tokenBalance = Number(state.tokenBalance ?? 0) + held * RESTORE_COST_PER_DAY;
+          state.readStreakFreezesAvailable = 0;
+          state.memoryStreakFreezesAvailable = 0;
+          state.streakBreaks = {};
+        }
+        if (version < 5) {
+          // v4 had no reading log. The days of the streak running now count as days read, so a
+          // season badge like Advent can still be earned; the chapters read before can't be known.
+          const log: Record<string, string[]> = {};
+          const last = typeof state.lastReadDate === "string" ? state.lastReadDate : null;
+          const run = Math.min(Number(state.currentReadStreak ?? 0), 400);
+          if (last) {
+            const d = new Date(`${last}T00:00:00`);
+            for (let i = 0; i < Math.max(1, run); i++) {
+              log[localDateString(d)] = [];
+              d.setDate(d.getDate() - 1);
+            }
+          }
+          state.readLog = log;
+          state.nudgesSent = 0;
         }
         return state as unknown as AppState;
       },

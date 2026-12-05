@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 import { serifFont } from "../../constants/fonts";
+import { useAppStore } from "../../store/useAppStore";
 import { track } from "../../lib/activity";
 import { formatReference, getBook, type TranslationId } from "../../lib/bible";
 import { useCrossReferenceText, type CrossReference } from "../../lib/cross-references";
@@ -19,6 +20,7 @@ import {
   type OriginalWord,
 } from "../../lib/original-language";
 import type { OpenTarget } from "./study-panel";
+import { AI_PURPLE } from "../../constants/ai";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -42,6 +44,10 @@ export function WordStudy(props: Props) {
   const lang = languageOf(props.bookId);
   const { verses, loading, error } = useOriginalWords(props.bookId, props.chapter, props.start, props.end);
   const [selected, setSelected] = useState<{ strongs: number; word: OriginalWord } | null>(null);
+  // Each Hebrew or Greek word looked up counts once toward the Original words badge.
+  useEffect(() => {
+    if (selected) useAppStore.getState().noteBadgeEvent("original-word", `${lang}${selected.strongs}`);
+  }, [selected?.strongs, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Open on the word a context note pointed to, or else on the verse's least common key word.
   useEffect(() => {
@@ -264,7 +270,7 @@ function WordCard({
         className="flex-row items-center justify-center rounded-2xl py-3 mt-1 active:opacity-70"
         style={{ backgroundColor: `${BLUE}14` }}
       >
-        <Ionicons name="sparkles" size={14} color={BLUE} />
+        <Ionicons name="sparkles" size={14} color={AI_PURPLE} />
         <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">
           Ask what this word adds
         </Text>

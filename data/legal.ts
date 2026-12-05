@@ -10,9 +10,9 @@
  */
 
 export const LEGAL_DRAFT = false;
-export const LEGAL_UPDATED = "November 23, 2026";
+export const LEGAL_UPDATED = "December 2, 2026";
 /** Temporary until the app has its own address. */
-export const CONTACT_EMAIL = "cornerstoneandink@gmail.com";
+export const CONTACT_EMAIL = "hello@omeora.com";
 /** Who runs Omeora. */
 export const OPERATOR = "Josh Garcia";
 
@@ -31,13 +31,13 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "The short version",
     body: [
-      "Omeora is a Bible study app. We collect as little as we can, we never sell your information, and there are no ads or third-party trackers. If you don't make an account, your study stays on your device.",
+      "Omeora is a Bible study app. We collect as little as we can, we never sell your information, and there are no ads. We use Google Analytics to count visits and see which screens get used, without your name, email or anything you write. If you don't make an account, your study stays on your device.",
     ],
   },
   {
     heading: "If you use Omeora without an account",
     body: [
-      "Your reading progress, notes, guided study answers, study journal entries, memory verses, streaks and Ask AI conversations are saved only on your device (or in your browser). We can't see them. Clearing the app's data or your browser's site data erases them.",
+      "Your reading progress, notes, guided study answers, study journal entries, journal entries and prayers, memory verses, streaks and Ask AI conversations are saved only on your device (or in your browser). We can't see them. Clearing the app's data or your browser's site data erases them.",
     ],
   },
   {
@@ -45,7 +45,7 @@ export const PRIVACY: LegalSection[] = [
     body: [
       "We keep your email address (or the account details Apple or Google share when you sign in with them) so you can sign in.",
       "We keep a copy of your study so it follows you to any device:",
-      "• your notes, guided study answers and study journal entries",
+      "• your notes, guided study answers, study journal entries, and your journal entries and prayers",
       "• your memory verses and review schedule",
       "• your reading and guided study progress, streaks, badges and tokens",
       "• your settings, such as your first name and preferred translation",
@@ -54,16 +54,41 @@ export const PRIVACY: LegalSection[] = [
     ],
   },
   {
+    heading: "Friends and studying together",
+    body: [
+      "Friends are optional. If you choose a username, other people can find you by searching for that exact username. Nobody can find you by your email, and search shows only usernames.",
+      "Your friends, people who send you a friend request, and people in a study group with you see your username and the name you chose for friends.",
+      "When you do a guided study with a group, its members see which days you've finished, the answers you choose to share with the group, and the prayer requests you add. Your other answers, notes and journal stay private.",
+      "If you turn on Share my activity, your friends see your highlights, the guided study days you finish and the verses you add to memorize, for 30 days. Never your notes, answers, journal or prayers. Turning it off removes what you shared.",
+      "If you block someone, they can't find you, send you requests or join a study with you, and they aren't told. If you report someone, we keep the report, including the words reported, so we can review it, even if either account is later deleted.",
+    ],
+  },
+  {
     heading: "How you use Omeora (during the test)",
     body: [
       "While Omeora is in its private test, we record which screens and features you use when you're signed in, such as opening a chapter, a Setting card or Go Deeper, asking AI, or finishing a memory review, with the time, the book and chapter, and your device type. We use it only to see what's helpful and improve the app.",
-      "We never record the text of your notes, your Ask AI questions or answers, your guided study answers or your study journal this way. Only Josh can see this activity, and it's deleted with your account.",
+      "We never record the text of your notes, your Ask AI questions or answers, your guided study answers, your study journal, or your journal entries and prayers this way. Only Josh can see this activity, and it's deleted with your account.",
+    ],
+  },
+  {
+    heading: "Google Analytics",
+    body: [
+      "On the web app and on omeora.com, we use Google Analytics to understand traffic: how many people visit, which pages and screens they open, and a few actions like signing up, adding a memory verse, finishing a memory review or playing a verse aloud. Google sees your IP address and browser details, as it does for any site it measures.",
+      "We send only the page address, never your email, name, account, notes, prayers, journal or AI conversations. We've turned off Google's advertising features, we don't use it for ads, and we don't sell this data. The iPhone and Android apps don't use it. You can block it with your browser's privacy settings or an ad blocker, and the app works the same.",
+    ],
+  },
+  {
+    heading: "Cookies",
+    body: [
+      "Some cookies and browser storage are needed for Omeora to work: keeping you signed in, saving your study on your device when you don't have an account, and remembering your cookie choice (a cookie called omeora_consent, kept for a year).",
+      "Google Analytics sets its own cookies (named _ga) on omeora.com and the web app to tell visits apart. If you're in the EU, the EEA, the UK or Switzerland, we ask first, and Google Analytics only runs if you choose Accept. Everywhere else it's on unless you turn it off.",
+      "You can change your choice anytime with Cookie settings at the bottom of omeora.com or Change your cookie choice at the end of this page, or block cookies in your browser.",
     ],
   },
   {
     heading: "Ask AI",
     body: [
-      "When you ask a question, we send it, the verse you're asking about (if any) and the last few messages of that conversation to Anthropic, the company that makes the Claude AI model, so it can write an answer. When you ask for a hint in a study, we send the passage and what you've written on that step. Requests pass through our server, which doesn't keep a copy.",
+      "When you ask a question, we send it, the verse you're asking about (if any) and the last few messages of that conversation to Anthropic, the company that makes the Claude AI model, so it can write an answer. When you ask for a hint in a study, we send the passage and what you've written on that step. When you tap Reflect with AI, we send the passage and the answers you wrote for that study or plan day. When you tap Suggest verses on a journal entry, we send that entry's text and the verse it's tied to, if any. Nothing else from your journal is sent. Requests pass through our server, which doesn't keep a copy.",
       "Anthropic processes these requests under its commercial terms, which don't allow it to train its models on them. It may keep them for a limited time for safety and abuse monitoring. Please don't put private details about yourself or others in a question.",
     ],
   },
@@ -78,8 +103,9 @@ export const PRIVACY: LegalSection[] = [
     body: [
       "• Supabase stores accounts, synced study, test activity and feedback.",
       "• Cloudflare runs our Ask AI server. It sees your IP address, which we use only to slow down floods of requests.",
-      "• Anthropic writes Ask AI answers and study hints.",
+      "• Anthropic writes Ask AI answers, study hints, reflections and verse suggestions.",
       "• GitHub hosts the Omeora website.",
+      "• Google Analytics counts visits and page views on the website and web app.",
       "• Apple and Google, only if you choose to sign in with them.",
       "Each of them handles data under its own privacy policy. We don't share your information with anyone else, and we never sell it.",
     ],
@@ -87,7 +113,7 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "Deleting your data",
     body: [
-      "You can delete your account anytime in Profile → Delete account. That permanently deletes your email, everything synced to your account, your recorded activity and any feedback linked to it, and clears it from that device. It can't be undone.",
+      "You can delete your account anytime in Profile → Delete account. That permanently deletes your email, everything synced to your account, your username, friends and anything you shared with friends or study groups, your recorded activity and any feedback linked to it, and clears it from that device. It can't be undone.",
     ],
   },
   {
@@ -129,7 +155,14 @@ export const TERMS: LegalSection[] = [
     heading: "Your account and your content",
     body: [
       "Keep your sign-in secure and use an email you control. You're responsible for what happens under your account.",
-      "Your notes and answers belong to you. You let us store and sync them only so Omeora can show them back to you. Today everything you write is private to you.",
+      "Your notes and answers belong to you. You let us store and sync them only so Omeora can show them back to you. What you write stays private to you unless you choose to share an answer or prayer request with a study group.",
+    ],
+  },
+  {
+    heading: "Friends and study groups",
+    body: [
+      "Be kind. Usernames, names, shared answers and prayer requests must not be offensive, hateful, sexual, threatening or meant to impersonate someone. You can block or report anyone from their name, and we review every report within 24 hours.",
+      "We may remove content, change a username, or suspend accounts that break these rules.",
     ],
   },
   {
@@ -137,6 +170,7 @@ export const TERMS: LegalSection[] = [
     body: [
       "• misuse or try to break Omeora, its servers or its limits",
       "• use Ask AI to create anything harmful, hateful or unlawful",
+      "• harass, bully or spam other people, or share anything offensive with friends or study groups",
       "• copy Omeora's own study content (book introductions, notes, plans) to sell or republish",
       "We may suspend accounts that do these things.",
     ],
@@ -144,7 +178,7 @@ export const TERMS: LegalSection[] = [
   {
     heading: "Bible text and sources",
     body: [
-      "The Berean Standard Bible, World English Bible and King James Version are in the public domain. Original-language data comes from the Berean interlinear (public domain) and STEPBible lexicons (CC BY 4.0). Cross-references come from OpenBible.info (CC BY).",
+      "The Berean Standard Bible, World English Bible and King James Version are in the public domain. Original-language data comes from the Berean interlinear (public domain) and STEPBible lexicons (CC BY 4.0). Cross-references come from OpenBible.info (CC BY). Place locations come from OpenBible.info's Bible Geocoding Data (CC BY 4.0), and maps are drawn from Natural Earth (public domain).",
     ],
   },
   {

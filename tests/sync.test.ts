@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { addCard, migrateCard, previewOutcomes, type MemoryCard } from "../lib/memory";
-import { mergeSyncData, type SyncData } from "../lib/sync-merge";
+import { accountChangedSince, canUpload, mergeSyncData, serverTime, type SyncData } from "../lib/sync-merge";
 
 const NOW = new Date("2026-11-20T12:00:00-06:00");
 
@@ -86,4 +86,47 @@ test("deleted lists stay deleted", () => {
     false
   );
   assert.equal(merged.memoryLists["list-a"].deleted, true);
+});
+
+test("a fresh browser's first day joins the account's streak instead of resetting it", () => {
+  const account = data([], { currentReadStreak: 11, longestReadStreak: 11, lastReadDate: "2026-11-30" });
+  const browser = data([], { currentReadStreak: 1, longestReadStreak: 1, lastReadDate: "2026-12-01", updatedAt: 2 });
+  const merged = mergeSyncData(browser, account, true);
+  assert.equal(merged.lastReadDate, "2026-12-01");
+  assert.equal(merged.currentReadStreak, 12);
+  assert.equal(merged.longestReadStreak, 12);
+});
+
+test("a real gap between the two copies still resets the streak", () => {
+  const account = data([], { currentReadStreak: 11, longestReadStreak: 11, lastReadDate: "2026-11-28" });
+  const browser = data([], { currentReadStreak: 1, longestReadStreak: 1, lastReadDate: "2026-12-01", updatedAt: 2 });
+  const merged = mergeSyncData(browser, account, true);
+  assert.equal(merged.currentReadStreak, 1);
+  assert.equal(merged.longestReadStreak, 11);
+});
+
+test("canUpload: only after this device has read the same account's copy", () => {
+  assert.equal(canUpload("user-a", null), false);
+  assert.equal(canUpload("user-a", "user-b"), false);
+  assert.equal(canUpload(null, null), false);
+  assert.equal(canUpload("user-a", "user-a"), true);
+});
+
+test("accountChangedSince: any new time on the account means another device saved", () => {
+  const seen = serverTime("2026-12-05T14:00:00.123+00:00");
+  assert.equal(seen, Date.parse("2026-12-05T14:00:00.123Z"));
+  assert.equal(accountChangedSince("2026-12-05T14:00:00.123+00:00", seen), false);
+  assert.equal(accountChangedSince("2026-12-05T14:00:00.123Z", seen), false);
+  assert.equal(accountChangedSince("2026-12-05T14:05:00.000+00:00", seen), true);
+  // A device whose clock runs behind still counts as a change.
+  assert.equal(accountChangedSince("2026-12-05T13:55:00.000+00:00", seen), true);
+  // Never read yet, or no row yet.
+  assert.equal(accountChangedSince("2026-12-05T14:00:00.123+00:00", null), true);
+  assert.equal(accountChangedSince(null, seen), false);
+  assert.equal(accountChangedSince(undefined, null), false);
+});
+
+test("serverTime reads Postgres microseconds", () => {
+  assert.equal(serverTime("2026-12-05T14:00:00.123456+00:00"), Date.parse("2026-12-05T14:00:00.123Z"));
+  assert.equal(serverTime("not a time"), null);
 });

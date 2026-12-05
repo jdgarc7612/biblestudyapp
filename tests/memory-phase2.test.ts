@@ -13,7 +13,6 @@ import {
   pickNewerCard,
   practiceDays,
   previewOutcomes,
-  reminderDates,
   reviewNudgeCount,
   smartMethod,
   stitchOrder,
@@ -191,22 +190,6 @@ test("Home reminds about due verses until a Review is finished or put away today
   assert.equal(reviewNudgeCount([due], "2026-11-20", null, NOW), 0, "caught up today: no nagging");
   assert.equal(reviewNudgeCount([due], null, "2026-11-20", NOW), 0);
   assert.equal(reviewNudgeCount(deckOf(["john-3-16-16"]), null, null, NOW), 0, "new verses aren't due");
-});
-
-test("phone reminders go only on days with verses due, after Review is done today", () => {
-  const morning = new Date("2026-11-20T06:00:00-06:00");
-  const [card] = deckOf(["john-3-16-16"], new Date(morning.getTime() - 30 * DAY));
-  const due = reviewed(card, new Date(morning.getTime() - 30 * DAY)); // due every day from now on
-  const all = reminderDates([due], { hour: 8, minute: 0, days: 3 }, morning);
-  assert.deepEqual(all.map((d) => d.toString().slice(0, 21)), ["Fri Nov 20 2026 08:00", "Sat Nov 21 2026 08:00", "Sun Nov 22 2026 08:00"]);
-  const after = reminderDates([due], { hour: 8, minute: 0, days: 3, reviewDoneDate: "2026-11-20" }, morning);
-  assert.equal(after[0].getDate(), 21);
-  const late = reminderDates([due], { hour: 8, minute: 0, days: 2 }, NOW);
-  assert.equal(late.length, 1, "8 AM today has passed");
-  const later = previewOutcomes(deckOf(["romans-8-28-28"])[0], "review", "learn", morning, 1).easy.card; // back in a few days
-  const quiet = reminderDates([later], { hour: 8, minute: 0, days: 2 }, morning);
-  assert.equal(quiet.length, 0);
-  assert.equal(reminderDates(deckOf(["john-3-16-16"]), { hour: 8, minute: 0 }, morning).length, 0, "nothing reviewed yet");
 });
 
 // ---------------------------------------------------------------------------

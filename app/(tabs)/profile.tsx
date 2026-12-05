@@ -1,63 +1,27 @@
-import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
+import { useFocusEffect, useRouter } from "expo-router";
+import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "../../components/safe-area-view";
 
+import { AppearancePicker } from "../../components/appearance-picker";
+import { JourneyCard } from "../../components/friends/journey-card";
+import { ActivityRow } from "../../components/friends/shared-activity";
+import { MyAvatar } from "../../components/friends/my-avatar";
+import { CARD, GrowList, GrowRow } from "../../components/grow/ui";
 import { TranslationSheet } from "../../components/read/translation-picker";
 import { deleteAccount, signOut, useAccount } from "../../lib/auth/account";
 import { useBetaGate } from "../../lib/auth/beta-gate";
 import { TRANSLATIONS } from "../../lib/bible";
-import { isDue, isSecure } from "../../lib/memory";
+import { localDateString } from "../../lib/date";
+import { loadPerson, pendingCount, useSocial, type PersonProfile } from "../../lib/friends";
+import { journeyCounts, liveStreak } from "../../lib/journey";
 import { isAccountsConfigured } from "../../lib/supabase";
 import { getSyncStatus, onSyncStatus, SyncStatus } from "../../lib/sync";
 import { useAppStore } from "../../store/useAppStore";
+import { BackButton } from "../../components/back-button";
+import { useBadges } from "../../hooks/use-badges";
 
-const BADGE_LABELS: Record<string, string> = {
-  "read-7": "7-Day Reading Streak",
-  "read-30": "30-Day Reading Streak",
-  "read-100": "100-Day Reading Streak",
-  "memory-7": "7-Day Memory Streak",
-  "memory-30": "30-Day Memory Streak",
-  "memory-100": "100-Day Memory Streak",
-};
-
-function StreakCard({
-  icon,
-  color,
-  label,
-  current,
-  longest,
-  freezes,
-}: {
-  icon: keyof typeof Ionicons.glyphMap;
-  color: string;
-  label: string;
-  current: number;
-  longest: number;
-  freezes: number;
-}) {
-  return (
-    <View className="flex-1 rounded-2xl bg-gray-50 dark:bg-gray-800 px-4 py-4">
-      <View className="flex-row items-center mb-2" style={{ gap: 6 }}>
-        <Ionicons name={icon} size={16} color={color} />
-        <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide">
-          {label}
-        </Text>
-      </View>
-      <Text className="text-2xl font-bold text-gray-900 dark:text-white">
-        {current} {current === 1 ? "day" : "days"}
-      </Text>
-      <Text className="text-xs text-gray-400 dark:text-gray-500 mt-1">Best: {longest}d</Text>
-      <View className="flex-row items-center mt-2" style={{ gap: 4 }}>
-        <Ionicons name="snow-outline" size={12} color="#9CA3AF" />
-        <Text className="text-[11px] text-gray-400 dark:text-gray-500">
-          {freezes} freeze{freezes === 1 ? "" : "s"}
-        </Text>
-      </View>
-    </View>
-  );
-}
 
 const SYNC_LABEL: Record<SyncStatus, string> = {
   off: "Saved to your account",
@@ -74,9 +38,7 @@ function useSyncStatus() {
 
 function SectionLabel({ children }: { children: string }) {
   return (
-    <Text className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wide mb-3">
-      {children}
-    </Text>
+    <Text className="text-[11px] font-bold uppercase tracking-wider text-brand-earth mb-2 px-0.5">{children}</Text>
   );
 }
 
@@ -122,7 +84,7 @@ function SettingsRow({
 }
 
 function Divider() {
-  return <View className="h-px bg-gray-200 dark:bg-gray-700 ml-11" />;
+  return <View className="h-px bg-gray-100 dark:bg-gray-700/60 ml-11" />;
 }
 
 function ConfirmDeleteSheet({
@@ -170,6 +132,56 @@ function ConfirmDeleteSheet({
   );
 }
 
+/** Shown when sign-out stopped because this device's latest changes didn't reach the account. */
+function UnsavedSignOutSheet({
+  visible,
+  onCancel,
+  onRetry,
+  onForce,
+  busy,
+}: {
+  visible: boolean;
+  onCancel: () => void;
+  onRetry: () => void;
+  onForce: () => void;
+  busy: boolean;
+}) {
+  return (
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={onCancel}>
+      <Pressable className="flex-1 justify-end" style={{ backgroundColor: "#00000066" }} onPress={onCancel}>
+        <Pressable className="bg-white dark:bg-gray-900 rounded-t-3xl px-6 pt-5" style={{ paddingBottom: 36 }}>
+          <View className="self-center w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700 mb-5" />
+          <Text className="text-lg font-bold text-gray-900 dark:text-white mb-2">Not saved yet</Text>
+          <Text className="text-sm text-gray-500 dark:text-gray-400 leading-5 mb-6">
+            Your latest changes haven&apos;t reached your account yet. Check your connection and try
+            again. If you sign out anyway, those changes will be cleared from this device.
+          </Text>
+          <Pressable
+            onPress={onRetry}
+            disabled={busy}
+            className="items-center justify-center rounded-2xl active:opacity-80"
+            style={{ height: 50, backgroundColor: "#4A6FA5" }}
+          >
+            {busy ? (
+              <ActivityIndicator color="#FFFFFF" />
+            ) : (
+              <Text className="text-base font-semibold text-white">Try again</Text>
+            )}
+          </Pressable>
+          <Pressable
+            onPress={onForce}
+            disabled={busy}
+            className="items-center justify-center mt-2"
+            style={{ height: 48 }}
+          >
+            <Text className="text-base font-semibold text-red-600 dark:text-red-400">Sign out anyway</Text>
+          </Pressable>
+        </Pressable>
+      </Pressable>
+    </Modal>
+  );
+}
+
 export default function ProfileScreen() {
   const router = useRouter();
   const user = useAccount((s) => s.user);
@@ -182,22 +194,56 @@ export default function ProfileScreen() {
   const [translationOpen, setTranslationOpen] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [busy, setBusy] = useState<null | "signout" | "delete">(null);
+  const [unsaved, setUnsaved] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const displayName = useAppStore((state) => state.displayName);
-  const noteCount = useAppStore((state) => Object.values(state.verseNotes).filter((n) => n.text).length);
   const tokenBalance = useAppStore((state) => state.tokenBalance);
   const currentReadStreak = useAppStore((state) => state.currentReadStreak);
   const longestReadStreak = useAppStore((state) => state.longestReadStreak);
-  const readStreakFreezesAvailable = useAppStore((state) => state.readStreakFreezesAvailable);
   const currentMemoryStreak = useAppStore((state) => state.currentMemoryStreak);
   const longestMemoryStreak = useAppStore((state) => state.longestMemoryStreak);
-  const memoryStreakFreezesAvailable = useAppStore((state) => state.memoryStreakFreezesAvailable);
+  const lastReadDate = useAppStore((state) => state.lastReadDate);
+  const lastMemoryDate = useAppStore((state) => state.lastMemoryCompletionDate);
   const memoryDeck = useAppStore((state) => state.memoryDeck);
-  const milestonesAchieved = useAppStore((state) => state.milestonesAchieved);
+  const planProgress = useAppStore((state) => state.planProgress);
+  const studyEntries = useAppStore((state) => state.studyEntries);
+  const prayerRequests = useAppStore((state) => state.prayerRequests);
+  const myProfile = useSocial((s) => s.social?.profile);
+  const friendCount = useSocial((s) => s.social?.friends.length ?? 0);
+  const waiting = useSocial((s) => pendingCount(s.social));
+  const [shared, setShared] = useState<PersonProfile | null>(null);
+  const [photoError, setPhotoError] = useState<string | null>(null);
 
-  // "Secure for now": reviewed well enough that the next review is 3+ weeks out (lib/srs.ts isSecureSrs).
-  const cardsSecure = memoryDeck.filter(isSecure).length;
-  const dueCount = memoryDeck.filter((c) => isDue(c)).length;
+  const today = localDateString();
+  const journey = journeyCounts(
+    { memoryDeck, planProgress, studyEntries, prayerRequests, currentReadStreak, lastReadDate },
+    today
+  );
+  const memoryStreak = liveStreak(currentMemoryStreak, lastMemoryDate, today);
+  const streaks = [
+    { kind: "read" as const, current: journey.readStreak, best: longestReadStreak },
+    { kind: "memory" as const, current: memoryStreak, best: longestMemoryStreak },
+  ];
+  const badges = useBadges();
+
+  // What friends see of you: your own recent shared activity, read back from your profile.
+  const sharing = !!myProfile?.share_activity;
+  useFocusEffect(
+    useCallback(() => {
+      if (!user || !sharing) {
+        setShared(null);
+        return;
+      }
+      let live = true;
+      void loadPerson(user.id).then((r) => {
+        if (live && r.error === null) setShared(r.data);
+      });
+      return () => {
+        live = false;
+      };
+    }, [user, sharing])
+  );
+
   const translationName = TRANSLATIONS.find((t) => t.id === translation)?.name ?? translation;
 
   const startEditingName = () => {
@@ -209,10 +255,11 @@ export default function ProfileScreen() {
     if (name) setDisplayName(name);
     setEditingName(false);
   };
-  const handleSignOut = async () => {
+  const handleSignOut = async (force = false) => {
     setBusy("signout");
-    await signOut();
+    const result = await signOut({ force });
     setBusy(null);
+    setUnsaved(result === "unsaved");
   };
   const handleDelete = async () => {
     setDeleteError(null);
@@ -229,9 +276,16 @@ export default function ProfileScreen() {
         contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
       >
+        <BackButton onlyAfterLink className="self-start -ml-1 mb-3" />
         <View className="flex-row items-center mb-6">
-          <View className="w-14 h-14 rounded-full bg-brand-blue/10 items-center justify-center mr-4">
-            <Ionicons name="person" size={24} color="#4A6FA5" />
+          <View className="mr-4">
+            {myProfile ? (
+              <MyAvatar profile={myProfile} size={60} onError={setPhotoError} />
+            ) : (
+              <View className="w-[60px] h-[60px] rounded-full bg-brand-blue/10 items-center justify-center">
+                <Ionicons name="person" size={26} color="#4A6FA5" />
+              </View>
+            )}
           </View>
           <View className="flex-1">
             {editingName ? (
@@ -262,121 +316,100 @@ export default function ProfileScreen() {
               </Pressable>
             )}
             <Text className="text-sm text-gray-400 dark:text-gray-500" numberOfLines={1}>
-              {user ? (user.email ?? "Signed in") : "Guest · saved on this device only"}
+              {myProfile ? `@${myProfile.username}` : user ? "Signed in" : "Guest · saved on this device only"}
             </Text>
           </View>
         </View>
 
-        <View className="flex-row mb-8" style={{ gap: 10 }}>
-          <StreakCard
-            icon="book"
-            color="#4A6FA5"
-            label="Read Streak"
-            current={currentReadStreak}
-            longest={longestReadStreak}
-            freezes={readStreakFreezesAvailable}
+        {photoError ? (
+          <Text className="text-[13px] text-red-600 dark:text-red-400 -mt-3 mb-4" accessibilityLiveRegion="polite">
+            {photoError}
+          </Text>
+        ) : null}
+        <Text className="text-[11px] font-bold uppercase tracking-wider text-brand-earth mb-2 px-0.5">Your journey</Text>
+        <JourneyCard
+          counts={[
+            { value: journey.verses, label: "memory verses" },
+            { value: journey.studies, label: "studies finished" },
+            { value: journey.answered, label: "prayers answered", onlyYou: true },
+          ]}
+          streaks={streaks}
+          badges={badges}
+          onSeeAll={() => router.push("/badges")}
+        />
+
+        {myProfile &&
+          (sharing ? (
+            <GrowList label="Shared with friends" action="Friends" onAction={() => router.push("/friends")}>
+              {(shared?.activity ?? []).length === 0 ? (
+                <GrowRow
+                  icon="people-outline"
+                  title="Nothing shared lately"
+                  sub="Your highlights, study days and memory verses show here"
+                />
+              ) : (
+                (shared?.activity ?? []).slice(0, 3).map((a) => <ActivityRow key={`${a.kind}-${a.ref}`} item={a} />)
+              )}
+            </GrowList>
+          ) : (
+            <GrowList label="Shared with friends">
+              <GrowRow
+                icon="eye-off-outline"
+                title="You're not sharing yet"
+                sub="Turn it on in Friends. Notes and prayers stay private."
+                onPress={() => router.push("/friends")}
+              />
+            </GrowList>
+          ))}
+
+        <GrowList label={myProfile ? undefined : "Friends and rewards"}>
+          {isAccountsConfigured ? (
+            <GrowRow
+              icon="people-outline"
+              title="Friends"
+              sub={
+                !user
+                  ? "Sign in to study with friends"
+                  : !myProfile
+                    ? "Choose a username so friends can find you"
+                    : `${friendCount === 1 ? "1 friend" : `${friendCount} friends`}${waiting ? ` · ${waiting} waiting` : ""}`
+              }
+              onPress={() => router.push("/friends")}
+            />
+          ) : null}
+          <GrowRow
+            icon="gift-outline"
+            title="Rewards Shop"
+            sub={`${tokenBalance} tokens`}
+            onPress={() => router.push("/shop")}
           />
-          <StreakCard
-            icon="albums"
-            color="#C19A6B"
-            label="Memory Streak"
-            current={currentMemoryStreak}
-            longest={longestMemoryStreak}
-            freezes={memoryStreakFreezesAvailable}
-          />
-        </View>
+        </GrowList>
 
-        <Pressable
-          onPress={() => router.push("/shop")}
-          className="flex-row items-center rounded-2xl px-5 py-4 mb-8 active:opacity-80"
-          style={{ backgroundColor: "#4A6FA5" }}
-        >
-          <View className="w-9 h-9 rounded-full bg-white/20 items-center justify-center mr-3">
-            <Ionicons name="sparkles" size={16} color="#FFFFFF" />
-          </View>
-          <View className="flex-1">
-            <Text className="text-base font-semibold text-white">{tokenBalance} tokens</Text>
-            <Text className="text-xs text-white/80">Visit the Rewards Shop</Text>
-          </View>
-          <Ionicons name="chevron-forward" size={18} color="#FFFFFF" />
-        </Pressable>
-
-        <Pressable
-          onPress={() => router.push("/notes")}
-          className="flex-row items-center rounded-2xl border border-gray-100 dark:border-gray-800 px-5 py-4 -mt-4 mb-8 active:opacity-70"
-        >
-          <View className="w-9 h-9 rounded-full bg-brand-blue/10 items-center justify-center mr-3">
-            <Ionicons name="create-outline" size={16} color="#4A6FA5" />
-          </View>
-          <View className="flex-1">
-            <Text className="text-base font-semibold text-gray-900 dark:text-white">My notes & saved verses</Text>
-            <Text className="text-xs text-gray-400 dark:text-gray-500">
-              {noteCount === 1 ? "1 note" : `${noteCount} notes`} on passages you&apos;ve studied
-            </Text>
-          </View>
-          <Ionicons name="chevron-forward" size={18} color="#9CA3AF" />
-        </Pressable>
-
-        <SectionLabel>Your progress</SectionLabel>
-        <View className="flex-row mb-8" style={{ gap: 10 }}>
-          <View className="flex-1 rounded-2xl bg-gray-50 dark:bg-gray-800 px-4 py-4">
-            <Text className="text-2xl font-bold text-gray-900 dark:text-white">
-              {memoryDeck.length}
-            </Text>
-            <Text className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">Cards in deck</Text>
-          </View>
-          <View className="flex-1 rounded-2xl bg-gray-50 dark:bg-gray-800 px-4 py-4">
-            <Text className="text-2xl font-bold text-gray-900 dark:text-white">
-              {cardsSecure}
-            </Text>
-            <Text className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">Secure for now</Text>
-          </View>
-          <View className="flex-1 rounded-2xl bg-gray-50 dark:bg-gray-800 px-4 py-4">
-            <Text className="text-2xl font-bold text-gray-900 dark:text-white">{dueCount}</Text>
-            <Text className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">Due today</Text>
-          </View>
-        </View>
-
-        <SectionLabel>Badges</SectionLabel>
-        {milestonesAchieved.length === 0 ? (
-          <View className="rounded-2xl bg-gray-50 dark:bg-gray-800 px-5 py-6 items-center">
-            <Ionicons name="ribbon-outline" size={22} color="#9CA3AF" />
-            <Text className="text-sm text-gray-400 dark:text-gray-500 mt-2 text-center">
-              Keep your streak going to earn your first badge.
-            </Text>
-          </View>
-        ) : (
-          <View className="flex-row flex-wrap" style={{ gap: 8 }}>
-            {milestonesAchieved.map((key) => (
-              <View
-                key={key}
-                className="flex-row items-center rounded-2xl px-4 py-3"
-                style={{ backgroundColor: "#C19A6B1A", borderWidth: 1, borderColor: "#C19A6B40" }}
-              >
-                <Ionicons name="ribbon" size={16} color="#C19A6B" />
-                <Text className="text-xs font-semibold text-brand-earth ml-2">
-                  {BADGE_LABELS[key] ?? key}
-                </Text>
-              </View>
-            ))}
-          </View>
-        )}
-
-        <View className="mt-8">
+        <View className="mt-2">
           <SectionLabel>Settings</SectionLabel>
-          <View className="rounded-2xl bg-gray-50 dark:bg-gray-800 mb-8">
+          <View className={`${CARD} mb-6`}>
             <SettingsRow
               icon="book-outline"
               label="Translation"
               value={translationName}
               onPress={() => setTranslationOpen(true)}
             />
+            <Divider />
+            <SettingsRow icon="notifications-outline" label="Reminders" onPress={() => router.push("/reminders")} />
+            <Divider />
+            <View className="px-4 pt-3.5 pb-4">
+              <View className="flex-row items-center mb-3">
+                <Ionicons name="contrast-outline" size={18} color="#4A6FA5" />
+                <Text className="flex-1 text-base ml-3 text-gray-900 dark:text-white">Appearance</Text>
+              </View>
+              <AppearancePicker />
+            </View>
           </View>
 
           {isTestOrganizer && (
             <>
               <SectionLabel>Private test</SectionLabel>
-              <View className="rounded-2xl bg-gray-50 dark:bg-gray-800 mb-8">
+              <View className={`${CARD} mb-6`}>
                 <SettingsRow
                   icon="people-outline"
                   label="Invite testers"
@@ -394,7 +427,9 @@ export default function ProfileScreen() {
           )}
 
           <SectionLabel>Help and feedback</SectionLabel>
-          <View className="rounded-2xl bg-gray-50 dark:bg-gray-800 mb-8">
+          <View className={`${CARD} mb-6`}>
+            <SettingsRow icon="newspaper-outline" label="What's new" onPress={() => router.push("/whats-new")} />
+            <Divider />
             <SettingsRow
               icon="chatbubble-ellipses-outline"
               label="Send feedback"
@@ -409,7 +444,18 @@ export default function ProfileScreen() {
           <SectionLabel>Account</SectionLabel>
           {user ? (
             <>
-              <View className="rounded-2xl bg-gray-50 dark:bg-gray-800">
+              <View className={CARD}>
+                {user.email ? (
+                  <>
+                    <View className="flex-row items-center px-4 py-3.5">
+                      <Ionicons name="mail-outline" size={18} color="#4A6FA5" />
+                      <Text className="flex-1 text-sm text-gray-500 dark:text-gray-400 ml-3" numberOfLines={1}>
+                        {user.email}
+                      </Text>
+                    </View>
+                    <Divider />
+                  </>
+                ) : null}
                 <View className="flex-row items-center px-4 py-3.5">
                   <Ionicons
                     name={syncStatus === "error" ? "cloud-offline-outline" : "cloud-done-outline"}
@@ -424,7 +470,7 @@ export default function ProfileScreen() {
                 <SettingsRow
                   icon="log-out-outline"
                   label="Sign out"
-                  onPress={handleSignOut}
+                  onPress={() => void handleSignOut()}
                   busy={busy === "signout"}
                 />
                 <Divider />
@@ -443,7 +489,7 @@ export default function ProfileScreen() {
               </Text>
             </>
           ) : (
-            <View className="rounded-2xl bg-gray-50 dark:bg-gray-800 px-5 py-5">
+            <View className={`${CARD} px-5 py-5`}>
               <View className="flex-row items-center mb-2" style={{ gap: 8 }}>
                 <Ionicons name="cloud-upload-outline" size={18} color="#4A6FA5" />
                 <Text className="text-base font-semibold text-gray-900 dark:text-white">
@@ -469,6 +515,13 @@ export default function ProfileScreen() {
         </View>
       </ScrollView>
       <TranslationSheet visible={translationOpen} onClose={() => setTranslationOpen(false)} />
+      <UnsavedSignOutSheet
+        visible={unsaved}
+        onCancel={() => setUnsaved(false)}
+        onRetry={() => void handleSignOut()}
+        onForce={() => void handleSignOut(true)}
+        busy={busy === "signout"}
+      />
       <ConfirmDeleteSheet
         visible={confirmDelete}
         onCancel={() => setConfirmDelete(false)}

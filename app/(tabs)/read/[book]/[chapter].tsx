@@ -1,7 +1,8 @@
-import { Link, Redirect, useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ActivityIndicator,
+  Animated,
   GestureResponderEvent,
   NativeScrollEvent,
   NativeSyntheticEvent,
@@ -14,17 +15,24 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
+import { WHOLE_CHAPTER } from "../../../../lib/study-journal";
+import { JournalNudge } from "../../../../components/journal/journal-card";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaView } from "../../../../components/safe-area-view";
 
 import { StudyPanel, type OpenTarget, type StudyTab } from "../../../../components/read/study-panel";
 import { VerseActionSheet, type SheetStatus } from "../../../../components/read/verse-action-sheet";
+import { ParallelChapter, otherTranslation } from "../../../../components/read/parallel-chapter";
+import { useDuo } from "../../../../hooks/use-duo";
 import { SettingCard } from "../../../../components/read/setting-card";
 import { DeepDiveSheet } from "../../../../components/read/deep-dive-sheet";
+import { AskAIChat, type AskAIParams } from "../../../../components/ai/ask-ai-chat";
 import { hasDeepDive } from "../../../../data/study/deep-dive";
-import { TranslationPill } from "../../../../components/read/translation-picker";
+import { ReaderTitlePill } from "../../../../components/read/reader-title-pill";
 import { contextNoteForChapter } from "../../../../data/study/context-notes";
 import { serifFont } from "../../../../constants/fonts";
+import { useReadingFont } from "../../../../lib/reading-font";
 import {
   BOOKS,
   chapterTitle,
@@ -33,10 +41,12 @@ import {
   parseVerseRangeId,
   useChapter,
   verseRangeId,
+  type BookMeta,
+  type TranslationId,
 } from "../../../../lib/bible";
 import { chapterAnswerMarks } from "../../../../lib/ai-answers";
+import { activitySummary, verseActivity, type VerseActivityItem } from "../../../../lib/verse-activity";
 import { placeHeadings, useChapterHeadings, type ChapterHeading } from "../../../../lib/headings";
-import { localDateString } from "../../../../lib/date";
 import { selectionNoteStatus } from "../../../../lib/notes";
 import { track } from "../../../../lib/activity";
 import { copyText, shareText } from "../../../../lib/share";
@@ -50,8 +60,23 @@ import {
   type HighlightColor,
 } from "../../../../lib/verse-marks";
 import { useAppStore } from "../../../../store/useAppStore";
+import { BackButton } from "../../../../components/back-button";
+import { BookPickerSheet } from "../../../../components/read/book-picker-sheet";
+import { ReadingSettingsSheet } from "../../../../components/read/reading-settings";
+import { ChapterQuickCheck } from "../../../../components/read/quick-check";
+import { useColorScheme } from "../../../../hooks/use-color-scheme";
+import {
+  boldStartSegments,
+  markReadingResumed,
+  readingThemeColors,
+  scrollForVerse,
+  swipeDirection,
+  TEXT_SIZES,
+  verseAtScroll,
+} from "../../../../lib/reading-prefs";
+import { AI_PURPLE } from "../../../../constants/ai";
+import { READ_ENGAGEMENT_SECONDS } from "../../../../lib/rewards";
 
-const READ_ENGAGEMENT_SECONDS = 20;
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
 
@@ -63,6 +88,14 @@ export async function generateStaticParams(): Promise<{ book: string; chapter: s
     Array.from({ length: b.chapters }, (_, i) => ({ book: b.id, chapter: String(i + 1) }))
   );
 }
+
+// Native animations where they exist; the web runs them in JS.
+const NATIVE_DRIVER = Platform.OS !== "web";
+/**
+ * Which way the last chapter change went, so the next chapter slides in from that side. Set just
+ * before paging and read once by the chapter that opens.
+ */
+let pagedFrom: "next" | "prev" | null = null;
 
 /** The chapter before/after this one, crossing into the neighbouring book when needed. */
 function neighbour(bookId: string, chapter: number, step: 1 | -1) {
@@ -77,7 +110,7 @@ function neighbour(bookId: string, chapter: number, step: 1 | -1) {
 }
 
 export default function ChapterScreen() {
-  const { book: bookParam, chapter, v, e, study, w } = useLocalSearchParams<{
+  const { book: bookParam, chapter, v, e, study, w, at } = useLocalSearchParams<{
     book: string;
     chapter: string;
     /** Verse (and optional end verse) to select when the chapter opens. */
@@ -87,6 +120,8 @@ export default function ChapterScreen() {
     study?: string;
     /** With study=words: the Strong's number of the word to open on. */
     w?: string;
+    /** Verse to scroll to without selecting it (picking up where you left off). */
+    at?: string;
   }>();
   const book = getBook(bookParam);
   const chapterNum = Number(chapter);
@@ -101,13 +136,14 @@ export default function ChapterScreen() {
       : null;
   return (
     <ChapterReader
-      key={`${book.id}-${chapterNum}-${v ?? ""}-${e ?? ""}`}
+      key={`${book.id}-${chapterNum}-${v ?? ""}-${e ?? ""}-${at ?? ""}`}
       bookId={book.id}
       chapterNum={chapterNum}
       initialSelection={initial}
       openStudy={!!study && !!initial}
       studyTab={study === "book" ? "book" : study === "note" ? "note" : study === "1" ? "connections" : "words"}
       initialWord={Number(w) > 0 ? Number(w) : undefined}
+      resumeVerse={Number.isInteger(Number(at)) && Number(at) > 1 ? Number(at) : undefined}
     />
   );
 }
@@ -119,6 +155,7 @@ function ChapterReader({
   openStudy,
   studyTab: routeTab,
   initialWord: routeWord,
+  resumeVerse,
 }: {
   bookId: string;
   chapterNum: number;
@@ -126,8 +163,19 @@ function ChapterReader({
   openStudy: boolean;
   studyTab: StudyTab;
   initialWord?: number;
+  resumeVerse?: number;
 }) {
   const router = useRouter();
+  const dark = useColorScheme() === "dark";
+  const readerTextSize = useAppStore((state) => state.readerTextSize);
+  const readingTheme = useAppStore((state) => state.readingTheme);
+  const ownedReadingThemes = useAppStore((state) => state.ownedReadingThemes);
+  const themeColors = readingThemeColors(readingTheme, ownedReadingThemes, dark);
+  const textSize = TEXT_SIZES[readerTextSize] ?? TEXT_SIZES[2];
+  const boldStart = useAppStore((state) => state.readerBoldStart);
+  const readingFont = useReadingFont();
+  const [readingOpen, setReadingOpen] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
   const book = getBook(bookId)!;
   const translation = useAppStore((state) => state.translation);
   const setLastRead = useAppStore((state) => state.setLastRead);
@@ -135,6 +183,11 @@ function ChapterReader({
   // BSB section headings, shown above the same verse in every translation (lib/headings.ts).
   const headingEntries = useChapterHeadings(bookId, chapterNum);
   const chapterVerses = chapterData.verses;
+  // Bold start (Reader settings): each verse split once into plain and bold pieces.
+  const boldPieces = useMemo(
+    () => (boldStart ? new Map(chapterVerses.map((v) => [v.verse, boldStartSegments(v.text)])) : null),
+    [boldStart, chapterVerses]
+  );
   const sections = useMemo(() => {
     const placed = placeHeadings(headingEntries, chapterVerses.map((v) => v.verse));
     const out: { headings: ChapterHeading[]; verses: typeof chapterVerses }[] = [];
@@ -151,16 +204,23 @@ function ChapterReader({
   const deepDiveAvailable = !!contextNote && hasDeepDive(bookId, chapterNum);
   const [deepDiveOpen, setDeepDiveOpen] = useState(false);
 
+  // Where to pick up next time: this chapter, and (once scrolling settles) the verse at the top.
+  const lastVerseRef = useRef<number | undefined>(undefined);
   useEffect(() => {
-    setLastRead({ book: bookId, chapter: chapterNum });
+    markReadingResumed();
+    const prev = useAppStore.getState().lastRead;
+    const sameChapter = prev?.book === bookId && prev.chapter === chapterNum;
+    const verse = initialSelection?.anchor ?? resumeVerse ?? (sameChapter ? prev?.verse : undefined);
+    lastVerseRef.current = verse;
+    setLastRead(verse && verse > 1 ? { book: bookId, chapter: chapterNum, verse } : { book: bookId, chapter: chapterNum });
+    // Only when the chapter opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bookId, chapterNum, setLastRead]);
 
   const memoryDeck = useAppStore((state) => state.memoryDeck);
   const addToMemoryDeck = useAppStore((state) => state.addToMemoryDeck);
   const removeFromMemoryDeck = useAppStore((state) => state.removeFromMemoryDeck);
   const logReadEngagement = useAppStore((state) => state.logReadEngagement);
-  const lastReadDate = useAppStore((state) => state.lastReadDate);
-  const readToday = lastReadDate === localDateString();
 
   const engagementLoggedRef = useRef(false);
   const scrollYRef = useRef(0);
@@ -168,24 +228,41 @@ function ChapterReader({
     engagementLoggedRef.current = false;
     const timer = setTimeout(() => {
       engagementLoggedRef.current = true;
-      logReadEngagement();
+      logReadEngagement({ book: bookId, chapter: chapterNum });
     }, READ_ENGAGEMENT_SECONDS * 1000);
     return () => clearTimeout(timer);
-  }, [chapterNum, logReadEngagement]);
+  }, [bookId, chapterNum, logReadEngagement]);
+
+  const verseSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (verseSaveTimer.current) clearTimeout(verseSaveTimer.current);
+  }, []);
+  const rememberVerse = () => {
+    if (verseSaveTimer.current) clearTimeout(verseSaveTimer.current);
+    verseSaveTimer.current = setTimeout(() => {
+      const verses = chapterVersesRef.current;
+      if (!textHeightRef.current || verses.length === 0) return;
+      const verse = verseAtScroll(
+        scrollYRef.current,
+        textTopRef.current,
+        textHeightRef.current,
+        verses[verses.length - 1].verse
+      );
+      if (verse === lastVerseRef.current) return;
+      lastVerseRef.current = verse;
+      setLastRead(verse > 1 ? { book: bookId, chapter: chapterNum, verse } : { book: bookId, chapter: chapterNum });
+    }, 1200);
+  };
 
   const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     scrollYRef.current = e.nativeEvent.contentOffset.y;
+    rememberVerse();
     if (engagementLoggedRef.current) return;
     const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
     if (contentOffset.y + layoutMeasurement.height >= contentSize.height - 40) {
       engagementLoggedRef.current = true;
-      logReadEngagement();
+      logReadEngagement({ book: bookId, chapter: chapterNum });
     }
-  };
-
-  const handleMarkAsRead = () => {
-    engagementLoggedRef.current = true;
-    logReadEngagement();
   };
 
   // `anchor` is the first verse tapped; `focus` is the most recently tapped verse.
@@ -205,6 +282,36 @@ function ChapterReader({
     if (statusTimer.current) clearTimeout(statusTimer.current);
   }, []);
   const { height: windowHeight } = useWindowDimensions();
+  // iPhone Duo, open: the chapter on one half and the verse menu and study tools on the other,
+  // split at the fold (lib/duo.ts). Null on every other phone.
+  const duo = useDuo();
+  const split = duo?.split ?? null;
+  const insets = useSafeAreaInsets();
+  const [paneHeight, setPaneHeight] = useState(0);
+  // Open and sideways: a second translation of the chapter shown beside the reader.
+  const [parallel, setParallel] = useState<TranslationId | null>(null);
+  // Open and sideways, Ask AI and Go Deeper open in the side panel beside the chapter, and the
+  // panel can be hidden so the chapter fills the screen. Anything opened there shows it again.
+  const inRow = split === "row";
+  const [aiParams, setAiParams] = useState<AskAIParams | null>(null);
+  const [aiKey, setAiKey] = useState(0);
+  const [paneHidden, setPaneHidden] = useState(false);
+  const openAI = (params: AskAIParams) => {
+    setAiParams(params);
+    setAiKey((k) => k + 1);
+    setPaneHidden(false);
+  };
+  const openDeepDive = () => {
+    track("go_deeper", `${bookId} ${chapterNum}`);
+    setDeepDiveOpen(true);
+    if (inRow) setPaneHidden(false);
+  };
+  useEffect(() => {
+    if (sheetOpen || parallel) setPaneHidden(false);
+  }, [sheetOpen, parallel]);
+  useEffect(() => {
+    setDeepDiveOpen(false);
+  }, [bookId, chapterNum]);
   // Which tab (and word) the study panel opens on. A context note's "word to notice" sets both.
   const [studyTab, setStudyTab] = useState<StudyTab>(routeTab);
   const [initialWord, setInitialWord] = useState<number | undefined>(routeWord);
@@ -239,17 +346,52 @@ function ChapterReader({
 
   // Bring a linked verse into view. Verses flow as one paragraph, so this estimates its position
   // from how far through the chapter it is, then leaves a little room above it.
+  // Picking up where you left off scrolls the same way, without selecting the verse.
   const scrollRef = useRef<ScrollView>(null);
   const textTopRef = useRef(0);
+  const textHeightRef = useRef(0);
+  const chapterVersesRef = useRef(chapterData.verses);
+  chapterVersesRef.current = chapterData.verses;
   const scrolledRef = useRef(false);
-  const scrollToInitialVerse = (textHeight: number) => {
-    if (scrolledRef.current || !initialSelection || chapterData.verses.length === 0) return;
-    scrolledRef.current = true;
+  // Set when the text size changes, so the same verse stays at the top after the text reflows.
+  const keepVerseRef = useRef<number | null>(null);
+  const handleTextLayout = (textHeight: number) => {
+    textHeightRef.current = textHeight;
+    if (chapterData.verses.length === 0) return;
     const lastVerse = chapterData.verses[chapterData.verses.length - 1].verse;
-    const fraction = (initialSelection.anchor - 1) / Math.max(1, lastVerse);
-    const y = textTopRef.current + textHeight * fraction - 140;
-    if (y > 80) setTimeout(() => scrollRef.current?.scrollTo({ y, animated: true }), 50);
+    if (keepVerseRef.current !== null) {
+      const y = scrollForVerse(keepVerseRef.current, textTopRef.current, textHeight, lastVerse);
+      keepVerseRef.current = null;
+      setTimeout(() => scrollRef.current?.scrollTo({ y, animated: false }), 0);
+      return;
+    }
+    const target = initialSelection?.anchor ?? resumeVerse;
+    if (scrolledRef.current || !target) return;
+    scrolledRef.current = true;
+    const y = scrollForVerse(target, textTopRef.current, textHeight, lastVerse);
+    if (y > 80) setTimeout(() => scrollRef.current?.scrollTo({ y, animated: !resumeVerse || !!initialSelection }), 50);
   };
+  // From the quick check: select a verse and bring it into view.
+  const seeVerse = (verse: number) => {
+    setSelection({ anchor: verse, focus: verse });
+    const verses = chapterData.verses;
+    if (!textHeightRef.current || verses.length === 0) return;
+    const y = scrollForVerse(verse, textTopRef.current, textHeightRef.current, verses[verses.length - 1].verse);
+    scrollRef.current?.scrollTo({ y, animated: true });
+  };
+  const prevTextSize = useRef(readerTextSize);
+  if (prevTextSize.current !== readerTextSize) {
+    prevTextSize.current = readerTextSize;
+    const verses = chapterData.verses;
+    if (textHeightRef.current && verses.length > 0 && scrollYRef.current > 40) {
+      keepVerseRef.current = verseAtScroll(
+        scrollYRef.current,
+        textTopRef.current,
+        textHeightRef.current,
+        verses[verses.length - 1].verse
+      );
+    }
+  }
 
   // Highlights and Saved (lib/verse-marks.ts). `savedRanges` below is the Memory deck, not Saved.
   const verseHighlights = useAppStore((state) => state.verseHighlights);
@@ -265,10 +407,18 @@ function ChapterReader({
   // Ask AI answers about verses here (lib/ai-answers.ts): a small mark after the last verse asked about.
   const aiAnswers = useAppStore((state) => state.aiAnswers);
   const answerMarks = useMemo(() => chapterAnswerMarks(aiAnswers, bookId, chapterNum), [aiAnswers, bookId, chapterNum]);
-  const openAnswers = (verse: number, ids: string[]) =>
-    ids.length === 1
-      ? router.push({ pathname: "/answers/[id]", params: { id: ids[0] } })
-      : router.push({ pathname: "/answers", params: { book: bookId, chapter: String(chapterNum), verse: String(verse) } });
+  // A tap on any of a verse's marks (Ask AI, note, bookmark) selects it and opens the sheet on
+  // "Your activity" there.
+  const [activityFocus, setActivityFocus] = useState<VerseActivityItem["kind"] | null>(null);
+  const openVerseActivity = (verse: number, kind: VerseActivityItem["kind"] | null = null) => {
+    setSelection({ anchor: verse, focus: verse });
+    setActivityFocus(kind);
+    setActionsOpen(true);
+  };
+  // Opening the sheet any other way lists activity newest first, from the top.
+  useEffect(() => {
+    if (!actionsOpen) setActivityFocus(null);
+  }, [actionsOpen]);
 
   const bookmarkEnds = useMemo(
     () =>
@@ -328,6 +478,79 @@ function ChapterReader({
   const prev = neighbour(bookId, chapterNum, -1);
   const next = neighbour(bookId, chapterNum, 1);
 
+  // Swipe left for the next chapter, right for the previous one. The page follows the finger a
+  // little, then the new chapter slides in from that side. Paging replaces this screen, so the
+  // back control still returns to wherever you came from (lib/nav-trail.ts).
+  const { width: windowWidth } = useWindowDimensions();
+  const enteringFrom = useRef(pagedFrom).current;
+  const slideX = useRef(new Animated.Value(enteringFrom === "next" ? 36 : enteringFrom === "prev" ? -36 : 0)).current;
+  const fade = useRef(new Animated.Value(enteringFrom ? 0 : 1)).current;
+  useEffect(() => {
+    pagedFrom = null;
+    if (!enteringFrom) return;
+    Animated.parallel([
+      Animated.timing(slideX, { toValue: 0, duration: 200, useNativeDriver: NATIVE_DRIVER }),
+      Animated.timing(fade, { toValue: 1, duration: 200, useNativeDriver: NATIVE_DRIVER }),
+    ]).start();
+  }, [enteringFrom, slideX, fade]);
+
+  const goToChapter = (direction: "next" | "prev") => {
+    const target = direction === "next" ? next : prev;
+    if (!target) return;
+    pagedFrom = direction;
+    router.replace({
+      pathname: "/read/[book]/[chapter]",
+      params: { book: target.book.id, chapter: String(target.chapter) },
+    });
+  };
+  /** From the book picker: the chosen chapter takes this one's place, so back still goes where it did. */
+  const openFromPicker = (target: BookMeta, chapter: number) => {
+    setPickerOpen(false);
+    if (target.id === bookId && chapter === chapterNum) return;
+    router.replace({ pathname: "/read/[book]/[chapter]", params: { book: target.id, chapter: String(chapter) } });
+  };
+  const swipeRef = useRef({ enabled: true, canNext: false, canPrev: false, width: 400, go: (_d: "next" | "prev") => {} });
+  swipeRef.current = {
+    enabled: !sheetOpen && !actionsOpen && !(deepDiveOpen && !inRow) && !readingOpen && !pickerOpen,
+    canNext: !!next,
+    canPrev: !!prev,
+    width: windowWidth,
+    go: goToChapter,
+  };
+  const springBack = () => {
+    Animated.spring(slideX, { toValue: 0, useNativeDriver: NATIVE_DRIVER, bounciness: 4 }).start();
+    Animated.timing(fade, { toValue: 1, duration: 120, useNativeDriver: NATIVE_DRIVER }).start();
+  };
+  const swipeResponder = useRef(
+    PanResponder.create({
+      onMoveShouldSetPanResponderCapture: (_, g) =>
+        swipeRef.current.enabled && Math.abs(g.dx) > 18 && Math.abs(g.dx) > Math.abs(g.dy) * 2,
+      onPanResponderMove: (_, g) => {
+        const { canNext, canPrev } = swipeRef.current;
+        const open = g.dx < 0 ? canNext : canPrev;
+        slideX.setValue(g.dx * (open ? 0.45 : 0.12));
+        if (open) fade.setValue(1 - Math.min(0.35, Math.abs(g.dx) / 900));
+      },
+      onPanResponderRelease: (_, g) => {
+        const { canNext, canPrev, width, go } = swipeRef.current;
+        const direction = swipeDirection(g.dx, g.dy, g.vx);
+        if (!direction || (direction === "next" ? !canNext : !canPrev)) {
+          springBack();
+          return;
+        }
+        Animated.parallel([
+          Animated.timing(slideX, {
+            toValue: (direction === "next" ? -1 : 1) * Math.min(160, width * 0.3),
+            duration: 130,
+            useNativeDriver: NATIVE_DRIVER,
+          }),
+          Animated.timing(fade, { toValue: 0, duration: 130, useNativeDriver: NATIVE_DRIVER }),
+        ]).start(() => go(direction));
+      },
+      onPanResponderTerminate: springBack,
+    })
+  ).current;
+
   const handleVersePress = (verseNum: number, event?: GestureResponderEvent) => {
     const pageY = event?.nativeEvent?.pageY;
     if (typeof pageY === "number") tapRef.current = { pageY, scrollY: scrollYRef.current };
@@ -352,6 +575,38 @@ function ChapterReader({
 
   const rangeStart = selection ? Math.min(selection.anchor, selection.focus) : null;
   const rangeEnd = selection ? Math.max(selection.anchor, selection.focus) : null;
+
+  // Everything already done on the selected verses, for "Your activity" in the sheet.
+  const journalEntries = useAppStore((state) => state.journalEntries);
+  const studyEntries = useAppStore((state) => state.studyEntries);
+  const activity = useMemo(
+    () =>
+      rangeStart === null || rangeEnd === null
+        ? []
+        : verseActivity({ aiAnswers, verseNotes, journalEntries, studyEntries, memoryDeck }, bookId, chapterNum, rangeStart, rangeEnd),
+    [aiAnswers, verseNotes, journalEntries, studyEntries, memoryDeck, bookId, chapterNum, rangeStart, rangeEnd]
+  );
+  // Whole-chapter journal entries and studies are listed but don't flag every verse.
+  const hasVerseActivity = activity.some((item) => !item.wholeChapter);
+  const openActivity = (item: VerseActivityItem) => {
+    switch (item.kind) {
+      case "answer":
+        router.push({ pathname: "/answers/[id]", params: { id: item.id } });
+        break;
+      case "note":
+        openStudyPanel("note");
+        break;
+      case "journal":
+        router.push({ pathname: "/journal/write", params: { id: item.id } });
+        break;
+      case "study":
+        router.push({ pathname: "/journal/entry", params: { id: item.id } });
+        break;
+      case "memory":
+        router.push("/memory");
+        break;
+    }
+  };
 
   const selectedVerses =
     rangeStart !== null && rangeEnd !== null
@@ -421,16 +676,21 @@ function ChapterReader({
 
   const goToAI = (autoAsk?: "insights", question?: string) => {
     clearSelection();
-    router.push({
-      pathname: "/ai",
-      params: {
-        verseRef: verseReference,
-        verseText: selectedText,
-        translation,
-        ...(autoAsk ? { autoAsk } : {}),
-        ...(question ? { question } : {}),
-      },
-    });
+    const params = {
+      verseRef: verseReference,
+      verseText: selectedText,
+      translation,
+      ...(autoAsk ? { autoAsk } : {}),
+      ...(question ? { question } : {}),
+    };
+    if (inRow) openAI(params);
+    else router.push({ pathname: "/ai", params });
+  };
+
+  // A draft question for Ask AI: in the side panel when open sideways, otherwise the Ask AI tab.
+  const askDraft = (draft: string) => {
+    if (inRow) openAI({ draft });
+    else router.push({ pathname: "/ai", params: { draft } });
   };
 
   const openPassage = (target: OpenTarget) => {
@@ -463,380 +723,201 @@ function ChapterReader({
     if (!keepSelection) clearSelection();
   };
 
-  return (
-    <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
-      <View className="flex-row items-center justify-between px-5 py-3 border-b border-gray-100 dark:border-gray-800">
-        <Pressable
-          onPress={() => (router.canGoBack() ? router.back() : router.replace("/read"))}
-          hitSlop={12}
-          accessibilityLabel="Back"
-          className="p-1 active:opacity-60"
-        >
-          <Ionicons name="chevron-back" size={24} color="#4A6FA5" />
-        </Pressable>
-        <View className="flex-row items-center" style={{ gap: 10 }}>
-          <Link href={{ pathname: "/read/[book]", params: { book: bookId } }} asChild>
-            <Pressable hitSlop={8} accessibilityLabel={`${chapterTitle(book.name, chapterNum)}. Choose a chapter`} className="active:opacity-60">
-              <Text className="text-base font-semibold text-gray-900 dark:text-white">
-                {chapterTitle(book.name, chapterNum)}
-              </Text>
-            </Pressable>
-          </Link>
-          <TranslationPill compact />
-        </View>
-        <Pressable
-          onPress={handleMarkAsRead}
-          hitSlop={8}
-          className="p-1 active:opacity-60"
-          accessibilityLabel={readToday ? "Marked as read today" : "Mark as Read"}
-        >
-          <Ionicons
-            name={readToday ? "checkmark-circle" : "checkmark-circle-outline"}
-            size={22}
-            color={readToday ? "#16A34A" : "#9CA3AF"}
-          />
-        </Pressable>
-      </View>
+  // Where the verse bar goes: under the chapter as on other phones, or in the Duo's side panel.
+  // With the panel hidden, or holding a second translation, Ask AI or Go Deeper, it stays under the chapter.
+  // Upright, the compact bar stays under the chapter as on other phones, and Study opens below.
+  // Sideways, a verse opens its study in the side panel with the compact bar docked under it,
+  // unless the panel is hidden or holds a second translation, Ask AI or Go Deeper.
+  const studyBeside =
+    inRow && !paneHidden && !!selection && (sheetOpen || !(parallel || aiParams || deepDiveOpen));
+  const barInMain =
+    !split ||
+    (split === "column" && !(selection && sheetOpen)) ||
+    (inRow && (paneHidden || (!studyBeside && (!!parallel || !!aiParams || deepDiveOpen))));
+  // The compact bar (pull up for more), under the chapter or under the study beside it.
+  const barCompact = barInMain || studyBeside;
 
-      <View ref={readerRef} className="flex-1" onLayout={keepSelectionInView}>
-      <ScrollView
-        ref={scrollRef}
-        contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 24, paddingBottom: 24 }}
-        showsVerticalScrollIndicator={false}
-        onScroll={handleScroll}
-        scrollEventThrottle={200}
+  const chapterNav = (
+      <View
+        className="flex-row items-center px-5 py-3 border-t border-gray-100 dark:border-gray-800"
+        style={themeColors ? { borderTopColor: `${themeColors.accent}33` } : undefined}
       >
-        <Text
-          style={{ fontFamily: serifFont }}
-          className="text-3xl text-gray-900 dark:text-white mb-1"
+        <View className="flex-1 items-start">
+        <Pressable
+          disabled={!prev}
+          onPress={() => goToChapter("prev")}
+          accessibilityLabel={prev ? `Previous chapter, ${chapterTitle(prev.book.name, prev.chapter)}. Or swipe right.` : undefined}
+          className="flex-row items-center px-4 py-2 rounded-xl active:opacity-60"
+          style={{ opacity: prev ? 1 : 0.3 }}
         >
-          {chapterTitle(book.name, chapterNum)}
-        </Text>
-        {headingsAboveTitle.length > 0 ? (
-          <View className="mt-3">
-            {headingsAboveTitle.map((h, i) => (
-              <SectionHeading key={`${h.verse}-${i}`} heading={h} tight />
-            ))}
-          </View>
-        ) : null}
-        {chapterData.title ? (
-          <Text
-            style={{ fontFamily: serifFont }}
-            className="text-base italic text-gray-500 dark:text-gray-400 mt-2 mb-2 leading-6"
-          >
-            {chapterData.title}
+          <Ionicons name="chevron-back" size={16} color="#4A6FA5" />
+          <Text className="text-sm font-semibold text-brand-blue ml-1">
+            {prev ? `${prev.book.short} ${prev.chapter}` : "Previous"}
           </Text>
-        ) : null}
-        {contextNote ? (
-          <SettingCard
-            note={contextNote}
-            bookId={bookId}
-            onWord={studyWord}
-            onGoDeeper={
-              deepDiveAvailable
-                ? () => {
-                    track("go_deeper", `${bookId} ${chapterNum}`);
-                    setDeepDiveOpen(true);
-                  }
-                : undefined
+        </Pressable>
+        </View>
+        <View className="flex-1 items-end">
+        <Pressable
+          disabled={!next}
+          onPress={() => goToChapter("next")}
+          accessibilityLabel={next ? `Next chapter, ${chapterTitle(next.book.name, next.chapter)}. Or swipe left.` : undefined}
+          className="flex-row items-center px-4 py-2 rounded-xl active:opacity-60"
+          style={{ opacity: next ? 1 : 0.3 }}
+        >
+          <Text className="text-sm font-semibold text-brand-blue mr-1">
+            {next ? `${next.book.short} ${next.chapter}` : "Next"}
+          </Text>
+          <Ionicons name="chevron-forward" size={16} color="#4A6FA5" />
+        </Pressable>
+        </View>
+      </View>
+  );
+
+  const selectionBar = selection ? (
+      <View
+        className={`border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 ${actionsOpen ? "rounded-t-3xl" : ""}`}
+        style={[NO_SELECT, actionsOpen ? styles.sheetShadow : null, themeColors ? { backgroundColor: themeColors.background } : null]}
+      >
+      <View {...dragResponder.panHandlers}>
+        {!barCompact ? null : (
+        <Pressable
+          onPress={() => setActionsOpen((open) => !open)}
+          hitSlop={{ top: 6, bottom: 2 }}
+          className="items-center pt-2 pb-0.5 active:opacity-60"
+          accessibilityRole="button"
+          accessibilityLabel={
+            actionsOpen
+              ? `Hide extra actions for ${verseReference}`
+              : hasVerseActivity
+                ? `Show more actions and your activity on ${verseReference}`
+                : `Show more actions for ${verseReference}`
+          }
+          accessibilityState={{ expanded: actionsOpen }}
+        >
+          <View className="flex-row items-center">
+            <View className="rounded-full bg-gray-300 dark:bg-gray-600" style={{ width: 36, height: 4 }} />
+          </View>
+          <View className="flex-row items-center mt-0.5">
+            <Ionicons name={actionsOpen ? "chevron-down" : "chevron-up"} size={12} color="#9CA3AF" />
+            <Text className="text-[10px] font-semibold text-gray-400 dark:text-gray-500 ml-0.5">
+              {actionsOpen ? "Less" : "More"}
+            </Text>
+            {!actionsOpen && hasVerseActivity ? (
+              <>
+                <View className="rounded-full bg-brand-blue ml-1.5 mr-1" style={{ width: 5, height: 5 }} />
+                <Text className="text-[10px] font-semibold text-brand-blue dark:text-blue-300">Your activity</Text>
+              </>
+            ) : null}
+          </View>
+        </Pressable>
+        )}
+      <View className="flex-row items-center px-4 pt-1 pb-3">
+        <Pressable
+          onPress={clearSelection}
+          hitSlop={8}
+          className="p-1 mr-2 active:opacity-60"
+          accessibilityRole="button"
+          accessibilityLabel={`Clear selection of ${verseReference}`}
+        >
+          <Ionicons name="close" size={20} color="#9CA3AF" />
+        </Pressable>
+        <Pressable
+          onPress={() => openStudyPanel()}
+          className="flex-1 mr-1 active:opacity-70"
+          accessibilityRole="button"
+          accessibilityLabel={`Open the study panel for ${verseReference}`}
+        >
+          <Text className="text-sm font-semibold text-brand-blue" numberOfLines={1}>
+            {verseReference}
+          </Text>
+          <Text className="text-[10px] text-gray-400 dark:text-gray-500" numberOfLines={1}>Original words, cross-refs, context, notes</Text>
+        </Pressable>
+        <View className="flex-row" style={{ gap: 2 }}>
+          <BarAction
+            icon={isInDeck ? "albums" : "albums-outline"}
+            label={isInDeck ? "In Memory" : "Memorize"}
+            color={EARTH}
+            onPress={() => toggleMemoryDeck()}
+            accessibilityLabel={
+              isInDeck ? `Remove ${verseReference} from Memory` : `Add ${verseReference} to Memory`
+            }
+            accessibilityState={{ selected: isInDeck }}
+          />
+          <BarAction
+            icon={noteStatus.own ? "create" : "create-outline"}
+            label={noteStatus.own ? "Edit note" : noteStatus.count ? `Notes · ${noteStatus.count}` : "Note"}
+            color={BLUE}
+            dot={noteStatus.count > 0}
+            onPress={() => openStudyPanel("note")}
+            accessibilityLabel={
+              noteStatus.own
+                ? `Edit your note on ${verseReference}`
+                : noteStatus.count
+                  ? `Write a note on ${verseReference}. You have ${noteStatus.count} ${noteStatus.count === 1 ? "note" : "notes"} on these verses`
+                  : `Write a note on ${verseReference}`
             }
           />
-        ) : null}
-        <View className="h-4" onLayout={(ev) => (textTopRef.current = ev.nativeEvent.layout.y)} />
-        {chapterData.loading ? (
-          <View className="py-16 items-center">
-            <ActivityIndicator color="#4A6FA5" />
-          </View>
-        ) : chapterData.error ? (
-          <View className="py-16 items-center">
-            <Text className="text-base text-gray-500 dark:text-gray-400 mb-4 text-center">
-              This chapter didn&apos;t load. Check your connection and try again.
-            </Text>
-            <Pressable
-              onPress={chapterData.retry}
-              className="rounded-xl px-5 py-2.5 active:opacity-80"
-              style={{ backgroundColor: "#4A6FA5" }}
-            >
-              <Text className="text-sm font-semibold text-white">Try again</Text>
-            </Pressable>
-          </View>
-        ) : (
-        <View onLayout={(ev) => scrollToInitialVerse(ev.nativeEvent.layout.height)}>
-          {sections.map((section, si) => {
-            const headings = si === 0 && headingsAboveTitle.length > 0 ? [] : section.headings;
-            return (
-              <View key={section.verses[0]?.verse ?? si}>
-                {headings.map((h, i) => (
-                  <SectionHeading key={`${h.verse}-${i}`} heading={h} tight={si === 0 || i > 0} />
-                ))}
-        <Text
-          style={{ fontFamily: serifFont }}
-          className="text-lg leading-8 text-gray-900 dark:text-gray-100"
-        >
-          {section.verses.map((v) => {
-            const noted = notedRanges.some((r) => r && v.verse === r.end);
-            // In the Memory deck (earth wash), not the Saved list.
-            const inMemory = savedRanges.some((r) => r && v.verse >= r.start && v.verse <= r.end);
-            const highlight = highlightSwatch(highlightColors.get(v.verse));
-            const bookmarked = bookmarkEnds.has(v.verse);
-            const answerIds = answerMarks.get(v.verse);
-            const inSelection =
-              rangeStart !== null && rangeEnd !== null && v.verse >= rangeStart && v.verse <= rangeEnd;
-            return (
-              <Text
-                key={v.verse}
-                onPress={(ev) => handleVersePress(v.verse, ev)}
-                style={
-                  inSelection
-                    ? { backgroundColor: "#4A6FA533" }
-                    : highlight
-                      ? { backgroundColor: highlight.wash }
-                      : inMemory
-                        ? { backgroundColor: "#C19A6B33" }
-                        : undefined
-                }
-              >
-                <Text className="text-xs font-bold text-brand-earth">{v.verse} </Text>
-                {v.text}
-                {highlight && inMemory && !inSelection ? (
-                  <Text accessibilityLabel="In Memory" className="text-xs">
-                    {" "}<Ionicons name="albums" size={11} color={EARTH} />
-                  </Text>
-                ) : null}
-                {noted ? (
-                  <Text accessibilityLabel="You have a note here" className="text-xs text-brand-blue">
-                    {" "}✎
-                  </Text>
-                ) : null}
-                {bookmarked ? (
-                  <Text accessibilityLabel="Saved" className="text-xs">
-                    {" "}<Ionicons name="bookmark" size={11} color={BLUE} />
-                  </Text>
-                ) : null}
-                {answerIds ? (
-                  <Text
-                    onPress={(ev) => {
-                      // Don't also select the verse underneath (web passes the click up).
-                      ev?.stopPropagation?.();
-                      openAnswers(v.verse, answerIds);
-                    }}
-                    accessibilityRole="button"
-                    accessibilityLabel={
-                      answerIds.length === 1 ? "Open your Ask AI answer on this verse" : `Open your ${answerIds.length} Ask AI answers on this verse`
-                    }
-                    className="text-xs"
-                  >
-                    {" "}<Ionicons name="sparkles" size={11} color={EARTH} />
-                  </Text>
-                ) : null}{" "}
-              </Text>
-            );
-          })}
-        </Text>
-              </View>
-            );
-          })}
+          <BarAction
+            icon="chatbubble-ellipses-outline"
+            label="Ask AI"
+            color={AI_PURPLE}
+            onPress={() => goToAI()}
+            accessibilityLabel={`Ask AI about ${verseReference}`}
+          />
+          {studyBeside ? null : (
+          <BarAction
+            icon="school"
+            label="Study"
+            color={BLUE}
+            filled
+            onPress={() => openStudyPanel()}
+            accessibilityLabel={`Study ${verseReference}: original words, cross-references, context`}
+          />
+          )}
         </View>
-        )}
-        {!chapterData.loading && !chapterData.error && (
-          <Text className="text-[11px] text-gray-300 dark:text-gray-600 mt-8">
-            {translation} · Public domain
-          </Text>
-        )}
-      </ScrollView>
-      {selection && actionsOpen ? (
-        <Pressable
-          style={StyleSheet.absoluteFill}
-          onPress={() => setActionsOpen(false)}
-          accessibilityRole="button"
-          accessibilityLabel={`Hide extra actions for ${verseReference}`}
+      </View>
+      </View>
+      {(actionsOpen || !barCompact) && cardId && rangeStart !== null && rangeEnd !== null ? (
+        <VerseActionSheet
+          reference={verseReference}
+          previewText={selectedText}
+          translation={translation}
+          bookId={bookId}
+          chapter={chapterNum}
+          start={rangeStart}
+          end={rangeEnd}
+          highlight={selectionColor}
+          anyHighlight={selectionHasHighlight}
+          saved={isSavedSelection}
+          status={status}
+          maxHeight={
+            !barCompact
+              ? Math.max(200, paneHeight - 96)
+              : studyBeside
+                ? Math.max(200, Math.round(paneHeight * 0.6))
+                : Math.round(windowHeight * 0.45)
+          }
+          onHighlight={highlightSelection}
+          onToggleSave={toggleSaved}
+          onCopy={copySelection}
+          onShare={shareSelection}
+          onReadIn={setTranslation}
+          activity={activity}
+          activitySummary={activitySummary(activity)}
+          onOpenActivity={openActivity}
+          focus={activityFocus}
+          onCompare={split === "row" ? () => setParallel(otherTranslation(translation)) : undefined}
         />
       ) : null}
       </View>
+  ) : null;
 
-      {selection ? (
-        <View
-          className={`border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 ${actionsOpen ? "rounded-t-3xl" : ""}`}
-          style={[NO_SELECT, actionsOpen ? styles.sheetShadow : null]}
-        >
-        <View {...dragResponder.panHandlers}>
-          <Pressable
-            onPress={() => setActionsOpen((open) => !open)}
-            hitSlop={{ top: 6, bottom: 2 }}
-            className="items-center pt-2 pb-0.5 active:opacity-60"
-            accessibilityRole="button"
-            accessibilityLabel={
-              actionsOpen ? `Hide extra actions for ${verseReference}` : `Show more actions for ${verseReference}`
-            }
-            accessibilityState={{ expanded: actionsOpen }}
-          >
-            <View className="flex-row items-center">
-              <View className="rounded-full bg-gray-300 dark:bg-gray-600" style={{ width: 36, height: 4 }} />
-            </View>
-            <View className="flex-row items-center mt-0.5">
-              <Ionicons name={actionsOpen ? "chevron-down" : "chevron-up"} size={12} color="#9CA3AF" />
-              <Text className="text-[10px] font-semibold text-gray-400 dark:text-gray-500 ml-0.5">
-                {actionsOpen ? "Less" : "More"}
-              </Text>
-            </View>
-          </Pressable>
-        <View className="flex-row items-center px-4 pt-1 pb-3">
-          <Pressable
-            onPress={clearSelection}
-            hitSlop={8}
-            className="p-1 mr-2 active:opacity-60"
-            accessibilityRole="button"
-            accessibilityLabel={`Clear selection of ${verseReference}`}
-          >
-            <Ionicons name="close" size={20} color="#9CA3AF" />
-          </Pressable>
-          <Pressable
-            onPress={() => openStudyPanel()}
-            className="flex-1 mr-1 active:opacity-70"
-            accessibilityRole="button"
-            accessibilityLabel={`Open the study panel for ${verseReference}`}
-          >
-            <Text className="text-sm font-semibold text-brand-blue" numberOfLines={1}>
-              {verseReference}
-            </Text>
-            <Text className="text-[10px] text-gray-400 dark:text-gray-500" numberOfLines={1}>Original words, cross-refs, context, notes</Text>
-          </Pressable>
-          <View className="flex-row" style={{ gap: 2 }}>
-            <BarAction
-              icon={isInDeck ? "albums" : "albums-outline"}
-              label={isInDeck ? "In Memory" : "Memorize"}
-              color={EARTH}
-              onPress={() => toggleMemoryDeck()}
-              accessibilityLabel={
-                isInDeck ? `Remove ${verseReference} from Memory` : `Add ${verseReference} to Memory`
-              }
-              accessibilityState={{ selected: isInDeck }}
-            />
-            <BarAction
-              icon={noteStatus.own ? "create" : "create-outline"}
-              label={noteStatus.own ? "Edit note" : noteStatus.count ? `Notes · ${noteStatus.count}` : "Note"}
-              color={BLUE}
-              dot={noteStatus.count > 0}
-              onPress={() => openStudyPanel("note")}
-              accessibilityLabel={
-                noteStatus.own
-                  ? `Edit your note on ${verseReference}`
-                  : noteStatus.count
-                    ? `Write a note on ${verseReference}. You have ${noteStatus.count} ${noteStatus.count === 1 ? "note" : "notes"} on these verses`
-                    : `Write a note on ${verseReference}`
-              }
-            />
-            <BarAction
-              icon="chatbubble-ellipses-outline"
-              label="Ask AI"
-              color={BLUE}
-              onPress={() => goToAI()}
-              accessibilityLabel={`Ask AI about ${verseReference}`}
-            />
-            <BarAction
-              icon="school"
-              label="Study"
-              color={BLUE}
-              filled
-              onPress={() => openStudyPanel()}
-              accessibilityLabel={`Study ${verseReference}: original words, cross-references, context`}
-            />
-          </View>
-        </View>
-        </View>
-        {actionsOpen && cardId && rangeStart !== null && rangeEnd !== null ? (
-          <VerseActionSheet
-            reference={verseReference}
-            previewText={selectedText}
-            translation={translation}
-            bookId={bookId}
-            chapter={chapterNum}
-            start={rangeStart}
-            end={rangeEnd}
-            highlight={selectionColor}
-            anyHighlight={selectionHasHighlight}
-            saved={isSavedSelection}
-            status={status}
-            maxHeight={Math.round(windowHeight * 0.45)}
-            onHighlight={highlightSelection}
-            onToggleSave={toggleSaved}
-            onCopy={copySelection}
-            onShare={shareSelection}
-            onReadIn={setTranslation}
-          />
-        ) : null}
-        </View>
-      ) : (
-        <View className="flex-row items-center justify-between px-5 py-4 border-t border-gray-100 dark:border-gray-800">
-          <Pressable
-            disabled={!prev}
-            onPress={() =>
-              prev &&
-              router.replace({
-                pathname: "/read/[book]/[chapter]",
-                params: { book: prev.book.id, chapter: String(prev.chapter) },
-              })
-            }
-            className="flex-row items-center px-4 py-2 rounded-xl active:opacity-60"
-            style={{ opacity: prev ? 1 : 0.3 }}
-          >
-            <Ionicons name="chevron-back" size={16} color="#4A6FA5" />
-            <Text className="text-sm font-semibold text-brand-blue ml-1">
-              {prev ? `${prev.book.short} ${prev.chapter}` : "Previous"}
-            </Text>
-          </Pressable>
-          <Pressable
-            disabled={!next}
-            onPress={() =>
-              next &&
-              router.replace({
-                pathname: "/read/[book]/[chapter]",
-                params: { book: next.book.id, chapter: String(next.chapter) },
-              })
-            }
-            className="flex-row items-center px-4 py-2 rounded-xl active:opacity-60"
-            style={{ opacity: next ? 1 : 0.3 }}
-          >
-            <Text className="text-sm font-semibold text-brand-blue mr-1">
-              {next ? `${next.book.short} ${next.chapter}` : "Next"}
-            </Text>
-            <Ionicons name="chevron-forward" size={16} color="#4A6FA5" />
-          </Pressable>
-        </View>
-      )}
-
-      {deepDiveAvailable && contextNote && (
-        <DeepDiveSheet
-          visible={deepDiveOpen}
-          onClose={() => setDeepDiveOpen(false)}
-          bookId={bookId}
-          chapter={chapterNum}
-          reference={chapterTitle(book.name, chapterNum)}
-          title={contextNote.title}
-          onWord={(v, s) => {
-            setDeepDiveOpen(false);
-            studyWord(v, s);
-          }}
-          onVerse={(v) => {
-            setDeepDiveOpen(false);
-            setSelection({ anchor: v, focus: v });
-          }}
-          onPersonalize={() => {
-            setDeepDiveOpen(false);
-            router.push({
-              pathname: "/ai",
-              params: {
-                draft: `Help me apply ${chapterTitle(book.name, chapterNum)} (${contextNote.title}) to my own life. Here's what's going on for me: `,
-              },
-            });
-          }}
-        />
-      )}
-
-      {selection && cardId && rangeStart !== null && rangeEnd !== null && (
+  const renderStudyPanel = (inline: boolean, beside = false) =>
+    selection && cardId && rangeStart !== null && rangeEnd !== null ? (
         <StudyPanel
-          visible={sheetOpen}
+          visible={sheetOpen || beside}
           onClose={() => setSheetOpen(false)}
+          hideClose={beside}
           bookId={bookId}
           chapter={chapterNum}
           start={rangeStart}
@@ -861,8 +942,383 @@ function ChapterReader({
           }}
           initialTab={studyTab}
           initialWord={initialWord}
+          inline={inline}
         />
+    ) : null;
+
+  // Go Deeper: a slide-up sheet, or in the side panel when open sideways. In the panel it stays
+  // open while a word or verse it points to is studied in the chapter beside it.
+  const renderDeepDive = (inline: boolean) =>
+    deepDiveAvailable && contextNote ? (
+      <DeepDiveSheet
+        inline={inline}
+        visible={deepDiveOpen}
+        onClose={() => setDeepDiveOpen(false)}
+        bookId={bookId}
+        chapter={chapterNum}
+        reference={chapterTitle(book.name, chapterNum)}
+        title={contextNote.title}
+        onWord={(v, s) => {
+          if (!inline) setDeepDiveOpen(false);
+          studyWord(v, s);
+        }}
+        onVerse={(v) => {
+          if (!inline) setDeepDiveOpen(false);
+          setSelection({ anchor: v, focus: v });
+        }}
+        onPersonalize={() => {
+          if (!inline) setDeepDiveOpen(false);
+          askDraft(
+            `Help me apply ${chapterTitle(book.name, chapterNum)} (${contextNote.title}) to my own life. Here's what's going on for me: `,
+          );
+        }}
+      />
+    ) : null;
+
+  // iPhone Duo, open: the half beside the chapter. Sideways it is always there; upright it opens
+  // below the fold when a verse is studied, so reading keeps the full screen otherwise.
+  const studyInPane = !!selection && sheetOpen;
+  const paneShown = (inRow && !paneHidden) || (split === "column" && studyInPane);
+  const aiShown = inRow && !!aiParams && !studyBeside;
+  const mainStyle = !paneShown
+    ? { flex: 1 }
+    : split === "row"
+      ? { width: Math.round(windowWidth / 2 - (duo?.tabs === "left" ? duo.railWidth : 0)) }
+      : { height: Math.round(windowHeight / 2 - insets.top) };
+  // Sideways the panel stays mounted while hidden, so an Ask AI chat keeps its place.
+  const pane = paneShown || inRow ? (
+    <View
+      onLayout={(e) => setPaneHeight(e.nativeEvent.layout.height)}
+      className="flex-1 bg-gray-50 dark:bg-gray-800/40 border-gray-100 dark:border-gray-800"
+      style={[split === "row" ? { borderLeftWidth: 1 } : { borderTopWidth: 1 }, paneShown ? null : { display: "none" }]}
+    >
+      {inRow && aiParams ? (
+        <View style={[{ flex: 1 }, aiShown ? null : { display: "none" }]}>
+          <AskAIChat
+            key={aiKey}
+            embedded
+            params={aiParams}
+            onClose={() => setAiParams(null)}
+            onReference={(ref) => {
+              if (ref.book.id !== bookId || ref.chapter !== chapterNum || !ref.verse) return false;
+              setSelection({ anchor: ref.verse, focus: ref.endVerse ?? ref.verse });
+              return true;
+            }}
+          />
+        </View>
+      ) : null}
+      {aiShown ? null : studyBeside ? (
+        <View style={{ flex: 1 }}>
+          <View style={{ flex: 1 }}>{renderStudyPanel(true, true)}</View>
+          {selectionBar}
+        </View>
+      ) : studyInPane ? (
+        renderStudyPanel(true)
+      ) : inRow && deepDiveOpen && deepDiveAvailable && contextNote ? (
+        renderDeepDive(true)
+      ) : parallel && split === "row" ? (
+        <ParallelChapter
+          translation={parallel}
+          reading={translation}
+          bookId={bookId}
+          chapter={chapterNum}
+          title={chapterTitle(book.name, chapterNum)}
+          start={rangeStart}
+          end={rangeEnd}
+          onPick={setParallel}
+          onVerse={(v) => setSelection({ anchor: v, focus: v })}
+          onClose={() => setParallel(null)}
+        />
+      ) : (
+        <ScrollView contentContainerStyle={{ padding: 24 }}>
+          <Text className="text-xs font-semibold tracking-wide uppercase text-brand-earth mb-1">Study</Text>
+          <Text style={{ fontFamily: serifFont }} className="text-2xl text-gray-900 dark:text-white mb-2">
+            {chapterTitle(book.name, chapterNum)}
+          </Text>
+          <Text className="text-[15px] leading-6 text-gray-600 dark:text-gray-300 mb-5">
+            Tap a verse to study it here: original words, cross references, context and your notes, with the chapter still open beside it.
+          </Text>
+          <View style={{ gap: 8 }}>
+            <PaneAction
+              icon="git-compare-outline"
+              label="Read side by side"
+              detail="This chapter in another translation"
+              onPress={() => setParallel(otherTranslation(translation))}
+            />
+            {deepDiveAvailable ? (
+              <PaneAction
+                icon="compass-outline"
+                label="Go Deeper"
+                detail="Setting, background and themes"
+                onPress={openDeepDive}
+              />
+            ) : null}
+            <PaneAction
+              icon="sparkles"
+              label="Ask about this chapter"
+              detail="Omeora answers from Scripture"
+              color={AI_PURPLE}
+              onPress={() => askDraft(`About ${chapterTitle(book.name, chapterNum)}: `)}
+            />
+          </View>
+        </ScrollView>
       )}
+    </View>
+  ) : null;
+
+  return (
+    <SafeAreaView
+      className="flex-1 bg-white dark:bg-gray-900"
+      style={themeColors ? { backgroundColor: themeColors.background } : undefined}
+      edges={["top"]}
+    >
+      <View style={{ flex: 1, flexDirection: split === "row" ? "row" : "column" }}>
+      <View style={mainStyle}>
+      <View
+        className="flex-row items-center px-4 py-2.5 border-b border-gray-100 dark:border-gray-800"
+        style={themeColors ? { borderBottomColor: `${themeColors.accent}33` } : undefined}
+      >
+        <View className="flex-1 flex-row">
+          <BackButton fallback="/read" pills tint={themeColors?.accent} className="" />
+        </View>
+        <ReaderTitlePill
+          title={chapterTitle(book.name, chapterNum)}
+          onChooseChapter={() => setPickerOpen(true)}
+          themeColors={themeColors}
+        />
+        <View className="flex-1 flex-row justify-end" style={{ gap: 8 }}>
+          {inRow ? (
+            <Pressable
+              onPress={() => setPaneHidden((hidden) => !hidden)}
+              hitSlop={6}
+              accessibilityRole="button"
+              accessibilityLabel={paneHidden ? "Show study panel" : "Hide study panel"}
+              accessibilityState={{ expanded: !paneHidden }}
+              className={`w-9 h-9 rounded-full items-center justify-center active:opacity-60 ${themeColors ? "" : "bg-gray-100 dark:bg-gray-800"}`}
+              style={themeColors ? { backgroundColor: `${themeColors.accent}1F` } : undefined}
+            >
+              <Ionicons
+                name={paneHidden ? "browsers-outline" : "browsers"}
+                size={18}
+                color={themeColors?.accent ?? BLUE}
+              />
+            </Pressable>
+          ) : null}
+          <Pressable
+            onPress={() => setReadingOpen(true)}
+            hitSlop={6}
+            accessibilityRole="button"
+            accessibilityLabel="Reader settings: text size, font, theme and reading aids"
+            className={`w-9 h-9 rounded-full items-center justify-center active:opacity-60 ${themeColors ? "" : "bg-gray-100 dark:bg-gray-800"}`}
+            style={themeColors ? { backgroundColor: `${themeColors.accent}1F` } : undefined}
+          >
+            <Ionicons name="settings-outline" size={18} color={themeColors?.accent ?? BLUE} />
+          </Pressable>
+        </View>
+      </View>
+
+      <View ref={readerRef} className="flex-1" onLayout={keepSelectionInView} {...swipeResponder.panHandlers}>
+      <Animated.View style={{ flex: 1, opacity: fade, transform: [{ translateX: slideX }] }}>
+      <ScrollView
+        ref={scrollRef}
+        contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 24, paddingBottom: 24 }}
+        showsVerticalScrollIndicator={false}
+        onScroll={handleScroll}
+        scrollEventThrottle={200}
+      >
+        <Text
+          style={{ fontFamily: serifFont, ...(themeColors ? { color: themeColors.text } : null) }}
+          className="text-3xl text-gray-900 dark:text-white mb-1"
+        >
+          {chapterTitle(book.name, chapterNum)}
+        </Text>
+        {headingsAboveTitle.length > 0 ? (
+          <View className="mt-3">
+            {headingsAboveTitle.map((h, i) => (
+              <SectionHeading key={`${h.verse}-${i}`} heading={h} tight />
+            ))}
+          </View>
+        ) : null}
+        {chapterData.title ? (
+          <Text
+            style={{ fontFamily: serifFont }}
+            className="text-base italic text-gray-500 dark:text-gray-400 mt-2 mb-2 leading-6"
+          >
+            {chapterData.title}
+          </Text>
+        ) : null}
+        {contextNote ? (
+          <SettingCard
+            note={contextNote}
+            bookId={bookId}
+            onWord={studyWord}
+            places
+            onGoDeeper={
+              deepDiveAvailable
+                ? openDeepDive
+                : undefined
+            }
+          />
+        ) : null}
+        <View className="h-4" onLayout={(ev) => (textTopRef.current = ev.nativeEvent.layout.y)} />
+        {chapterData.loading ? (
+          <View className="py-16 items-center">
+            <ActivityIndicator color="#4A6FA5" />
+          </View>
+        ) : chapterData.error ? (
+          <View className="py-16 items-center">
+            <Text className="text-base text-gray-500 dark:text-gray-400 mb-4 text-center">
+              This chapter didn&apos;t load. Check your connection and try again.
+            </Text>
+            <Pressable
+              onPress={chapterData.retry}
+              className="rounded-xl px-5 py-2.5 active:opacity-80"
+              style={{ backgroundColor: "#4A6FA5" }}
+            >
+              <Text className="text-sm font-semibold text-white">Try again</Text>
+            </Pressable>
+          </View>
+        ) : (
+        <View onLayout={(ev) => handleTextLayout(ev.nativeEvent.layout.height)}>
+          {sections.map((section, si) => {
+            const headings = si === 0 && headingsAboveTitle.length > 0 ? [] : section.headings;
+            return (
+              <View key={section.verses[0]?.verse ?? si}>
+                {headings.map((h, i) => (
+                  <SectionHeading key={`${h.verse}-${i}`} heading={h} tight={si === 0 || i > 0} />
+                ))}
+        <Text
+          style={{
+            fontFamily: readingFont.fontFamily,
+            fontSize: textSize.fontSize,
+            lineHeight: textSize.lineHeight,
+            ...(themeColors ? { color: themeColors.text } : null),
+          }}
+          className="text-gray-900 dark:text-gray-100"
+        >
+          {section.verses.map((v) => {
+            const noted = notedRanges.some((r) => r && v.verse === r.end);
+            // In the Memory deck (earth wash), not the Saved list.
+            const inMemory = savedRanges.some((r) => r && v.verse >= r.start && v.verse <= r.end);
+            const highlight = highlightSwatch(highlightColors.get(v.verse));
+            const bookmarked = bookmarkEnds.has(v.verse);
+            const answerIds = answerMarks.get(v.verse);
+            const inSelection =
+              rangeStart !== null && rangeEnd !== null && v.verse >= rangeStart && v.verse <= rangeEnd;
+            return (
+              <Text
+                key={v.verse}
+                onPress={(ev) => handleVersePress(v.verse, ev)}
+                style={
+                  inSelection
+                    ? { backgroundColor: "#4A6FA533" }
+                    : highlight
+                      ? { backgroundColor: highlight.wash }
+                      : inMemory
+                        ? { backgroundColor: "#C19A6B33" }
+                        : undefined
+                }
+              >
+                <Text
+                  className="font-bold text-brand-earth"
+                  style={{ fontSize: Math.round(textSize.fontSize * 0.67), ...(themeColors ? { color: themeColors.accent } : null) }}
+                >
+                  {v.verse}{" "}
+                </Text>
+                {boldPieces?.get(v.verse)?.map((piece, i) =>
+                  i % 2 ? (
+                    <Text key={i} style={readingFont.boldStyle}>
+                      {piece}
+                    </Text>
+                  ) : (
+                    piece
+                  )
+                ) ?? v.text}
+                {highlight && inMemory && !inSelection ? (
+                  <VerseMark label="In Memory. Show your activity on this verse" onPress={() => openVerseActivity(v.verse, "memory")}>
+                    <Ionicons name="albums" size={11} color={EARTH} />
+                  </VerseMark>
+                ) : null}
+                {noted ? (
+                  <VerseMark label="You have a note here. Show your activity on this verse" onPress={() => openVerseActivity(v.verse, "note")}>
+                    <Text className="text-brand-blue">✎</Text>
+                  </VerseMark>
+                ) : null}
+                {bookmarked ? (
+                  <VerseMark label="Saved. Show your activity on this verse" onPress={() => openVerseActivity(v.verse)}>
+                    <Ionicons name="bookmark" size={11} color={BLUE} />
+                  </VerseMark>
+                ) : null}
+                {answerIds ? (
+                  <VerseMark
+                    label={
+                      answerIds.length === 1 ? "Show your Ask AI answer on this verse" : `Show your ${answerIds.length} Ask AI answers on this verse`
+                    }
+                    onPress={() => openVerseActivity(v.verse, "answer")}
+                  >
+                    <Ionicons name="sparkles" size={11} color={AI_PURPLE} />
+                  </VerseMark>
+                ) : null}{" "}
+              </Text>
+            );
+          })}
+        </Text>
+              </View>
+            );
+          })}
+        </View>
+        )}
+        {!chapterData.loading && !chapterData.error && (
+          <>
+            <ChapterQuickCheck
+              key={`${bookId}-${chapterNum}`}
+              bookId={bookId}
+              bookName={book.id === "psalms" ? "Psalm" : book.name}
+              chapter={chapterNum}
+              verses={chapterVerses}
+              dark={dark}
+              themeColors={themeColors}
+              onSeeVerse={seeVerse}
+              onGrow={() => scrollRef.current?.scrollToEnd({ animated: true })}
+            />
+            <JournalNudge
+              passage={{ book: bookId, chapter: chapterNum, start: 1, end: WHOLE_CHAPTER }}
+              label={`Journal about ${book.short} ${chapterNum}`}
+              className="mt-10"
+            />
+            <Text className="text-[11px] text-gray-300 dark:text-gray-600 mt-8">
+              {translation} · Public domain
+            </Text>
+          </>
+        )}
+      </ScrollView>
+      </Animated.View>
+      {selection && actionsOpen && barInMain ? (
+        <Pressable
+          style={StyleSheet.absoluteFill}
+          onPress={() => setActionsOpen(false)}
+          accessibilityRole="button"
+          accessibilityLabel={`Hide extra actions for ${verseReference}`}
+        />
+      ) : null}
+      </View>
+
+      {barInMain && selection ? selectionBar : chapterNav}
+      </View>
+      {pane}
+      </View>
+
+      <ReadingSettingsSheet visible={readingOpen} onClose={() => setReadingOpen(false)} dark={dark} />
+      <BookPickerSheet
+        visible={pickerOpen}
+        current={{ book, chapter: chapterNum }}
+        onClose={() => setPickerOpen(false)}
+        onSelect={openFromPicker}
+      />
+
+      {inRow ? null : renderDeepDive(false)}
+
+      {split ? null : renderStudyPanel(false)}
     </SafeAreaView>
   );
 }
@@ -962,5 +1418,59 @@ function SectionHeading({ heading, tight = false }: { heading: ChapterHeading; t
     >
       {heading.text}
     </Text>
+  );
+}
+
+/**
+ * A small mark after a verse (Ask AI, note, bookmark, Memory). It sits inline in the verse's text,
+ * so on the web its padding widens the tap target without moving the lines around it.
+ */
+function VerseMark({ label, onPress, children }: { label: string; onPress: () => void; children: ReactNode }) {
+  return (
+    <Text
+      onPress={(ev) => {
+        // Don't also select (or unselect) the verse underneath: the web passes the click up.
+        ev?.stopPropagation?.();
+        onPress();
+      }}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      className="text-xs"
+      style={Platform.OS === "web" ? ({ paddingHorizontal: 4, paddingVertical: 6, cursor: "pointer" } as object) : undefined}
+    >
+      {" "}
+      {children}
+    </Text>
+  );
+}
+
+/** A row in the Duo side panel's starting view. */
+function PaneAction({
+  icon,
+  label,
+  detail,
+  color = "#4A6FA5",
+  onPress,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  label: string;
+  detail: string;
+  color?: string;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${label}: ${detail}`}
+      className="flex-row items-center rounded-2xl px-4 py-3 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 active:opacity-70"
+    >
+      <Ionicons name={icon} size={18} color={color} />
+      <View className="flex-1 ml-3">
+        <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">{label}</Text>
+        <Text className="text-xs text-gray-500 dark:text-gray-400">{detail}</Text>
+      </View>
+      <Ionicons name="chevron-forward" size={16} color={color} />
+    </Pressable>
   );
 }

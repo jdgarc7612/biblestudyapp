@@ -1,10 +1,12 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ActivityIndicator, Image, Pressable, ScrollView, Text, View } from "react-native";
+import { SafeAreaView } from "../components/safe-area-view";
 
+import { AI_PURPLE } from "../constants/ai";
 import { serifFont } from "../constants/fonts";
+import { useColorScheme } from "../hooks/use-color-scheme";
 import { useGateView } from "../hooks/use-gate-view";
 import { deleteAccount, signOut, useAccount } from "../lib/auth/account";
 import { useBetaGate } from "../lib/auth/beta-gate";
@@ -78,7 +80,7 @@ export default function WelcomeScreen() {
                 ) : null}
                 <PrimaryButton
                   label="Use a different email"
-                  onPress={() => void signOut()}
+                  onPress={() => void signOut({ force: true })}
                 />
                 <AccountActions showSignOut={false} />
               </>
@@ -124,31 +126,42 @@ export default function WelcomeScreen() {
 }
 
 /** What Omeora is and what you get, for people who haven't signed in yet. */
-const FEATURES: { icon: keyof typeof Ionicons.glyphMap; title: string; body: string }[] = [
+const FEATURES: {
+  icon: keyof typeof Ionicons.glyphMap;
+  title: string;
+  body: string;
+  ai?: boolean;
+}[] = [
   {
     icon: "book-outline",
     title: "Read",
-    body: "The whole Bible in BSB, WEB and KJV. Highlight, take notes and save verses.",
+    body: "The whole Bible in BSB, WEB and KJV, with section headings. Highlight, take notes and save verses.",
   },
   {
     icon: "layers-outline",
     title: "Study every chapter",
-    body: "Background, theology and application for each New Testament chapter, plus the Hebrew and Greek behind every word.",
+    body: "A Setting card and a Go Deeper study for every chapter, plus the Hebrew and Greek behind the words.",
   },
   {
-    icon: "chatbubble-ellipses-outline",
+    icon: "sparkles-outline",
     title: "Ask AI",
-    body: "Ask any Bible question and get a clear, patient answer grounded in Scripture.",
+    body: "Ask any Bible question and get a clear, patient answer grounded in Scripture. Save the ones you want to keep.",
+    ai: true,
   },
   {
     icon: "compass-outline",
-    title: "Guided studies",
-    body: "Day-by-day reading plans with questions to help you reflect.",
+    title: "Study plans and methods",
+    body: "Guided plans, and step-by-step study of any passage (SOAP, Listen and pray or Inductive), with AI to help you reflect.",
   },
   {
     icon: "albums-outline",
     title: "Memorize",
     body: "Hide God's Word in your heart with flashcards, listening and spaced review.",
+  },
+  {
+    icon: "journal-outline",
+    title: "Journal and pray",
+    body: "Listen and pray, a prayer list that remembers what God answered, and a private journal.",
   },
 ];
 
@@ -162,43 +175,48 @@ function AppSummary() {
         Read, study and understand the Bible, all in one place.
       </Text>
       <View style={{ gap: 16 }}>
-        {FEATURES.map((f) => (
-          <View key={f.title} className="flex-row" style={{ gap: 14 }}>
-            <View
-              className="w-9 h-9 rounded-full items-center justify-center"
-              style={{ backgroundColor: `${BLUE}1A` }}
-            >
-              <Ionicons name={f.icon} size={18} color={BLUE} />
+        {FEATURES.map((f) => {
+          const tint = f.ai ? AI_PURPLE : BLUE;
+          return (
+            <View key={f.title} className="flex-row" style={{ gap: 14 }}>
+              <View
+                className="w-9 h-9 rounded-full items-center justify-center"
+                style={{ backgroundColor: `${tint}1A` }}
+              >
+                <Ionicons name={f.icon} size={18} color={tint} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-base font-semibold text-gray-900 dark:text-white">{f.title}</Text>
+                <Text className="text-sm text-gray-500 dark:text-gray-400 leading-5 mt-0.5">{f.body}</Text>
+              </View>
             </View>
-            <View className="flex-1">
-              <Text className="text-base font-semibold text-gray-900 dark:text-white">{f.title}</Text>
-              <Text className="text-sm text-gray-500 dark:text-gray-400 leading-5 mt-0.5">{f.body}</Text>
-            </View>
-          </View>
-        ))}
+          );
+        })}
       </View>
-      <Text className="text-sm text-gray-400 dark:text-gray-500 text-center mt-6">
-        Your notes and progress follow you to any device you sign in on.
+      <Text className="text-sm text-gray-400 dark:text-gray-500 text-center mt-6 leading-5">
+        Build a daily habit with streaks and rewards. Your notes and progress follow you to any
+        device you sign in on.
       </Text>
     </View>
   );
 }
 
+/** The stacked Omeora lockup: the lamp icon over "omeora" and its subtitle. */
 function Brand() {
+  const dark = useColorScheme() === "dark";
   return (
     <View className="items-center">
-      <View
-        className="w-16 h-16 rounded-full items-center justify-center mb-4"
-        style={{ backgroundColor: `${BLUE}1A` }}
-      >
-        <Ionicons name="book-outline" size={28} color={BLUE} />
-      </View>
-      <Text className="text-3xl text-gray-900 dark:text-white" style={{ fontFamily: serifFont }}>
-        Omeora
-      </Text>
-      <Text className="text-xs uppercase mt-1.5" style={{ color: EARTH, letterSpacing: 2 }}>
-        Bible study companion
-      </Text>
+      <Image
+        source={
+          dark
+            ? require("../assets/images/omeora-logo-stacked-dark.png")
+            : require("../assets/images/omeora-logo-stacked-light.png")
+        }
+        accessibilityRole="image"
+        accessibilityLabel="Omeora, Bible study companion"
+        resizeMode="contain"
+        style={{ width: 200, height: 155 }}
+      />
     </View>
   );
 }
@@ -235,7 +253,8 @@ function AccountActions({ showSignOut }: { showSignOut: boolean }) {
         <Pressable
           onPress={async () => {
             setBusy("signout");
-            await signOut();
+            // The gate keeps people out of the app, so there's no new work here to lose.
+            await signOut({ force: true });
             setBusy(null);
           }}
           disabled={!!busy}

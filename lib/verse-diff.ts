@@ -9,17 +9,55 @@ export interface DiffResult {
   accuracy: number;
 }
 
+/**
+ * Words of a passage. Dashes join words in the Bible text ("love—it"), so they split too, and
+ * a bit of punctuation standing alone (a lone dash) isn't a word to remember.
+ */
 function tokenize(text: string): string[] {
-  return text.trim().split(/\s+/).filter(Boolean);
+  return text
+    .trim()
+    .split(/[\s—–]+/)
+    .filter((word) => normalize(word) !== "");
 }
 
+/**
+ * A word reduced to what has to match: lowercase letters and digits. Apostrophes are dropped
+ * whatever their shape (' ’ ‘ ʼ), so "God's" on a keyboard matches "God’s" in the text.
+ */
 export function normalize(word: string): string {
-  return word.toLowerCase().replace(/[^\p{L}\p{N}']/gu, "");
+  return word
+    .toLowerCase()
+    .replace(/['’‘ʼ]/g, "")
+    .replace(/[^\p{L}\p{N}]/gu, "");
+}
+
+/**
+ * A hyphenated word in the verse ("full-grown", "mother-in-law") may be typed with spaces
+ * ("full grown"). Joins those typed words back into one, so they count as the one word they are.
+ * Typing it with the hyphen, or run together ("fullgrown"), already matches.
+ */
+function joinHyphenated(typed: string[], expected: string[]): string[] {
+  const hyphenated = new Set(expected.filter((w) => /[\p{L}\p{N}]-[\p{L}\p{N}]/u.test(w)).map(normalize));
+  if (!hyphenated.size) return typed;
+  const out: string[] = [];
+  for (let i = 0; i < typed.length; i++) {
+    let joined = false;
+    for (let k = Math.min(4, typed.length - i); k >= 2 && !joined; k--) {
+      const parts = typed.slice(i, i + k);
+      if (hyphenated.has(parts.map(normalize).join(""))) {
+        out.push(parts.join(" "));
+        i += k - 1;
+        joined = true;
+      }
+    }
+    if (!joined) out.push(typed[i]);
+  }
+  return out;
 }
 
 export function diffVerse(expectedText: string, typedText: string): DiffResult {
   const expected = tokenize(expectedText);
-  const typed = tokenize(typedText);
+  const typed = joinHyphenated(tokenize(typedText), expected);
   const expectedNorm = expected.map(normalize);
   const typedNorm = typed.map(normalize);
 

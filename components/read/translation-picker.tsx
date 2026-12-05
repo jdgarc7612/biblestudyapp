@@ -4,6 +4,7 @@ import { Ionicons } from "@expo/vector-icons";
 
 import { TRANSLATIONS } from "../../lib/bible";
 import { useAppStore } from "../../store/useAppStore";
+import { WhyNote } from "../ui/why-note";
 
 /** A compact pill showing the current translation; tapping it opens the picker sheet. */
 export function TranslationPill({ compact = false }: { compact?: boolean }) {
@@ -45,9 +46,9 @@ export function TranslationSheet({ visible, onClose }: { visible: boolean; onClo
         <Pressable className="bg-white dark:bg-gray-900 rounded-t-3xl px-6 pt-5" style={{ paddingBottom: 36 }}>
           <View className="self-center w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700 mb-5" />
           <Text className="text-lg font-bold text-gray-900 dark:text-white mb-1">Translation</Text>
-          <Text className="text-sm text-gray-400 dark:text-gray-500 mb-5">
-            All three are in the public domain and free to read anywhere.
-          </Text>
+          <WhyNote label="Why these three?" className="mb-5">
+            All three are in the public domain, so they&apos;re free to read anywhere.
+          </WhyNote>
           <View style={{ gap: 10 }}>
             {TRANSLATIONS.map((t) => {
               const selected = t.id === translation;

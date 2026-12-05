@@ -1,0 +1,136 @@
+import { useRouter } from "expo-router";
+import { useMemo, useState } from "react";
+import { Text, View } from "react-native";
+
+import { PrayerCategoryFilter } from "../journal/journal-ui";
+import { serifFont } from "../../constants/fonts";
+import { formatReference, getBook, useChapter } from "../../lib/bible";
+import { listenReference, todaysListenPassage } from "../../lib/listen";
+import {
+  answeredByMonth,
+  listPrayers,
+  nextCheckIn,
+  prayedForShort,
+  prayerCategoryLabel,
+  type PrayerCategory,
+  type PrayerItem,
+} from "../../lib/journal";
+import { useAppStore } from "../../store/useAppStore";
+import { PrivateNote } from "./private-note";
+import { GrowList, GrowRow, RowPill, UpNextCard } from "./ui";
+
+const SHOWN = 3;
+/** The category chips only help once there are a few prayers to sort. */
+const FILTER_FROM = 5;
+
+const day = (at: number) => new Date(at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+
+/**
+ * Pray, in the Grow tab: Listen and pray up next (prayer that starts with listening), then what
+ * you're praying for, then a look back at how God has answered. Private to you.
+ */
+export function PraySection() {
+  const router = useRouter();
+  const prayers = useAppStore((s) => s.prayerRequests);
+  const setPrayerAnswered = useAppStore((s) => s.setPrayerAnswered);
+  const [category, setCategory] = useState<PrayerCategory | "all">("all");
+  const [allAnswered, setAllAnswered] = useState(false);
+  const all = useMemo(() => listPrayers(prayers), [prayers]);
+  const shown = useMemo(() => listPrayers(prayers, category), [prayers, category]);
+  const checkIn = nextCheckIn(prayers);
+  const today = todaysListenPassage();
+
+  const total = all.open.length + all.answered.length;
+  const filtering = category !== "all";
+  const label = filtering ? prayerCategoryLabel(category) : undefined;
+  const add = () => router.push(filtering ? { pathname: "/journal/prayer", params: { category } } : "/journal/prayer");
+  const openPrayer = (id: string) => router.push({ pathname: "/journal/prayer", params: { id } });
+
+  // Newest answered first, as the look-back groups them.
+  const answered = answeredByMonth(shown.answered).flatMap((m) => m.prayers);
+
+  return (
+    <View>
+      <UpNextCard
+        context="Today's passage"
+        title={`Listen and pray: ${listenReference(today)}`}
+        line="Be still, read slowly, then pray the passage back."
+        action="Begin"
+        onAction={() => router.push("/listen")}
+      />
+
+      {(total >= FILTER_FROM || filtering) && <PrayerCategoryFilter value={category} onChange={setCategory} />}
+
+      <GrowList label={shown.open.length > 0 ? `Praying for · ${shown.open.length}` : "Praying for"} action="+ Add" onAction={add}>
+        {shown.open.length === 0 ? (
+          <GrowRow
+            icon="add"
+            title={label ? `Add a prayer for ${label.toLowerCase()}` : "Add what's on your heart"}
+            sub={total === 0 ? "Mark each one answered when it is" : "Nothing here yet"}
+            onPress={add}
+          />
+        ) : (
+          shown.open.map((p) => {
+            const due = checkIn?.id === p.id;
+            const since = `Since ${day(p.createdAt)}${p.verse ? ` · ${p.verse.reference}` : ""}`;
+            const cat = !filtering ? prayerCategoryLabel(p.category) : undefined;
+            return (
+              <GrowRow
+                key={p.id}
+                icon="heart-outline"
+                serif
+                title={p.text}
+                sub={due ? `Check in today · ${checkIn.label}` : `${since}${cat ? ` · ${cat}` : ""}`}
+                onPress={() => openPrayer(p.id)}
+                right={<RowPill label="Answered" onPress={() => setPrayerAnswered(p.id, {})} accessibilityLabel={`Mark answered: ${p.text}`} />}
+              />
+            );
+          })
+        )}
+      </GrowList>
+
+      {answered.length > 0 && (
+        <GrowList
+          label={`Answered · ${answered.length}`}
+          action={answered.length > SHOWN ? (allAnswered ? "Show fewer" : "See all") : undefined}
+          onAction={() => setAllAnswered((v) => !v)}
+          note={<Ebenezer />}
+        >
+          {(allAnswered ? answered : answered.slice(0, SHOWN)).map((p) => (
+            <AnsweredRow key={p.id} prayer={p} showCategory={!filtering} onPress={() => openPrayer(p.id)} />
+          ))}
+        </GrowList>
+      )}
+
+      <PrivateNote />
+    </View>
+  );
+}
+
+function AnsweredRow({ prayer: p, showCategory, onPress }: { prayer: PrayerItem; showCategory: boolean; onPress: () => void }) {
+  const cat = showCategory ? prayerCategoryLabel(p.category) : undefined;
+  return (
+    <GrowRow
+      icon={p.answeredDifferently ? "return-down-forward" : "checkmark"}
+      serif
+      title={p.text}
+      sub={`${p.answeredDifferently ? "Answered differently" : "Answered"} ${day(p.answeredAt ?? p.updatedAt)} · prayed ${prayedForShort(p)}${cat ? ` · ${cat}` : ""}`}
+      onPress={onPress}
+    />
+  );
+}
+
+/** Samuel's stone of help (1 Samuel 7:12), over the answered prayers: a look back at how God has answered. */
+function Ebenezer() {
+  const translation = useAppStore((s) => s.translation);
+  const ebenezer = useChapter(translation, "1samuel", 7).verses.find((v) => v.verse === 12)?.text;
+  // Just Samuel's words: "Thus far the LORD has helped us."
+  const line = ebenezer?.split(/saying,\s*/i).pop()?.replace(/^[\s"“‘']+|[\s"”’'.,]+$/g, "");
+  if (!line) return null;
+  return (
+    <Text style={{ fontFamily: serifFont }} className="text-[16px] leading-6 text-gray-700 dark:text-gray-200 mb-3 px-0.5">
+      “{line}.”{" "}
+      <Text className="text-xs text-gray-500 dark:text-gray-400">{formatReference(getBook("1samuel")?.name ?? "", 7, 12)}</Text>
+    </Text>
+  );
+}

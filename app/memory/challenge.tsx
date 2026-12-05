@@ -2,7 +2,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useMemo, useState } from "react";
 import { Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView } from "../../components/safe-area-view";
 
 import { CardMenu, DeckRow } from "../../components/study/memory-panel";
 import { getPack } from "../../data/study/memory-packs";
@@ -20,6 +20,7 @@ import {
 import { cardsForIds, passageId, passageReference } from "../../lib/memory-text";
 import { copyText, shareText, webAppUrl } from "../../lib/share";
 import { useAppStore } from "../../store/useAppStore";
+import { BackButton } from "../../components/back-button";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -34,16 +35,7 @@ export default function ChallengeScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
       <View className="flex-row items-center px-4 py-2" style={{ maxWidth: 720, width: "100%", alignSelf: "center" }}>
-        <Pressable
-          onPress={() => (router.canGoBack() ? router.back() : router.replace({ pathname: "/study", params: { tab: "memory" } }))}
-          accessibilityRole="button"
-          accessibilityLabel="Back to Memory"
-          hitSlop={12}
-          className="flex-row items-center p-1 active:opacity-60"
-        >
-          <Ionicons name="chevron-back" size={22} color={BLUE} />
-          <Text className="text-base text-brand-blue">Memory</Text>
-        </Pressable>
+        <BackButton fallback={{ pathname: "/study", params: { section: "memory" } }} label="Memory" className="p-1" />
       </View>
       {from ? (
         <StartView from={from} />
@@ -368,7 +360,7 @@ function ChallengeView({ challenge }: { challenge: MemoryChallenge }) {
             <Pressable
               onPress={() => {
                 leaveMemoryChallenge(challenge.id);
-                router.replace({ pathname: "/study", params: { tab: "memory" } });
+                router.replace({ pathname: "/study", params: { section: "memory" } });
               }}
               accessibilityRole="button"
               accessibilityLabel={`Leave ${challenge.name}`}

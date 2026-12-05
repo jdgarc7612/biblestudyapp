@@ -1,10 +1,13 @@
 import { useRouter } from "expo-router";
+import { useEffect } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 import { serifFont } from "../../constants/fonts";
 import { useChapter } from "../../lib/bible";
+import { useReadingFont } from "../../lib/reading-font";
 import { readingLabel, type PlanReading } from "../../lib/plans";
+import { READ_ENGAGEMENT_SECONDS } from "../../lib/rewards";
 import { useAppStore } from "../../store/useAppStore";
 
 const BLUE = "#4A6FA5";
@@ -14,9 +17,22 @@ export function ReadingText({ reading }: { reading: PlanReading }) {
   const router = useRouter();
   const translation = useAppStore((s) => s.translation);
   const chapter = useChapter(translation, reading.book, reading.chapter);
+  const { fontFamily } = useReadingFont();
   const start = reading.start ?? 1;
   const end = reading.end ?? reading.start ?? 999;
   const verses = chapter.verses.filter((v) => v.verse >= start && v.verse <= end);
+
+  // Reading the passage here counts toward the read streak, the same as in the Bible tab:
+  // once it has been on screen for 20 seconds.
+  const logReadEngagement = useAppStore((s) => s.logReadEngagement);
+  const shown = verses.length > 0;
+  useEffect(() => {
+    if (!shown) return;
+    // A whole chapter also goes in the reading log; part of one doesn't finish it.
+    const whole = reading.start === undefined ? { book: reading.book, chapter: reading.chapter } : undefined;
+    const timer = setTimeout(() => logReadEngagement(whole), READ_ENGAGEMENT_SECONDS * 1000);
+    return () => clearTimeout(timer);
+  }, [shown, logReadEngagement, reading.book, reading.chapter, reading.start]);
 
   const openInBible = () =>
     router.push({
@@ -54,7 +70,7 @@ export function ReadingText({ reading }: { reading: PlanReading }) {
           </Text>
         </Pressable>
       ) : (
-        <Text style={{ fontFamily: serifFont }} className="text-[17px] leading-8 text-gray-800 dark:text-gray-200">
+        <Text style={{ fontFamily }} className="text-[17px] leading-8 text-gray-800 dark:text-gray-200">
           {verses.map((v) => (
             <Text key={v.verse}>
               <Text className="text-[11px] font-semibold text-brand-earth" style={{ fontFamily: undefined }}>

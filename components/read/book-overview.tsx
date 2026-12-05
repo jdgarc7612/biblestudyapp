@@ -6,6 +6,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { serifFont } from "../../constants/fonts";
 import { getBookIntro } from "../../data/study/book-intros";
 import { formatReference, type BookMeta } from "../../lib/bible";
+import { AI_PURPLE } from "../../constants/ai";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -110,7 +111,7 @@ export function BookOverview({ book }: { book: BookMeta }) {
               accessibilityLabel={`Ask AI about ${book.name}`}
               className="flex-row items-center justify-center rounded-xl px-4 py-2.5 bg-white/70 dark:bg-gray-900/40 active:opacity-70"
             >
-              <Ionicons name="sparkles" size={14} color={BLUE} />
+              <Ionicons name="sparkles" size={14} color={AI_PURPLE} />
               <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">Ask</Text>
             </Pressable>
           </View>

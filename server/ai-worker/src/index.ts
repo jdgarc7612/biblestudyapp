@@ -7,18 +7,32 @@
  *   -> 200 { answer, remaining? }   (remaining: free questions left today, for signed-in readers)
  *   -> 4xx/5xx { error, code? }     (code "daily_limit" when today's free questions are used up)
  *
- * POST /hint { method: "soap", step, verse: { reference, text }, translation?, draft? }
+ * POST /hint { method: "soap" | "prayerful" | "inductive", step, verse: { reference, text }, translation?, draft? }
  *   A short nudge for one step of a Study journal entry. Needs a signed-in (invited) reader when
  *   accounts are set up. Hints never count toward the daily questions; the app limits how many a
  *   study gets (lib/study-journal.ts).
  *   -> 200 { hint }
  *
+ * POST /reflect { kind: "plan" | "soap" | "prayerful" | "inductive", passage: { reference, text }, translation?, answers: [{ prompt, text }] }
+ *   Reflect with AI: one short, Scripture-first response to what the reader wrote. Same sign-in
+ *   rule as /hint, and never counted toward the daily questions; the app allows 2 per study or
+ *   plan day (lib/reflect.ts).
+ *   -> 200 { reflection }
+ *
+ * POST /suggest-verses { text, verse?, translation? }
+ *   Suggest verses for one journal entry, sent only when the reader taps. Same sign-in rule as
+ *   /hint, never counted toward the daily questions; the app allows 3 a day (lib/verse-suggest.ts).
+ *   The entry's text is not logged.
+ *   -> 200 { suggestions: [{ reference, why }] }
+ *
  * The Anthropic API key lives only here, as the ANTHROPIC_API_KEY secret.
  */
 import Anthropic from "@anthropic-ai/sdk";
 
-import { AccountQuota, accountDay, inviteGateOn, makeAccountQuota } from "./quota";
-import { HINT_PROMPT, SYSTEM_PROMPT } from "./prompt";
+import { type AccountQuota, accountDay, inviteGateOn, makeAccountQuota } from "./quota";
+import { HINT_PROMPT, REFLECT_PROMPT, SUGGEST_PROMPT, SYSTEM_PROMPT } from "./prompt";
+import { BadRequest, buildReflectMessage, validateReflect, type ValidReflect } from "./reflect";
+import { buildSuggestMessage, parseSuggestions, validateSuggest, type ValidSuggest } from "./suggest";
 
 export interface Env {
   ANTHROPIC_API_KEY: string;
@@ -56,13 +70,23 @@ export interface ValidAsk {
   history: { role: "user" | "assistant"; content: string }[];
 }
 
-class BadRequest extends Error {}
 
-const HINT_STEPS = new Set(["scripture", "observation", "application", "prayer"]);
+type HintMethod = "soap" | "prayerful" | "inductive";
+const HINT_STEPS: Record<HintMethod, string[]> = {
+  soap: ["scripture", "observation", "application", "prayer"],
+  prayerful: ["read", "reflect", "respond", "rest"],
+  inductive: ["observe", "interpret", "connect", "apply"],
+};
+const METHOD_NAMES: Record<HintMethod, string> = {
+  soap: "a SOAP study",
+  prayerful: "a prayerful reading",
+  inductive: "an inductive study",
+};
 const MAX_DRAFT_CHARS = 1500;
 
 export interface ValidHint {
-  step: "scripture" | "observation" | "application" | "prayer";
+  method: HintMethod;
+  step: keyof typeof STEP_ASKS;
   verse: { reference: string; text: string };
   translation?: string;
   draft: string;
@@ -75,27 +99,36 @@ export function validateHint(body: {
   translation?: unknown;
   draft?: unknown;
 }): ValidHint {
-  if (str(body.method) !== "soap") throw new BadRequest("Unknown study method.");
+  const method = str(body.method) as HintMethod;
+  if (!Object.hasOwn(HINT_STEPS, method)) throw new BadRequest("Unknown study method.");
   const step = str(body.step);
-  if (!HINT_STEPS.has(step)) throw new BadRequest("Unknown study step.");
+  if (!HINT_STEPS[method].includes(step)) throw new BadRequest("Unknown study step.");
   const reference = body.verse && typeof body.verse === "object" ? str(body.verse.reference).slice(0, 80) : "";
   const text = body.verse && typeof body.verse === "object" ? str(body.verse.text).slice(0, MAX_VERSE_CHARS) : "";
   if (!reference || !text) throw new BadRequest("Please include the passage.");
   const translation = TRANSLATIONS.has(str(body.translation)) ? str(body.translation) : undefined;
-  return { step: step as ValidHint["step"], verse: { reference, text }, translation, draft: str(body.draft).slice(0, MAX_DRAFT_CHARS) };
+  return { method, step: step as ValidHint["step"], verse: { reference, text }, translation, draft: str(body.draft).slice(0, MAX_DRAFT_CHARS) };
 }
 
-const STEP_ASKS: Record<ValidHint["step"], string> = {
+const STEP_ASKS = {
   scripture: "I'm on the Scripture step: reading slowly and copying out the words that stand out.",
   observation: "I'm on the Observation step: noticing what the passage says.",
   application: "I'm on the Application step: working out how it applies to my life today.",
   prayer: "I'm on the Prayer step: writing a prayer in response.",
-};
+  read: "I'm on the Read step: reading slowly and noticing the word or phrase that stops me.",
+  reflect: "I'm on the Reflect step: thinking about what God is showing me in that phrase, in its context.",
+  respond: "I'm on the Respond step: praying the phrase back to God in my own words.",
+  rest: "I'm on the Rest step: being still with God in what the passage says is true, and how to carry it into my day.",
+  observe: "I'm on the Observe step: gathering the facts of what the passage says.",
+  interpret: "I'm on the Interpret step: working out what it meant to its first readers and its main point.",
+  connect: "I'm on the Connect step: finding where else Scripture speaks to this.",
+  apply: "I'm on the Apply step: working out how the main point should change me.",
+} as const;
 
 export function buildHintMessage(hint: ValidHint): string {
   const label = hint.translation ? ` (${hint.translation})` : "";
   const parts = [
-    `I'm doing a SOAP study of ${hint.verse.reference}${label}:\n<passage>\n${hint.verse.text}\n</passage>`,
+    `I'm doing ${METHOD_NAMES[hint.method]} of ${hint.verse.reference}${label}:\n<passage>\n${hint.verse.text}\n</passage>`,
     STEP_ASKS[hint.step],
   ];
   if (hint.draft) parts.push(`What I've written so far:\n<draft>\n${hint.draft}\n</draft>`);
@@ -104,6 +137,7 @@ export function buildHintMessage(hint: ValidHint): string {
 }
 
 const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+
 
 export function validateAsk(body: AskBody): ValidAsk {
   const question = str(body.question);
@@ -190,7 +224,7 @@ export default {
     if (request.method === "GET" && url.pathname === "/") {
       return json({ ok: true, service: "deepword-ai" }, 200, cors);
     }
-    if (request.method !== "POST" || (url.pathname !== "/ask" && url.pathname !== "/hint")) {
+    if (request.method !== "POST" || !["/ask", "/hint", "/reflect", "/suggest-verses"].includes(url.pathname)) {
       return json({ error: "Not found." }, 404, cors);
     }
     // Browsers must come from an allowed site. (The phone apps send no Origin header.)
@@ -210,6 +244,8 @@ export default {
     }
 
     if (url.pathname === "/hint") return handleHint(request, env, cors);
+    if (url.pathname === "/reflect") return handleReflect(request, env, cors);
+    if (url.pathname === "/suggest-verses") return handleSuggest(request, env, cors);
 
     let ask: ValidAsk;
     try {
@@ -315,19 +351,8 @@ async function handleHint(request: Request, env: Env, cors: Record<string, strin
     return json({ error: message }, 400, cors);
   }
 
-  // Hints are for signed-in readers (and, while the test is invite-only, invited ones).
-  if (env.SUPABASE_URL && env.SUPABASE_KEY) {
-    const token = (request.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
-    if (!token) return json({ error: "Please sign in to get hints.", code: "signed_out" }, 401, cors);
-    const check = await makeAccountQuota(
-      env.SUPABASE_URL,
-      env.SUPABASE_KEY,
-      token,
-      accountDay(request.headers.get("X-Timezone"))
-    ).used();
-    if (check === "signed_out") return json({ error: "Please sign in again to get hints.", code: "signed_out" }, 401, cors);
-    if (check === "unavailable") return json({ error: "Something went wrong. Please try again." }, 503, cors);
-  }
+  const notReader = await requireReader(request, env, cors, "get hints");
+  if (notReader) return notReader;
 
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 2, timeout: 30_000 });
   try {
@@ -351,6 +376,108 @@ async function handleHint(request: Request, env: Env, cors: Record<string, strin
       return json({ error: "The study companion is busy right now. Please try again shortly." }, 429, cors);
     }
     console.error("Hint error", err instanceof Anthropic.APIError ? err.status : err);
+    return json({ error: "Something went wrong. Please try again." }, 502, cors);
+  }
+}
+
+/**
+ * Hints and reflections are for signed-in readers (and, while the test is invite-only, invited
+ * ones). Returns a response to send back when the reader can't go on, or null when they can.
+ */
+async function requireReader(
+  request: Request,
+  env: Env,
+  cors: Record<string, string>,
+  what: string
+): Promise<Response | null> {
+  if (!env.SUPABASE_URL || !env.SUPABASE_KEY) return null;
+  const token = (request.headers.get("Authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
+  if (!token) return json({ error: `Please sign in to ${what}.`, code: "signed_out" }, 401, cors);
+  const check = await makeAccountQuota(
+    env.SUPABASE_URL,
+    env.SUPABASE_KEY,
+    token,
+    accountDay(request.headers.get("X-Timezone"))
+  ).used();
+  if (check === "signed_out") return json({ error: `Please sign in again to ${what}.`, code: "signed_out" }, 401, cors);
+  if (check === "unavailable") return json({ error: "Something went wrong. Please try again." }, 503, cors);
+  return null;
+}
+
+/** Reflect with AI on what the reader wrote. Never counted toward the daily questions. */
+async function handleReflect(request: Request, env: Env, cors: Record<string, string>): Promise<Response> {
+  let reflect: ValidReflect;
+  try {
+    reflect = validateReflect((await request.json()) as Parameters<typeof validateReflect>[0]);
+  } catch (err) {
+    const message = err instanceof BadRequest ? err.message : "That request couldn't be read.";
+    return json({ error: message }, 400, cors);
+  }
+  const notReader = await requireReader(request, env, cors, "reflect with AI");
+  if (notReader) return notReader;
+
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 2, timeout: 45_000 });
+  try {
+    const response = await client.messages.create(reflectRequest(reflect, env.MODEL || DEFAULT_MODEL));
+    const text = response.content
+      .flatMap((block) => (block.type === "text" ? [block.text] : []))
+      .join("\n\n")
+      .trim();
+    if (response.stop_reason === "refusal" || !text) {
+      return json({ error: "No reflection came back. Please try again." }, 502, cors);
+    }
+    return json({ reflection: text }, 200, cors);
+  } catch (err) {
+    if (err instanceof Anthropic.RateLimitError) {
+      return json({ error: "The study companion is busy right now. Please try again shortly." }, 429, cors);
+    }
+    console.error("Reflect error", err instanceof Anthropic.APIError ? err.status : err);
+    return json({ error: "Something went wrong. Please try again." }, 502, cors);
+  }
+}
+
+/** The Claude request for a reflection (shared with scripts/test-reflect.mjs). */
+export function reflectRequest(reflect: ValidReflect, model: string): Anthropic.MessageCreateParamsNonStreaming {
+  return {
+    model,
+    max_tokens: 1200,
+    output_config: { effort: "low" },
+    system: [{ type: "text", text: REFLECT_PROMPT, cache_control: { type: "ephemeral" } }],
+    messages: [{ role: "user", content: buildReflectMessage(reflect) }],
+  };
+}
+
+/** Suggest verses for one journal entry. Never counted toward the daily questions; never logged. */
+async function handleSuggest(request: Request, env: Env, cors: Record<string, string>): Promise<Response> {
+  let suggest: ValidSuggest;
+  try {
+    suggest = validateSuggest((await request.json()) as Parameters<typeof validateSuggest>[0]);
+  } catch (err) {
+    const message = err instanceof BadRequest ? err.message : "That request couldn't be read.";
+    return json({ error: message }, 400, cors);
+  }
+  const notReader = await requireReader(request, env, cors, "get verse suggestions");
+  if (notReader) return notReader;
+
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 2, timeout: 30_000 });
+  try {
+    const response = await client.messages.create({
+      model: env.MODEL || DEFAULT_MODEL,
+      max_tokens: 500,
+      output_config: { effort: "low" },
+      system: [{ type: "text", text: SUGGEST_PROMPT, cache_control: { type: "ephemeral" } }],
+      messages: [{ role: "user", content: buildSuggestMessage(suggest) }],
+    });
+    const text = response.content.flatMap((block) => (block.type === "text" ? [block.text] : [])).join("\n");
+    const suggestions = response.stop_reason === "refusal" ? [] : parseSuggestions(text);
+    if (!suggestions.length) return json({ error: "No verses came back. Please try again." }, 502, cors);
+    return json({ suggestions }, 200, cors);
+  } catch (err) {
+    if (err instanceof Anthropic.RateLimitError) {
+      return json({ error: "The study companion is busy right now. Please try again shortly." }, 429, cors);
+    }
+    // Only the status: the entry is private, so nothing from the request is logged.
+    console.error("Suggest error", err instanceof Anthropic.APIError ? err.status : "failed");
     return json({ error: "Something went wrong. Please try again." }, 502, cors);
   }
 }

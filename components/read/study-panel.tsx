@@ -26,10 +26,14 @@ import {
 } from "../../lib/cross-references";
 import { useAppStore } from "../../store/useAppStore";
 import { WordStudy } from "./word-study";
+import { AI_PURPLE } from "../../constants/ai";
+import { WhyNote } from "../ui/why-note";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
 const SHOWN_AT_FIRST = 5;
+/** How long after typing stops a note draft is saved. */
+const NOTE_AUTOSAVE_MS = 400;
 
 export type StudyTab = "words" | "connections" | "book" | "note";
 
@@ -47,6 +51,8 @@ export interface OpenTarget {
 interface Props {
   visible: boolean;
   onClose: () => void;
+  /** No close button: the verse bar beside it closes the verse (the Duo's side panel). */
+  hideClose?: boolean;
   bookId: string;
   chapter: number;
   start: number;
@@ -60,10 +66,12 @@ interface Props {
   onInsights: () => void;
   onAsk: (question?: string) => void;
   onOpen: (target: OpenTarget) => void;
-  /** Starts a SOAP study of this passage, or opens one (by id) written on it before. */
+  /** Starts a study of this passage, or opens one (by id) written on it before. */
   onJournal: (studyId?: string) => void;
   initialTab?: StudyTab;
   initialWord?: number;
+  /** iPhone Duo, open: shown in the side panel beside the chapter instead of as a sheet. */
+  inline?: boolean;
 }
 
 /** The Reader's study panel: the verse, quick actions, and three ways to go deeper. */
@@ -89,26 +97,9 @@ export function StudyPanel(props: Props) {
     { id: "note", label: noteCount ? `Notes · ${noteCount}` : "Notes", icon: "create-outline" },
   ];
 
-  return (
-    <Modal visible={props.visible} transparent animationType="slide" onRequestClose={props.onClose}>
-      <KeyboardAvoidingView
-        className="flex-1"
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-      >
-        <Pressable
-          className="flex-1 justify-end"
-          style={{ backgroundColor: "#00000066" }}
-          onPress={props.onClose}
-        >
-          <Pressable
-            className="bg-white dark:bg-gray-900 rounded-t-3xl"
-            style={{ maxHeight: height * 0.88, width: "100%", maxWidth: 720, alignSelf: "center" }}
-          >
-            <View className="items-center pt-3 pb-1">
-              <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700" />
-            </View>
+  const body = (
             <ScrollView
-              contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 8, paddingBottom: 36 }}
+              contentContainerStyle={{ paddingHorizontal: props.inline ? 20 : 24, paddingTop: props.inline ? 16 : 8, paddingBottom: 36 }}
               keyboardShouldPersistTaps="handled"
               showsVerticalScrollIndicator={false}
             >
@@ -116,9 +107,11 @@ export function StudyPanel(props: Props) {
                 <Text className="text-xs font-semibold tracking-wide uppercase text-brand-earth">
                   Study
                 </Text>
-                <Pressable onPress={props.onClose} hitSlop={10} accessibilityLabel="Close">
-                  <Ionicons name="close" size={22} color="#9CA3AF" />
-                </Pressable>
+                {props.hideClose ? null : (
+                  <Pressable onPress={props.onClose} hitSlop={10} accessibilityLabel={props.inline ? "Back to the verse menu" : "Close"}>
+                    <Ionicons name="close" size={22} color="#9CA3AF" />
+                  </Pressable>
+                )}
               </View>
               <Text className="text-lg font-bold text-gray-900 dark:text-white mb-2">
                 {props.reference}
@@ -135,12 +128,14 @@ export function StudyPanel(props: Props) {
                 <ActionButton
                   icon="sparkles"
                   label="Insights"
+                  color={AI_PURPLE}
                   onPress={props.onInsights}
                   accessibilityLabel={`Get AI insights on ${props.reference}`}
                 />
                 <ActionButton
                   icon="chatbubble-ellipses"
                   label="Ask AI"
+                  color={AI_PURPLE}
                   onPress={() => props.onAsk()}
                   accessibilityLabel={`Ask AI about ${props.reference}`}
                 />
@@ -159,13 +154,13 @@ export function StudyPanel(props: Props) {
               <Pressable
                 onPress={() => props.onJournal()}
                 accessibilityRole="button"
-                accessibilityLabel={`Study ${props.reference} with the SOAP journal`}
+                accessibilityLabel={`Study ${props.reference} step by step`}
                 className="flex-row items-center rounded-2xl px-4 py-3 mb-2 bg-brand-blue/10 dark:bg-brand-blue/20 active:opacity-70"
               >
                 <Ionicons name="create-outline" size={18} color={BLUE} />
                 <View className="flex-1 ml-3">
                   <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">Study this passage</Text>
-                  <Text className="text-xs text-gray-500 dark:text-gray-400">Scripture, Observation, Application, Prayer</Text>
+                  <Text className="text-xs text-gray-500 dark:text-gray-400">SOAP, listen and pray, or inductive</Text>
                 </View>
                 <Ionicons name="chevron-forward" size={16} color={BLUE} />
               </Pressable>
@@ -259,6 +254,36 @@ export function StudyPanel(props: Props) {
                 />
               )}
             </ScrollView>
+  );
+
+  if (props.inline) {
+    if (!props.visible) return null;
+    return (
+      <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : undefined}>
+        {body}
+      </KeyboardAvoidingView>
+    );
+  }
+
+  return (
+    <Modal visible={props.visible} transparent animationType="slide" onRequestClose={props.onClose}>
+      <KeyboardAvoidingView
+        className="flex-1"
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
+        <Pressable
+          className="flex-1 justify-end"
+          style={{ backgroundColor: "#00000066" }}
+          onPress={props.onClose}
+        >
+          <Pressable
+            className="bg-white dark:bg-gray-900 rounded-t-3xl"
+            style={{ maxHeight: height * 0.88, width: "100%", maxWidth: 720, alignSelf: "center" }}
+          >
+            <View className="items-center pt-3 pb-1">
+              <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700" />
+            </View>
+            {body}
           </Pressable>
         </Pressable>
       </KeyboardAvoidingView>
@@ -331,9 +356,9 @@ function CrossReferences(props: {
 
   return (
     <View>
-      <Text className="text-sm text-gray-500 dark:text-gray-400 mb-3 leading-5">
+      <WhyNote label="Why these passages?" className="mb-3">
         Scripture explains Scripture. These passages speak to the same words, people or truths.
-      </Text>
+      </WhyNote>
       <View style={{ gap: 8 }}>
         {shown.map((ref) => (
           <CrossReferenceRow key={ref.label} reference={ref} translation={props.translation} onOpen={props.onOpen} />
@@ -358,7 +383,7 @@ function CrossReferences(props: {
         className="flex-row items-center justify-center rounded-2xl py-3 mt-1 active:opacity-70"
         style={{ backgroundColor: `${BLUE}12` }}
       >
-        <Ionicons name="sparkles" size={14} color={BLUE} />
+        <Ionicons name="sparkles" size={14} color={AI_PURPLE} />
         <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">
           Ask how these connect
         </Text>
@@ -455,7 +480,7 @@ function ContextNoteView({
         className="flex-row items-center justify-center rounded-2xl py-3 active:opacity-70"
         style={{ backgroundColor: `${BLUE}12` }}
       >
-        <Ionicons name="sparkles" size={14} color={BLUE} />
+        <Ionicons name="sparkles" size={14} color={AI_PURPLE} />
         <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">Ask more about the setting</Text>
       </Pressable>
     </View>
@@ -537,7 +562,7 @@ function BookIntroView({
           style={{ backgroundColor: `${BLUE}12` }}
           accessibilityLabel={`Ask AI about ${book.name}`}
         >
-          <Ionicons name="sparkles" size={14} color={BLUE} />
+          <Ionicons name="sparkles" size={14} color={AI_PURPLE} />
           <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">Ask</Text>
         </Pressable>
       </View>
@@ -572,7 +597,14 @@ function NoteEditor({
   const draftRef = useRef(draft);
   draftRef.current = draft;
 
-  // Save when the panel closes or the tab changes, so nothing typed is lost.
+  // Save a moment after typing stops, so a refresh or a closed tab never loses the draft.
+  useEffect(() => {
+    if (!dirty) return;
+    const timer = setTimeout(() => saveVerseNote(noteId, reference, draft), NOTE_AUTOSAVE_MS);
+    return () => clearTimeout(timer);
+  }, [draft, dirty, noteId, reference, saveVerseNote]);
+
+  // And when the panel closes or the tab changes, for anything typed in the last moment.
   useEffect(() => {
     return () => {
       saveVerseNote(noteId, reference, draftRef.current);
@@ -597,7 +629,11 @@ function NoteEditor({
       />
       <View className="flex-row items-center justify-between mt-3">
         <Text className="text-xs text-gray-400 dark:text-gray-500 flex-1 mr-3">
-          {signedIn ? "Saved to your account." : "Saved on this device. Sign in to keep it everywhere."}
+          {dirty
+            ? "Saving…"
+            : signedIn
+              ? "Saved to your account."
+              : "Saved on this device. Sign in to keep it everywhere."}
         </Text>
         <Pressable
           onPress={() => saveVerseNote(noteId, reference, draft)}
