@@ -10,6 +10,7 @@ import { AUDIO_RATES, chapterAudioUrl } from "../constants/audio";
 import { audioTimingLoaders } from "../data/audio/bsb";
 import { useAppStore } from "../store/useAppStore";
 import type { BookAudioTimings, ChapterAudioTimings } from "./audio-bible-types";
+import { verseAt, verseStart } from "./audio-timings";
 import * as engine from "./audio-engine";
 import { BOOKS, chapterTitle, getBook } from "./bible";
 
@@ -78,24 +79,6 @@ function chapterTimings(bookId: string, chapter: number): ChapterAudioTimings | 
 /** Whether this chapter has audio (every chapter of the BSB does). */
 export function hasAudio(bookId: string): boolean {
   return bookId in audioTimingLoaders;
-}
-
-/** The verse being read at `seconds`, or null before the first verse. */
-export function verseAt(timings: ChapterAudioTimings | null, seconds: number): number | null {
-  if (!timings) return null;
-  const verses = timings[2];
-  let found: number | null = null;
-  for (const [verse, start] of verses) {
-    if (start <= seconds + 0.1) found = verse;
-    else break;
-  }
-  return found;
-}
-
-/** Where a verse starts, a breath early so its first word isn't clipped. */
-function verseStart(timings: ChapterAudioTimings | null, verse: number): number | null {
-  const entry = timings?.[2].find((v) => v[0] === verse);
-  return entry ? Math.max(0, entry[1] - 0.12) : null;
 }
 
 function trackTitle(bookId: string, chapter: number): string {
