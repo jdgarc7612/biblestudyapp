@@ -13,6 +13,9 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.omeora.app",
       "usesAppleSignIn": true,
+      "infoPlist": {
+        "UIBackgroundModes": ["audio"]
+      },
       "config": {
         "usesNonExemptEncryption": false
       },

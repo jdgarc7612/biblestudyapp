@@ -1,5 +1,5 @@
-import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Redirect, useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ActivityIndicator,
   Animated,
@@ -30,6 +30,16 @@ import { DeepDiveSheet } from "../../../../components/read/deep-dive-sheet";
 import { AskAIChat, type AskAIParams } from "../../../../components/ai/ask-ai-chat";
 import { hasDeepDive } from "../../../../data/study/deep-dive";
 import { ReaderTitlePill } from "../../../../components/read/reader-title-pill";
+import { AudioPlayerBar } from "../../../../components/read/audio-player-bar";
+import {
+  closePlayer,
+  cueChapter,
+  playChapter,
+  prefetchTimings,
+  readerBlurred,
+  readerFocused,
+  useAudioBible,
+} from "../../../../lib/audio-bible";
 import { contextNoteForChapter } from "../../../../data/study/context-notes";
 import { serifFont } from "../../../../constants/fonts";
 import { useReadingFont } from "../../../../lib/reading-font";
@@ -379,6 +389,83 @@ function ChapterReader({
     const y = scrollForVerse(verse, textTopRef.current, textHeightRef.current, verses[verses.length - 1].verse);
     scrollRef.current?.scrollTo({ y, animated: true });
   };
+  // The audio Bible (lib/audio-bible.ts). Its player outlasts this screen: paging to another
+  // chapter while it plays moves the audio there, and when a chapter ends the screen follows.
+  const audioHere = useAudioBible((s) => s.open && s.book === bookId && s.chapter === chapterNum);
+  const audioVerse = useAudioBible((s) => (s.open && s.book === bookId && s.chapter === chapterNum ? s.verse : null));
+  const audioAdvanced = useAudioBible((s) => s.advanced);
+  const focusedRef = useRef(false);
+  useFocusEffect(
+    useCallback(() => {
+      focusedRef.current = true;
+      readerFocused();
+      return () => {
+        focusedRef.current = false;
+        readerBlurred();
+      };
+    }, [])
+  );
+  useEffect(() => {
+    void prefetchTimings(bookId);
+    const audio = useAudioBible.getState();
+    if (!audio.open || (audio.book === bookId && audio.chapter === chapterNum)) return;
+    if (audio.playing || audio.loading) playChapter(bookId, chapterNum);
+    else cueChapter(bookId, chapterNum);
+  }, [bookId, chapterNum]);
+  const seenAdvanceRef = useRef(audioAdvanced?.seq ?? 0);
+  useEffect(() => {
+    if (!audioAdvanced || audioAdvanced.seq === seenAdvanceRef.current) return;
+    seenAdvanceRef.current = audioAdvanced.seq;
+    if (!focusedRef.current || audioAdvanced.from.book !== bookId || audioAdvanced.from.chapter !== chapterNum) return;
+    const { book: nextBook, chapter: nextChapter } = useAudioBible.getState();
+    if (!nextBook || !nextChapter) return;
+    pagedFrom = "next";
+    router.replace({ pathname: "/read/[book]/[chapter]", params: { book: nextBook, chapter: String(nextChapter) } });
+  }, [audioAdvanced, bookId, chapterNum, router]);
+
+  // Keep the verse being read in view, unless you've just scrolled yourself. Each section's
+  // position is measured; within a section a verse is placed by how much text comes before it.
+  const sectionLayoutRef = useRef(new Map<number, { y: number; h: number }>());
+  const viewportHeightRef = useRef(0);
+  const userScrolledAtRef = useRef(0);
+  const verseTop = (verse: number): number | null => {
+    for (let si = 0; si < sections.length; si++) {
+      const section = sections[si];
+      if (!section.verses.some((v) => v.verse === verse)) continue;
+      const layout = sectionLayoutRef.current.get(si);
+      if (!layout) return null;
+      let before = 0;
+      let total = 0;
+      for (const v of section.verses) {
+        if (v.verse < verse) before += v.text.length + 4;
+        total += v.text.length + 4;
+      }
+      return textTopRef.current + layout.y + layout.h * (total ? before / total : 0);
+    }
+    return null;
+  };
+  useEffect(() => {
+    if (!audioVerse || Date.now() - userScrolledAtRef.current < 4000) return;
+    const top = verseTop(audioVerse);
+    const viewport = viewportHeightRef.current;
+    if (top === null || !viewport) return;
+    const y = scrollYRef.current;
+    if (top >= y + 24 && top <= y + viewport * 0.6) return;
+    scrollRef.current?.scrollTo({ y: Math.max(0, top - viewport * 0.22), animated: true });
+    // Only when the verse being read changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [audioVerse]);
+  const listen = () => {
+    if (audioHere) {
+      closePlayer();
+      return;
+    }
+    const from = selection ? Math.min(selection.anchor, selection.focus) : undefined;
+    if (selection) clearSelection();
+    userScrolledAtRef.current = 0;
+    playChapter(bookId, chapterNum, from);
+  };
+
   const prevTextSize = useRef(readerTextSize);
   if (prevTextSize.current !== readerTextSize) {
     prevTextSize.current = readerTextSize;
@@ -552,6 +639,11 @@ function ChapterReader({
   ).current;
 
   const handleVersePress = (verseNum: number, event?: GestureResponderEvent) => {
+    // While the audio is on this chapter, a tap plays from that verse.
+    if (audioHere) {
+      playChapter(bookId, chapterNum, verseNum);
+      return;
+    }
     const pageY = event?.nativeEvent?.pageY;
     if (typeof pageY === "number") tapRef.current = { pageY, scrollY: scrollYRef.current };
     if (!selection) {
@@ -1105,6 +1197,29 @@ function ChapterReader({
             </Pressable>
           ) : null}
           <Pressable
+            onPress={listen}
+            hitSlop={6}
+            accessibilityRole="button"
+            accessibilityLabel={
+              audioHere
+                ? "Stop and close the audio Bible"
+                : selection
+                  ? "Listen to this chapter, from the selected verse"
+                  : "Listen to this chapter"
+            }
+            accessibilityState={{ expanded: audioHere }}
+            className={`w-9 h-9 rounded-full items-center justify-center active:opacity-60 ${themeColors ? "" : "bg-gray-100 dark:bg-gray-800"}`}
+            style={
+              audioHere
+                ? { backgroundColor: themeColors?.accent ?? BLUE }
+                : themeColors
+                  ? { backgroundColor: `${themeColors.accent}1F` }
+                  : undefined
+            }
+          >
+            <Ionicons name={audioHere ? "headset" : "headset-outline"} size={18} color={audioHere ? "#FFFFFF" : (themeColors?.accent ?? BLUE)} />
+          </Pressable>
+          <Pressable
             onPress={() => setReadingOpen(true)}
             hitSlop={6}
             accessibilityRole="button"
@@ -1124,6 +1239,8 @@ function ChapterReader({
         contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 24, paddingBottom: 24 }}
         showsVerticalScrollIndicator={false}
         onScroll={handleScroll}
+        onScrollBeginDrag={() => (userScrolledAtRef.current = Date.now())}
+        onLayout={(ev) => (viewportHeightRef.current = ev.nativeEvent.layout.height)}
         scrollEventThrottle={200}
       >
         <Text
@@ -1183,7 +1300,10 @@ function ChapterReader({
           {sections.map((section, si) => {
             const headings = si === 0 && headingsAboveTitle.length > 0 ? [] : section.headings;
             return (
-              <View key={section.verses[0]?.verse ?? si}>
+              <View
+                key={section.verses[0]?.verse ?? si}
+                onLayout={(ev) => sectionLayoutRef.current.set(si, { y: ev.nativeEvent.layout.y, h: ev.nativeEvent.layout.height })}
+              >
                 {headings.map((h, i) => (
                   <SectionHeading key={`${h.verse}-${i}`} heading={h} tight={si === 0 || i > 0} />
                 ))}
@@ -1212,7 +1332,9 @@ function ChapterReader({
                 style={
                   inSelection
                     ? { backgroundColor: "#4A6FA533" }
-                    : highlight
+                    : audioVerse === v.verse
+                      ? { backgroundColor: `${themeColors?.accent ?? BLUE}2B` }
+                      : highlight
                       ? { backgroundColor: highlight.wash }
                       : inMemory
                         ? { backgroundColor: "#C19A6B33" }
@@ -1303,6 +1425,7 @@ function ChapterReader({
       ) : null}
       </View>
 
+      {audioHere ? <AudioPlayerBar title={chapterTitle(book.name, chapterNum)} themeColors={themeColors} /> : null}
       {barInMain && selection ? selectionBar : chapterNav}
       </View>
       {pane}
