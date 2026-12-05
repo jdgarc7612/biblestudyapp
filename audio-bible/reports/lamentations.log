@@ -1,0 +1,9 @@
+Lamentations: 5 chapters, 159 clips, 16984 characters, cost cap $0.80
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:0 take 1 flagged: too long (5.1s, expected about 1.7s); re-recording
+  2:13 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator keep it flowing do not slow down linger or draw out words"; re-recording
+  [5 min] 41/159 done; 44 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 87/159 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/159 clips done, about $0.21 so far
+  [15 min] 132/159 done; 135 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Lamentations: done. 21.1 min of audio, 2 re-recordings, 0 verses still flagged, about $0.31

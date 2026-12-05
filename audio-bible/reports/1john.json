@@ -1,0 +1,17 @@
+{
+ "book": "1john",
+ "name": "1 John",
+ "chapters": 5,
+ "clips": 110,
+ "characters": 12664,
+ "retakes": 0,
+ "requests": 110,
+ "billed_audio_seconds": 885.9,
+ "audio_minutes": 15.8,
+ "estimated_cost_usd": 0.226,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 1,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

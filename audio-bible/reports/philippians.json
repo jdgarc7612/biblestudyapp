@@ -1,0 +1,17 @@
+{
+ "book": "philippians",
+ "name": "Philippians",
+ "chapters": 4,
+ "clips": 108,
+ "characters": 11283,
+ "retakes": 0,
+ "requests": 108,
+ "billed_audio_seconds": 777.0,
+ "audio_minutes": 13.8,
+ "estimated_cost_usd": 0.198,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 6,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

@@ -1,0 +1,58 @@
+{
+ "book": "ezekiel",
+ "name": "Ezekiel",
+ "chapters": 48,
+ "clips": 1321,
+ "characters": 188298,
+ "retakes": 20,
+ "requests": 1341,
+ "billed_audio_seconds": 12648.1,
+ "audio_minutes": 218.4,
+ "estimated_cost_usd": 3.218,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 2,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 16,
+   "verse": 36,
+   "reasons": [
+    "skipped \"because you poured out your wealth and exposed your nakedness in your promiscuity with your lovers and with all your detestable idols and because of the blood of your children which you gave to them\""
+   ],
+   "heard": "This is what the Lord God says,",
+   "text": "This is what the Lord God says: Because you poured out your wealth and exposed your nakedness in your promiscuity with your lovers and with all your detestable idols, and because of the blood of your children which you gave to them,",
+   "takes": 1
+  },
+  {
+   "chapter": 30,
+   "verse": 17,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "The young men of An and Pibaseth will fall by the sword, and those cities will go into captivity.",
+   "text": "The young men of On and Pi-beseth will fall by the sword, and those cities will go into captivity.",
+   "takes": 1
+  },
+  {
+   "chapter": 34,
+   "verse": 10,
+   "reasons": [
+    "skipped \"behold i am against the shepherds and i will demand from them my flock and remove them from tending the flock so that they can no longer feed themselves for i will deliver my flock from their mouths and it will no longer be food for them\""
+   ],
+   "heard": "This is what the Lord God says,",
+   "text": "This is what the Lord God says: \u2018Behold, I am against the shepherds, and I will demand from them My flock and remove them from tending the flock, so that they can no longer feed themselves. For I will deliver My flock from their mouths, and it will no longer be food for them.\u2019",
+   "takes": 1
+  },
+  {
+   "chapter": 45,
+   "verse": 10,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "you must use honest scales, adjust eFA, and adjust BATH.",
+   "text": "You must use honest scales, a just ephah, and a just bath.",
+   "takes": 1
+  }
+ ]
+}

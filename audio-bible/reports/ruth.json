@@ -1,0 +1,17 @@
+{
+ "book": "ruth",
+ "name": "Ruth",
+ "chapters": 4,
+ "clips": 89,
+ "characters": 12548,
+ "retakes": 1,
+ "requests": 90,
+ "billed_audio_seconds": 813.0,
+ "audio_minutes": 14.2,
+ "estimated_cost_usd": 0.207,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

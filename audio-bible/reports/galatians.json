@@ -1,0 +1,28 @@
+{
+ "book": "galatians",
+ "name": "Galatians",
+ "chapters": 6,
+ "clips": 155,
+ "characters": 16158,
+ "retakes": 3,
+ "requests": 158,
+ "billed_audio_seconds": 1129.3,
+ "audio_minutes": 19.9,
+ "estimated_cost_usd": 0.288,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 4,
+   "verse": 29,
+   "reasons": [
+    "repeated \"the sun born by\""
+   ],
+   "heard": "At that time, however, the sun born by the flesh persecuted the sun born by the spirit. It is the same now.",
+   "text": "At that time, however, the son born by the flesh persecuted the son born by the Spirit. It is the same now.",
+   "takes": 1
+  }
+ ]
+}

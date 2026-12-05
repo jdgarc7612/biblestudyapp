@@ -1,0 +1,15 @@
+Zechariah: 14 chapters, 225 clips, 30151 characters, cost cap $1.34
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/225 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/225 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:4 take 1 flagged: repeated "then the word of"; added "then the word of the lord of hosts came to me saying"; re-recording
+  100/225 clips done, about $0.21 so far
+  8:8 take 1 flagged: skipped "dwell in"; re-recording
+  [15 min] 133/225 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  11:7 take 1 flagged: repeated "i pastored the flock"; re-recording
+  11:14 take 1 flagged: wording differs (3 words); re-recording
+  [20 min] 177/225 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  11:7 take 2 flagged: repeated "i pastored the flock"; re-recording
+  200/225 clips done, about $0.45 so far
+  [25 min] 221/225 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Zechariah: done. 35.4 min of audio, 5 re-recordings, 1 verses still flagged, about $0.52

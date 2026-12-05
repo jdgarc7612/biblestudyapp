@@ -1,0 +1,43 @@
+2 Chronicles: 36 chapters, 858 clips, 130533 characters, cost cap $5.46
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:10 take 1 flagged: repeated "twenty thousand cores of"; re-recording
+  2:10 take 2 flagged: repeated "twenty thousand cores of"; re-recording
+  [5 min] 42/858 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:0 take 1 flagged: too long (5.4s, expected about 2.1s); re-recording
+  [10 min] 86/858 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/858 clips done, about $0.23 so far
+  [15 min] 132/858 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 177/858 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:3 take 1 flagged: repeated "the palace he had"; added "the palace he had made"; re-recording
+  200/858 clips done, about $0.48 so far
+  [25 min] 222/858 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 267/858 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/858 clips done, about $0.70 so far
+  [35 min] 313/858 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  15:19 take 1 flagged: wording differs (3 words); re-recording
+  15:19 take 2 flagged: wording differs (3 words); re-recording
+  [40 min] 356/858 done; 363 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/858 clips done, about $0.94 so far
+  19:0 take 1 flagged: too long (5.7s, expected about 2.1s); re-recording
+  [46 min] 401/858 done; 409 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  19:0 take 2 flagged: too long (5.8s, expected about 2.1s); re-recording
+  20:26 take 1 flagged: repeated "the valley of baraka"; re-recording
+  [51 min] 445/858 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  20:26 take 2 flagged: repeated "the valley of beraka"; re-recording
+  [56 min] 489/858 done; 500 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:8 take 1 flagged: repeated "jehoiadiah the priest had"; re-recording
+  500/858 clips done, about $1.21 so far
+  [61 min] 533/858 done; 545 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 578/858 done; 590 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  27:5 take 1 flagged: repeated "ten thousand cores of"; re-recording
+  600/858 clips done, about $1.46 so far
+  27:5 take 2 flagged: repeated "ten thousand cores of"; re-recording
+  [71 min] 622/858 done; 636 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 667/858 done; 681 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/858 clips done, about $1.72 so far
+  [81 min] 713/858 done; 727 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 759/858 done; 773 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/858 clips done, about $1.98 so far
+  [91 min] 804/858 done; 818 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [96 min] 850/858 done; 864 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+2 Chronicles: done. 146.0 min of audio, 13 re-recordings, 5 verses still flagged, about $2.13

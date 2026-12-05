@@ -1,0 +1,48 @@
+{
+ "book": "2kings",
+ "name": "2 Kings",
+ "chapters": 25,
+ "clips": 744,
+ "characters": 114828,
+ "retakes": 14,
+ "requests": 758,
+ "billed_audio_seconds": 7411.9,
+ "audio_minutes": 128.0,
+ "estimated_cost_usd": 1.886,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 22,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 2,
+   "verse": 23,
+   "reasons": [
+    "repeated \"go up you bald head\""
+   ],
+   "heard": "From there, Elisha went up to Bethel, and as he was walking up the road, a group of boys came out of the city and jeered at him, chanting, Go up, you bald head! Go up, you bald head!",
+   "text": "From there, Elisha went up to Bethel, and as he was walking up the road, a group of boys came out of the city and jeered at him, chanting, \u201cGo up, you baldhead! Go up, you baldhead!\u201d",
+   "takes": 1
+  },
+  {
+   "chapter": 5,
+   "verse": 18,
+   "reasons": [
+    "repeated \"the temple of rimmen\""
+   ],
+   "heard": "Yet may the Lord forgive your servant this one thing. When my master goes into the temple of Rimmen to worship there, and he leans on my arm, and I bow down in the temple of Rimmen, may the Lord forgive your servant in this matter.",
+   "text": "Yet may the Lord forgive your servant this one thing: When my master goes into the temple of Rimmon to worship there, and he leans on my arm, and I bow down in the temple of Rimmon, may the Lord forgive your servant in this matter.\u201d",
+   "takes": 1
+  },
+  {
+   "chapter": 10,
+   "verse": 3,
+   "reasons": [
+    "added \"reverant warm and sincere\""
+   ],
+   "heard": "Reverant, warm, and sincere, select the best and most worthy son of your master. Set him on his father's throne and fight for your master's house.",
+   "text": "select the best and most worthy son of your master, set him on his father\u2019s throne, and fight for your master\u2019s house.\u201d",
+   "takes": 2
+  }
+ ]
+}

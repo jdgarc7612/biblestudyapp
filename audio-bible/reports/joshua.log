@@ -1,0 +1,54 @@
+Joshua: 24 chapters, 682 clips, 88705 characters, cost cap $3.74
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 37/682 done; 38 ok, 1 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:16 take 1 flagged: skipped "the salt sea"; re-recording
+  [10 min] 83/682 done; 85 ok, 1 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:0 take 1 flagged: too long (4.8s, expected about 1.3s); re-recording
+  100/682 clips done, about $0.23 so far
+  6:0 take 1 flagged: too long (4.4s, expected about 1.3s); re-recording
+  [15 min] 126/682 done; 130 ok, 1 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:17 take 1 flagged: repeated "clan of the zeraites"; re-recording
+  7:17 take 2 flagged: repeated "clan of the zeraites"; re-recording
+  [20 min] 169/682 done; 175 ok, 3 throttled, 0 timeouts, 0 errors; pace 4.2/min
+  8:18 take 1 flagged: repeated "battle lance toward i"; re-recording
+  8:18 take 2 flagged: repeated "battle lance toward i"; re-recording
+  [26 min] 194/682 done; 202 ok, 3 throttled, 0 timeouts, 0 errors; pace 7.3/min
+  200/682 clips done, about $0.49 so far
+  [31 min] 238/682 done; 246 ok, 3 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [36 min] 283/682 done; 291 ok, 3 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/682 clips done, about $0.73 so far
+  12:16 take 1 flagged: wording differs (3 words); re-recording
+  12:15 take 1 flagged: repeated "one the king of adulam"; re-recording
+  12:18 take 1 flagged: wording differs (3 words); re-recording
+  12:23 take 1 flagged: wording differs (3 words); re-recording
+  13:0 take 1 flagged: skipped "joshua chapter"; re-recording
+  13:5 take 1 flagged: wording differs (4 words); re-recording
+  [41 min] 323/682 done; 337 ok, 3 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  13:12 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace"; re-recording
+  13:17 take 1 flagged: skipped "baal beth"; re-recording
+  13:19 take 1 flagged: wording differs (3 words); re-recording
+  13:17 take 2 flagged: skipped "bamoth baal"; re-recording
+  13:31 take 1 flagged: repeated "the descendants of makir"; re-recording
+  [46 min] 364/682 done; 383 ok, 3 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  15:28 take 1 flagged: wording differs (4 words); re-recording
+  400/682 clips done, about $0.94 so far
+  [51 min] 409/682 done; 429 ok, 3 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  15:58 take 1 flagged: wording differs (3 words); re-recording
+  [56 min] 453/682 done; 474 ok, 3 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [61 min] 499/682 done; 520 ok, 3 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/682 clips done, about $1.13 so far
+  19:45 take 1 flagged: wording differs (3 words); re-recording
+  19:46 take 1 flagged: wording differs (3 words); re-recording
+  20:0 take 1 flagged: too long (4.6s, expected about 1.4s); re-recording
+  [66 min] 541/682 done; 565 ok, 3 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  21:0 take 1 flagged: too long (12.8s, expected about 1.4s); re-recording
+  21:22 take 1 flagged: wording differs (3 words); re-recording
+  21:25 take 1 flagged: wording differs (3 words); re-recording
+  21:22 take 2 flagged: wording differs (3 words); re-recording
+  [71 min] 583/682 done; 611 ok, 3 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  21:25 take 2 flagged: wording differs (3 words); re-recording
+  21:38 take 1 flagged: added "this is a video of the"; re-recording
+  600/682 clips done, about $1.31 so far
+  [76 min] 626/682 done; 656 ok, 3 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [81 min] 672/682 done; 702 ok, 3 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Joshua: done. 101.9 min of audio, 29 re-recordings, 3 verses still flagged, about $1.53

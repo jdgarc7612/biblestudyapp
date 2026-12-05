@@ -1,0 +1,17 @@
+{
+ "book": "malachi",
+ "name": "Malachi",
+ "chapters": 4,
+ "clips": 59,
+ "characters": 8934,
+ "retakes": 2,
+ "requests": 61,
+ "billed_audio_seconds": 621.6,
+ "audio_minutes": 10.7,
+ "estimated_cost_usd": 0.158,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

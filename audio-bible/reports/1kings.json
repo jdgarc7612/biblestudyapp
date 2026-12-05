@@ -1,0 +1,17 @@
+{
+ "book": "1kings",
+ "name": "1 Kings",
+ "chapters": 22,
+ "clips": 838,
+ "characters": 117670,
+ "retakes": 5,
+ "requests": 843,
+ "billed_audio_seconds": 7624.6,
+ "audio_minutes": 133.8,
+ "estimated_cost_usd": 1.941,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 10,
+ "tts_throttled": 6,
+ "tts_errors": 0,
+ "flagged": []
+}

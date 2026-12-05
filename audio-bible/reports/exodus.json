@@ -1,0 +1,58 @@
+{
+ "book": "exodus",
+ "name": "Exodus",
+ "chapters": 40,
+ "clips": 1253,
+ "characters": 151386,
+ "retakes": 16,
+ "requests": 1269,
+ "billed_audio_seconds": 9988.5,
+ "audio_minutes": 174.8,
+ "estimated_cost_usd": 2.547,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 25,
+   "verse": 14,
+   "reasons": [
+    "added \"reverant warm and sincere\""
+   ],
+   "heard": "Reverant, warm and sincere. Insert the poles into the rings on the sides of the arc in order to carry it.",
+   "text": "Insert the poles into the rings on the sides of the ark, in order to carry it.",
+   "takes": 2
+  },
+  {
+   "chapter": 28,
+   "verse": 34,
+   "reasons": [
+    "added \"reverent warm and sincere\""
+   ],
+   "heard": "reverent, warm, and sincere, alternating the gold bells and pomegranates around the lower hem of the robe.",
+   "text": "alternating the gold bells and pomegranates around the lower hem of the robe.",
+   "takes": 2
+  },
+  {
+   "chapter": 29,
+   "verse": 40,
+   "reasons": [
+    "repeated \"a quarter hen of\""
+   ],
+   "heard": "with the first lamb, offer a tenth of an efa of fine flour, mixed with a quarter hen of oil from pressed olives, and a drink offering of a quarter hen of wine.",
+   "text": "With the first lamb offer a tenth of an ephah of fine flour, mixed with a quarter hin of oil from pressed olives, and a drink offering of a quarter hin of wine.",
+   "takes": 1
+  },
+  {
+   "chapter": 39,
+   "verse": 26,
+   "reasons": [
+    "added \"reverent warm and sincere as\""
+   ],
+   "heard": "reverent, warm, and sincere, as alternating the bells and pomegranates around the lower hem of the robe to be worn for ministry, just as the Lord had commanded Moses.",
+   "text": "alternating the bells and pomegranates around the lower hem of the robe to be worn for ministry, just as the Lord had commanded Moses.",
+   "takes": 2
+  }
+ ]
+}

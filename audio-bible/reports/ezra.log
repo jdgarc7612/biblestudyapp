@@ -1,0 +1,19 @@
+Ezra: 10 chapters, 290 clips, 36321 characters, cost cap $1.59
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:2 take 1 flagged: skipped "the lord the god of heaven who has given me all the kingdoms of the earth has appointed me to build a house for him at jerusalem in judah"; re-recording
+  1:2 take 2 flagged: skipped "the lord the god of heaven who has given me all the kingdoms of the earth has appointed me to build a house for him at jerusalem in judah"; re-recording
+  2:13 take 1 flagged: repeated "six hundred"; re-recording
+  [5 min] 42/290 done; 46 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2:48 take 1 flagged: repeated "descendants of nakoda the"; added "the descendants of nakoda"; re-recording
+  2:54 take 1 flagged: repeated "and the descendants of"; added "reverent warm and sincere and"; re-recording
+  [10 min] 85/290 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/290 clips done, about $0.19 so far
+  5:0 take 1 flagged: too long (4.5s, expected about 1.1s); re-recording
+  [15 min] 129/290 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 175/290 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/290 clips done, about $0.43 so far
+  [25 min] 220/290 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:0 take 1 flagged: too long (4.3s, expected about 1.2s); re-recording
+  [30 min] 265/290 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:31 take 1 flagged: added "and the other"; re-recording
+Ezra: done. 43.3 min of audio, 8 re-recordings, 1 verses still flagged, about $0.64

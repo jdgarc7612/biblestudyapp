@@ -1,0 +1,17 @@
+{
+ "book": "hosea",
+ "name": "Hosea",
+ "chapters": 14,
+ "clips": 211,
+ "characters": 25970,
+ "retakes": 0,
+ "requests": 211,
+ "billed_audio_seconds": 1799.3,
+ "audio_minutes": 32.1,
+ "estimated_cost_usd": 0.458,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

@@ -1,0 +1,6 @@
+1 Thessalonians: 5 chapters, 94 clips, 9707 characters, cost cap $0.50
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/94 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:24 take 1 flagged: skipped "the one who"; re-recording
+  [10 min] 89/94 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+1 Thessalonians: done. 11.8 min of audio, 1 re-recordings, 0 verses still flagged, about $0.17

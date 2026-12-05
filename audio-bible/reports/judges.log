@@ -1,0 +1,38 @@
+Judges: 21 chapters, 639 clips, 88930 characters, cost cap $3.75
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:12 take 1 flagged: skipped "to the man who strikes down kiriath sepher and captures it i will give my daughter acsah in marriage"; re-recording
+  2:0 take 1 flagged: too long (4.7s, expected about 1.3s); re-recording
+  [5 min] 42/639 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 88/639 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:29 take 1 flagged: repeated "not one of them escaped"; added "not one of them escaped"; re-recording
+  100/639 clips done, about $0.22 so far
+  [15 min] 132/639 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  6:24 take 1 flagged: repeated "to this day it"; added "to this day it stands in ofra of the abias rights"; re-recording
+  [20 min] 177/639 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/639 clips done, about $0.45 so far
+  7:24 take 1 flagged: repeated "far as beth bera"; re-recording
+  7:25 take 1 flagged: repeated "of oreb and zeb"; re-recording
+  [25 min] 220/639 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:24 take 2 flagged: repeated "far as beth bara"; re-recording
+  7:25 take 2 flagged: repeated "of oreb and zeb"; re-recording
+  [30 min] 264/639 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:11 take 1 flagged: repeated "but the fig tree"; added "but the fig tree replied should i stop giving my sweetness and my good fruit to hold sway over the trees the tree was a little bit too small but it was a little bit too small the tree was a little bit too small but it was a little bit too small the tree was a little bit too small but it was a little bit too small the tree was a little bit too small but it was a little bit too small the tree was a little bit too small"; re-recording
+  9:20 take 1 flagged: repeated "of shechem and bethmillo"; re-recording
+  9:20 take 2 flagged: repeated "of shechem and bethmillo"; re-recording
+  300/639 clips done, about $0.70 so far
+  [36 min] 307/639 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 353/639 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:5 take 1 flagged: repeated "would say let me"; added "ephraim would say let me cross over the gileadites would ask him are you an ephraimite if he answered no the gileadites would say let me cross over the gileadites would ask him are you an ephraimite if he answered no the gileadites would say let me cross over the gileadites would ask him are you an"; re-recording
+  [46 min] 398/639 done; 411 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/639 clips done, about $0.92 so far
+  [51 min] 444/639 done; 457 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:11 take 1 flagged: repeated "he replied"; re-recording
+  16:11 take 2 flagged: repeated "he replied"; re-recording
+  [56 min] 488/639 done; 503 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/639 clips done, about $1.17 so far
+  18:10 take 1 flagged: added "reverent warm and sincere"; re-recording
+  [61 min] 533/639 done; 549 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 578/639 done; 594 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/639 clips done, about $1.40 so far
+  [71 min] 623/639 done; 639 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Judges: done. 100.1 min of audio, 15 re-recordings, 4 verses still flagged, about $1.48

@@ -1,0 +1,20 @@
+Revelation: 22 chapters, 426 clips, 58534 characters, cost cap $2.50
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:18 take 1 flagged: repeated "ever and"; re-recording
+  [5 min] 41/426 done; 43 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  [10 min] 85/426 done; 87 ok, 0 throttled, 3 timeouts, 0 errors; pace 9.0/min
+  100/426 clips done, about $0.24 so far
+  [15 min] 131/426 done; 133 ok, 0 throttled, 3 timeouts, 0 errors; pace 9.0/min
+  9:0 take 1 flagged: too long (5.0s, expected about 1.6s); re-recording
+  [20 min] 175/426 done; 178 ok, 0 throttled, 4 timeouts, 0 errors; pace 9.0/min
+  200/426 clips done, about $0.46 so far
+  [25 min] 218/426 done; 221 ok, 0 throttled, 6 timeouts, 0 errors; pace 9.0/min
+  13:0 take 1 flagged: too long (5.4s, expected about 1.6s); re-recording
+  [30 min] 262/426 done; 266 ok, 0 throttled, 6 timeouts, 0 errors; pace 9.0/min
+  300/426 clips done, about $0.70 so far
+  [35 min] 307/426 done; 311 ok, 0 throttled, 7 timeouts, 0 errors; pace 9.0/min
+  [40 min] 352/426 done; 356 ok, 0 throttled, 7 timeouts, 0 errors; pace 9.0/min
+  21:0 take 1 flagged: added "reverand warm and sincere"; too long (5.3s, expected about 1.6s); re-recording
+  [46 min] 395/426 done; 400 ok, 0 throttled, 9 timeouts, 0 errors; pace 9.0/min
+  400/426 clips done, about $0.95 so far
+Revelation: done. 69.7 min of audio, 4 re-recordings, 0 verses still flagged, about $1.01

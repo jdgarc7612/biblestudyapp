@@ -1,0 +1,5 @@
+Joel: 3 chapters, 76 clips, 9979 characters, cost cap $0.51
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/76 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:0 take 1 flagged: too long (4.0s, expected about 1.1s); re-recording
+Joel: done. 12.3 min of audio, 1 re-recordings, 0 verses still flagged, about $0.18

@@ -1,0 +1,7 @@
+James: 5 chapters, 113 clips, 11890 characters, cost cap $0.59
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/113 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:0 take 1 flagged: too long (4.1s, expected about 1.2s); re-recording
+  [10 min] 88/113 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/113 clips done, about $0.18 so far
+James: done. 14.7 min of audio, 1 re-recordings, 0 verses still flagged, about $0.21

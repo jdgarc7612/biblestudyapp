@@ -1,0 +1,17 @@
+{
+ "book": "acts",
+ "name": "Acts",
+ "chapters": 28,
+ "clips": 1031,
+ "characters": 121038,
+ "retakes": 9,
+ "requests": 1040,
+ "billed_audio_seconds": 7829.7,
+ "audio_minutes": 138.6,
+ "estimated_cost_usd": 1.998,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

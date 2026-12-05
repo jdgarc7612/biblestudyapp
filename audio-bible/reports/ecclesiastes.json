@@ -1,0 +1,17 @@
+{
+ "book": "ecclesiastes",
+ "name": "Ecclesiastes",
+ "chapters": 12,
+ "clips": 234,
+ "characters": 26423,
+ "retakes": 1,
+ "requests": 235,
+ "billed_audio_seconds": 1809.8,
+ "audio_minutes": 32.1,
+ "estimated_cost_usd": 0.461,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 5,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

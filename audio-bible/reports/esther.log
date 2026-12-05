@@ -1,0 +1,9 @@
+Esther: 10 chapters, 177 clips, 27849 characters, cost cap $1.24
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/177 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/177 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  6:0 take 1 flagged: too long (4.4s, expected about 1.3s); re-recording
+  100/177 clips done, about $0.25 so far
+  7:0 take 1 flagged: repeated "esther chapter seven"; added "esther chapter seven"; too long (4.1s, expected about 1.3s); re-recording
+  [15 min] 132/177 done; 135 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Esther: done. 30.6 min of audio, 2 re-recordings, 0 verses still flagged, about $0.44

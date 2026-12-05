@@ -1,0 +1,9 @@
+Hosea: 14 chapters, 211 clips, 25970 characters, cost cap $1.17
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/211 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/211 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/211 clips done, about $0.22 so far
+  [15 min] 135/211 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 180/211 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/211 clips done, about $0.43 so far
+Hosea: done. 32.1 min of audio, 0 re-recordings, 0 verses still flagged, about $0.46

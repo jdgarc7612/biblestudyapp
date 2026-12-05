@@ -1,0 +1,6 @@
+1 John: 5 chapters, 110 clips, 12664 characters, cost cap $0.62
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 43/110 done; 44 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/110 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/110 clips done, about $0.21 so far
+1 John: done. 15.8 min of audio, 0 re-recordings, 0 verses still flagged, about $0.23

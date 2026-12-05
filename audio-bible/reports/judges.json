@@ -1,0 +1,58 @@
+{
+ "book": "judges",
+ "name": "Judges",
+ "chapters": 21,
+ "clips": 639,
+ "characters": 88930,
+ "retakes": 15,
+ "requests": 654,
+ "billed_audio_seconds": 5819.0,
+ "audio_minutes": 100.1,
+ "estimated_cost_usd": 1.482,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 7,
+   "verse": 24,
+   "reasons": [
+    "repeated \"far as beth bara\""
+   ],
+   "heard": "Gideon sent messengers throughout the hill country of Ephraim to say, Come down against the Midianites and seize the waters of the Jordan ahead of them as far as Beth Bara. So all the men of Ephraim were called out, and they captured the waters of the Jordan as far as Beth Bara.",
+   "text": "Gideon sent messengers throughout the hill country of Ephraim to say, \u201cCome down against the Midianites and seize the waters of the Jordan ahead of them as far as Beth-barah.\u201d So all the men of Ephraim were called out, and they captured the waters of the Jordan as far as Beth-barah.",
+   "takes": 2
+  },
+  {
+   "chapter": 7,
+   "verse": 25,
+   "reasons": [
+    "repeated \"of oreb and zeb\""
+   ],
+   "heard": "They also captured Oreb and Zeb, the two princes of Midian, and they killed Oreb at the Rock of Oreb and Zeb at the Winepress of Zeb. So they pursued the Midianites and brought the heads of Oreb and Zeb to Gideon on the other side of the Jordan.",
+   "text": "They also captured Oreb and Zeeb, the two princes of Midian; and they killed Oreb at the rock of Oreb and Zeeb at the winepress of Zeeb. So they pursued the Midianites and brought the heads of Oreb and Zeeb to Gideon on the other side of the Jordan.",
+   "takes": 1
+  },
+  {
+   "chapter": 9,
+   "verse": 20,
+   "reasons": [
+    "repeated \"of shechem and bethmillo\""
+   ],
+   "heard": "But if not, may fire come from Abimelech and consume the leaders of Shechem and Bethmillo, and may fire come from the leaders of Shechem and Bethmillo and consume Abimelech.",
+   "text": "But if not, may fire come from Abimelech and consume the leaders of Shechem and Beth-millo, and may fire come from the leaders of Shechem and Beth-millo and consume Abimelech.\u201d",
+   "takes": 1
+  },
+  {
+   "chapter": 16,
+   "verse": 11,
+   "reasons": [
+    "repeated \"he replied\""
+   ],
+   "heard": "He replied, He replied, If they tie me up with new ropes that have never been used, I will become as weak as any other man.",
+   "text": "He replied, \u201cIf they tie me up with new ropes that have never been used, I will become as weak as any other man.\u201d",
+   "takes": 1
+  }
+ ]
+}

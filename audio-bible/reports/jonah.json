@@ -1,0 +1,17 @@
+{
+ "book": "jonah",
+ "name": "Jonah",
+ "chapters": 4,
+ "clips": 52,
+ "characters": 6299,
+ "retakes": 0,
+ "requests": 52,
+ "billed_audio_seconds": 419.5,
+ "audio_minutes": 7.5,
+ "estimated_cost_usd": 0.107,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

@@ -1,0 +1,17 @@
+{
+ "book": "1thessalonians",
+ "name": "1 Thessalonians",
+ "chapters": 5,
+ "clips": 94,
+ "characters": 9707,
+ "retakes": 1,
+ "requests": 95,
+ "billed_audio_seconds": 656.5,
+ "audio_minutes": 11.8,
+ "estimated_cost_usd": 0.168,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

@@ -1,0 +1,18 @@
+1 Corinthians: 16 chapters, 453 clips, 48012 characters, cost cap $2.07
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/453 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:23 take 1 flagged: repeated "and christ belongs to god"; added "belongs to god"; re-recording
+  [10 min] 88/453 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/453 clips done, about $0.19 so far
+  [15 min] 134/453 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 179/453 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/453 clips done, about $0.39 so far
+  [25 min] 226/453 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [31 min] 272/453 done; 274 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/453 clips done, about $0.56 so far
+  [36 min] 317/453 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 363/453 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/453 clips done, about $0.74 so far
+  [46 min] 408/453 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  15:48 take 1 flagged: repeated "are those who of"; re-recording
+1 Corinthians: done. 58.5 min of audio, 2 re-recordings, 0 verses still flagged, about $0.84

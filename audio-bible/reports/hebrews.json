@@ -1,0 +1,28 @@
+{
+ "book": "hebrews",
+ "name": "Hebrews",
+ "chapters": 13,
+ "clips": 316,
+ "characters": 36361,
+ "retakes": 5,
+ "requests": 321,
+ "billed_audio_seconds": 2493.4,
+ "audio_minutes": 43.5,
+ "estimated_cost_usd": 0.636,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 1,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 10,
+   "verse": 8,
+   "reasons": [
+    "skipped \"sacrifices and offerings burnt offerings and sin offerings you did not desire nor did you delight in them although they are offered according to the law\""
+   ],
+   "heard": "In the passage above he says,",
+   "text": "In the passage above He says, \u201cSacrifices and offerings, burnt offerings and sin offerings You did not desire, nor did You delight in them\u201d (although they are offered according to the law).",
+   "takes": 1
+  }
+ ]
+}

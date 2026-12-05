@@ -1,0 +1,48 @@
+Matthew: 28 chapters, 1096 clips, 116004 characters, cost cap $4.86
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/1096 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:8 take 1 flagged: added "reverent warm and sincere"; re-recording
+  3:8 take 2 flagged: wording differs (4 words); re-recording
+  [10 min] 88/1096 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1096 clips done, about $0.19 so far
+  [15 min] 133/1096 done; 136 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  [20 min] 179/1096 done; 182 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  200/1096 clips done, about $0.37 so far
+  [25 min] 221/1096 done; 224 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  [31 min] 262/1096 done; 265 ok, 0 throttled, 7 timeouts, 0 errors; pace 9.0/min
+  10:0 take 1 flagged: repeated "matthew chapter ten"; added "matthew chapter ten"; too long (4.2s, expected about 1.4s); re-recording
+  300/1096 clips done, about $0.55 so far
+  [36 min] 302/1096 done; 306 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  [41 min] 347/1096 done; 351 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  [46 min] 393/1096 done; 397 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  400/1096 clips done, about $0.73 so far
+  13:8 take 1 flagged: wording differs (3 words); re-recording
+  13:8 take 2 flagged: wording differs (4 words); re-recording
+  [51 min] 436/1096 done; 442 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  [56 min] 482/1096 done; 488 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  500/1096 clips done, about $0.92 so far
+  15:0 take 1 flagged: too long (4.4s, expected about 1.4s); re-recording
+  15:3 take 1 flagged: skipped "and why do you break the command of god for the sake of your tradition"; re-recording
+  15:3 take 2 flagged: skipped "and why do you break the command of god for the sake of your tradition"; re-recording
+  [61 min] 524/1096 done; 533 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  16:0 take 1 flagged: too long (4.4s, expected about 1.4s); re-recording
+  [66 min] 569/1096 done; 579 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  600/1096 clips done, about $1.10 so far
+  [71 min] 614/1096 done; 624 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  [76 min] 660/1096 done; 670 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  700/1096 clips done, about $1.29 so far
+  [81 min] 705/1096 done; 715 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  [86 min] 751/1096 done; 761 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  23:0 take 1 flagged: too long (5.6s, expected about 1.4s); re-recording
+  [91 min] 796/1096 done; 807 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  800/1096 clips done, about $1.46 so far
+  [97 min] 842/1096 done; 853 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  [102 min] 888/1096 done; 899 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  900/1096 clips done, about $1.63 so far
+  [107 min] 934/1096 done; 945 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  [112 min] 979/1096 done; 990 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  1000/1096 clips done, about $1.82 so far
+  26:70 take 1 flagged: repeated "i do not know"; added "i do not know what you are talking about"; re-recording
+  [117 min] 1024/1096 done; 1036 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+  [122 min] 1070/1096 done; 1082 ok, 0 throttled, 14 timeouts, 0 errors; pace 9.0/min
+Matthew: done. 138.5 min of audio, 11 re-recordings, 1 verses still flagged, about $1.99

@@ -1,0 +1,17 @@
+{
+ "book": "revelation",
+ "name": "Revelation",
+ "chapters": 22,
+ "clips": 426,
+ "characters": 58534,
+ "retakes": 4,
+ "requests": 430,
+ "billed_audio_seconds": 3960.4,
+ "audio_minutes": 69.7,
+ "estimated_cost_usd": 1.008,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 9,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

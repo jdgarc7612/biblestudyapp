@@ -1,0 +1,29 @@
+{
+ "book": "proverbs",
+ "name": "Proverbs",
+ "chapters": 31,
+ "clips": 946,
+ "characters": 74554,
+ "retakes": 11,
+ "requests": 957,
+ "billed_audio_seconds": 5385.3,
+ "audio_minutes": 96.4,
+ "estimated_cost_usd": 1.379,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 8,
+   "verse": 33,
+   "reasons": [
+    "repeated \"do not ignore it\"",
+    "added \"do not ignore it\""
+   ],
+   "heard": "Listen to instruction and be wise. Do not ignore it. Do not ignore it.",
+   "text": "Listen to instruction and be wise; do not ignore it.",
+   "takes": 1
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+Mark: 16 chapters, 689 clips, 73241 characters, cost cap $3.11
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/689 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2:17 take 1 flagged: skipped "it is not the healthy who need a doctor but the sick i have not come to call the righteous but sinners"; re-recording
+  3:0 take 1 flagged: too long (4.2s, expected about 1.1s); re-recording
+  [10 min] 88/689 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/689 clips done, about $0.18 so far
+  4:20 take 1 flagged: wording differs (4 words); re-recording
+  [15 min] 133/689 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 179/689 done; 183 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/689 clips done, about $0.35 so far
+  [26 min] 225/689 done; 229 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [31 min] 270/689 done; 274 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/689 clips done, about $0.53 so far
+  [36 min] 316/689 done; 320 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:12 take 1 flagged: repeated "he replied"; re-recording
+  [41 min] 361/689 done; 366 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/689 clips done, about $0.72 so far
+  [46 min] 407/689 done; 412 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  11:9 take 1 flagged: added "reverent warm and sincere"; re-recording
+  [51 min] 452/689 done; 458 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:22 take 1 flagged: repeated "and last of all the woman died"; added "and last of all the woman died"; re-recording
+  12:29 take 1 flagged: skipped "this is the most important hear o israel the lord our god the lord is one"; re-recording
+  [56 min] 496/689 done; 504 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/689 clips done, about $0.91 so far
+  [61 min] 542/689 done; 550 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 588/689 done; 596 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/689 clips done, about $1.09 so far
+  [71 min] 633/689 done; 641 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 679/689 done; 687 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Mark: done. 86.8 min of audio, 7 re-recordings, 0 verses still flagged, about $1.25

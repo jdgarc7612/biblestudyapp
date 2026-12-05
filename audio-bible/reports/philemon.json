@@ -1,0 +1,17 @@
+{
+ "book": "philemon",
+ "name": "Philemon",
+ "chapters": 1,
+ "clips": 26,
+ "characters": 2280,
+ "retakes": 0,
+ "requests": 26,
+ "billed_audio_seconds": 157.2,
+ "audio_minutes": 2.8,
+ "estimated_cost_usd": 0.04,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

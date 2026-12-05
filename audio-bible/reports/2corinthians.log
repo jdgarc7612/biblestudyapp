@@ -1,0 +1,12 @@
+2 Corinthians: 13 chapters, 270 clips, 31338 characters, cost cap $1.39
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/270 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/270 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/270 clips done, about $0.19 so far
+  [15 min] 134/270 done; 135 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:2 take 1 flagged: added "the end of the video im chris"; re-recording
+  [20 min] 180/270 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/270 clips done, about $0.40 so far
+  [25 min] 225/270 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:0 take 1 flagged: too long (5.5s, expected about 2.2s); re-recording
+2 Corinthians: done. 38.1 min of audio, 2 re-recordings, 0 verses still flagged, about $0.55

@@ -1,0 +1,41 @@
+Deuteronomy: 34 chapters, 993 clips, 132363 characters, cost cap $5.54
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:7 take 1 flagged: repeated "arabah in the"; re-recording
+  1:23 take 1 flagged: skipped "the plan"; re-recording
+  [5 min] 42/993 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 87/993 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/993 clips done, about $0.22 so far
+  [15 min] 133/993 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 179/993 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/993 clips done, about $0.44 so far
+  [26 min] 226/993 done; 229 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:11 take 1 flagged: skipped "and statutes"; re-recording
+  [31 min] 271/993 done; 275 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/993 clips done, about $0.67 so far
+  [36 min] 317/993 done; 321 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 362/993 done; 366 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/993 clips done, about $0.90 so far
+  [46 min] 408/993 done; 412 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 454/993 done; 458 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 499/993 done; 503 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/993 clips done, about $1.11 so far
+  19:1 take 1 flagged: repeated "and when you have"; added "you and when you have driven them out and settled in their cities and houses and when you have driven them out and settled in their cities and houses and when you have driven them out and settled in their cities and houses and when you have driven them out and settled in their cities and houses and when"; re-recording
+  [61 min] 544/993 done; 549 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 589/993 done; 594 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/993 clips done, about $1.33 so far
+  [71 min] 635/993 done; 640 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  25:0 take 1 flagged: too long (5.0s, expected about 1.7s); re-recording
+  [76 min] 679/993 done; 685 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  26:0 take 1 flagged: too long (5.5s, expected about 1.7s); re-recording
+  700/993 clips done, about $1.53 so far
+  [81 min] 724/993 done; 731 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  28:19 take 1 flagged: repeated "and cursed when you go out"; added "and cursed when you go out"; re-recording
+  [86 min] 769/993 done; 777 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  28:52 take 1 flagged: repeated "they will be siege"; re-recording
+  800/993 clips done, about $1.75 so far
+  [91 min] 813/993 done; 822 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [97 min] 859/993 done; 868 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/993 clips done, about $1.99 so far
+  [102 min] 904/993 done; 913 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [107 min] 950/993 done; 959 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Deuteronomy: done. 150.6 min of audio, 8 re-recordings, 0 verses still flagged, about $2.19

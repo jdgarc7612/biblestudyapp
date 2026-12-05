@@ -1,0 +1,44 @@
+Proverbs: 31 chapters, 946 clips, 74554 characters, cost cap $3.16
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:2 take 1 flagged: repeated "for comprehending words of insight"; added "for comprehending words of insight"; re-recording
+  [5 min] 43/946 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 88/946 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/946 clips done, about $0.14 so far
+  [15 min] 134/946 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 179/946 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:11 take 1 flagged: repeated "her feet do not remain at home"; added "her feet do not remain at home"; re-recording
+  200/946 clips done, about $0.27 so far
+  [25 min] 224/946 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:33 take 1 flagged: repeated "do not ignore it"; added "do not ignore it"; re-recording
+  9:0 take 1 flagged: repeated "proverbs chapter nine"; added "proverbs chapter nine"; too long (4.7s, expected about 1.4s); re-recording
+  8:33 take 2 flagged: repeated "do not ignore it"; added "do not ignore it"; re-recording
+  10:0 take 1 flagged: too long (4.5s, expected about 1.5s); re-recording
+  [30 min] 265/946 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/946 clips done, about $0.42 so far
+  [35 min] 311/946 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [40 min] 356/946 done; 363 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/946 clips done, about $0.57 so far
+  [45 min] 402/946 done; 409 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 447/946 done; 454 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 492/946 done; 499 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/946 clips done, about $0.71 so far
+  18:0 take 1 flagged: added "a distance made by the wise will not obstruct but will cause descent a heart of understanding seeks wisdom but a fools wisdom is folly"; too long (14.7s, expected about 1.5s); re-recording
+  [61 min] 537/946 done; 545 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 582/946 done; 590 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/946 clips done, about $0.86 so far
+  [71 min] 628/946 done; 636 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 673/946 done; 681 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:7 take 1 flagged: skipped "and drink"; re-recording
+  700/946 clips done, about $1.00 so far
+  [81 min] 718/946 done; 727 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 764/946 done; 773 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/946 clips done, about $1.15 so far
+  [91 min] 809/946 done; 818 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [96 min] 855/946 done; 864 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  30:9 take 1 flagged: repeated "saying who is the lord"; added "saying who is the lord"; re-recording
+  900/946 clips done, about $1.31 so far
+  [101 min] 900/946 done; 910 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  30:24 take 1 flagged: too long (9.9s, expected about 4.4s); re-recording
+  30:24 take 2 flagged: added "the frugals who spend not without necessity the mouse rodent who destroys the grain without care the worm ants which build up their nests with great care"; too long (15.6s, expected about 4.4s); re-recording
+  [106 min] 944/946 done; 956 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Proverbs: done. 96.4 min of audio, 11 re-recordings, 1 verses still flagged, about $1.38

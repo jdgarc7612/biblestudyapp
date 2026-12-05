@@ -1,0 +1,26 @@
+Nehemiah: 13 chapters, 419 clips, 52748 characters, cost cap $2.27
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:5 take 1 flagged: repeated "and answered the king"; added "and answered the king"; re-recording
+  2:5 take 2 flagged: repeated "and answered the king"; added "and answered the king"; re-recording
+  [5 min] 42/419 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 88/419 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/419 clips done, about $0.25 so far
+  [15 min] 134/419 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:9 take 1 flagged: repeated "three hundred seventy two"; added "shef atiah three hundred seventy"; re-recording
+  [20 min] 179/419 done; 183 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:61 take 1 flagged: wording differs (4 words); re-recording
+  200/419 clips done, about $0.43 so far
+  7:61 take 2 flagged: wording differs (4 words); re-recording
+  8:17 take 1 flagged: skipped "and lived"; added "reverent warm and sincere at a brisk natural speaking pace"; re-recording
+  [25 min] 221/419 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 267/419 done; 274 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:16 take 1 flagged: wording differs (3 words); re-recording
+  300/419 clips done, about $0.67 so far
+  11:4 take 1 flagged: skipped "the son of amariah"; re-recording
+  [36 min] 310/419 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  11:16 take 1 flagged: wording differs (3 words); re-recording
+  [41 min] 355/419 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:19 take 1 flagged: wording differs (3 words); re-recording
+  [46 min] 399/419 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/419 clips done, about $0.87 so far
+Nehemiah: done. 62.1 min of audio, 10 re-recordings, 1 verses still flagged, about $0.93

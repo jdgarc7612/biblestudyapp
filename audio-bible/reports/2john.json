@@ -1,0 +1,17 @@
+{
+ "book": "2john",
+ "name": "2 John",
+ "chapters": 1,
+ "clips": 14,
+ "characters": 1517,
+ "retakes": 0,
+ "requests": 14,
+ "billed_audio_seconds": 104.3,
+ "audio_minutes": 1.9,
+ "estimated_cost_usd": 0.027,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

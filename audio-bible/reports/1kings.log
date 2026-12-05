@@ -1,0 +1,35 @@
+1 Kings: 22 chapters, 838 clips, 117670 characters, cost cap $4.93
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 43/838 done; 44 ok, 1 throttled, 0 timeouts, 0 errors; pace 6.4/min
+  [10 min] 83/838 done; 84 ok, 2 throttled, 0 timeouts, 0 errors; pace 6.5/min
+  100/838 clips done, about $0.23 so far
+  [15 min] 124/838 done; 125 ok, 2 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:23 take 1 flagged: wording differs (3 words); re-recording
+  [20 min] 168/838 done; 170 ok, 2 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/838 clips done, about $0.44 so far
+  [25 min] 213/838 done; 215 ok, 2 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 253/838 done; 255 ok, 3 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [35 min] 298/838 done; 300 ok, 3 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/838 clips done, about $0.65 so far
+  [40 min] 344/838 done; 346 ok, 3 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:4 take 1 flagged: repeated "the palace he had built"; added "the palace he had built"; re-recording
+  [45 min] 387/838 done; 390 ok, 3 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  400/838 clips done, about $0.89 so far
+  [51 min] 432/838 done; 435 ok, 3 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  12:12 take 1 flagged: repeated "after three days jeroboam"; added "after three days jeroboam and all the people returned to rehoboam since the king had said come back to me on the third day"; re-recording
+  [56 min] 476/838 done; 480 ok, 3 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  500/838 clips done, about $1.13 so far
+  13:27 take 1 flagged: repeated "the donkey for me"; added "the donkey for"; re-recording
+  [61 min] 511/838 done; 516 ok, 4 throttled, 5 timeouts, 0 errors; pace 9.0/min
+  [66 min] 554/838 done; 559 ok, 4 throttled, 8 timeouts, 0 errors; pace 9.0/min
+  600/838 clips done, about $1.37 so far
+  [71 min] 600/838 done; 605 ok, 4 throttled, 8 timeouts, 0 errors; pace 9.0/min
+  [76 min] 646/838 done; 651 ok, 4 throttled, 8 timeouts, 0 errors; pace 9.0/min
+  [81 min] 692/838 done; 697 ok, 4 throttled, 8 timeouts, 0 errors; pace 9.0/min
+  700/838 clips done, about $1.60 so far
+  [86 min] 732/838 done; 737 ok, 5 throttled, 8 timeouts, 0 errors; pace 9.0/min
+  [92 min] 779/838 done; 784 ok, 5 throttled, 8 timeouts, 0 errors; pace 9.0/min
+  22:0 take 1 flagged: too long (4.8s, expected about 1.7s); re-recording
+  800/838 clips done, about $1.86 so far
+  [97 min] 818/838 done; 824 ok, 6 throttled, 10 timeouts, 0 errors; pace 9.0/min
+1 Kings: done. 133.8 min of audio, 5 re-recordings, 0 verses still flagged, about $1.94

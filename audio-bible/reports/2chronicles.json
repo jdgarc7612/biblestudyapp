@@ -1,0 +1,68 @@
+{
+ "book": "2chronicles",
+ "name": "2 Chronicles",
+ "chapters": 36,
+ "clips": 858,
+ "characters": 130533,
+ "retakes": 13,
+ "requests": 871,
+ "billed_audio_seconds": 8391.7,
+ "audio_minutes": 146.0,
+ "estimated_cost_usd": 2.135,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 2,
+   "verse": 10,
+   "reasons": [
+    "repeated \"twenty thousand cores of\""
+   ],
+   "heard": "I will pay your servants the woodcutters 20,000 cores of ground wheat, 20,000 cores of barley, 20,000 baths of wine, and 20,000 baths of olive oil.",
+   "text": "I will pay your servants, the woodcutters, 20,000 cors of ground wheat, 20,000 cors of barley, 20,000 baths of wine, and 20,000 baths of olive oil.\u201d",
+   "takes": 1
+  },
+  {
+   "chapter": 15,
+   "verse": 19,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "and there was no war until the 35th year of Ace's reign.",
+   "text": "And there was no war until the thirty-fifth year of Asa\u2019s reign.",
+   "takes": 1
+  },
+  {
+   "chapter": 19,
+   "verse": 0,
+   "reasons": [
+    "too long (5.7s, expected about 2.1s)"
+   ],
+   "heard": "2 Chronicles chapter 19",
+   "text": "Second Chronicles, chapter 19.",
+   "takes": 1
+  },
+  {
+   "chapter": 20,
+   "verse": 26,
+   "reasons": [
+    "repeated \"the valley of baraka\""
+   ],
+   "heard": "On the fourth day, they assembled in the Valley of Baraka, where they blessed the Lord. Therefore, that place is called the Valley of Baraka to this day.",
+   "text": "On the fourth day they assembled in the Valley of Beracah, where they blessed the Lord. Therefore that place is called the Valley of Beracah to this day.",
+   "takes": 1
+  },
+  {
+   "chapter": 27,
+   "verse": 5,
+   "reasons": [
+    "repeated \"ten thousand cores of\""
+   ],
+   "heard": "Jotham waged war against the king of the Ammonites and defeated them. And that year they gave him a hundred talents of silver, ten thousand cores of wheat, and ten thousand cores of barley. They paid him the same in the second and third years.",
+   "text": "Jotham waged war against the king of the Ammonites and defeated them, and that year they gave him a hundred talents of silver, ten thousand cors of wheat, and ten thousand cors of barley. They paid him the same in the second and third years.",
+   "takes": 1
+  }
+ ]
+}

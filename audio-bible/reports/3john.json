@@ -1,0 +1,17 @@
+{
+ "book": "3john",
+ "name": "3 John",
+ "chapters": 1,
+ "clips": 15,
+ "characters": 1600,
+ "retakes": 0,
+ "requests": 15,
+ "billed_audio_seconds": 110.2,
+ "audio_minutes": 2.0,
+ "estimated_cost_usd": 0.028,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

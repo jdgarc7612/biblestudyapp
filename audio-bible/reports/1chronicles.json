@@ -1,0 +1,168 @@
+{
+ "book": "1chronicles",
+ "name": "1 Chronicles",
+ "chapters": 29,
+ "clips": 971,
+ "characters": 103347,
+ "retakes": 73,
+ "requests": 1044,
+ "billed_audio_seconds": 7754.5,
+ "audio_minutes": 128.8,
+ "estimated_cost_usd": 1.977,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 3,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 1,
+   "verse": 52,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "O holy Bama, Ela, Pinon.",
+   "text": "Oholibamah, Elah, Pinon,",
+   "takes": 2
+  },
+  {
+   "chapter": 2,
+   "verse": 14,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Nathaniel 4th Radi 5th.",
+   "text": "Nethanel fourth, Raddai fifth,",
+   "takes": 1
+  },
+  {
+   "chapter": 4,
+   "verse": 8,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "and Kaz, who was the father of Anub and Zobeba and of the clans of Ehar-Hell, son of Harum.",
+   "text": "and Koz, who was the father of Anub and Zobebah and of the clans of Aharhel son of Harum.",
+   "takes": 1
+  },
+  {
+   "chapter": 7,
+   "verse": 20,
+   "reasons": [
+    "repeated \"his son tahoth his\""
+   ],
+   "heard": "The Descendants of Ephraim Shuthala Bored His Son Tahoth His Son Eliada His Son Tahoth His Son",
+   "text": "The descendants of Ephraim: Shuthelah, Bered his son, Tahath his son, Eleadah his son, Tahath his son,",
+   "takes": 2
+  },
+  {
+   "chapter": 8,
+   "verse": 33,
+   "reasons": [
+    "wording differs (5 words)"
+   ],
+   "heard": "N.E.R. was the father of Kish, Kish was the father of Saul, and Saul was the father of Jonathan, Malchishua, Abinadab, and Eshbal-al.",
+   "text": "Ner was the father of Kish, Kish was the father of Saul, and Saul was the father of Jonathan, Malchishua, Abinadab, and Esh-baal.",
+   "takes": 2
+  },
+  {
+   "chapter": 8,
+   "verse": 36,
+   "reasons": [
+    "repeated \"jehoa diah\""
+   ],
+   "heard": "Ahaz was the father of Jehoa-Diah. Jehoa-Diah was the father of Alamith, Azmaveth, and Zimri. And Zimri was the father of Moza.",
+   "text": "Ahaz was the father of Jehoaddah, Jehoaddah was the father of Alemeth, Azmaveth, and Zimri, and Zimri was the father of Moza.",
+   "takes": 1
+  },
+  {
+   "chapter": 9,
+   "verse": 39,
+   "reasons": [
+    "wording differs (5 words)"
+   ],
+   "heard": "N.E.R. was the father of Kish, Kish was the father of Saul, and Saul was the father of Jonathan, Malcheshua, Abinabab, and Eshba'al.",
+   "text": "Ner was the father of Kish, Kish was the father of Saul, and Saul was the father of Jonathan, Malchishua, Abinadab, and Esh-baal.",
+   "takes": 1
+  },
+  {
+   "chapter": 12,
+   "verse": 12,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "Johanun VIII, El Zabad IX.",
+   "text": "Johanan the eighth, Elzabad the ninth,",
+   "takes": 1
+  },
+  {
+   "chapter": 12,
+   "verse": 13,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "Jeremiah the 10th, and Mokbunai the 11th.",
+   "text": "Jeremiah the tenth, and Machbanai the eleventh.",
+   "takes": 1
+  },
+  {
+   "chapter": 23,
+   "verse": 10,
+   "reasons": [
+    "repeated \"the sons of shimii\""
+   ],
+   "heard": "and the sons of Shimii, Jahoth, Zena, Jush, and Baraiah. These were the sons of Shimii, four in all.",
+   "text": "And the sons of Shimei: Jahath, Zina, Jeush, and Beriah. These were the sons of Shimei, four in all.",
+   "takes": 2
+  },
+  {
+   "chapter": 24,
+   "verse": 12,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "11th to Eliashib, 12th to Jachim.",
+   "text": "the eleventh to Eliashib, the twelfth to Jakim,",
+   "takes": 1
+  },
+  {
+   "chapter": 24,
+   "verse": 15,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "17th to Hazir, 18th to Hapizzes.",
+   "text": "the seventeenth to Hezir, the eighteenth to Happizzez,",
+   "takes": 1
+  },
+  {
+   "chapter": 24,
+   "verse": 17,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "The 21st to Jachin. The 22nd to Gamul.",
+   "text": "the twenty-first to Jachin, the twenty-second to Gamul,",
+   "takes": 2
+  },
+  {
+   "chapter": 25,
+   "verse": 24,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "the 17th to Josh Bakasha, his sons and his brothers 12 in all.",
+   "text": "the seventeenth to Joshbekashah, his sons, and his brothers, 12 in all;",
+   "takes": 1
+  },
+  {
+   "chapter": 26,
+   "verse": 11,
+   "reasons": [
+    "wording differs (6 words)"
+   ],
+   "heard": "Hilkiah II, Tebaliah III, and Zechariah IV, the sons and brothers of Hosuh numbered 13 in all.",
+   "text": "Hilkiah the second, Tebaliah the third, and Zechariah the fourth. The sons and brothers of Hosah numbered 13 in all.",
+   "takes": 1
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "book": "nehemiah",
+ "name": "Nehemiah",
+ "chapters": 13,
+ "clips": 419,
+ "characters": 52748,
+ "retakes": 10,
+ "requests": 429,
+ "billed_audio_seconds": 3632.7,
+ "audio_minutes": 62.1,
+ "estimated_cost_usd": 0.925,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 7,
+   "verse": 61,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "The following came up from Telephonamela, Telephon Harsha, Cherub, Adon, and Imr, but could not prove that their families were descended from Israel.",
+   "text": "The following came up from Tel-melah, Tel-harsha, Cherub, Addon, and Immer, but could not prove that their families were descended from Israel:",
+   "takes": 1
+  }
+ ]
+}

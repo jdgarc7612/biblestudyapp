@@ -1,0 +1,85 @@
+Numbers: 36 chapters, 1324 clips, 153377 characters, cost cap $6.40
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/1324 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2:0 take 1 flagged: repeated "numbers chapter two"; added "numbers chapter two"; too long (4.0s, expected about 1.4s); re-recording
+  [10 min] 89/1324 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1324 clips done, about $0.17 so far
+  [15 min] 135/1324 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 181/1324 done; 183 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/1324 clips done, about $0.35 so far
+  [25 min] 226/1324 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 271/1324 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/1324 clips done, about $0.55 so far
+  [36 min] 317/1324 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 363/1324 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1324 clips done, about $0.75 so far
+  [46 min] 409/1324 done; 411 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 454/1324 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:0 take 1 flagged: too long (4.6s, expected about 1.4s); re-recording
+  [56 min] 499/1324 done; 502 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1324 clips done, about $0.94 so far
+  [61 min] 545/1324 done; 548 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 591/1324 done; 594 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/1324 clips done, about $1.15 so far
+  [71 min] 637/1324 done; 640 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  17:0 take 1 flagged: repeated "numbers chapter seventeen"; added "numbers chapter seventeen"; too long (4.9s, expected about 1.4s); re-recording
+  [76 min] 681/1324 done; 685 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/1324 clips done, about $1.37 so far
+  19:0 take 1 flagged: repeated "numbers chapter nineteen"; added "numbers chapter nineteen"; too long (5.1s, expected about 1.4s); re-recording
+  [81 min] 726/1324 done; 731 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 771/1324 done; 776 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1324 clips done, about $1.59 so far
+  [91 min] 817/1324 done; 822 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [97 min] 863/1324 done; 868 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  24:3 take 1 flagged: repeated "and he lifted up an oracle saying"; added "and he lifted up an oracle saying"; re-recording
+  25:0 take 1 flagged: too long (4.8s, expected about 1.4s); re-recording
+  900/1324 clips done, about $1.80 so far
+  [102 min] 906/1324 done; 913 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  26:13 take 1 flagged: wording differs (4 words); re-recording
+  [107 min] 951/1324 done; 959 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [112 min] 996/1324 done; 1004 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1324 clips done, about $1.99 so far
+  28:12 take 1 flagged: repeated "tenths of an efah"; re-recording
+  28:22 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (12.4s, expected about 4.7s); re-recording
+  28:30 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook keep flowing do not slow down linger or draw out words"; too long (15.7s, expected about 3.4s); re-recording
+  28:22 take 2 flagged: wording differs (4 words); re-recording
+  29:3 take 1 flagged: repeated "tenths of an effa"; re-recording
+  29:5 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (12.2s, expected about 4.7s); re-recording
+  [117 min] 1035/1324 done; 1049 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  28:30 take 2 flagged: repeated "reverant warm and sincere"; added "reverant warm and sincere at a brisk natural speaking pace like a modern audiobook narrator reverant warm and sincere"; too long (14.4s, expected about 3.4s); re-recording
+  29:9 take 1 flagged: repeated "tenths of an effa"; re-recording
+  29:11 take 1 flagged: added "and reverent warm and sincere"; re-recording
+  29:3 take 2 flagged: repeated "tenths of an ifa"; re-recording
+  29:5 take 2 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (11.4s, expected about 4.7s); re-recording
+  29:16 take 1 flagged: added "and reverent warm and sincere and"; re-recording
+  29:11 take 2 flagged: added "reverand warm and sincere and"; re-recording
+  29:19 take 1 flagged: wording differs (10 words); re-recording
+  29:22 take 1 flagged: wording differs (5 words); re-recording
+  29:16 take 2 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator keep it flowing do not slow down linger or draw out words"; too long (19.6s, expected about 9.0s); re-recording
+  29:25 take 1 flagged: added "reverent warm and sincere and reverent"; re-recording
+  29:19 take 2 flagged: added "reverent warm and sincere at a brisk natural speaking pace likewise"; re-recording
+  29:28 take 1 flagged: added "and reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; re-recording
+  29:22 take 2 flagged: added "and reverent warm and sincere and"; re-recording
+  29:31 take 1 flagged: skipped "include one male"; re-recording
+  29:25 take 2 flagged: wording differs (4 words); re-recording
+  29:34 take 1 flagged: added "reverant warm and sincere"; re-recording
+  [122 min] 1063/1324 done; 1094 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  29:28 take 2 flagged: wording differs (4 words); re-recording
+  29:31 take 2 flagged: wording differs (4 words); re-recording
+  29:34 take 2 flagged: added "brisk natural speaking"; re-recording
+  1100/1324 clips done, about $2.27 so far
+  [127 min] 1106/1324 done; 1140 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [132 min] 1152/1324 done; 1186 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  32:35 take 1 flagged: wording differs (3 words); re-recording
+  33:0 take 1 flagged: repeated "at the hand of"; added "thirty three numbers these are the journeys of the children of israel who came out of the land of egypt at the hand of moses and at the hand of aaron moses wrote down"; too long (17.9s, expected about 1.4s); re-recording
+  [137 min] 1195/1324 done; 1231 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  33:0 take 2 flagged: repeated "numbers chapter thirty three"; added "numbers chapter thirty three"; too long (5.3s, expected about 1.4s); re-recording
+  1200/1324 clips done, about $2.46 so far
+  33:32 take 1 flagged: wording differs (3 words); re-recording
+  33:32 take 2 flagged: wording differs (3 words); re-recording
+  [142 min] 1238/1324 done; 1277 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  35:0 take 1 flagged: repeated "numbers chapter thirty five"; added "numbers chapter thirty five"; too long (4.8s, expected about 1.4s); re-recording
+  [147 min] 1282/1324 done; 1322 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  35:0 take 2 flagged: too long (4.7s, expected about 1.4s); re-recording
+  1300/1324 clips done, about $2.61 so far
+Numbers: done. 178.1 min of audio, 40 re-recordings, 11 verses still flagged, about $2.67

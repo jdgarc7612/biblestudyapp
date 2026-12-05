@@ -1,0 +1,17 @@
+{
+ "book": "job",
+ "name": "Job",
+ "chapters": 42,
+ "clips": 1112,
+ "characters": 85823,
+ "retakes": 12,
+ "requests": 1124,
+ "billed_audio_seconds": 6242.0,
+ "audio_minutes": 112.0,
+ "estimated_cost_usd": 1.598,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

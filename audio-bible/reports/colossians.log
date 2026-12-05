@@ -1,0 +1,6 @@
+Colossians: 4 chapters, 99 clips, 10661 characters, cost cap $0.54
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:5 take 1 flagged: added "reverend warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; re-recording
+  [5 min] 43/99 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/99 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Colossians: done. 12.9 min of audio, 1 re-recordings, 0 verses still flagged, about $0.19

@@ -1,0 +1,21 @@
+Daniel: 12 chapters, 369 clips, 56914 characters, cost cap $2.44
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:0 take 1 flagged: too long (4.2s, expected about 1.3s); re-recording
+  [5 min] 43/369 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 88/369 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:27 take 1 flagged: repeated "the satraps prefects governors"; added "the satraps prefects governors and royal advisors had gathered around they saw that"; re-recording
+  100/369 clips done, about $0.25 so far
+  [15 min] 133/369 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:11 take 1 flagged: repeated "the king of the"; added "the king of the gods is"; re-recording
+  5:12 take 1 flagged: added "and king artaxerxes"; re-recording
+  5:25 take 1 flagged: wording differs (3 words); re-recording
+  [20 min] 175/369 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/369 clips done, about $0.52 so far
+  [25 min] 221/369 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:0 take 1 flagged: repeated "daniel chapter nine"; added "daniel chapter nine"; too long (4.1s, expected about 1.3s); re-recording
+  [30 min] 266/369 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:10 take 1 flagged: repeated "suddenly a hand touched"; added "suddenly a hand touched me and set me trembling on my hands and knees"; re-recording
+  300/369 clips done, about $0.79 so far
+  [36 min] 311/369 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 356/369 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Daniel: done. 64.9 min of audio, 7 re-recordings, 0 verses still flagged, about $0.96
