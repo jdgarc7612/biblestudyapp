@@ -25,9 +25,9 @@ export function TypingRecall({ text, onComplete }: { text: string; onComplete: (
           onChangeText={setTyped}
           multiline
           autoFocus
-          autoCorrect={false}
-          spellCheck={false}
-          autoCapitalize="none"
+          autoCorrect
+          spellCheck
+          autoCapitalize="sentences"
           autoComplete="off"
           placeholder="Type it from memory…"
           placeholderTextColor="#9CA3AF"
