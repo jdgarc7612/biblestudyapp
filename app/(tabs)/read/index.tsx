@@ -7,7 +7,7 @@ import { SafeAreaView } from "../../../components/safe-area-view";
 import { BookOverview } from "../../../components/read/book-overview";
 import { ChapterGrid } from "../../../components/read/chapter-grid";
 import { TranslationPill } from "../../../components/read/translation-picker";
-import { serifFont } from "../../../constants/fonts";
+import { serifFont, serifTitle } from "../../../constants/fonts";
 import { BOOKS, chapterTitle, getBook, getTranslation } from "../../../lib/bible";
 import { shouldResumeReading } from "../../../lib/reading-prefs";
 import { useAppStore } from "../../../store/useAppStore";
@@ -70,10 +70,12 @@ export default function ReadScreen() {
         <BackButton onlyAfterLink pills className="self-start mb-3" />
         <View className="flex-row items-end justify-between mb-6">
           <View className="flex-1 pr-3">
-            <Text className="text-sm font-medium text-gray-400 dark:text-gray-400">
+            <Text className="text-sm font-medium text-gray-500 dark:text-gray-400">
               {getTranslation(translation).name}
             </Text>
-            <Text className="text-3xl font-bold text-gray-900 dark:text-white mt-1">The Bible</Text>
+            <Text style={serifTitle} className="text-[30px] leading-10 text-gray-900 dark:text-white mt-0.5">
+              The Bible
+            </Text>
           </View>
           <TranslationPill />
         </View>

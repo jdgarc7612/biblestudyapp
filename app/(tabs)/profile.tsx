@@ -21,6 +21,7 @@ import { getSyncStatus, onSyncStatus, SyncStatus } from "../../lib/sync";
 import { useAppStore } from "../../store/useAppStore";
 import { BackButton } from "../../components/back-button";
 import { useBadges } from "../../hooks/use-badges";
+import { serifTitle } from "../../constants/fonts";
 
 
 const SYNC_LABEL: Record<SyncStatus, string> = {
@@ -299,7 +300,8 @@ export default function ProfileScreen() {
                 placeholderTextColor="#9CA3AF"
                 maxLength={40}
                 returnKeyType="done"
-                className="text-2xl font-bold text-gray-900 dark:text-white border-b border-brand-blue py-0.5"
+                style={serifTitle}
+                className="text-[30px] text-gray-900 dark:text-white border-b border-brand-blue py-0.5"
               />
             ) : (
               <Pressable
@@ -309,7 +311,7 @@ export default function ProfileScreen() {
                 className="flex-row items-center active:opacity-70"
                 style={{ gap: 6 }}
               >
-                <Text className="text-2xl font-bold text-gray-900 dark:text-white" numberOfLines={1}>
+                <Text style={serifTitle} className="text-[30px] leading-10 text-gray-900 dark:text-white shrink" numberOfLines={1}>
                   {displayName}
                 </Text>
                 <Ionicons name="pencil" size={14} color="#9CA3AF" />
