@@ -108,7 +108,7 @@ export function BookOverview({ book }: { book: BookMeta }) {
                   },
                 })
               }
-              accessibilityLabel={`Ask AI about ${book.name}`}
+              accessibilityLabel={`Ask Ora about ${book.name}`}
               className="flex-row items-center justify-center rounded-xl px-4 py-2.5 bg-white/70 dark:bg-gray-900/40 active:opacity-70"
             >
               <Ionicons name="sparkles" size={14} color={AI_PURPLE} />

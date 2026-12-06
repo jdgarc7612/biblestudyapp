@@ -2,7 +2,7 @@
  * Badges: what each one is for, how far along someone is, and which tier they've earned.
  *
  * Everything here is worked out from what the app already keeps (streaks, studies, memory verses,
- * prayers, journal, Ask AI history, friends) plus the dated log of chapters read (`readLog`) and a
+ * prayers, journal, Ask Ora history, friends) plus the dated log of chapters read (`readLog`) and a
  * few small counts kept only for badges (`badgeLog`, see lib/badge-log.ts).
  * Earned tiers are also kept in `milestonesAchieved` as "badge:<id>:<tier>", so a badge stays
  * earned if, say, a journal entry is later deleted.
@@ -59,7 +59,7 @@ export const BADGE_AREAS: { id: BadgeArea; name: string; color: string; for: str
   { id: "memory", name: "Memory", color: "#5F8A4C", for: "Hiding the Word in your heart, verse by verse." },
   { id: "prayer", name: "Prayer", color: "#B4664D", for: "Faithfulness in prayer, and remembering how God answered." },
   { id: "journal", name: "Journal and notes", color: "#4E5D78", for: "Writing what you're learning, in the margins and the journal." },
-  { id: "ai", name: "Ask AI", color: "#7B5CC4", for: "Bringing real questions, and keeping the answers that help." },
+  { id: "ai", name: "Ask Ora", color: "#7B5CC4", for: "Bringing real questions, and keeping the answers that help." },
   { id: "friends", name: "Friends", color: "#3B8584", for: "Studying and encouraging one another." },
   { id: "seasons", name: "Seasons", color: "#A33F45", for: "The church year, and years walked with Omeora." },
 ];
@@ -102,7 +102,7 @@ export interface BadgeFacts {
   stillTimes: number;
   /** Days with prayer in Omeora: writing, checking in on or marking a prayer answered, or Listen and pray. */
   prayerDays: number;
-  /** Verses opened from an Ask AI answer's citations. */
+  /** Verses opened from an Ask Ora answer's citations. */
   citedOpened: number;
   /** Hebrew and Greek words looked up. */
   originalWords: number;
@@ -166,7 +166,7 @@ export const BADGES: BadgeDef[] = [
   { id: "journal", area: "journal", glyph: "journal", name: "Journal", goals: [10, 50, 100], unit: "entries", what: (g) => `Write ${g} journal entries`, value: (f) => f.entries },
   { id: "margins", area: "journal", glyph: "margin", name: "In the margins", goals: [25, 100], unit: "notes", what: (g) => `Write ${g} verse notes`, value: (f) => f.notes },
   { id: "highlighter", area: "journal", glyph: "marker", name: "Highlighter", goals: [10], unit: "books", what: (g) => `Highlight verses in ${g} different books`, value: (f) => f.highlightBooks },
-  // Ask AI
+  // Ask Ora
   { id: "first-question", area: "ai", glyph: "ask", name: "First question", goals: [1], what: () => "Ask Omeora your first question", value: (f) => yes(f.aiAsked > 0), ref: "Matthew 7:7" },
   { id: "kept-answers", area: "ai", glyph: "bookmark", name: "Kept answers", goals: [10], unit: "saved", what: (g) => `Save ${g} answers worth coming back to`, value: (f) => f.aiSaved },
   { id: "bereans", area: "ai", glyph: "scroll", name: "Like the Bereans", goals: [25], unit: "verses", what: (g) => `Open ${g} verses that answers cite, to see for yourself`, value: (f) => f.citedOpened, ref: "Acts 17:11" },

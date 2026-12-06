@@ -37,7 +37,7 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "If you use Omeora without an account",
     body: [
-      "Your reading progress, notes, guided study answers, study journal entries, journal entries and prayers, memory verses, streaks and Ask AI conversations are saved only on your device (or in your browser). We can't see them. Clearing the app's data or your browser's site data erases them.",
+      "Your reading progress, notes, guided study answers, study journal entries, journal entries and prayers, memory verses, streaks and Ask Ora conversations are saved only on your device (or in your browser). We can't see them. Clearing the app's data or your browser's site data erases them.",
     ],
   },
   {
@@ -49,8 +49,8 @@ export const PRIVACY: LegalSection[] = [
       "• your memory verses and review schedule",
       "• your reading and guided study progress, streaks, badges and tokens",
       "• your settings, such as your first name and preferred translation",
-      "• your Ask AI answers and the questions that led to them, so you can find them again",
-      "We also count how many free Ask AI questions you've used each day, to apply the daily limit.",
+      "• your Ask Ora answers and the questions that led to them, so you can find them again",
+      "We also count how many free Ask Ora questions you've used each day, to apply the daily limit.",
     ],
   },
   {
@@ -67,7 +67,7 @@ export const PRIVACY: LegalSection[] = [
     heading: "How you use Omeora (during the test)",
     body: [
       "While Omeora is in its private test, we record which screens and features you use when you're signed in, such as opening a chapter, a Setting card or Go Deeper, asking AI, or finishing a memory review, with the time, the book and chapter, and your device type. We use it only to see what's helpful and improve the app.",
-      "We never record the text of your notes, your Ask AI questions or answers, your guided study answers, your study journal, or your journal entries and prayers this way. Only Josh can see this activity, and it's deleted with your account.",
+      "We never record the text of your notes, your Ask Ora questions or answers, your guided study answers, your study journal, or your journal entries and prayers this way. Only Josh can see this activity, and it's deleted with your account.",
     ],
   },
   {
@@ -86,7 +86,7 @@ export const PRIVACY: LegalSection[] = [
     ],
   },
   {
-    heading: "Ask AI",
+    heading: "Ask Ora",
     body: [
       "When you ask a question, we send it, the verse you're asking about (if any) and the last few messages of that conversation to Anthropic, the company that makes the Claude AI model, so it can write an answer. When you ask for a hint in a study, we send the passage and what you've written on that step. When you tap Reflect with AI, we send the passage and the answers you wrote for that study or plan day. When you tap Suggest verses on a journal entry, we send that entry's text and the verse it's tied to, if any. Nothing else from your journal is sent. Requests pass through our server, which doesn't keep a copy.",
       "Anthropic processes these requests under its commercial terms, which don't allow it to train its models on them. It may keep them for a limited time for safety and abuse monitoring. Please don't put private details about yourself or others in a question.",
@@ -108,8 +108,8 @@ export const PRIVACY: LegalSection[] = [
     heading: "Who helps us run Omeora",
     body: [
       "• Supabase stores accounts, synced study, test activity and feedback.",
-      "• Cloudflare runs our Ask AI server. It sees your IP address, which we use only to slow down floods of requests.",
-      "• Anthropic writes Ask AI answers, study hints, reflections and verse suggestions.",
+      "• Cloudflare runs our Ask Ora server. It sees your IP address, which we use only to slow down floods of requests.",
+      "• Anthropic writes Ask Ora answers, study hints, reflections and verse suggestions.",
       "• GitHub hosts the Omeora website.",
       "• Google Analytics counts visits and page views on the website and web app.",
       "• Apple and Google, only if you choose to sign in with them.",
@@ -151,9 +151,9 @@ export const TERMS: LegalSection[] = [
     ],
   },
   {
-    heading: "About Ask AI",
+    heading: "About Ask Ora",
     body: [
-      "Ask AI answers are written by an AI model. They aim to be faithful to Scripture, but they can be incomplete or wrong. Check what you read against the Bible, and talk to your pastor about anything that matters.",
+      "Ask Ora answers are written by an AI model. They aim to be faithful to Scripture, but they can be incomplete or wrong. Check what you read against the Bible, and talk to your pastor about anything that matters.",
       "Free accounts get a limited number of questions each day. We may change limits or features as Omeora grows.",
     ],
   },
@@ -175,7 +175,7 @@ export const TERMS: LegalSection[] = [
     heading: "Please don't",
     body: [
       "• misuse or try to break Omeora, its servers or its limits",
-      "• use Ask AI to create anything harmful, hateful or unlawful",
+      "• use Ask Ora to create anything harmful, hateful or unlawful",
       "• harass, bully or spam other people, or share anything offensive with friends or study groups",
       "• copy Omeora's own study content (book introductions, notes, plans) to sell or republish",
       "We may suspend accounts that do these things.",

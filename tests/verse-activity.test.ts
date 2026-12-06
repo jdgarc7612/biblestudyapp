@@ -33,7 +33,7 @@ test("gathers answers, notes, journal entries and studies that overlap the verse
   assert.equal(answer.question, "What does all things to all people mean?");
   assert.equal(answer.answer, "Paul means...");
   assert.equal(items[items.length - 1].wholeChapter, true);
-  assert.equal(activitySummary(items), "1 Ask AI answer · 1 note · 2 journal entries · 1 study");
+  assert.equal(activitySummary(items), "1 Ask Ora answer · 1 note · 2 journal entries · 1 study");
 });
 
 test("a range picks up anything touching any of its verses; deleted answers drop out", () => {

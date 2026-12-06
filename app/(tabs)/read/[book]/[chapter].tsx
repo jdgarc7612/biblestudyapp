@@ -314,7 +314,7 @@ function ChapterReader({
   const [playerHeight, setPlayerHeight] = useState(0);
   // Open and sideways: a second translation of the chapter shown beside the reader.
   const [parallel, setParallel] = useState<TranslationId | null>(null);
-  // Open and sideways, Ask AI and Go Deeper open in the side panel beside the chapter, and the
+  // Open and sideways, Ask Ora and Go Deeper open in the side panel beside the chapter, and the
   // panel can be hidden so the chapter fills the screen. Anything opened there shows it again.
   const inRow = split === "row";
   const [aiParams, setAiParams] = useState<AskAIParams | null>(null);
@@ -505,10 +505,10 @@ function ChapterReader({
     () => chapterHighlights(verseHighlights, bookId, chapterNum),
     [verseHighlights, bookId, chapterNum]
   );
-  // Ask AI answers about verses here (lib/ai-answers.ts): a small mark after the last verse asked about.
+  // Ask Ora answers about verses here (lib/ai-answers.ts): a small mark after the last verse asked about.
   const aiAnswers = useAppStore((state) => state.aiAnswers);
   const answerMarks = useMemo(() => chapterAnswerMarks(aiAnswers, bookId, chapterNum), [aiAnswers, bookId, chapterNum]);
-  // A tap on any of a verse's marks (Ask AI, note, bookmark) selects it and opens the sheet on
+  // A tap on any of a verse's marks (Ask Ora, note, bookmark) selects it and opens the sheet on
   // "Your activity" there.
   const [activityFocus, setActivityFocus] = useState<VerseActivityItem["kind"] | null>(null);
   const openVerseActivity = (verse: number, kind: VerseActivityItem["kind"] | null = null) => {
@@ -786,7 +786,7 @@ function ChapterReader({
     else router.push({ pathname: "/ai", params });
   };
 
-  // A draft question for Ask AI: in the side panel when open sideways, otherwise the Ask AI tab.
+  // A draft question for Ask Ora: in the side panel when open sideways, otherwise the Ask Ora tab.
   const askDraft = (draft: string) => {
     if (inRow) openAI({ draft });
     else router.push({ pathname: "/ai", params: { draft } });
@@ -823,10 +823,10 @@ function ChapterReader({
   };
 
   // Where the verse bar goes: under the chapter as on other phones, or in the Duo's side panel.
-  // With the panel hidden, or holding a second translation, Ask AI or Go Deeper, it stays under the chapter.
+  // With the panel hidden, or holding a second translation, Ask Ora or Go Deeper, it stays under the chapter.
   // Upright, the compact bar stays under the chapter as on other phones, and Study opens below.
   // Sideways, a verse opens its study in the side panel with the compact bar docked under it,
-  // unless the panel is hidden or holds a second translation, Ask AI or Go Deeper.
+  // unless the panel is hidden or holds a second translation, Ask Ora or Go Deeper.
   const studyBeside =
     inRow && !paneHidden && !!selection && (sheetOpen || !(parallel || aiParams || deepDiveOpen));
   const barInMain =
@@ -1044,7 +1044,7 @@ function ChapterReader({
             label="Ask"
             color={AI_PURPLE}
             onPress={() => goToAI()}
-            accessibilityLabel={`Ask AI about ${verseReference}`}
+            accessibilityLabel={`Ask Ora about ${verseReference}`}
           />
           {studyBeside ? null : (
           <BarAction
@@ -1202,7 +1202,7 @@ function ChapterReader({
     : split === "row"
       ? { width: Math.round(windowWidth / 2 - (duo?.tabs === "left" ? duo.railWidth : 0)) }
       : { height: Math.round(windowHeight / 2 - insets.top) };
-  // Sideways the panel stays mounted while hidden, so an Ask AI chat keeps its place.
+  // Sideways the panel stays mounted while hidden, so an Ask Ora chat keeps its place.
   const pane = paneShown || inRow ? (
     <View
       onLayout={(e) => setPaneHeight(e.nativeEvent.layout.height)}
@@ -1361,8 +1361,8 @@ function ChapterReader({
           standalone={standalone}
           label={
             look.answerIds.length === 1
-              ? "Show your Ask AI answer on this verse"
-              : `Show your ${look.answerIds.length} Ask AI answers on this verse`
+              ? "Show your Ask Ora answer on this verse"
+              : `Show your ${look.answerIds.length} Ask Ora answers on this verse`
           }
           onPress={() => openVerseActivity(verse, "answer")}
         >
@@ -1780,7 +1780,7 @@ function SectionHeading({ heading, tight = false }: { heading: ChapterHeading; t
 }
 
 /**
- * A small mark after a verse (Ask AI, note, bookmark, Memory). It sits inline in the verse's text.
+ * A small mark after a verse (Ask Ora, note, bookmark, Memory). It sits inline in the verse's text.
  * Its tap area is at least 32 px wide: padding on the web, and on phones (where inline text can't
  * take padding) a wider space on each side of the icon.
  */

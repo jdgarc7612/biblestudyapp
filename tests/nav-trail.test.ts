@@ -13,7 +13,7 @@ import {
   type Place,
 } from "../lib/nav-trail";
 
-// Root stack > tabs > (Home | Read stack | Ask AI), the shape Omeora's navigation has.
+// Root stack > tabs > (Home | Read stack | Ask Ora), the shape Omeora's navigation has.
 function root(opts: { tab: number; read: { key: string; name: string; params?: Record<string, unknown> }[]; over?: string }): NavState {
   const tabs: NavState = {
     type: "tab",
@@ -41,7 +41,7 @@ test("focusedPlace: the screen on show, with a label", () => {
   assert.equal(p?.params.v, "16");
   assert.equal(p?.label, "John 3");
   assert.equal(focusedPlace(root({ tab: 0, read: [READ_INDEX] }))?.label, "Home");
-  assert.equal(focusedPlace(root({ tab: 2, read: [READ_INDEX] }))?.label, "Ask AI");
+  assert.equal(focusedPlace(root({ tab: 2, read: [READ_INDEX] }))?.label, "Ask Ora");
 });
 
 test("advanceTrail: following links adds places, going back unwinds", () => {
@@ -51,7 +51,7 @@ test("advanceTrail: following links adds places, going back unwinds", () => {
   let trail = advanceTrail([], focusedPlace(home)!, home);
   trail = advanceTrail(trail, focusedPlace(atJohn)!, atJohn);
   trail = advanceTrail(trail, focusedPlace(atAi)!, atAi);
-  assert.deepEqual(trail.map((p) => p.label), ["Home", "John 3", "Ask AI"]);
+  assert.deepEqual(trail.map((p) => p.label), ["Home", "John 3", "Ask Ora"]);
   assert.equal(previousPlace(trail, focusedPlace(atAi))?.label, "John 3");
   trail = advanceTrail(trail, focusedPlace(atJohn)!, atJohn);
   assert.deepEqual(trail.map((p) => p.label), ["Home", "John 3"]);
@@ -119,14 +119,14 @@ test("forward: going back puts the place ahead, forward takes it off, anywhere n
   go(atAi);
   assert.equal(ahead.length, 0);
   go(atJohn); // back to John 3
-  assert.deepEqual(ahead.map((p) => p.label), ["Ask AI"]);
+  assert.deepEqual(ahead.map((p) => p.label), ["Ask Ora"]);
   go(home); // back again
-  assert.deepEqual(ahead.map((p) => p.label), ["Ask AI", "John 3"]);
+  assert.deepEqual(ahead.map((p) => p.label), ["Ask Ora", "John 3"]);
   go(atJohn, { forward: true });
-  assert.deepEqual(ahead.map((p) => p.label), ["Ask AI"]);
+  assert.deepEqual(ahead.map((p) => p.label), ["Ask Ora"]);
   assert.deepEqual(trail.map((p) => p.label), ["Home", "John 3"]);
   go(atJohn); // the same screen again changes nothing
-  assert.deepEqual(ahead.map((p) => p.label), ["Ask AI"]);
+  assert.deepEqual(ahead.map((p) => p.label), ["Ask Ora"]);
   const atRomans = root({ tab: 1, read: [READ_INDEX, JOHN3, ROM8] });
   go(atRomans); // somewhere new
   assert.equal(ahead.length, 0);

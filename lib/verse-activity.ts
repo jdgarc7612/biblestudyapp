@@ -1,6 +1,6 @@
 /**
  * "Your activity" for a verse or range in the Read tab: everything the reader has done on or over
- * those verses, gathered from where each thing already lives. Ask AI answers, notes, journal
+ * those verses, gathered from where each thing already lives. Ask Ora answers, notes, journal
  * entries, studies and Memory cards. Highlights and Saved aren't listed: the same sheet shows them.
  *
  * Plain helpers (no React) so they can be tested. Nothing here is new data; it only reads.
@@ -113,7 +113,7 @@ export function verseActivity(
 }
 
 const KIND_WORDS: Record<VerseActivityItem["kind"], [string, string]> = {
-  answer: ["Ask AI answer", "Ask AI answers"],
+  answer: ["Ask Ora answer", "Ask Ora answers"],
   note: ["note", "notes"],
   journal: ["journal entry", "journal entries"],
   study: ["study", "studies"],
@@ -121,7 +121,7 @@ const KIND_WORDS: Record<VerseActivityItem["kind"], [string, string]> = {
 };
 const KIND_ORDER: VerseActivityItem["kind"][] = ["answer", "note", "journal", "study", "memory"];
 
-/** "2 Ask AI answers · 1 note", in a fixed order. Empty when there's nothing. */
+/** "2 Ask Ora answers · 1 note", in a fixed order. Empty when there's nothing. */
 export function activitySummary(items: Pick<VerseActivityItem, "kind">[]): string {
   return KIND_ORDER.map((kind) => {
     const n = items.filter((i) => i.kind === kind).length;

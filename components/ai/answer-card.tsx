@@ -30,7 +30,7 @@ export function AnswerCard({ entry, onPress }: { entry: AnswerEntry; onPress: ()
         ) : (
           <View className="flex-row items-center">
             <Ionicons name="sparkles-outline" size={12} color={AI_PURPLE} />
-            <Text className="text-xs font-semibold text-brand-earth ml-1">Ask AI</Text>
+            <Text className="text-xs font-semibold text-brand-earth ml-1">Ask Ora</Text>
           </View>
         )}
         {entry.saved ? (

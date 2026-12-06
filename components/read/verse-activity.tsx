@@ -1,6 +1,6 @@
 /**
  * "Your activity" in the Read tab's verse sheet: what the reader has already done on the selected
- * verses (Ask AI answers, notes, journal entries, studies, Memory), read from lib/verse-activity.ts.
+ * verses (Ask Ora answers, notes, journal entries, studies, Memory), read from lib/verse-activity.ts.
  * Only shown when there's something. Answers, notes and entries open in place; each has a link
  * to where it lives.
  */
@@ -16,7 +16,7 @@ const EARTH = "#C19A6B";
 const FIRST_SHOWN = 3;
 
 const LOOK: Record<VerseActivityItem["kind"], { icon: keyof typeof Ionicons.glyphMap; color: string; label: string; open: string }> = {
-  answer: { icon: "sparkles", color: AI_PURPLE, label: "Ask AI", open: "Open in Your answers" },
+  answer: { icon: "sparkles", color: AI_PURPLE, label: "Ask Ora", open: "Open in Your answers" },
   note: { icon: "create", color: BLUE, label: "Note", open: "Open in Notes" },
   journal: { icon: "book", color: EARTH, label: "Journal", open: "Open entry" },
   study: { icon: "school", color: BLUE, label: "Study", open: "Open study" },

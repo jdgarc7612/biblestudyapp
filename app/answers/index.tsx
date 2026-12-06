@@ -14,7 +14,7 @@ const BLUE = "#4A6FA5";
 type Filter = "all" | "saved";
 
 /**
- * Ask AI history: every answer kept, newest first, with search and an All / Saved switch.
+ * Ask Ora history: every answer kept, newest first, with search and an All / Saved switch.
  * From a verse marker in the Reader it opens filtered to that verse. Opening an answer reads it
  * from the device; it never asks the AI again.
  */
@@ -60,7 +60,7 @@ export default function AnswersScreen() {
             </View>
             <Text className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No answers yet</Text>
             <Text className="text-sm text-center text-gray-500 dark:text-gray-400 leading-5 mb-6">
-              Every answer from Ask AI is kept here, so you can come back to it. Save the ones that
+              Every answer from Ask Ora is kept here, so you can come back to it. Save the ones that
               matter most.
             </Text>
             <Pressable

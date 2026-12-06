@@ -1,5 +1,5 @@
 /**
- * Ask AI answers that are kept: the pure rules, apart from the screens so they can be tested.
+ * Ask Ora answers that are kept: the pure rules, apart from the screens so they can be tested.
  *
  * Every answer the study companion gives is kept with its question (and the verses it was asked
  * about, when there were any) in `aiAnswers`, keyed by id. They live in the synced user_data JSON
@@ -208,7 +208,7 @@ export function noteWithAnswer(existing: string, entry: Pick<AiAnswer, "question
   const body = plainAnswer(entry.answer);
   const current = existing.trim();
   if (body && current.includes(body)) return { text: current, added: false };
-  const block = `Ask AI: ${entry.question.trim()}\n${body}`;
+  const block = `Ask Ora: ${entry.question.trim()}\n${body}`;
   return { text: current ? `${current}\n\n${block}` : block, added: true };
 }
 
