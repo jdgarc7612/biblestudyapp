@@ -32,6 +32,49 @@ export interface WhatsNewRelease {
 
 export const RELEASES: WhatsNewRelease[] = [
   {
+    id: "2026-12-06-nudges",
+    date: "2026-12-06",
+    title: "Nudges, and Ask Ora",
+    items: [
+      {
+        id: "nudges",
+        icon: "footsteps-outline",
+        title: "Save a nudge",
+        line: "Felt nudged to do something? Save it in two taps and look back.",
+        href: "/nudge",
+      },
+      {
+        id: "ask-ora",
+        icon: "sparkles",
+        ai: true,
+        title: "Meet Ora",
+        line: "Ask AI is now Ask Ora, your study companion.",
+        href: "/ai",
+      },
+      {
+        id: "audio-bible",
+        icon: "headset-outline",
+        title: "The Audio Bible",
+        line: "Tap the headphones in Read to hear the chapter read aloud.",
+        href: "/read",
+      },
+      {
+        id: "memory-practice",
+        icon: "bulb-outline",
+        title: "Better memory practice",
+        line: "First letter covers every word. Listen plays the Audio Bible.",
+        href: "/memory",
+      },
+      {
+        id: "calmer-look",
+        icon: "color-palette-outline",
+        title: "A calmer look",
+        line: "Home, Read, Grow and Ask Ora share one clean, quiet style.",
+        href: "/",
+      },
+    ],
+  },
+  {
     id: "2026-12-05-badges",
     date: "2026-12-05",
     title: "Badges for your walk",
