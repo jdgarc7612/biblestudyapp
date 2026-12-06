@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
-  KeyboardAvoidingView,
+  Dimensions,
+  Keyboard,
   Modal,
   Platform,
   Pressable,
@@ -14,6 +15,7 @@ import {
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
+import { keyboardLiftFromFrame, sheetLift, studySheetFrame } from "../../lib/read-menu";
 import { getBookIntro } from "../../data/study/book-intros";
 import type { ContextNote } from "../../data/study/context-notes";
 import { useContextNote } from "../../hooks/use-context-note";
@@ -73,11 +75,50 @@ interface Props {
   initialWord?: number;
   /** iPhone Duo, open: shown in the side panel beside the chapter instead of as a sheet. */
   inline?: boolean;
+  /** Space under the sheet for the home indicator. The keyboard replaces this while it is open. */
+  bottomInset?: number;
+}
+
+/**
+ * How far the keyboard covers the bottom of the window. Android already shrinks the window.
+ * On the web, iOS Safari often scrolls the visual viewport instead of shrinking it (sheetLift).
+ */
+function useKeyboardLift(): number {
+  const [lift, setLift] = useState(0);
+  useEffect(() => {
+    if (Platform.OS === "web") {
+      if (typeof window === "undefined" || !window.visualViewport) return;
+      const vv = window.visualViewport;
+      const update = () => setLift(sheetLift(window.innerHeight, vv.height, vv.offsetTop));
+      update();
+      vv.addEventListener("resize", update);
+      vv.addEventListener("scroll", update);
+      return () => {
+        vv.removeEventListener("resize", update);
+        vv.removeEventListener("scroll", update);
+      };
+    }
+    // After the keyboard is up, so the tap that opened it is not cancelled mid-press.
+    // Android may have already shrunk the window; keyboardLiftFromFrame returns 0 then.
+    const show = Keyboard.addListener("keyboardDidShow", (e) => {
+      const windowH = Dimensions.get("window").height;
+      setLift(keyboardLiftFromFrame(windowH, e.endCoordinates.screenY, e.endCoordinates.height));
+    });
+    const hide = Keyboard.addListener("keyboardDidHide", () => setLift(0));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
+  return lift;
 }
 
 /** The Reader's study panel: the verse, quick actions, and three ways to go deeper. */
 export function StudyPanel(props: Props) {
+  // The live window, not the keyboard-latched one. The Duo layout ignores a keyboard shrink so
+  // this sheet is not rebuilt; the sheet itself still has to sit in the height that's left.
   const { height } = useWindowDimensions();
+  const lift = useKeyboardLift();
   const [tab, setTab] = useState<StudyTab>(props.initialTab ?? "words");
   const book = getBook(props.bookId)!;
   const intro = getBookIntro(props.bookId);
@@ -98,12 +139,10 @@ export function StudyPanel(props: Props) {
     { id: "note", label: noteCount ? `Notes · ${noteCount}` : "Notes", icon: "create-outline" },
   ];
 
-  const body = (
-            <ScrollView
-              contentContainerStyle={{ paddingHorizontal: props.inline ? 20 : 24, paddingTop: props.inline ? 16 : 8, paddingBottom: 36 }}
-              keyboardShouldPersistTaps="handled"
-              showsVerticalScrollIndicator={false}
-            >
+  // The note field is NOT in this scroll view. Focusing a field inside it scrolled the sheet
+  // back to the top (keyboard avoidance, and iOS Safari on a fixed sheet) and the keyboard closed.
+  const scrollContent = (
+            <>
               <View className="flex-row items-center justify-between mb-2">
                 <Text className="text-xs font-semibold tracking-wide uppercase text-brand-earth">
                   Study
@@ -244,9 +283,8 @@ export function StudyPanel(props: Props) {
                 />
               )}
               {tab === "note" && (
-                <NoteEditor
+                <OtherNotes
                   noteId={props.noteId}
-                  reference={props.reference}
                   bookId={props.bookId}
                   chapter={props.chapter}
                   start={props.start}
@@ -254,40 +292,68 @@ export function StudyPanel(props: Props) {
                   onOpen={props.onOpen}
                 />
               )}
-            </ScrollView>
+            </>
+  );
+
+  const noteField =
+    tab === "note" ? (
+      <NoteEditor
+        noteId={props.noteId}
+        reference={props.reference}
+        inset={props.inline ? 20 : 24}
+        compact={lift > 0}
+      />
+    ) : null;
+
+  const scroller = (
+    <ScrollView
+      style={{ flex: 1, minHeight: 0 }}
+      contentContainerStyle={{
+        paddingHorizontal: props.inline ? 20 : 24,
+        paddingTop: props.inline ? 16 : 8,
+        paddingBottom: 18,
+      }}
+      keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator={false}
+    >
+      {scrollContent}
+    </ScrollView>
   );
 
   if (props.inline) {
     if (!props.visible) return null;
+    const tight = lift > 0 && tab === "note";
     return (
-      <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        {body}
-      </KeyboardAvoidingView>
+      <View className="flex-1" style={{ paddingBottom: props.bottomInset ?? 0 }}>
+        {/* Kept mounted so the note field (the next sibling) is not remounted when this hides. */}
+        <View style={tight ? { display: "none" } : { flex: 1 }}>{scroller}</View>
+        {noteField}
+      </View>
     );
   }
 
+  const pad = lift > 0 ? lift : (props.bottomInset ?? 0);
+  const frame = studySheetFrame(height, pad);
   return (
     <Modal visible={props.visible} transparent animationType="slide" onRequestClose={props.onClose}>
-      <KeyboardAvoidingView
-        className="flex-1"
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-      >
+      <View className="flex-1">
         <Pressable
-          className="flex-1 justify-end"
-          style={{ backgroundColor: "#00000066" }}
+          style={{ height: frame.top, backgroundColor: "#00000066" }}
           onPress={props.onClose}
+          accessibilityRole="button"
+          accessibilityLabel="Close"
+        />
+        <View
+          className="bg-white dark:bg-gray-900 rounded-t-3xl"
+          style={{ height: frame.height, width: "100%", maxWidth: 720, alignSelf: "center" }}
         >
-          <Pressable
-            className="bg-white dark:bg-gray-900 rounded-t-3xl"
-            style={{ maxHeight: height * 0.88, width: "100%", maxWidth: 720, alignSelf: "center" }}
-          >
-            <View className="items-center pt-3 pb-1">
-              <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700" />
-            </View>
-            {body}
-          </Pressable>
-        </Pressable>
-      </KeyboardAvoidingView>
+          <View className="items-center pt-3 pb-1">
+            <View className="w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700" />
+          </View>
+          {scroller}
+          {noteField}
+        </View>
+      </View>
     </Modal>
   );
 }
@@ -574,22 +640,15 @@ function BookIntroView({
 function NoteEditor({
   noteId,
   reference,
-  bookId,
-  chapter,
-  start,
-  end,
-  onOpen,
+  inset,
+  compact,
 }: {
   noteId: string;
   reference: string;
-  bookId: string;
-  chapter: number;
-  start: number;
-  end: number;
-  onOpen: (t: OpenTarget) => void;
+  inset: number;
+  /** Keyboard is covering the side panel: a shorter field, already at the top of what's visible. */
+  compact: boolean;
 }) {
-  const verseNotes = useAppStore((s) => s.verseNotes);
-  const others = notesCovering(verseNotes, bookId, chapter, start, end).filter((n) => n.id !== noteId);
   const saved = useAppStore((s) => s.verseNotes[noteId]?.text ?? "");
   const saveVerseNote = useAppStore((s) => s.saveVerseNote);
   const signedIn = useAppStore((s) => !!s.syncedUserId);
@@ -597,6 +656,11 @@ function NoteEditor({
   const dirty = draft.trim() !== saved;
   const draftRef = useRef(draft);
   draftRef.current = draft;
+
+  // A different selection is a different note. Typing must not carry over.
+  useEffect(() => {
+    setDraft(useAppStore.getState().verseNotes[noteId]?.text ?? "");
+  }, [noteId]);
 
   // Save a moment after typing stops, so a refresh or a closed tab never loses the draft.
   useEffect(() => {
@@ -614,10 +678,15 @@ function NoteEditor({
   }, [noteId]);
 
   return (
-    <View>
-      <Text className="text-sm text-gray-500 dark:text-gray-400 mb-3 leading-5">
-        What stands out? A question, a prayer, how it connects to your life.
-      </Text>
+    <View
+      className="border-t border-gray-100 dark:border-gray-800 pt-3 pb-3"
+      style={{ paddingHorizontal: inset, flexShrink: 0 }}
+    >
+      {compact ? null : (
+        <Text className="text-sm text-gray-500 dark:text-gray-400 mb-3 leading-5">
+          What stands out? A question, a prayer, how it connects to your life.
+        </Text>
+      )}
       <TextInput
         value={draft}
         onChangeText={setDraft}
@@ -625,8 +694,9 @@ function NoteEditor({
         placeholder={`My note on ${reference}`}
         placeholderTextColor="#9CA3AF"
         textAlignVertical="top"
+        accessibilityLabel={`Note on ${reference}`}
         className="rounded-2xl border border-gray-200 dark:border-gray-700 px-4 py-3 text-base text-gray-900 dark:text-gray-100"
-        style={{ minHeight: 130, fontFamily: serifFont, lineHeight: 24 }}
+        style={{ minHeight: compact ? 88 : 130, fontFamily: serifFont, lineHeight: 24 }}
       />
       <View className="flex-row items-center justify-between mt-3">
         <Text className="text-xs text-gray-400 dark:text-gray-400 flex-1 mr-3">
@@ -647,29 +717,47 @@ function NoteEditor({
           </Text>
         </Pressable>
       </View>
-      {others.length > 0 && (
-        <View className="mt-6">
-          <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mb-2">
-            Your other notes on these verses
-          </Text>
-          <View style={{ gap: 8 }}>
-            {others.map((n) => (
-              <Pressable
-                key={n.id}
-                onPress={() =>
-                  onOpen({ bookId: n.book, chapter: n.chapter, verse: n.start, endVerse: n.end, study: "note" })
-                }
-                className="rounded-2xl bg-gray-50 dark:bg-gray-800 px-4 py-3 active:opacity-70"
-              >
-                <Text className="text-xs font-semibold text-brand-blue dark:text-blue-300 mb-1">{n.reference}</Text>
-                <Text className="text-sm leading-5 text-gray-700 dark:text-gray-300" numberOfLines={3}>
-                  {n.text}
-                </Text>
-              </Pressable>
-            ))}
-          </View>
-        </View>
-      )}
+    </View>
+  );
+}
+
+function OtherNotes({
+  noteId,
+  bookId,
+  chapter,
+  start,
+  end,
+  onOpen,
+}: {
+  noteId: string;
+  bookId: string;
+  chapter: number;
+  start: number;
+  end: number;
+  onOpen: (t: OpenTarget) => void;
+}) {
+  const verseNotes = useAppStore((s) => s.verseNotes);
+  const others = notesCovering(verseNotes, bookId, chapter, start, end).filter((n) => n.id !== noteId);
+  if (others.length === 0) return null;
+  return (
+    <View className="mt-2">
+      <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mb-2">
+        Your other notes on these verses
+      </Text>
+      <View style={{ gap: 8 }}>
+        {others.map((n) => (
+          <Pressable
+            key={n.id}
+            onPress={() => onOpen({ bookId: n.book, chapter: n.chapter, verse: n.start, endVerse: n.end, study: "note" })}
+            className="rounded-2xl bg-gray-50 dark:bg-gray-800 px-4 py-3 active:opacity-70"
+          >
+            <Text className="text-xs font-semibold text-brand-blue dark:text-blue-300 mb-1">{n.reference}</Text>
+            <Text className="text-sm leading-5 text-gray-700 dark:text-gray-300" numberOfLines={3}>
+              {n.text}
+            </Text>
+          </Pressable>
+        ))}
+      </View>
     </View>
   );
 }
