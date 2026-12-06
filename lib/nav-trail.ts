@@ -3,7 +3,7 @@ import { getPlan } from "./plans";
 
 /**
  * The way back. Omeora's links jump between tabs and screens (a Home card opens a chapter, a
- * verse opens Ask AI, a saved answer opens the Reader), and a tab's own back only knows its own
+ * verse opens Ask Ora, a saved answer opens the Reader), and a tab's own back only knows its own
  * stack. So the app keeps one trail of the places someone has been, in the order they went, and
  * the back control on every screen returns to the last one, wherever it was.
  *
@@ -62,7 +62,7 @@ function stringParams(params: Record<string, unknown> | undefined): Record<strin
 
 const NAMES: Record<string, string> = {
   index: "Home",
-  ai: "Ask AI",
+  ai: "Ask Ora",
   profile: "Profile",
   notes: "My notes",
   "answers/index": "Answers",
@@ -80,7 +80,7 @@ const NAMES: Record<string, string> = {
   terms: "Terms",
 };
 
-/** What the back control says: "John 3", "Home", "Ask AI". */
+/** What the back control says: "John 3", "Home", "Ask Ora". */
 export function placeLabel(path: string[], params: Record<string, string>): string {
   const name = path[path.length - 1] ?? "";
   const parent = path[path.length - 2];

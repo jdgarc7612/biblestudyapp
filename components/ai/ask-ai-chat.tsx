@@ -16,7 +16,7 @@ import { NOTE_RESULT_TEXT, useAddAnswerToNote } from "../../components/ai/answer
 import { FormattedText } from "../../components/ai/formatted-text";
 import { serifFont, serifTitle } from "../../constants/fonts";
 import { CARD, KICKER, SEPARATOR, SquareIcon } from "../grow/ui";
-import { LampMark } from "./lamp-mark";
+import { OraLockup } from "./ora-lockup";
 import { AI_DAILY_QUESTION_LIMIT, isLiveAiConfigured } from "../../lib/ai-config";
 import { dailyQuestionLimit } from "../../lib/study-journal";
 import { EXTRA_QUESTION_COST } from "../../lib/rewards";
@@ -59,7 +59,7 @@ export type AskAIParams = {
 };
 
 /**
- * The Ask AI chat. The Ask AI tab shows it full screen; on an open iPhone Duo held sideways the
+ * The Ask Ora chat. The Ask Ora tab shows it full screen; on an open iPhone Duo held sideways the
  * Read screen shows it in the side panel (embedded), beside the chapter. Both share one chat.
  */
 export function AskAIChat({
@@ -247,10 +247,14 @@ export function AskAIChat({
         behavior={Platform.OS === "ios" ? "padding" : undefined}
         keyboardVerticalOffset={90}
       >
-        <View className="flex-row items-center justify-between px-5 py-3 border-b border-gray-100 dark:border-gray-800">
+        {/* No title: the empty screen opens with Ora's name, and a conversation needs none. */}
+        <View
+          className={`flex-row items-center justify-between px-5 py-3 ${
+            isEmpty ? "" : "border-b border-gray-100 dark:border-gray-800"
+          }`}
+        >
           <View className="flex-row items-center shrink">
             {embedded ? null : <BackButton onlyAfterLink className="-ml-1 mr-3" />}
-            <Text className="text-lg font-bold text-gray-900 dark:text-white">Ask AI</Text>
           </View>
           <View className="flex-row items-center" style={{ gap: 16 }}>
             {chatMessages.length > 0 && (
@@ -286,7 +290,7 @@ export function AskAIChat({
                 onPress={onClose}
                 hitSlop={10}
                 accessibilityRole="button"
-                accessibilityLabel="Close Ask AI"
+                accessibilityLabel="Close Ask Ora"
                 className="active:opacity-60"
               >
                 <Ionicons name="close" size={20} color="#9CA3AF" />
@@ -298,16 +302,16 @@ export function AskAIChat({
         {isEmpty ? (
           <ScrollView
             style={{ flex: 1 }}
-            contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 32, paddingBottom: 16 }}
+            contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 4, paddingBottom: 16 }}
             keyboardShouldPersistTaps="handled"
           >
             <View className="mb-5">
-              <LampMark size={60} />
+              <OraLockup />
             </View>
-            <Text style={serifTitle} className="text-[26px] leading-8 text-gray-900 dark:text-white mb-2">
-              Ask me anything about Scripture
+            <Text style={serifTitle} className="text-[21px] leading-7 text-gray-900 dark:text-white text-center mb-2 px-2">
+              {"Hi, I’m Ora. Ask me anything about Scripture."}
             </Text>
-            <Text className="text-[15px] leading-6 text-gray-500 dark:text-gray-400 mb-7">
+            <Text className="text-[15px] leading-6 text-gray-500 dark:text-gray-400 text-center mb-7 px-2">
               Answers grounded in Scripture, with the verses to read for yourself. No question is
               too basic.
             </Text>
@@ -503,13 +507,13 @@ export function AskAIChat({
               ref={inputRef}
               value={input}
               onChangeText={setInput}
-              placeholder={questionsLeft > 0 ? "Ask a question…" : "Come back tomorrow for more questions"}
+              placeholder={questionsLeft > 0 ? "Ask Ora a question…" : "Come back tomorrow for more questions"}
               placeholderTextColor="#9CA3AF"
               multiline
               // On the web a multiline box starts two lines tall; one line lines it up with the button.
               {...(Platform.OS === "web" ? ({ rows: 1 } as object) : {})}
               editable={questionsLeft > 0}
-              accessibilityLabel="Ask a question"
+              accessibilityLabel="Ask Ora a question"
               className="flex-1 text-base text-gray-900 dark:text-gray-100 ml-2.5 py-3"
               style={{ maxHeight: 100 }}
             />

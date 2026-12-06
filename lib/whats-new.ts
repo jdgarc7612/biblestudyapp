@@ -124,7 +124,7 @@ export const RELEASES: WhatsNewRelease[] = [
         id: "verse-check",
         icon: "shield-checkmark-outline",
         ai: true,
-        title: "Verse check in Ask AI",
+        title: "Verse check in Ask Ora",
         line: "Every verse an answer cites is checked against the Bible.",
         href: "/ai",
       },

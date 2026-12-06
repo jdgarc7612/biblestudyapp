@@ -110,7 +110,7 @@ export default function ShopScreen() {
     setBuyingQuestion(false);
     if (result === "ok") {
       markExtraQuestionBought(true);
-      showToast("1 extra Ask AI question added for today");
+      showToast("1 extra Ask Ora question added for today");
     } else if (result === "already") {
       markExtraQuestionBought(false);
       showToast("You already bought today's extra question");
@@ -151,7 +151,7 @@ export default function ShopScreen() {
         contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 20, paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
       >
-        <SectionTitle first>Ask AI</SectionTitle>
+        <SectionTitle first>Ask Ora</SectionTitle>
         <View className="flex-row items-center rounded-2xl bg-gray-50 dark:bg-gray-800 px-4 py-4">
           <View className="w-10 h-10 rounded-full items-center justify-center mr-3" style={{ backgroundColor: `${BLUE}1A` }}>
             <Ionicons name="chatbubble-ellipses" size={18} color={BLUE} />
@@ -171,7 +171,7 @@ export default function ShopScreen() {
             accessibilityLabel={
               questionBoughtToday
                 ? "Extra question already added today"
-                : `Buy 1 extra Ask AI question today for ${EXTRA_QUESTION_COST} tokens`
+                : `Buy 1 extra Ask Ora question today for ${EXTRA_QUESTION_COST} tokens`
             }
             color={BLUE}
             muted={questionBoughtToday}

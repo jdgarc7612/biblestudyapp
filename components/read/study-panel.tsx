@@ -174,10 +174,10 @@ export function StudyPanel(props: Props) {
                 />
                 <ActionButton
                   icon="chatbubble-ellipses"
-                  label="Ask AI"
+                  label="Ask Ora"
                   color={AI_PURPLE}
                   onPress={() => props.onAsk()}
-                  accessibilityLabel={`Ask AI about ${props.reference}`}
+                  accessibilityLabel={`Ask Ora about ${props.reference}`}
                 />
                 <ActionButton
                   icon={props.isInDeck ? "albums" : "albums-outline"}
@@ -627,7 +627,7 @@ function BookIntroView({
           onPress={() => onAsk(`Give me an overview of the book of ${book.name}: its structure, main message and how it points to Christ.`)}
           className="flex-row items-center justify-center rounded-2xl px-4 py-3 active:opacity-70"
           style={{ backgroundColor: `${BLUE}12` }}
-          accessibilityLabel={`Ask AI about ${book.name}`}
+          accessibilityLabel={`Ask Ora about ${book.name}`}
         >
           <Ionicons name="sparkles" size={14} color={AI_PURPLE} />
           <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">Ask</Text>

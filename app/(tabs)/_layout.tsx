@@ -92,7 +92,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="ai"
         options={{
-          title: "Ask AI",
+          title: "Ask Ora",
           // Gray like the other tabs until selected, then AI purple.
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons name="sparkles" size={size} color={focused ? AI_PURPLE : color} />

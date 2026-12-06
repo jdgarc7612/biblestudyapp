@@ -154,7 +154,7 @@ const FEATURES: {
   },
   {
     icon: "sparkles-outline",
-    title: "Ask AI",
+    title: "Ask Ora",
     body: "Ask any Bible question and get a clear, patient answer grounded in Scripture. Save the ones you want to keep.",
     ai: true,
   },

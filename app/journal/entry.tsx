@@ -586,7 +586,7 @@ function Summary({
           </View>
           <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300">
             {earned
-              ? "Well done. You've earned 1 extra Ask AI question today."
+              ? "Well done. You've earned 1 extra Ask Ora question today."
               : "Well done. It's saved with your other studies."}
           </Text>
         </View>

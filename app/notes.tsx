@@ -413,7 +413,7 @@ function SavedList({
   );
 }
 
-/** Ask AI answers the reader saved. Every answer is also in History (Ask AI tab). */
+/** Ask Ora answers the reader saved. Every answer is also in History (Ask Ora tab). */
 function SavedAnswers({
   entries,
   total,
@@ -444,7 +444,7 @@ function SavedAnswers({
         </View>
         <Text className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No saved answers yet</Text>
         <Text className="text-sm text-center text-gray-500 dark:text-gray-400 leading-5">
-          On Ask AI, tap Save under an answer to keep it here. Every answer is also kept in History.
+          On Ask Ora, tap Save under an answer to keep it here. Every answer is also kept in History.
         </Text>
         {historyLink}
       </View>

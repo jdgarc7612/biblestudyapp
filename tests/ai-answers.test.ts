@@ -128,9 +128,9 @@ test("noteWithAnswer appends plain text once", () => {
   assert.equal(plainAnswer(entry.answer), "Love is patient.\n\nMore\nSee 1 Corinthians 13.");
   const first = noteWithAnswer("", entry);
   assert.equal(first.added, true);
-  assert.ok(first.text.startsWith("Ask AI: What is love?\nLove is patient."));
+  assert.ok(first.text.startsWith("Ask Ora: What is love?\nLove is patient."));
   const withMine = noteWithAnswer("My thought.", entry);
-  assert.ok(withMine.text.startsWith("My thought.\n\nAsk AI:"));
+  assert.ok(withMine.text.startsWith("My thought.\n\nAsk Ora:"));
   assert.deepEqual(noteWithAnswer(withMine.text, entry), { text: withMine.text, added: false });
 });
 
