@@ -174,7 +174,7 @@ export const BADGES: BadgeDef[] = [
   // Friends
   { id: "first-friend", area: "friends", glyph: "pair", name: "First friend", goals: [1], what: () => "Add your first friend", value: (f) => yes(f.friends > 0) },
   { id: "together", area: "friends", glyph: "together", name: "Better together", goals: [1], what: () => "Finish a guided study with friends", value: (f) => yes(f.studiedTogether > 0), ref: "Ecclesiastes 4:9" },
-  { id: "encourager", area: "friends", glyph: "megaphone", name: "Encourager", goals: [10], unit: "nudges", what: (g) => `Send friends ${g} nudges in your studies`, value: (f) => f.nudgesSent, ref: "1 Thessalonians 5:11" },
+  { id: "encourager", area: "friends", glyph: "megaphone", name: "Encourager", goals: [10], unit: "sent", what: (g) => `Send friends ${g} encouragements in your studies`, value: (f) => f.nudgesSent, ref: "1 Thessalonians 5:11" },
   // Seasons
   { id: "advent", area: "seasons", glyph: "wreath", name: "Advent", goals: [1], what: () => "Read every day from December 1 to 24", value: (f) => yes(f.advent) },
   { id: "holy-week", area: "seasons", glyph: "cross", name: "Holy Week", goals: [1], what: () => "Read every day from Palm Sunday to Easter", value: (f) => yes(f.holyWeek) },

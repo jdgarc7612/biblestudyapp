@@ -253,7 +253,7 @@ export function MemoryPanel() {
           color="earth"
             icon="notifications-outline"
           title="Reminders"
-          sub="A nudge on days with verses due"
+          sub="A reminder on days with verses due"
           onPress={() => router.push("/reminders")}
         />
       </GrowList>
