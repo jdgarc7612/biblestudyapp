@@ -26,8 +26,8 @@ const EARTH = "#C19A6B";
 
 const TYPES: { type: ReminderType; icon: keyof typeof Ionicons.glyphMap; title: string; detail: string }[] = [
   { type: "reading", icon: "book-outline", title: "Daily reading", detail: "If you haven't read yet that day" },
-  { type: "memory", icon: "albums-outline", title: "Memory verses", detail: "When verses are due, and a weekly nudge to add one" },
-  { type: "study", icon: "compass-outline", title: "Your study", detail: "When your next study day opens, or a nudge to start one" },
+  { type: "memory", icon: "albums-outline", title: "Memory verses", detail: "When verses are due, and a weekly reminder to add one" },
+  { type: "study", icon: "compass-outline", title: "Your study", detail: "When your next study day opens, or a weekly reminder to start one" },
   { type: "encouragement", icon: "sunny-outline", title: "Encouragement", detail: "A short verse to carry with you" },
 ];
 
@@ -128,9 +128,9 @@ export default function RemindersScreen() {
           <View className="w-14 h-14 rounded-full items-center justify-center mb-4" style={{ backgroundColor: `${BLUE}1A` }}>
             <Ionicons name="notifications" size={26} color={BLUE} />
           </View>
-          <Text className="text-2xl font-bold text-gray-900 dark:text-white text-center">Gentle nudges</Text>
+          <Text className="text-2xl font-bold text-gray-900 dark:text-white text-center">Reminders</Text>
           <Text className="text-[15px] text-gray-500 dark:text-gray-400 leading-6 text-center mt-2">
-            Pick what you’d like a nudge for, and when. Each one only comes when there’s something to do.
+            Pick what you’d like a reminder for, and when. Each one only comes when there’s something to do.
           </Text>
         </View>
 
