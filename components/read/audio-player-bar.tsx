@@ -18,8 +18,8 @@ function rateLabel(rate: number): string {
 
 /**
  * The audio Bible's controls in Read, above the chapter arrows: where the reading is, time left
- * at the chosen speed, previous and next verse, play and pause, speed and close. Tapping a verse
- * while this shows plays from that verse (app/(tabs)/read/[book]/[chapter].tsx).
+ * at the chosen speed, previous and next verse, play and pause, speed and close. A verse tap
+ * opens the verse menu; "Play from here" there jumps playback to the selection.
  */
 export function AudioPlayerBar({ title, themeColors }: { title: string; themeColors?: ThemeColors | null }) {
   const playing = useAudioBible((s) => s.playing);

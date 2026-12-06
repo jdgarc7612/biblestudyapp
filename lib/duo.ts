@@ -81,6 +81,23 @@ export function duoLayout(
 }
 
 /**
+ * The keyboard opening on the web shrinks the window height and leaves the width alone. On the
+ * Duo that looks like a rotation (portrait becomes "landscape") or a fold, so the reader would
+ * rebuild the note sheet: the field jumps to the top and the keyboard never stays up. A real
+ * turn or fold changes the width. A keyboard is a large height drop, not the small one from the
+ * browser's address bar.
+ */
+export function isKeyboardResize(
+  previous: { width: number; height: number },
+  next: { width: number; height: number },
+): boolean {
+  if (previous.width !== next.width) return false;
+  const shrink = previous.height - next.height;
+  if (shrink < 140) return false;
+  return shrink / previous.height <= 0.62;
+}
+
+/**
  * Runs in the page's <head> before the app loads (see app/+html.tsx): on the Duo, asks to draw
  * into the status strip (viewport-fit=cover) and marks the page so CSS can keep sheets clear of the
  * strip. A see-through status bar (black-translucent) was tried in PR 76: it never reached the strip
