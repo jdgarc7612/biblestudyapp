@@ -1,15 +1,17 @@
 import { useEffect, useMemo } from "react";
-import { Dimensions, Platform, useWindowDimensions } from "react-native";
+import { Dimensions, Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { duoLayout, type DuoLayout } from "../lib/duo";
+import { useStableWindow } from "./use-stable-window";
 
 /**
  * The iPhone Duo layout for the current screen and posture (lib/duo.ts), or null on every other
- * phone. Updates live as the Duo is opened, closed or turned.
+ * phone. Updates live as the Duo is opened, closed or turned. The keyboard does not count as a
+ * turn (hooks/use-stable-window.ts).
  */
 export function useDuo(): DuoLayout | null {
-  const win = useWindowDimensions();
+  const win = useStableWindow();
   const insets = useSafeAreaInsets();
   const screen = Dimensions.get("screen");
   const layout = useMemo(

@@ -13,7 +13,6 @@ import {
   StyleSheet,
   Text,
   View,
-  useWindowDimensions,
 } from "react-native";
 import { WHOLE_CHAPTER } from "../../../../lib/study-journal";
 import { JournalNudge } from "../../../../components/journal/journal-card";
@@ -25,6 +24,7 @@ import { StudyPanel, type OpenTarget, type StudyTab } from "../../../../componen
 import { VerseActionSheet, type SheetStatus } from "../../../../components/read/verse-action-sheet";
 import { ParallelChapter, otherTranslation } from "../../../../components/read/parallel-chapter";
 import { useDuo } from "../../../../hooks/use-duo";
+import { useStableWindow } from "../../../../hooks/use-stable-window";
 import { SettingCard } from "../../../../components/read/setting-card";
 import { DeepDiveSheet } from "../../../../components/read/deep-dive-sheet";
 import { AskAIChat, type AskAIParams } from "../../../../components/ai/ask-ai-chat";
@@ -59,6 +59,15 @@ import { chapterAnswerMarks } from "../../../../lib/ai-answers";
 import { activitySummary, verseActivity, type VerseActivityItem } from "../../../../lib/verse-activity";
 import { placeHeadings, useChapterHeadings, type ChapterHeading } from "../../../../lib/headings";
 import { selectionNoteStatus } from "../../../../lib/notes";
+import {
+  besideMenuSheetMaxHeight,
+  menuChromeHeight,
+  placePlayerBesideMenu,
+  playFromVerse,
+  readBottomInset,
+  selectionAfterVerseTap,
+  verseMenuSheetMaxHeight,
+} from "../../../../lib/read-menu";
 import { track } from "../../../../lib/activity";
 import { copyText, shareText } from "../../../../lib/share";
 import {
@@ -294,13 +303,15 @@ function ChapterReader({
   useEffect(() => () => {
     if (statusTimer.current) clearTimeout(statusTimer.current);
   }, []);
-  const { height: windowHeight } = useWindowDimensions();
+  const { height: windowHeight, width: windowWidth } = useStableWindow();
   // iPhone Duo, open: the chapter on one half and the verse menu and study tools on the other,
   // split at the fold (lib/duo.ts). Null on every other phone.
   const duo = useDuo();
   const split = duo?.split ?? null;
   const insets = useSafeAreaInsets();
   const [paneHeight, setPaneHeight] = useState(0);
+  const [columnHeight, setColumnHeight] = useState(0);
+  const [playerHeight, setPlayerHeight] = useState(0);
   // Open and sideways: a second translation of the chapter shown beside the reader.
   const [parallel, setParallel] = useState<TranslationId | null>(null);
   // Open and sideways, Ask AI and Go Deeper open in the side panel beside the chapter, and the
@@ -571,7 +582,6 @@ function ChapterReader({
   // Swipe left for the next chapter, right for the previous one. The page follows the finger a
   // little, then the new chapter slides in from that side. Paging replaces this screen, so the
   // back control still returns to wherever you came from (lib/nav-trail.ts).
-  const { width: windowWidth } = useWindowDimensions();
   const enteringFrom = useRef(pagedFrom).current;
   const slideX = useRef(new Animated.Value(enteringFrom === "next" ? 36 : enteringFrom === "prev" ? -36 : 0)).current;
   const fade = useRef(new Animated.Value(enteringFrom ? 0 : 1)).current;
@@ -642,24 +652,15 @@ function ChapterReader({
   ).current;
 
   const handleVersePress = (verseNum: number, event?: GestureResponderEvent) => {
-    // While the audio is on this chapter, a tap plays from that verse.
-    if (audioHere) {
-      playChapter(bookId, chapterNum, verseNum);
-      return;
-    }
+    // Always the verse menu, whether or not the audio player is open. "Play from here" seeks.
     const pageY = event?.nativeEvent?.pageY;
     if (typeof pageY === "number") tapRef.current = { pageY, scrollY: scrollYRef.current };
-    if (!selection) {
-      setSelection({ anchor: verseNum, focus: verseNum });
+    const next = selectionAfterVerseTap(selection, verseNum);
+    if (!next) {
+      clearSelection();
       return;
     }
-    if (selection.anchor === selection.focus && selection.anchor === verseNum) {
-      setSelection(null);
-      setSheetOpen(false);
-      setActionsOpen(false);
-      return;
-    }
-    setSelection({ anchor: selection.anchor, focus: verseNum });
+    setSelection(next);
   };
 
   const clearSelection = () => {
@@ -834,6 +835,47 @@ function ChapterReader({
     (inRow && (paneHidden || (!studyBeside && (!!parallel || !!aiParams || deepDiveOpen))));
   // The compact bar (pull up for more), under the chapter or under the study beside it.
   const barCompact = barInMain || studyBeside;
+  // The bottom tab bar already pads the home indicator. A Duo side rail does not.
+  const tabBarAtBottom = !duo || duo.tabs === "bottom";
+  const bottomInset = readBottomInset(tabBarAtBottom, insets.bottom);
+  const HEADER_HEIGHT = 56;
+  const estimatedColumn =
+    split === "column"
+      ? Math.round(windowHeight / 2 - insets.top)
+      : tabBarAtBottom
+        ? windowHeight - (Platform.OS === "web" ? 72 : 84)
+        : windowHeight;
+  const columnH = columnHeight || estimatedColumn;
+  const showPlayFromHere = audioHere && !highlightOpen;
+  const menuChrome = menuChromeHeight({ audioOpen: showPlayFromHere, hint: !(actionsOpen && barCompact) });
+  const playerBesideMenu = placePlayerBesideMenu({
+    columnHeight: columnH,
+    columnWidth: split === "row" ? Math.round(windowWidth / 2) : windowWidth,
+    headerHeight: HEADER_HEIGHT,
+    playerHeight: audioHere ? playerHeight || 96 : 0,
+    menuChrome: menuChromeHeight({ audioOpen: true, hint: true }),
+    bottomInset,
+    playerOpen: audioHere,
+    menuOpen: barInMain && !!selection,
+  });
+  const sheetMax = playerBesideMenu
+    ? besideMenuSheetMaxHeight({
+        columnHeight: columnH,
+        headerHeight: HEADER_HEIGHT,
+        menuChrome,
+        bottomInset,
+      })
+    : verseMenuSheetMaxHeight({
+        columnHeight: columnH,
+        headerHeight: HEADER_HEIGHT,
+        playerHeight: audioHere ? playerHeight || 96 : 0,
+        menuChrome,
+        bottomInset,
+        cap: Math.round(windowHeight * 0.45),
+      });
+  // In the side pane the player is on the other half, so it is not subtracted. Leave the study
+  // panel some room above the menu.
+  const paneSheetMax = Math.max(0, Math.min(Math.round(paneHeight * 0.45), paneHeight - menuChrome - bottomInset - 120));
 
   const chapterNav = (
       <View
@@ -913,6 +955,23 @@ function ChapterReader({
           <Ionicons name="close" size={16} color="#6B7280" />
         </Pressable>
       </View>
+      {showPlayFromHere ? (
+        <Pressable
+          onPress={() => playChapter(bookId, chapterNum, playFromVerse(selection.anchor, selection.focus))}
+          accessibilityRole="button"
+          accessibilityLabel={`Play from here, ${verseReference}`}
+          className={`flex-row items-center mx-3 mb-1 px-3 py-2.5 rounded-2xl active:opacity-70 ${themeColors ? "" : "bg-[#F4F5F7] dark:bg-[#1C2433]"}`}
+          style={themeColors ? { backgroundColor: `${themeColors.accent}1F` } : undefined}
+        >
+          <Ionicons name="play" size={16} color={themeColors?.accent ?? BLUE} style={{ marginLeft: 2 }} />
+          <Text
+            className="text-[15px] font-semibold text-gray-900 dark:text-white ml-2"
+            style={themeColors ? { color: themeColors.text } : undefined}
+          >
+            Play from here
+          </Text>
+        </Pressable>
+      ) : null}
       {highlightOpen ? (
         <View className="flex-row items-center px-4 pb-1" style={{ gap: 10 }}>
           <Pressable
@@ -1054,13 +1113,7 @@ function ChapterReader({
           end={rangeEnd}
           saved={isSavedSelection}
           status={status}
-          maxHeight={
-            !barCompact
-              ? Math.max(200, paneHeight - 96)
-              : studyBeside
-                ? Math.max(200, Math.round(paneHeight * 0.6))
-                : Math.round(windowHeight * 0.45)
-          }
+          maxHeight={!barCompact || studyBeside ? paneSheetMax : sheetMax}
           onToggleSave={toggleSaved}
           onCopy={copySelection}
           onShare={shareSelection}
@@ -1106,6 +1159,7 @@ function ChapterReader({
           initialTab={studyTab}
           initialWord={initialWord}
           inline={inline}
+          bottomInset={inline ? bottomInset : insets.bottom}
         />
     ) : null;
 
@@ -1171,8 +1225,8 @@ function ChapterReader({
         </View>
       ) : null}
       {aiShown ? null : studyBeside ? (
-        <View style={{ flex: 1 }}>
-          <View style={{ flex: 1 }}>{renderStudyPanel(true, true)}</View>
+        <View style={{ flex: 1, paddingBottom: bottomInset }}>
+          <View style={{ flex: 1, minHeight: 0 }}>{renderStudyPanel(true, true)}</View>
           {selectionBar}
         </View>
       ) : studyInPane ? (
@@ -1325,7 +1379,13 @@ function ChapterReader({
       edges={["top"]}
     >
       <View style={{ flex: 1, flexDirection: split === "row" ? "row" : "column" }}>
-      <View style={mainStyle}>
+      <View
+        style={mainStyle}
+        onLayout={(e) => {
+          const h = Math.round(e.nativeEvent.layout.height);
+          setColumnHeight((prev) => (prev === h ? prev : h));
+        }}
+      >
       <View
         className="flex-row items-center px-4 py-2.5 border-b border-gray-100 dark:border-gray-800"
         style={themeColors ? { borderBottomColor: `${themeColors.accent}33` } : undefined}
@@ -1392,7 +1452,7 @@ function ChapterReader({
         </View>
       </View>
 
-      <View ref={readerRef} className="flex-1" onLayout={keepSelectionInView} {...swipeResponder.panHandlers}>
+      <View ref={readerRef} className="flex-1" style={{ minHeight: 0 }} onLayout={keepSelectionInView} {...swipeResponder.panHandlers}>
       <Animated.View style={{ flex: 1, opacity: fade, transform: [{ translateX: slideX }] }}>
       <ScrollView
         ref={scrollRef}
@@ -1565,8 +1625,36 @@ function ChapterReader({
       ) : null}
       </View>
 
-      {audioHere ? <AudioPlayerBar title={chapterTitle(book.name, chapterNum)} themeColors={themeColors} /> : null}
-      {barInMain && selection ? selectionBar : chapterNav}
+      {playerBesideMenu ? (
+        <View style={{ flexDirection: "row", alignItems: "flex-end", paddingBottom: bottomInset }}>
+          <View
+            style={{ flex: 1, minWidth: 200 }}
+            onLayout={(e) => {
+              const h = Math.round(e.nativeEvent.layout.height);
+              setPlayerHeight((prev) => (prev === h ? prev : h));
+            }}
+          >
+            <AudioPlayerBar title={chapterTitle(book.name, chapterNum)} themeColors={themeColors} />
+          </View>
+          <View style={{ flex: 1.3, minWidth: 0, maxHeight: Math.max(0, columnH - HEADER_HEIGHT) }}>
+            {barInMain && selection ? selectionBar : chapterNav}
+          </View>
+        </View>
+      ) : (
+        <View style={{ paddingBottom: bottomInset }}>
+          {audioHere ? (
+            <View
+              onLayout={(e) => {
+                const h = Math.round(e.nativeEvent.layout.height);
+                setPlayerHeight((prev) => (prev === h ? prev : h));
+              }}
+            >
+              <AudioPlayerBar title={chapterTitle(book.name, chapterNum)} themeColors={themeColors} />
+            </View>
+          ) : null}
+          {barInMain && selection ? selectionBar : chapterNav}
+        </View>
+      )}
       </View>
       {pane}
       </View>
