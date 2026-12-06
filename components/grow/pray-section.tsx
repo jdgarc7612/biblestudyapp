@@ -15,6 +15,7 @@ import {
   type PrayerCategory,
   type PrayerItem,
 } from "../../lib/journal";
+import { dueStep, listSteps, whenLabel, type WalkStepItem } from "../../lib/nudges";
 import { useAppStore } from "../../store/useAppStore";
 import { PrivateNote } from "./private-note";
 import { GrowList, GrowRow, RowPill, UpNextCard } from "./ui";
@@ -27,7 +28,8 @@ const day = (at: number) => new Date(at).toLocaleDateString(undefined, { month: 
 
 /**
  * Pray, in the Grow tab: Listen and pray up next (prayer that starts with listening), then what
- * you're praying for, then a look back at how God has answered. Private to you.
+ * you're praying for, the nudges you saved, and a look back at how God has answered and at the
+ * nudges you followed (or let go). Private to you.
  */
 export function PraySection() {
   const router = useRouter();
@@ -91,6 +93,8 @@ export function PraySection() {
         )}
       </GrowList>
 
+      <Nudges />
+
       {answered.length > 0 && (
         <GrowList
           label={`Answered · ${answered.length}`}
@@ -106,6 +110,70 @@ export function PraySection() {
 
       <PrivateNote />
     </View>
+  );
+}
+
+/** Nudges you saved and haven't looked back on yet, then a quiet look back at the rest. */
+function Nudges() {
+  const router = useRouter();
+  const steps = useAppStore((s) => s.walkSteps);
+  const [allDone, setAllDone] = useState(false);
+  const now = Date.now();
+  const { open, done } = listSteps(steps, now);
+  const due = dueStep(steps, now);
+  const openStep = (id: string, outcome?: "did") => router.push({ pathname: "/nudge", params: { id, ...(outcome ? { outcome } : {}) } });
+
+  const sub = (s: WalkStepItem) => {
+    const when =
+      due?.id === s.id ? "Time to come back to it" : s.remindAt && s.remindAt > now ? `Back ${whenLabel(s.remindAt, now).replace(/^(Today|Tomorrow)/, (m) => m.toLowerCase())}` : `Saved ${day(s.createdAt)}`;
+    return `${when}${s.status === "not_yet" ? " · not yet" : ""}${s.verse ? ` · ${s.verse.reference}` : ""}`;
+  };
+
+  return (
+    <>
+      <GrowList
+        label={open.length > 0 ? `Nudges · ${open.length}` : "Nudges"}
+        action="+ Add"
+        onAction={() => router.push("/nudge")}
+      >
+        {open.length === 0 ? (
+          <GrowRow icon="add" color="earth" title="Save a nudge you felt" sub="Something you felt nudged to do, or not do" onPress={() => router.push("/nudge")} />
+        ) : (
+          open.map((s) => (
+            <GrowRow
+              key={s.id}
+              icon="footsteps-outline"
+              color="earth"
+              serif
+              title={s.text}
+              sub={sub(s)}
+              onPress={() => openStep(s.id)}
+              right={<RowPill label="Did it" onPress={() => openStep(s.id, "did")} accessibilityLabel={`Did it: ${s.text}`} />}
+            />
+          ))
+        )}
+      </GrowList>
+
+      {done.length > 0 && (
+        <GrowList
+          label={`Looking back · ${done.length}`}
+          action={done.length > SHOWN ? (allDone ? "Show fewer" : "See all") : undefined}
+          onAction={() => setAllDone((v) => !v)}
+        >
+          {(allDone ? done : done.slice(0, SHOWN)).map((s) => (
+            <GrowRow
+              key={s.id}
+              icon={s.status === "acted" ? "checkmark" : "leaf-outline"}
+              color={s.status === "acted" ? "green" : "earth"}
+              serif
+              title={s.text}
+              sub={s.status === "acted" ? `Did it ${day(s.doneAt ?? s.updatedAt)}${s.outcomeNote ? ` · ${s.outcomeNote}` : ""}` : `Let go ${day(s.doneAt ?? s.updatedAt)}`}
+              onPress={() => openStep(s.id)}
+            />
+          ))}
+        </GrowList>
+      )}
+    </>
   );
 }
 

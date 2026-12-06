@@ -82,6 +82,18 @@ import {
   type PrayerRequest,
 } from "../lib/journal";
 import {
+  deletedStep,
+  makeStepId,
+  newNudge,
+  withOutcome,
+  withReminder,
+  withStatus,
+  withStepVerse,
+  withText,
+  type StepStatus,
+  type WalkStep,
+} from "../lib/nudges";
+import {
   applyHighlight,
   type HighlightColor,
   type SavedVerse,
@@ -229,6 +241,10 @@ interface AppState {
   /** Journal (lib/journal.ts): free entries and prayers. Private, synced, never logged or sent to AI. */
   journalEntries: Record<string, JournalEntry>;
   prayerRequests: Record<string, PrayerRequest>;
+  /** Nudges (lib/nudges.ts), and later Live it steps. Private, synced, never logged or sent to AI. */
+  walkSteps: Record<string, WalkStep>;
+  /** The one-time "Save a nudge" tip on the nudge icon has been seen (this device only). */
+  nudgeTipSeen: boolean;
 
   // Read streak
   currentReadStreak: number;
@@ -356,6 +372,17 @@ interface AppState {
   /** Marks a prayer answered (with a note on how, and whether differently) or, with null, back to still praying. */
   setPrayerAnswered: (id: string, answered: { note?: string; differently?: boolean } | null) => void;
   deletePrayer: (id: string) => void;
+  /** Saves a nudge's words; with no id, adds a new one, optionally with a passage. Returns its id, or null if empty. */
+  saveNudge: (id: string | null, text: string, verse?: JournalVerse) => string | null;
+  /** Ties a nudge to a passage or, with null, to none. */
+  setStepVerse: (id: string, verse: JournalVerse | null) => void;
+  /** When to come back to a nudge, or null for no reminder. */
+  setStepReminder: (id: string, at: number | null) => void;
+  /** Did it, not yet, let it go, or back to open; with a note on how it went when done. */
+  setStepStatus: (id: string, status: StepStatus, note?: string) => void;
+  setStepOutcome: (id: string, note: string) => void;
+  deleteStep: (id: string) => void;
+  markNudgeTipSeen: () => void;
   /** Makes a plan the active one, starting it fresh if it's new or already finished. */
   startPlan: (id: string, totalDays: number) => void;
   /** Starts a plan over from day 1. */
@@ -504,6 +531,8 @@ export const useAppStore = create<AppState>()(
 
       journalEntries: {},
       prayerRequests: {},
+      walkSteps: {},
+      nudgeTipSeen: false,
 
       deletedCardIds: [],
       syncedUserId: null,
@@ -970,6 +999,59 @@ export const useAppStore = create<AppState>()(
           if (!prayer || prayer.deleted) return state;
           return { prayerRequests: { ...state.prayerRequests, [id]: deletedPrayer(prayer, Date.now()) } };
         }),
+
+      saveNudge: (id, text, verse) => {
+        const trimmed = text.trim();
+        const existing = id ? get().walkSteps[id] : undefined;
+        if (!existing || existing.deleted) {
+          if (!trimmed) return null;
+          const newId = makeStepId();
+          set((state) => ({ walkSteps: { ...state.walkSteps, [newId]: newNudge(trimmed, Date.now(), verse) } }));
+          // A count only: a nudge's words never leave the person's own account.
+          analyticsEvent("nudge_saved");
+          return newId;
+        }
+        if (!trimmed || trimmed === existing.text) return id;
+        set((state) => ({ walkSteps: { ...state.walkSteps, [id!]: withText(existing, trimmed, Date.now()) } }));
+        return id;
+      },
+
+      setStepVerse: (id, verse) =>
+        set((state) => {
+          const step = state.walkSteps[id];
+          if (!step || step.deleted) return state;
+          return { walkSteps: { ...state.walkSteps, [id]: withStepVerse(step, verse, Date.now()) } };
+        }),
+
+      setStepReminder: (id, at) =>
+        set((state) => {
+          const step = state.walkSteps[id];
+          if (!step || step.deleted) return state;
+          return { walkSteps: { ...state.walkSteps, [id]: withReminder(step, at, Date.now()) } };
+        }),
+
+      setStepStatus: (id, status, note) =>
+        set((state) => {
+          const step = state.walkSteps[id];
+          if (!step || step.deleted) return state;
+          return { walkSteps: { ...state.walkSteps, [id]: withStatus(step, status, Date.now(), note) } };
+        }),
+
+      setStepOutcome: (id, note) =>
+        set((state) => {
+          const step = state.walkSteps[id];
+          if (!step || step.deleted) return state;
+          return { walkSteps: { ...state.walkSteps, [id]: withOutcome(step, note, Date.now()) } };
+        }),
+
+      deleteStep: (id) =>
+        set((state) => {
+          const step = state.walkSteps[id];
+          if (!step || step.deleted) return state;
+          return { walkSteps: { ...state.walkSteps, [id]: deletedStep(step, Date.now()) } };
+        }),
+
+      markNudgeTipSeen: () => set({ nudgeTipSeen: true }),
 
       logReadEngagement: (chapter) => {
         const today = localDateString();

@@ -13,6 +13,7 @@ import { reviewNudgeCount } from "../../../lib/memory";
 import { useAppStore } from "../../../store/useAppStore";
 import { BackButton } from "../../../components/back-button";
 import { serifTitle } from "../../../constants/fonts";
+import { NudgeButton } from "../../../components/nudge-button";
 
 const EARTH = "#C19A6B";
 
@@ -62,9 +63,12 @@ export default function GrowScreen() {
         keyboardShouldPersistTaps="handled"
       >
         <BackButton onlyAfterLink className="self-start -ml-1 mb-3" />
-        <Text style={serifTitle} className="text-[30px] leading-10 text-gray-900 dark:text-white mt-1 mb-4">
-          {GROW_TAB}
-        </Text>
+        <View className="flex-row items-center justify-between mt-1 mb-4" style={{ zIndex: 10 }}>
+          <Text style={serifTitle} className="text-[30px] leading-10 text-gray-900 dark:text-white">
+            {GROW_TAB}
+          </Text>
+          <NudgeButton />
+        </View>
 
         <View className="flex-row rounded-xl bg-[#EEF0F3] dark:bg-gray-800 p-[3px] mb-3" accessibilityRole="tablist">
           {GROW_SECTIONS.map(({ id, label }) => {

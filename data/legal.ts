@@ -10,7 +10,7 @@
  */
 
 export const LEGAL_DRAFT = false;
-export const LEGAL_UPDATED = "December 5, 2026";
+export const LEGAL_UPDATED = "December 6, 2026";
 /** Temporary until the app has its own address. */
 export const CONTACT_EMAIL = "hello@omeora.com";
 /** Who runs Omeora. */
@@ -37,7 +37,7 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "If you use Omeora without an account",
     body: [
-      "Your reading progress, notes, guided study answers, study journal entries, journal entries and prayers, memory verses, streaks and Ask Ora conversations are saved only on your device (or in your browser). We can't see them. Clearing the app's data or your browser's site data erases them.",
+      "Your reading progress, notes, guided study answers, study journal entries, journal entries, prayers and nudges, memory verses, streaks and Ask Ora conversations are saved only on your device (or in your browser). We can't see them. Clearing the app's data or your browser's site data erases them.",
     ],
   },
   {
@@ -45,7 +45,7 @@ export const PRIVACY: LegalSection[] = [
     body: [
       "We keep your email address (or the account details Apple or Google share when you sign in with them) so you can sign in.",
       "We keep a copy of your study so it follows you to any device:",
-      "• your notes, guided study answers, study journal entries, and your journal entries and prayers",
+      "• your notes, guided study answers, study journal entries, and your journal entries, prayers and nudges",
       "• your memory verses and review schedule",
       "• your reading and guided study progress, streaks, badges and tokens",
       "• your settings, such as your first name and preferred translation",
@@ -59,7 +59,7 @@ export const PRIVACY: LegalSection[] = [
       "Friends are optional. If you choose a username, other people can find you by searching for that exact username. Nobody can find you by your email, and search shows only usernames.",
       "Your friends, people who send you a friend request, and people in a study group with you see your username and the name you chose for friends.",
       "When you do a guided study with a group, its members see which days you've finished, the answers you choose to share with the group, and the prayer requests you add. Your other answers, notes and journal stay private.",
-      "If you turn on Share my activity, your friends see your highlights, the guided study days you finish and the verses you add to memorize, for 30 days. Never your notes, answers, journal or prayers. Turning it off removes what you shared.",
+      "If you turn on Share my activity, your friends see your highlights, the guided study days you finish and the verses you add to memorize, for 30 days. Never your notes, answers, journal, prayers or nudges. Turning it off removes what you shared.",
       "If you block someone, they can't find you, send you requests or join a study with you, and they aren't told. If you report someone, we keep the report, including the words reported, so we can review it, even if either account is later deleted.",
     ],
   },
@@ -67,7 +67,7 @@ export const PRIVACY: LegalSection[] = [
     heading: "How you use Omeora (during the test)",
     body: [
       "While Omeora is in its private test, we record which screens and features you use when you're signed in, such as opening a chapter, a Setting card or Go Deeper, asking AI, or finishing a memory review, with the time, the book and chapter, and your device type. We use it only to see what's helpful and improve the app.",
-      "We never record the text of your notes, your Ask Ora questions or answers, your guided study answers, your study journal, or your journal entries and prayers this way. Only Josh can see this activity, and it's deleted with your account.",
+      "We never record the text of your notes, your Ask Ora questions or answers, your guided study answers, your study journal, or your journal entries, prayers and nudges this way. Only Josh can see this activity, and it's deleted with your account.",
     ],
   },
   {

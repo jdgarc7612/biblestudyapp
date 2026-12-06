@@ -97,6 +97,7 @@ import {
 } from "../../../../lib/reading-prefs";
 import { AI_PURPLE } from "../../../../constants/ai";
 import { READ_ENGAGEMENT_SECONDS } from "../../../../lib/rewards";
+import { NudgeButton } from "../../../../components/nudge-button";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -317,6 +318,9 @@ function ChapterReader({
   // Open and sideways, Ask Ora and Go Deeper open in the side panel beside the chapter, and the
   // panel can be hidden so the chapter fills the screen. Anything opened there shows it again.
   const inRow = split === "row";
+  // The bar's two sides share the width so the chapter pill sits centered; on a narrow phone there
+  // isn't room for that beside three buttons, so each side takes what it needs and the pill the rest.
+  const sideStyle = inRow || windowWidth >= 420 ? { flex: 1 } : { flexGrow: 1, flexBasis: "auto" as const };
   const [aiParams, setAiParams] = useState<AskAIParams | null>(null);
   const [aiKey, setAiKey] = useState(0);
   const [paneHidden, setPaneHidden] = useState(false);
@@ -1390,7 +1394,7 @@ function ChapterReader({
         className="flex-row items-center px-4 py-2.5 border-b border-gray-100 dark:border-gray-800"
         style={themeColors ? { borderBottomColor: `${themeColors.accent}33` } : undefined}
       >
-        <View className="flex-1 flex-row">
+        <View className="flex-row" style={sideStyle}>
           <BackButton fallback="/read" pills tint={themeColors?.accent} className="" />
         </View>
         <ReaderTitlePill
@@ -1398,7 +1402,13 @@ function ChapterReader({
           onChooseChapter={() => setPickerOpen(true)}
           themeColors={themeColors}
         />
-        <View className="flex-1 flex-row justify-end" style={{ gap: 8 }}>
+        <View className="flex-row justify-end" style={[sideStyle, { gap: 8 }]}>
+          <NudgeButton
+            book={bookId}
+            chapter={chapterNum}
+            tint={themeColors?.accent}
+            background={themeColors ? `${themeColors.accent}1F` : undefined}
+          />
           {inRow ? (
             <Pressable
               onPress={() => setPaneHidden((hidden) => !hidden)}

@@ -25,11 +25,13 @@ import { StorageNotice } from "../../components/home/storage-notice";
 import { RestoreStreakCard } from "../../components/home/restore-streak";
 import { liveStreak } from "../../lib/journey";
 import { listPrayers, nextCheckIn, type PrayerItem } from "../../lib/journal";
+import { dueStep, type WalkStepItem } from "../../lib/nudges";
 import { buildReviewQueue, deckSummary } from "../../lib/memory";
 import { finishedADayOn, getPlan, nextDay, readingsLabel, type StudyPlan } from "../../lib/plans";
 import { getVerseOfTheDay } from "../../lib/verse-of-the-day";
 import { useAppStore } from "../../store/useAppStore";
 import { WhyNote } from "../../components/ui/why-note";
+import { NudgeButton } from "../../components/nudge-button";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -336,19 +338,22 @@ export default function HomeScreen() {
               </Text>
             </View>
             <View className="items-end" style={{ zIndex: 10 }}>
-              <Pressable
-                onPress={() => setStatsKey((v) => !v)}
-                className="flex-row items-center rounded-full bg-[#F4F5F7] dark:bg-[#1C2433] px-3 py-1.5 mt-1 active:opacity-70"
-                style={{ gap: 10 }}
-                accessibilityRole="button"
-                accessibilityLabel={`Reading streak ${readStreak} days, memory streak ${memoryStreak} days, ${tokenBalance} tokens`}
-                accessibilityHint={statsKey ? "Hides what each number means" : "Shows what each number means"}
-                accessibilityState={{ expanded: statsKey }}
-              >
-                <Stat icon="book" color={BLUE} value={readStreak} />
-                <Stat icon="flame" color={EARTH} value={memoryStreak} />
-                <Stat icon="sparkles" color={BLUE} value={tokenBalance} />
-              </Pressable>
+              <View className="flex-row items-center mt-0.5" style={{ gap: 8 }}>
+                <NudgeButton />
+                <Pressable
+                  onPress={() => setStatsKey((v) => !v)}
+                  className="flex-row items-center rounded-full bg-[#F4F5F7] dark:bg-[#1C2433] px-3 py-2 active:opacity-70"
+                  style={{ gap: 10 }}
+                  accessibilityRole="button"
+                  accessibilityLabel={`Reading streak ${readStreak} days, memory streak ${memoryStreak} days, ${tokenBalance} tokens`}
+                  accessibilityHint={statsKey ? "Hides what each number means" : "Shows what each number means"}
+                  accessibilityState={{ expanded: statsKey }}
+                >
+                  <Stat icon="book" color={BLUE} value={readStreak} />
+                  <Stat icon="flame" color={EARTH} value={memoryStreak} />
+                  <Stat icon="sparkles" color={BLUE} value={tokenBalance} />
+                </Pressable>
+              </View>
               {statsKey ? (
                 <StatsDetails
                   readStreak={readStreak}
@@ -392,7 +397,7 @@ export default function HomeScreen() {
             <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300 mt-2.5">Read and study ›</Text>
           </Pressable>
 
-          <PrayerCheckIn />
+          <NudgeCheckIn />
 
           <View className="mt-7">
             <GrowList label="Your other habits">
@@ -593,6 +598,75 @@ interface TileProps {
  * A prayer coming back a week, a month and three months after it was added, one a day at most:
  * how has it gone? Answered opens it to write how; Still praying sends it on to its next check-in.
  */
+/**
+ * A nudge whose time to come back has come, asking how it went; with none due, a prayer check-in.
+ * Only one of the two shows, so Home stays calm.
+ */
+function NudgeCheckIn() {
+  const router = useRouter();
+  const steps = useAppStore((s) => s.walkSteps);
+  const setStepStatus = useAppStore((s) => s.setStepStatus);
+  const setStepReminder = useAppStore((s) => s.setStepReminder);
+  const [letGo, setLetGo] = useState<WalkStepItem | null>(null);
+  const due = dueStep(steps);
+  const step = letGo ?? due;
+  if (!step) return <PrayerCheckIn />;
+  const open = (outcome?: "did" | "later") => router.push({ pathname: "/nudge", params: { id: step.id, ...(outcome ? { outcome } : {}) } });
+
+  return (
+    <View className={`${CARD} px-4 py-4 mt-4`}>
+      <Text className={`${KICKER} mb-1.5`}>A nudge you saved</Text>
+      <Pressable onPress={() => open()} className="active:opacity-70">
+        <Text style={{ fontFamily: serifFont }} className="text-[16px] leading-6 text-gray-900 dark:text-gray-100" numberOfLines={3}>
+          {step.text}
+        </Text>
+        {step.verse ? (
+          <Text className="text-[12px] leading-5 text-gray-500 dark:text-gray-400 mt-1" numberOfLines={1}>
+            With {step.verse.reference}
+          </Text>
+        ) : null}
+      </Pressable>
+      {letGo ? (
+        <View className="flex-row items-center mt-2.5">
+          <Text className="text-[13px] leading-5 text-gray-600 dark:text-gray-300 flex-1">You let this one go.</Text>
+          <Pressable
+            onPress={() => {
+              setStepStatus(letGo.id, letGo.status);
+              setStepReminder(letGo.id, letGo.remindAt ?? null);
+              setLetGo(null);
+            }}
+            hitSlop={8}
+            className="active:opacity-60"
+          >
+            <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">Undo</Text>
+          </Pressable>
+        </View>
+      ) : (
+        <>
+          <Text className="text-[13px] font-semibold text-gray-700 dark:text-gray-200 mt-3 mb-2">How did it go?</Text>
+          <View className="flex-row" style={{ gap: 6 }}>
+            {[
+              { label: "Did it", onPress: () => open("did") },
+              { label: "Not yet", onPress: () => open("later") },
+              {
+                label: "Let it go",
+                onPress: () => {
+                  setStepStatus(step.id, "let_go");
+                  setLetGo(step);
+                },
+              },
+            ].map((b) => (
+              <Pressable key={b.label} onPress={b.onPress} className="flex-1 items-center rounded-full py-2 bg-white dark:bg-[#263043] active:opacity-70">
+                <Text className="text-[13px] font-semibold text-[#8A6A44] dark:text-[#D6B68E]">{b.label}</Text>
+              </Pressable>
+            ))}
+          </View>
+        </>
+      )}
+    </View>
+  );
+}
+
 function PrayerCheckIn() {
   const router = useRouter();
   const prayers = useAppStore((s) => s.prayerRequests);
