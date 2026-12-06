@@ -158,6 +158,7 @@ export default function RootLayout() {
           <Stack.Screen name="journal/entry" />
           <Stack.Screen name="journal/write" />
           <Stack.Screen name="journal/prayer" />
+          <Stack.Screen name="nudge" />
           <Stack.Screen name="listen" />
           <Stack.Screen name="shop" />
           <Stack.Screen name="reminders" />

@@ -16,7 +16,7 @@ import { normalizeScreen } from "./activity-events";
 export const GA_ID = "G-W4RVCXRC6R";
 const HOST = "app.omeora.com";
 
-export type AnalyticsEvent = "sign_up" | "login" | "verse_memorized" | "memory_practice_complete" | "listen_play";
+export type AnalyticsEvent = "sign_up" | "login" | "verse_memorized" | "memory_practice_complete" | "listen_play" | "nudge_saved";
 
 type Gtag = (...args: unknown[]) => void;
 declare global {

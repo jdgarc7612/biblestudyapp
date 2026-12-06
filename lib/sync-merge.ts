@@ -98,6 +98,7 @@ export const SYNCED_KEYS = [
   "aiShopBonusDate",
   "journalEntries",
   "prayerRequests",
+  "walkSteps",
   "ownedReadingThemes",
   "aiAnswers",
   "currentReadStreak",
@@ -196,6 +197,7 @@ export function mergeSyncData(local: SyncData, remote: SyncData, accountFirst: b
   merged.studyEntries = mergeByUpdatedAt(local.studyEntries, remote.studyEntries);
   merged.journalEntries = mergeByUpdatedAt(local.journalEntries, remote.journalEntries);
   merged.prayerRequests = mergeByUpdatedAt(local.prayerRequests, remote.prayerRequests);
+  merged.walkSteps = mergeByUpdatedAt(local.walkSteps, remote.walkSteps);
   const bonusDates = [local.aiStudyBonusDate, remote.aiStudyBonusDate].filter((d): d is string => !!d).sort();
   merged.aiStudyBonusDate = bonusDates[bonusDates.length - 1] ?? null;
   const shopDates = [local.aiShopBonusDate, remote.aiShopBonusDate].filter((d): d is string => !!d).sort();
