@@ -155,7 +155,7 @@ const FEATURES: {
   {
     icon: "sparkles-outline",
     title: "Ask Ora",
-    body: "Ask any Bible question and get a clear, patient answer grounded in Scripture. Save the ones you want to keep.",
+    body: "Ask any Bible question and get a clear, patient answer. Every verse Ora cites opens right in your Bible, so you can check it.",
     ai: true,
   },
   {

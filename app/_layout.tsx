@@ -6,6 +6,7 @@ import * as SplashScreen from "expo-splash-screen";
 import "../global.css";
 
 import { AiConsentSheet } from "../components/ai-consent-sheet";
+import { NudgeLockScreenSheet } from "../components/nudge-lock-screen";
 import { SafeAreaView } from "../components/safe-area-view";
 import { ConsentBanner } from "../components/consent-banner";
 import { WhatsNewPopup } from "../components/whats-new/whats-new-popup";
@@ -184,6 +185,7 @@ export default function RootLayout() {
       </Stack>
       <ConsentBanner />
       <AiConsentSheet />
+      <NudgeLockScreenSheet />
       <WhatsNewPopup appOpen={open} />
     </>
   );

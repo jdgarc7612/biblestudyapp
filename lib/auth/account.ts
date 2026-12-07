@@ -5,6 +5,7 @@ import { flushActivity, setActivityUser } from "../activity";
 import { analyticsEvent } from "../analytics";
 import { setSocialUser, startTogetherWatch } from "../friends";
 import { friendlySignInError } from "../beta";
+import { clearNudgeReminderQueue, flushNudgeReminders, forgetNudgeShowText } from "../nudge-push";
 import { forgetThisDevice } from "../push";
 import { removeAllMyPhotos } from "../avatar";
 import { getSupabase } from "../supabase";
@@ -130,6 +131,9 @@ export async function signOut(options?: { force?: boolean }): Promise<"signed-ou
   if (!saved && !options?.force) return "unsaved";
   await flushActivity();
   await forgetThisDevice(); // reminders for this account stop coming to this device
+  await flushNudgeReminders();
+  await clearNudgeReminderQueue();
+  forgetNudgeShowText();
   await setSyncUser(null);
   await supabase.auth.signOut();
   useAppStore.getState().resetLocalData();
@@ -144,6 +148,8 @@ export async function deleteAccount(): Promise<string | null> {
   if (userId) await removeAllMyPhotos(userId).catch(() => undefined);
   const { error } = await supabase.rpc("delete_my_account");
   if (error) return "Your account couldn't be deleted just now. Please try again.";
+  await clearNudgeReminderQueue();
+  forgetNudgeShowText();
   await setSyncUser(null);
   await supabase.auth.signOut({ scope: "local" });
   useAppStore.getState().resetLocalData();

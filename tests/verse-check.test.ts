@@ -10,7 +10,7 @@ const count: VerseCount = (book, chapter) => COUNTS[`${book} ${chapter}`];
 test("real references pass and repeats count once", () => {
   const check = checkReferences("See **John 3:16** and **Romans 8:28-30**, and again John 3:16.", count);
   assert.deepEqual(check, { real: 2, missing: [], pending: false });
-  assert.equal(verseCheckNote(check), "All 2 verses cited here are in the Bible. Tap one to read it in context.");
+  assert.equal(verseCheckNote(check), "Every verse Ora cites opens right in your Bible, so you can check it.");
 });
 
 test("a verse past the end of the chapter is missing", () => {
@@ -32,7 +32,7 @@ test("two missing references are named together", () => {
 test("a whole chapter needs no verse count", () => {
   const check = checkReferences("Read Psalm 23 tonight.", count);
   assert.deepEqual(check, { real: 1, missing: [], pending: false });
-  assert.equal(verseCheckNote(check), "The verse cited here is in the Bible. Tap it to read it in context.");
+  assert.equal(verseCheckNote(check), "Every verse Ora cites opens right in your Bible, so you can check it.");
 });
 
 test("a range into the next chapter keeps its start verse", () => {

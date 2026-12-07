@@ -25,6 +25,7 @@ import { StorageNotice } from "../../components/home/storage-notice";
 import { RestoreStreakCard } from "../../components/home/restore-streak";
 import { liveStreak } from "../../lib/journey";
 import { listPrayers, nextCheckIn, type PrayerItem } from "../../lib/journal";
+import { setNudgeReminder } from "../../lib/nudge-lock-screen";
 import { snoozeAt } from "../../lib/nudge-reminders";
 import { homeNudgeCard, type WalkStepItem } from "../../lib/nudges";
 import { deviceTimeZone } from "../../lib/reminder-facts";
@@ -596,7 +597,6 @@ function HomeNudgesCard() {
   const router = useRouter();
   const steps = useAppStore((s) => s.walkSteps);
   const setStepStatus = useAppStore((s) => s.setStepStatus);
-  const setStepReminder = useAppStore((s) => s.setStepReminder);
   const [letGo, setLetGo] = useState<WalkStepItem | null>(null);
   const card = homeNudgeCard(steps);
   const step = letGo ?? (card.kind === "check-in" ? card.step : null);
@@ -622,7 +622,7 @@ function HomeNudgesCard() {
           <Pressable
             onPress={() => {
               setStepStatus(letGo.id, letGo.status);
-              setStepReminder(letGo.id, letGo.remindAt ?? null);
+              void setNudgeReminder(letGo.id, letGo.remindAt ?? null);
               setLetGo(null);
             }}
             hitSlop={8}
@@ -652,7 +652,7 @@ function HomeNudgesCard() {
             ))}
           </View>
           <Pressable
-            onPress={() => setStepReminder(step.id, snoozeAt(Date.now(), deviceTimeZone()))}
+            onPress={() => void setNudgeReminder(step.id, snoozeAt(Date.now(), deviceTimeZone()))}
             accessibilityRole="button"
             className="self-start mt-2.5 active:opacity-60"
           >
@@ -669,7 +669,16 @@ function HomeNudgesCard() {
       <View className={`${CARD} px-4 py-4 mt-4`}>
         <View className="flex-row items-center mb-1" style={{ gap: 6 }}>
           <Ionicons name="footsteps" size={14} color={NUDGE_FILL} />
-          <Text className={KICKER}>Nudges</Text>
+          <Text className={`${KICKER} flex-1`}>Nudges</Text>
+          <Pressable
+            onPress={() => router.push("/nudge")}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel="Save a nudge"
+            className="w-7 h-7 items-center justify-center active:opacity-70"
+          >
+            <Ionicons name="add" size={20} color={NUDGE_FILL} />
+          </Pressable>
         </View>
         {card.items.map((item) => (
           <Pressable
@@ -685,11 +694,19 @@ function HomeNudgesCard() {
           </Pressable>
         ))}
         <Pressable
+          onPress={() => router.push("/nudge")}
+          accessibilityRole="button"
+          accessibilityLabel="Save a nudge"
+          className="self-start mt-2 active:opacity-60"
+        >
+          <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">+ Save a nudge</Text>
+        </Pressable>
+        <Pressable
           onPress={() => router.push(growHref("pray"))}
           accessibilityRole="link"
           className="self-start mt-1.5 active:opacity-60"
         >
-          <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">See all in Pray</Text>
+          <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">View all nudges</Text>
         </Pressable>
       </View>
     );

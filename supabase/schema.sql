@@ -2128,9 +2128,24 @@ create table if not exists public.nudge_reminders (
   line text not null check (char_length(line) <= 120),
   sent_at timestamptz,
   cancelled_at timestamptz,
+  attempts smallint not null default 0,
+  last_error text check (last_error is null or char_length(last_error) <= 200),
   created_at timestamptz not null default now(),
   unique (user_id, item_id)
 );
+
+alter table public.nudge_reminders add column if not exists attempts smallint not null default 0;
+alter table public.nudge_reminders add column if not exists last_error text;
+
+update public.nudge_reminders
+   set last_error = left(last_error, 200)
+ where last_error is not null
+   and char_length(last_error) > 200;
+
+alter table public.nudge_reminders drop constraint if exists nudge_reminders_last_error_len;
+alter table public.nudge_reminders
+  add constraint nudge_reminders_last_error_len
+  check (last_error is null or char_length(last_error) <= 200);
 
 alter table public.nudge_reminders enable row level security;
 
@@ -2183,7 +2198,9 @@ begin
         line = excluded.line,
         sent_at = null,
         cancelled_at = null,
-        created_at = now();
+        created_at = now(),
+        attempts = 0,
+        last_error = null;
 end;
 $$;
 
@@ -2200,7 +2217,8 @@ begin
     raise exception 'not signed in' using errcode = '28000';
   end if;
   update public.nudge_reminders
-     set cancelled_at = now()
+     set cancelled_at = now(),
+         line = ''
    where user_id = uid
      and item_id = p_item_id
      and sent_at is null
@@ -2212,3 +2230,33 @@ revoke all on function public.schedule_nudge_reminder(text, timestamptz, text, t
 revoke all on function public.cancel_nudge_reminder(text) from public, anon;
 grant execute on function public.schedule_nudge_reminder(text, timestamptz, text, text) to authenticated;
 grant execute on function public.cancel_nudge_reminder(text) to authenticated;
+
+create or replace function public.clear_pending_nudge_lines()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if new.nudge_show_text = false and old.nudge_show_text is distinct from false then
+    update public.nudge_reminders
+       set line = ''
+     where user_id = new.user_id
+       and sent_at is null
+       and cancelled_at is null;
+  end if;
+  return new;
+end;
+$$;
+
+revoke all on function public.clear_pending_nudge_lines() from public, anon, authenticated;
+
+drop trigger if exists reminder_prefs_clear_nudge_lines on public.reminder_prefs;
+create trigger reminder_prefs_clear_nudge_lines
+  after update of nudge_show_text on public.reminder_prefs
+  for each row execute function public.clear_pending_nudge_lines();
+
+update public.nudge_reminders
+   set line = ''
+ where sent_at is not null
+    or cancelled_at is not null;

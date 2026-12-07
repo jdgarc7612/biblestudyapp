@@ -312,7 +312,7 @@ export function AskAIChat({
               {"Hi, I’m Ora. Ask me anything about Scripture."}
             </Text>
             <Text className="text-[15px] leading-6 text-gray-500 dark:text-gray-400 text-center mb-7 px-2">
-              Answers grounded in Scripture, with the verses to read for yourself. No question is
+              Every verse Ora cites opens right in your Bible, so you can check it. No question is
               too basic.
             </Text>
 

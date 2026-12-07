@@ -20,6 +20,7 @@ import {
   type ReminderClock,
   type ReminderTime,
 } from "../lib/nudges";
+import { setNudgeReminder } from "../lib/nudge-lock-screen";
 import { useAppStore } from "../store/useAppStore";
 import { DEEP_EARTH, EARTH } from "./journal/journal-ui";
 
@@ -37,7 +38,6 @@ function face(hour: number, minute: number) {
  * they see here is the one on the notification, and they can change it before it's saved.
  */
 export function NudgeReminder({ id, remindAt }: { id: string; remindAt?: number | null }) {
-  const setStepReminder = useAppStore((s) => s.setStepReminder);
   const step = useAppStore((s) => s.walkSteps[id]);
   const now = Date.now();
   const [day, setDay] = useState<number | null>(null);
@@ -61,11 +61,14 @@ export function NudgeReminder({ id, remindAt }: { id: string; remindAt?: number 
   };
   const saveChosen = () => {
     if (chosen == null) return;
-    setStepReminder(id, chosen, previewLine);
-    setPicked(null);
-    setLine(null);
-    setDay(null);
-    setCustom(false);
+    const when = chosen;
+    const words = previewLine;
+    void setNudgeReminder(id, when, words).then(() => {
+      setPicked(null);
+      setLine(null);
+      setDay(null);
+      setCustom(false);
+    });
   };
 
   return (
@@ -79,12 +82,12 @@ export function NudgeReminder({ id, remindAt }: { id: string; remindAt?: number 
         <View className="mt-1.5">
           <View className="flex-row items-center">
             <Text className="text-[14px] text-gray-700 dark:text-gray-200 flex-1">{whenLabel(remindAt, now)}</Text>
-            <Pressable onPress={() => setStepReminder(id, null)} hitSlop={8} accessibilityLabel="Remove the reminder">
+            <Pressable onPress={() => void setNudgeReminder(id, null)} hitSlop={8} accessibilityLabel="Remove the reminder">
               <Ionicons name="close" size={16} color="#9CA3AF" />
             </Pressable>
           </View>
           <Pressable
-            onPress={() => setStepReminder(id, snoozeAt(now, zone))}
+            onPress={() => void setNudgeReminder(id, snoozeAt(now, zone))}
             hitSlop={6}
             className="self-start mt-2 active:opacity-60"
             accessibilityRole="button"

@@ -12,7 +12,17 @@
 
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { generateVapidKeys, sendWebPush, type VapidKeys } from "./webpush.ts";
-import { planNudgeSends, type DueNudge, type NudgePushPrefs, type SentMark } from "../../../lib/nudge-reminders.ts";
+import {
+  GENERIC_NUDGE_BODY,
+  classifyExpoTicket,
+  classifyPushStatus,
+  clipNudgeError,
+  decideNudgeDelivery,
+  planNudgeSends,
+  type DueNudge,
+  type NudgePushPrefs,
+  type SentMark,
+} from "../../../lib/nudge-reminders.ts";
 import { combine, dueTypes, localClock, messageFor, TEST_MESSAGE, type ReminderMessage, type ReminderPrefs } from "./pick.ts";
 
 const SUBJECT = "mailto:hello@omeora.com";
@@ -51,11 +61,28 @@ async function loadKeys(db: SupabaseClient): Promise<VapidKeys> {
   return { publicKey: data.public_key, privateJwk: data.private_jwk };
 }
 
+interface DeliveryResult {
+  sent: number;
+  removed: number;
+  failed: number;
+  /** Network, HTTP 429, or HTTP 5xx. Not a device the push service says is gone. */
+  transient: number;
+  /** Devices still registered after this attempt. */
+  live: number;
+  /** A short reason for a temporary failure. Never the notification text. */
+  error: string;
+}
+
 /** Sends one message to each device; removes devices the push service says are gone. */
-async function deliver(db: SupabaseClient, keys: VapidKeys, devices: Device[], message: ReminderMessage) {
+async function deliver(db: SupabaseClient, keys: VapidKeys, devices: Device[], message: ReminderMessage): Promise<DeliveryResult> {
   let sent = 0;
+  let transient = 0;
   const gone: string[] = [];
   const failed: Device[] = [];
+  let error = "";
+  const note = (reason: string) => {
+    if (!error) error = reason;
+  };
   const payload = {
     title: message.title,
     body: message.body,
@@ -64,17 +91,27 @@ async function deliver(db: SupabaseClient, keys: VapidKeys, devices: Device[], m
     tag: message.tag ?? message.kind,
   };
 
+  const miss = (device: Device, kind: "transient" | "other", reason?: string) => {
+    failed.push(device);
+    if (kind === "transient") {
+      transient++;
+      if (reason) note(reason);
+    }
+  };
+
   await Promise.all(
     devices
       .filter((d) => d.kind === "web" && d.p256dh && d.auth)
       .map(async (d) => {
         try {
           const status = await sendWebPush({ endpoint: d.endpoint, p256dh: d.p256dh!, auth: d.auth! }, payload, keys, SUBJECT);
-          if (status >= 200 && status < 300) sent++;
-          else if (status === 404 || status === 410) gone.push(d.id);
-          else failed.push(d);
+          const kind = classifyPushStatus(status);
+          if (kind === "ok") sent++;
+          else if (kind === "gone") gone.push(d.id);
+          else if (kind === "transient") miss(d, "transient", status === 429 ? "web 429" : `web ${status}`);
+          else miss(d, "other");
         } catch {
-          failed.push(d);
+          miss(d, "transient", "web network");
         }
       })
   );
@@ -96,16 +133,25 @@ async function deliver(db: SupabaseClient, keys: VapidKeys, devices: Device[], m
           }))
         ),
       });
-      const out = await res.json().catch(() => null);
-      const tickets: { status: string; details?: { error?: string } }[] = out?.data ?? [];
-      expo.forEach((d, i) => {
-        const t = tickets[i];
-        if (t?.status === "ok") sent++;
-        else if (t?.details?.error === "DeviceNotRegistered") gone.push(d.id);
-        else failed.push(d);
-      });
+      const http = classifyPushStatus(res.status);
+      if (http === "transient") {
+        await res.body?.cancel();
+        const reason = res.status === 429 ? "expo 429" : `expo ${res.status}`;
+        expo.forEach((d) => miss(d, "transient", reason));
+      } else {
+        const out = await res.json().catch(() => null);
+        const tickets: { status?: string; details?: { error?: string } }[] = out?.data ?? [];
+        expo.forEach((d, i) => {
+          const t = tickets[i];
+          const kind = http === "ok" ? classifyExpoTicket(t?.status, t?.details?.error) : "other";
+          if (kind === "ok") sent++;
+          else if (kind === "gone") gone.push(d.id);
+          else if (kind === "transient") miss(d, "transient", "expo network");
+          else miss(d, "other");
+        });
+      }
     } catch {
-      failed.push(...expo);
+      expo.forEach((d) => miss(d, "transient", "expo network"));
     }
   }
 
@@ -116,7 +162,8 @@ async function deliver(db: SupabaseClient, keys: VapidKeys, devices: Device[], m
   await Promise.all(retry.map((d) => db.from("push_devices").update({ failures: d.failures + 1 }).eq("id", d.id)));
   const ok = devices.filter((d) => !drop.includes(d.id) && !retry.some((r) => r.id === d.id) && d.failures > 0);
   if (ok.length) await db.from("push_devices").update({ failures: 0 }).in("id", ok.map((d) => d.id));
-  return { sent, removed: drop.length, failed: retry.length };
+  const live = devices.filter((d) => !drop.includes(d.id)).length;
+  return { sent, removed: drop.length, failed: retry.length, transient, live, error: clipNudgeError(error) };
 }
 
 async function devicesFor(db: SupabaseClient, userIds: string[]): Promise<Device[]> {
@@ -134,18 +181,31 @@ async function devicesFor(db: SupabaseClient, userIds: string[]): Promise<Device
  * out when they've turned that off. Nothing here is written to a log.
  */
 async function sendDueNudges(db: SupabaseClient, now: Date) {
-  const totals = { nudgeDue: 0, nudgeSent: 0, nudgeDeferred: 0 };
-  const { data: rows, error } = await db
-    .from("nudge_reminders")
-    .select("id, user_id, item_id, send_at, title, line")
-    .is("sent_at", null)
-    .is("cancelled_at", null)
-    .lte("send_at", now.toISOString())
-    .order("send_at", { ascending: true })
-    .limit(200);
+  const totals = { nudgeDue: 0, nudgeSent: 0, nudgeDeferred: 0, nudgeRetry: 0 };
+  const dueQuery = () =>
+    db
+      .from("nudge_reminders")
+      .select("id, user_id, item_id, send_at, title, line, attempts")
+      .is("sent_at", null)
+      .is("cancelled_at", null)
+      .lte("send_at", now.toISOString())
+      .order("send_at", { ascending: true })
+      .limit(200);
+  let { data: rows, error } = await dueQuery();
+  // The attempts column arrives with the privacy migration. Until then, send as before.
+  if (error && /attempts/i.test(error.message ?? "")) {
+    ({ data: rows, error } = await db
+      .from("nudge_reminders")
+      .select("id, user_id, item_id, send_at, title, line")
+      .is("sent_at", null)
+      .is("cancelled_at", null)
+      .lte("send_at", now.toISOString())
+      .order("send_at", { ascending: true })
+      .limit(200));
+  }
   if (error || !rows?.length) return totals;
 
-  const due = rows as { id: string; user_id: string; item_id: string; send_at: string; title: string; line: string }[];
+  const due = rows as { id: string; user_id: string; item_id: string; send_at: string; title: string; line: string; attempts?: number | null }[];
   const userIds = [...new Set(due.map((row) => row.user_id))];
   const { data: prefRows, error: prefError } = await db
     .from("reminder_prefs")
@@ -222,14 +282,43 @@ async function sendDueNudges(db: SupabaseClient, now: Date) {
       .select("id");
     if (!claimed?.length) continue;
     keys ??= await loadKeys(db);
+    const showText = prefs.get(plan.userId)?.showText !== false;
     const message: ReminderMessage = {
       kind: "saved-nudge",
       title: plan.title,
-      body: plan.body,
+      // The switch wins over whatever line is still stored.
+      body: showText ? plan.body : GENERIC_NUDGE_BODY,
       url: plan.url,
       tag: `nudge-${plan.id}`,
     };
-    const result = await deliver(db, keys, devices.filter((device) => device.user_id === plan.userId), message);
+    const mine = devices.filter((device) => device.user_id === plan.userId);
+    const result = await deliver(db, keys, mine, message);
+    const priorAttempts = due.find((row) => row.id === plan.id)?.attempts ?? 0;
+    const decision = decideNudgeDelivery(
+      { sent: result.sent, transient: result.transient, liveLeft: result.live },
+      priorAttempts,
+      now.getTime(),
+      result.error
+    );
+    if (decision.action === "release") {
+      await db
+        .from("nudge_reminders")
+        .update({
+          sent_at: null,
+          attempts: decision.attempts,
+          last_error: decision.lastError,
+          send_at: decision.sendAt,
+        })
+        .eq("id", plan.id);
+      totals.nudgeRetry++;
+      continue;
+    }
+    const patch: { line: string; attempts?: number; last_error?: string } = { line: "" };
+    if (decision.attempts != null) {
+      patch.attempts = decision.attempts;
+      patch.last_error = decision.lastError;
+    }
+    await db.from("nudge_reminders").update(patch).eq("id", plan.id);
     totals.nudgeSent += result.sent;
   }
   return totals;

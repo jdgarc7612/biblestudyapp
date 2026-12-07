@@ -9,6 +9,7 @@ import {
   changeShowText,
   learnShowText,
   pendingReminderBodies,
+  queueForUser,
   reduceReminderQueue,
   reminderRpcOutcome,
   scheduleBody,
@@ -24,6 +25,8 @@ const RETRY_MS = 30_000;
 let memory: ReminderJob[] | null = null;
 let flushing = false;
 let retryTimer: ReturnType<typeof setTimeout> | null = null;
+/** Bumped when the queue is cleared, so a flush already running can't write those jobs back. */
+let queueEpoch = 0;
 let showTextGate: ShowTextGate = { ...FRESH_SHOW_TEXT };
 const showTextListeners = new Set<() => void>();
 
@@ -55,7 +58,8 @@ async function loadQueue(): Promise<ReminderJob[]> {
   return memory;
 }
 
-async function saveQueue(jobs: ReminderJob[]): Promise<void> {
+async function saveQueue(jobs: ReminderJob[], epoch = queueEpoch): Promise<void> {
+  if (epoch !== queueEpoch) return;
   memory = jobs;
   try {
     if (jobs.length) await storage.setItem(KEY, JSON.stringify(jobs));
@@ -65,27 +69,44 @@ async function saveQueue(jobs: ReminderJob[]): Promise<void> {
   }
 }
 
-async function signedIn(): Promise<boolean> {
+async function sessionUserId(): Promise<string | null> {
   const supabase = getSupabase();
-  if (!supabase) return false;
+  if (!supabase) return null;
   try {
     const { data } = await supabase.auth.getSession();
-    return !!data.session?.user;
+    return data.session?.user?.id ?? null;
   } catch {
-    return false;
+    return null;
   }
 }
 
 async function enqueue(job: ReminderJob): Promise<void> {
-  await saveQueue(reduceReminderQueue(await loadQueue(), job));
+  const epoch = queueEpoch;
+  await saveQueue(reduceReminderQueue(await loadQueue(), job), epoch);
   void flushNudgeReminders();
+}
+
+/** Drops every waiting schedule or cancel, including another account's. Sign-out and deletion call this. */
+export async function clearNudgeReminderQueue(): Promise<void> {
+  queueEpoch += 1;
+  if (retryTimer) {
+    clearTimeout(retryTimer);
+    retryTimer = null;
+  }
+  memory = [];
+  try {
+    await storage.removeItem(KEY);
+  } catch {
+    // The in-memory queue is already empty, so this session won't send them.
+  }
 }
 
 /** Stores a future reminder for this nudge, replacing any earlier one. The line is empty when they've turned that off. */
 export async function scheduleNudgePush(itemId: string, step: WalkStep): Promise<void> {
+  const userId = await sessionUserId();
   const body = scheduleBody(itemId, step, Date.now(), showTextGate.showText);
-  if (!body || !(await signedIn())) return;
-  await enqueue({ op: "schedule", itemId, sendAt: body.sendAt, title: body.title, line: body.line });
+  if (!body || !userId) return;
+  await enqueue({ op: "schedule", userId, itemId, sendAt: body.sendAt, title: body.title, line: body.line });
 }
 
 /** Writes every still-waiting reminder again, with or without the line, matching the switch. */
@@ -93,9 +114,10 @@ export function resyncPendingNudgeLines(steps: Record<string, WalkStep> | undefi
   const bodies = pendingReminderBodies(steps, showTextGate.showText);
   if (!bodies.length) return;
   void (async () => {
-    if (!(await signedIn())) return;
+    const userId = await sessionUserId();
+    if (!userId) return;
     for (const body of bodies) {
-      await enqueue({ op: "schedule", itemId: body.itemId, sendAt: body.sendAt, title: body.title, line: body.line });
+      await enqueue({ op: "schedule", userId, itemId: body.itemId, sendAt: body.sendAt, title: body.title, line: body.line });
     }
   })();
 }
@@ -124,8 +146,9 @@ export function forgetNudgeShowText(): void {
 
 /** Drops a reminder that hasn't been sent. */
 export async function cancelNudgePush(itemId: string): Promise<void> {
-  if (!(await signedIn())) return;
-  await enqueue({ op: "cancel", itemId });
+  const userId = await sessionUserId();
+  if (!userId) return;
+  await enqueue({ op: "cancel", userId, itemId });
 }
 
 /**
@@ -162,12 +185,18 @@ async function runJob(job: ReminderJob): Promise<"ok" | "missing" | "retry"> {
 
 /** Sends whatever is waiting. A missing function clears the queue with nothing shown. */
 export async function flushNudgeReminders(): Promise<void> {
-  if (flushing || !(await signedIn())) return;
+  if (flushing) return;
+  const userId = await sessionUserId();
+  if (!userId) return;
   flushing = true;
+  const epoch = queueEpoch;
   try {
-    const jobs = [...(await loadQueue())];
-    for (const job of jobs) {
+    const { keep } = queueForUser(await loadQueue(), userId);
+    await saveQueue(keep, epoch);
+    for (const job of keep) {
+      if (epoch !== queueEpoch) return;
       const result = await runJob(job);
+      if (epoch !== queueEpoch) return;
       if (result === "retry") {
         if (!retryTimer) {
           retryTimer = setTimeout(() => {
@@ -178,13 +207,13 @@ export async function flushNudgeReminders(): Promise<void> {
         return;
       }
       if (result === "missing") {
-        await saveQueue([]);
+        await saveQueue([], epoch);
         return;
       }
-      const left = (await loadQueue()).filter(
-        (item) => !(item.itemId === job.itemId && item.op === job.op && item.sendAt === job.sendAt && item.line === job.line)
+      const left = queueForUser(await loadQueue(), userId).keep.filter(
+        (item) => !(item.userId === job.userId && item.itemId === job.itemId && item.op === job.op && item.sendAt === job.sendAt && item.line === job.line)
       );
-      await saveQueue(left);
+      await saveQueue(left, epoch);
     }
   } finally {
     flushing = false;

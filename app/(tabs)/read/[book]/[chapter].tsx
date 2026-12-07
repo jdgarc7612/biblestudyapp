@@ -1294,7 +1294,7 @@ function ChapterReader({
             <PaneAction
               icon="sparkles"
               label="Ask about this chapter"
-              detail="Omeora answers from Scripture"
+              detail="Every verse Ora cites opens in your Bible"
               color={AI_PURPLE}
               onPress={() => askDraft(`About ${chapterTitle(book.name, chapterNum)}: `)}
             />
