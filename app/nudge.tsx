@@ -6,13 +6,13 @@ import { SafeAreaView } from "../components/safe-area-view";
 
 import { BackButton } from "../components/back-button";
 import { BLUE, DEEP_EARTH, EARTH, shortDate, usePassageWords } from "../components/journal/journal-ui";
+import { NudgeReminder } from "../components/nudge-reminder";
 import { PassagePicker } from "../components/study/passage-picker";
 import { serifFont } from "../constants/fonts";
 import { growHref } from "../constants/nav";
 import { useBack } from "../hooks/use-back";
 import { getBook } from "../lib/bible";
 import type { JournalVerse } from "../lib/journal";
-import { REMINDER_TIMES, reminderAt, reminderDays, whenLabel, type ReminderTime } from "../lib/nudges";
 import { passageReference, WHOLE_CHAPTER, type Passage } from "../lib/study-journal";
 import { useAppStore } from "../store/useAppStore";
 
@@ -51,10 +51,8 @@ export default function NudgeScreen() {
   const [picking, setPicking] = useState(false);
   const [doing, setDoing] = useState(outcome === "did");
   const [note, setNote] = useState(step?.outcomeNote ?? "");
-  const [day, setDay] = useState<number | null>(null);
   const [notYet, setNotYet] = useState(outcome === "later");
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const now = Date.now();
 
   const isNew = !id;
   const missing = !!id && (!step || step.deleted);
@@ -79,71 +77,6 @@ export default function NudgeScreen() {
     const newId = saveNudge(null, text, attached ?? undefined);
     if (newId) router.replace({ pathname: "/nudge", params: { id: newId, saved: "1" } });
   };
-
-  const reminder = (
-    <View className="rounded-2xl bg-gray-50 dark:bg-gray-800/60 px-4 py-3.5 mb-4">
-      <View className="flex-row items-center mb-1">
-        <Ionicons name="alarm-outline" size={15} color={DEEP_EARTH} />
-        <Text className="text-[14px] font-semibold text-gray-800 dark:text-gray-100 ml-1.5 flex-1">Come back to this</Text>
-        <Text className="text-xs text-gray-400 dark:text-gray-400">optional</Text>
-      </View>
-      {step?.remindAt ? (
-        <View className="flex-row items-center mt-1.5">
-          <Text className="text-[14px] text-gray-700 dark:text-gray-200 flex-1">{whenLabel(step.remindAt, now)}</Text>
-          <Pressable onPress={() => setStepReminder(id!, null)} hitSlop={8} accessibilityLabel="Remove the reminder">
-            <Ionicons name="close" size={16} color="#9CA3AF" />
-          </Pressable>
-        </View>
-      ) : (
-        <>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mt-2" contentContainerStyle={{ gap: 6 }}>
-            {reminderDays(now).map((d) => {
-              const on = day === d.offset;
-              return (
-                <Pressable
-                  key={d.offset}
-                  onPress={() => setDay(on ? null : d.offset)}
-                  accessibilityState={{ selected: on }}
-                  className={`rounded-full px-3 py-1.5 active:opacity-70 ${on ? "" : "bg-white dark:bg-gray-900"}`}
-                  style={on ? { backgroundColor: EARTH } : { borderWidth: 1, borderColor: `${EARTH}55` }}
-                >
-                  <Text className="text-[13px] font-semibold" style={{ color: on ? "#FFFFFF" : DEEP_EARTH }}>
-                    {d.label}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </ScrollView>
-          {day !== null ? (
-            <View className="flex-row flex-wrap mt-2" style={{ gap: 6 }}>
-              {REMINDER_TIMES.map((t) => {
-                const at = reminderAt(day, t.id as ReminderTime, now);
-                const past = at <= now;
-                return (
-                  <Pressable
-                    key={t.id}
-                    disabled={past}
-                    onPress={() => {
-                      setStepReminder(id!, at);
-                      setDay(null);
-                    }}
-                    accessibilityState={{ disabled: past }}
-                    className={`rounded-full px-3 py-1.5 bg-white dark:bg-gray-900 active:opacity-70 ${past ? "opacity-40" : ""}`}
-                    style={{ borderWidth: 1, borderColor: `${EARTH}55` }}
-                  >
-                    <Text className="text-[13px] font-semibold" style={{ color: DEEP_EARTH }}>
-                      {t.label} · {whenLabel(at, now).split(" at ")[1]}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-          ) : null}
-          <Text className="text-xs leading-5 text-gray-500 dark:text-gray-400 mt-2">It&apos;ll come back on your Home screen then.</Text>
-        </>
-      )}
-    </View>
-  );
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top", "bottom"]}>
@@ -347,7 +280,7 @@ export default function NudgeScreen() {
                         That&apos;s okay. Pick a time to come back to it, or leave it here for now.
                       </Text>
                     ) : null}
-                    {reminder}
+                    <NudgeReminder id={id!} remindAt={step?.remindAt} />
                     {saved ? (
                       <Pressable onPress={back.goBack} className="flex-row items-center justify-center rounded-2xl py-3 mb-4 active:opacity-80" style={{ backgroundColor: BLUE }}>
                         <Text className="text-[15px] font-semibold text-white">Done</Text>

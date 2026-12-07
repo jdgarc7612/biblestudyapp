@@ -10,7 +10,7 @@ import { growHref } from "../../constants/nav";
 import { AI_PURPLE } from "../../constants/ai";
 import { serifFont, serifTitle } from "../../constants/fonts";
 import { CARD, GrowList, GrowRow, KICKER, type IconColor } from "../../components/grow/ui";
-import { useAccount } from "../../lib/auth/account";
+import { useSettled } from "../../hooks/use-nudge-tip";
 import { chapterTitle, getBook } from "../../lib/bible";
 import { localDateString } from "../../lib/date";
 import {
@@ -25,13 +25,13 @@ import { StorageNotice } from "../../components/home/storage-notice";
 import { RestoreStreakCard } from "../../components/home/restore-streak";
 import { liveStreak } from "../../lib/journey";
 import { listPrayers, nextCheckIn, type PrayerItem } from "../../lib/journal";
-import { dueStep, type WalkStepItem } from "../../lib/nudges";
+import { homeNudgeCard, type WalkStepItem } from "../../lib/nudges";
 import { buildReviewQueue, deckSummary } from "../../lib/memory";
 import { finishedADayOn, getPlan, nextDay, readingsLabel, type StudyPlan } from "../../lib/plans";
 import { getVerseOfTheDay } from "../../lib/verse-of-the-day";
 import { useAppStore } from "../../store/useAppStore";
 import { WhyNote } from "../../components/ui/why-note";
-import { NudgeButton } from "../../components/nudge-button";
+import { NUDGE_FILL, NudgeButton } from "../../components/nudge-button";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -44,19 +44,6 @@ function getGreeting() {
 }
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-
-/** True once this device's saved data is loaded and, if signed in, the account's copy is merged in. */
-function useSettled() {
-  const [hydrated, setHydrated] = useState(() => useAppStore.persist.hasHydrated());
-  useEffect(() => {
-    if (useAppStore.persist.hasHydrated()) setHydrated(true);
-    return useAppStore.persist.onFinishHydration(() => setHydrated(true));
-  }, []);
-  const accountReady = useAccount((s) => s.ready);
-  const userId = useAccount((s) => s.user?.id ?? null);
-  const syncedUserId = useAppStore((s) => s.syncedUserId);
-  return hydrated && accountReady && (!userId || syncedUserId === userId);
-}
 
 type Tile = "reading" | "study" | "memory" | "journal";
 
@@ -397,7 +384,8 @@ export default function HomeScreen() {
             <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300 mt-2.5">Read and study ›</Text>
           </Pressable>
 
-          <NudgeCheckIn />
+          <HomeNudgesCard />
+          <PrayerCheckIn />
 
           <View className="mt-7">
             <GrowList label="Your other habits">
@@ -599,18 +587,18 @@ interface TileProps {
  * how has it gone? Answered opens it to write how; Still praying sends it on to its next check-in.
  */
 /**
- * A nudge whose time to come back has come, asking how it went; with none due, a prayer check-in.
- * Only one of the two shows, so Home stays calm.
+ * Nudges on Home, under today's verse. A due nudge asks how it went. Otherwise a few of their
+ * own words, or a short invitation to save one. Prayer check-in is its own card.
  */
-function NudgeCheckIn() {
+function HomeNudgesCard() {
   const router = useRouter();
   const steps = useAppStore((s) => s.walkSteps);
   const setStepStatus = useAppStore((s) => s.setStepStatus);
   const setStepReminder = useAppStore((s) => s.setStepReminder);
   const [letGo, setLetGo] = useState<WalkStepItem | null>(null);
-  const due = dueStep(steps);
-  const step = letGo ?? due;
-  if (!step) return <PrayerCheckIn />;
+  const card = homeNudgeCard(steps);
+  const step = letGo ?? (card.kind === "check-in" ? card.step : null);
+  if (step) {
   const open = (outcome?: "did" | "later") => router.push({ pathname: "/nudge", params: { id: step.id, ...(outcome ? { outcome } : {}) } });
 
   return (
@@ -663,6 +651,53 @@ function NudgeCheckIn() {
           </View>
         </>
       )}
+    </View>
+  );
+  }
+
+  if (card.kind === "list") {
+    return (
+      <View className={`${CARD} px-4 py-4 mt-4`}>
+        <View className="flex-row items-center mb-1" style={{ gap: 6 }}>
+          <Ionicons name="footsteps" size={14} color={NUDGE_FILL} />
+          <Text className={KICKER}>Nudges</Text>
+        </View>
+        {card.items.map((item) => (
+          <Pressable
+            key={item.id}
+            onPress={() => router.push({ pathname: "/nudge", params: { id: item.id } })}
+            accessibilityRole="button"
+            accessibilityLabel={item.text}
+            className="py-1.5 active:opacity-70"
+          >
+            <Text style={{ fontFamily: serifFont }} numberOfLines={2} className="text-[16px] leading-6 text-gray-900 dark:text-gray-100">
+              {item.text}
+            </Text>
+          </Pressable>
+        ))}
+        <Pressable
+          onPress={() => router.push(growHref("pray"))}
+          accessibilityRole="link"
+          className="self-start mt-1.5 active:opacity-60"
+        >
+          <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">See all in Pray</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  return (
+    <View className={`${CARD} px-4 py-4 mt-4`}>
+      <Text className="text-[15px] leading-6 text-gray-800 dark:text-gray-100">Felt a nudge? Save it.</Text>
+      <Pressable
+        onPress={() => router.push("/nudge")}
+        accessibilityRole="button"
+        accessibilityLabel="Save a nudge"
+        className="self-start mt-3 rounded-full px-4 py-2 active:opacity-80"
+        style={{ backgroundColor: NUDGE_FILL }}
+      >
+        <Text className="text-[14px] font-semibold text-white">Save a nudge</Text>
+      </Pressable>
     </View>
   );
 }

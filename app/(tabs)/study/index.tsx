@@ -9,11 +9,13 @@ import { StudiesSection, studyDayWaiting } from "../../../components/grow/studie
 import { GROW_SECTIONS, GROW_TAB, isGrowSection, type GrowSection } from "../../../constants/nav";
 import { MemoryPanel } from "../../../components/study/memory-panel";
 import { nextCheckIn } from "../../../lib/journal";
+import { dueStep } from "../../../lib/nudges";
 import { reviewNudgeCount } from "../../../lib/memory";
 import { useAppStore } from "../../../store/useAppStore";
 import { BackButton } from "../../../components/back-button";
 import { serifTitle } from "../../../constants/fonts";
-import { NudgeButton } from "../../../components/nudge-button";
+import { NudgeButton, NudgeTip } from "../../../components/nudge-button";
+import { useNudgeTip } from "../../../hooks/use-nudge-tip";
 
 const EARTH = "#C19A6B";
 
@@ -31,6 +33,7 @@ function sectionFrom(section?: string, tab?: string): GrowSection | null {
  */
 export default function GrowScreen() {
   const router = useRouter();
+  const nudgeTip = useNudgeTip("grow");
   const { section, tab, show } = useLocalSearchParams<{ section?: string; tab?: string; show?: string }>();
   const [side, setSide] = useState<GrowSection>(sectionFrom(section, tab) ?? "studies");
   useEffect(() => {
@@ -46,11 +49,12 @@ export default function GrowScreen() {
   const activePlanId = useAppStore((s) => s.activePlanId);
   const planProgress = useAppStore((s) => s.planProgress);
   const prayers = useAppStore((s) => s.prayerRequests);
+  const walkSteps = useAppStore((s) => s.walkSteps);
   const memoryDeck = useAppStore((s) => s.memoryDeck);
   const reviewDoneDate = useAppStore((s) => s.memoryReviewDoneDate);
   const waiting: Record<GrowSection, boolean> = {
     studies: studyDayWaiting(activePlanId, planProgress),
-    pray: nextCheckIn(prayers) !== null,
+    pray: nextCheckIn(prayers) !== null || dueStep(walkSteps) !== null,
     memory: reviewNudgeCount(memoryDeck, reviewDoneDate, null) > 0,
     journal: false,
   };
@@ -61,14 +65,38 @@ export default function GrowScreen() {
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 40, maxWidth: 720, width: "100%", alignSelf: "center" }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        onScrollBeginDrag={() => {
+          if (nudgeTip.open) nudgeTip.dismiss();
+        }}
       >
+        {nudgeTip.open ? (
+          <Pressable
+            onPress={nudgeTip.dismiss}
+            accessibilityRole="button"
+            accessibilityLabel="Dismiss"
+            style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, zIndex: 5 }}
+          />
+        ) : null}
+        <View style={{ zIndex: 20 }}>
         <BackButton onlyAfterLink className="self-start -ml-1 mb-3" />
-        <View className="flex-row items-center justify-between mt-1 mb-4" style={{ zIndex: 10 }}>
+        <View className="flex-row items-center justify-between mt-1" style={{ zIndex: 10 }}>
           <Text style={serifTitle} className="text-[30px] leading-10 text-gray-900 dark:text-white">
             {GROW_TAB}
           </Text>
           <NudgeButton />
         </View>
+        {nudgeTip.open ? (
+          <NudgeTip
+            align="end"
+            onDismiss={nudgeTip.dismiss}
+            onOpen={() => {
+              nudgeTip.dismiss();
+              router.push("/nudge");
+            }}
+          />
+        ) : null}
+        </View>
+        <View className="mb-4" />
 
         <View className="flex-row rounded-xl bg-[#EEF0F3] dark:bg-gray-800 p-[3px] mb-3" accessibilityRole="tablist">
           {GROW_SECTIONS.map(({ id, label }) => {

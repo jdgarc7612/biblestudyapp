@@ -2,10 +2,21 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 import {
+  canShiftMonth,
+  dateFromClock,
+  dayIsPast,
+  defaultReminderClock,
   deletedStep,
   dueStep,
+  homeNudgeCard,
+  lastNudgeSavedAt,
+  nudgeTipDecision,
   listSteps,
+  monthGrid,
   newNudge,
+  NUDGE_TIP_GAP_MS,
+  nudgeTipEligible,
+  openNudgeCount,
   reminderAt,
   reminderDays,
   whenLabel,
@@ -68,6 +79,90 @@ test("reminder days and labels follow the person's own calendar", () => {
   assert.equal(whenLabel(reminderAt(1, "morning", NOW), NOW), "Tomorrow at 8 AM");
   assert.equal(whenLabel(reminderAt(5, "midday", NOW), NOW), "Friday at 12 PM");
   assert.equal(whenLabel(reminderAt(8, "afternoon", NOW), NOW), "Dec 14 at 3 PM");
+});
+
+test("the badge counts nudges that are still open, including not yet", () => {
+  const steps = {
+    a: newNudge("Call Sam", NOW),
+    b: withStatus(newNudge("Text Mom", NOW), "not_yet", NOW),
+    c: withStatus(newNudge("did", NOW), "acted", NOW),
+    d: withStatus(newNudge("let go", NOW), "let_go", NOW),
+    e: deletedStep(newNudge("gone", NOW), NOW),
+  };
+  assert.equal(openNudgeCount(steps), 2);
+  assert.equal(openNudgeCount({}), 0);
+  assert.equal(lastNudgeSavedAt(steps), NOW);
+  assert.equal(lastNudgeSavedAt({}), null);
+});
+
+test("the Home card invites, lists a few of their words, or asks how a due one went", () => {
+  assert.equal(homeNudgeCard({}, NOW).kind, "prompt");
+  const open = {
+    a: newNudge("Call Sam about Sunday", NOW - 3 * HOUR),
+    b: newNudge("Write the note I kept putting off", NOW - HOUR),
+    c: newNudge("Sit with Psalm 23 before bed", NOW - 2 * HOUR),
+    d: newNudge("One more, past the preview", NOW - 4 * HOUR),
+  };
+  const list = homeNudgeCard(open, NOW);
+  assert.equal(list.kind, "list");
+  if (list.kind !== "list") return;
+  assert.equal(list.total, 4);
+  assert.deepEqual(list.items.map((s) => s.text), [
+    "Write the note I kept putting off",
+    "Sit with Psalm 23 before bed",
+    "Call Sam about Sunday",
+  ]);
+  const due = { ...open, e: withReminder(newNudge("Check on Dana", NOW - 9 * HOUR), NOW - 30_000, NOW) };
+  const check = homeNudgeCard(due, NOW);
+  assert.equal(check.kind, "check-in");
+  if (check.kind !== "check-in") return;
+  assert.equal(check.step.text, "Check on Dana");
+});
+
+test("the nudge tip waits for onboarding, an open nudge, a recent save, and a week between showings", () => {
+  const base = { now: NOW, onboardingDone: true, openCount: 0, lastSavedAt: null, lastShownAt: null };
+  assert.equal(nudgeTipEligible(base), true);
+  assert.equal(nudgeTipEligible({ ...base, onboardingDone: false }), false, "first launch, before the goal question");
+  assert.equal(nudgeTipEligible({ ...base, openCount: 2 }), false);
+  assert.equal(nudgeTipEligible({ ...base, lastSavedAt: NOW - 2 * 86_400_000 }), false, "saved two days ago");
+  assert.equal(nudgeTipEligible({ ...base, lastSavedAt: NOW - NUDGE_TIP_GAP_MS }), true, "saved seven days ago");
+  assert.equal(nudgeTipEligible({ ...base, lastShownAt: NOW - 3 * 86_400_000 }), false);
+  assert.equal(nudgeTipEligible({ ...base, lastShownAt: NOW - NUDGE_TIP_GAP_MS }), true);
+  assert.equal(nudgeTipEligible({ ...base, legacyTipSeen: true }), false, "the old one-time tip still counts");
+  assert.equal(nudgeTipEligible({ ...base, legacyTipSeen: true, lastShownAt: NOW - NUDGE_TIP_GAP_MS - HOUR }), true);
+});
+
+test("the empty Home card hides the tip and does not use up the week", () => {
+  const eligible = nudgeTipEligible({ now: NOW, onboardingDone: true, openCount: 0, lastSavedAt: null, lastShownAt: null });
+  assert.equal(eligible, true);
+  assert.equal(homeNudgeCard({}, NOW).kind, "prompt");
+  const hidden = nudgeTipDecision({ place: "home", eligible, homeCard: "prompt", now: NOW });
+  assert.equal(hidden.show, false);
+  assert.equal(hidden.recordShownAt, null);
+  const onRead = nudgeTipDecision({ place: "read", eligible, homeCard: "prompt", now: NOW });
+  const onGrow = nudgeTipDecision({ place: "grow", eligible, homeCard: "prompt", now: NOW });
+  assert.equal(onRead.show, true);
+  assert.equal(onRead.recordShownAt, NOW);
+  assert.equal(onGrow.show, true);
+  assert.equal(onGrow.recordShownAt, NOW);
+  assert.equal(nudgeTipDecision({ place: "read", eligible: false, homeCard: "prompt", now: NOW }).show, false);
+  assert.equal(nudgeTipDecision({ place: "home", eligible, homeCard: "list", now: NOW }).recordShownAt, NOW);
+});
+
+test("a specific day and time is a moment on that calendar day", () => {
+  const tomorrow = defaultReminderClock(NOW);
+  assert.equal(new Date(dateFromClock(tomorrow)).getDate(), 7);
+  assert.equal(new Date(dateFromClock(tomorrow)).getHours(), 8);
+  const at = dateFromClock({ year: 2026, month: 11, day: 20, hour: 9, minute: 30 });
+  assert.equal(whenLabel(at, NOW), "Dec 20 at 9:30 AM");
+  assert.equal(dayIsPast(2026, 11, 5, NOW), true);
+  assert.equal(dayIsPast(2026, 11, 6, NOW), false);
+  assert.equal(canShiftMonth(2026, 11, -1, NOW), false);
+  assert.equal(canShiftMonth(2026, 11, 1, NOW), true);
+  assert.equal(canShiftMonth(2027, 11, 1, NOW), false);
+  const grid = monthGrid(2026, 11);
+  assert.equal(grid.length % 7, 0);
+  assert.equal(grid[2], 1, "December 2026 starts on a Tuesday");
 });
 
 test("sync: nudges merge by id, deletions win, and old accounts have none", () => {
