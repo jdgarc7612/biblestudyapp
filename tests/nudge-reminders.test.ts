@@ -16,9 +16,17 @@ import {
   reduceReminderQueue,
   reminderRpcOutcome,
   changeShowText,
+  classifyExpoTicket,
+  classifyPushStatus,
+  clipNudgeError,
+  decideNudgeDelivery,
   learnShowText,
+  lockScreenAlreadyAsked,
+  lockScreenStorageKey,
   pendingReminderBodies,
+  queueForUser,
   scheduleBody,
+  showTextAfterLockChoice,
   snapQuarterHour,
   snoozeAt,
   stepQuarterMinute,
@@ -240,6 +248,27 @@ test("the offline queue keeps the latest call per nudge, and a missing function 
   const other = reduceReminderQueue(cancelled, { op: "schedule", itemId: "step-b", sendAt: "t3", title: "Midday", line: "Write" });
   assert.deepEqual(other.map((j) => j.itemId).sort(), ["step-a", "step-b"]);
 
+  const shared = [
+    { op: "schedule" as const, userId: "alice", itemId: "step-a", sendAt: "t1", title: "Morning", line: "Call Sam" },
+    { op: "cancel" as const, userId: "bob", itemId: "step-a" },
+  ];
+  const aliceNext = reduceReminderQueue(shared, { op: "schedule", userId: "alice", itemId: "step-a", sendAt: "t9", title: "Evening", line: "" });
+  assert.equal(aliceNext.length, 2);
+  assert.equal(aliceNext.find((job) => job.userId === "bob")?.op, "cancel");
+  assert.equal(aliceNext.find((job) => job.userId === "alice")?.sendAt, "t9");
+
+  const forAlice = queueForUser(
+    [
+      ...aliceNext,
+      { op: "schedule", itemId: "step-old", sendAt: "t0", line: "no account" },
+    ],
+    "alice"
+  );
+  assert.deepEqual(forAlice.keep.map((job) => job.userId), ["alice"]);
+  assert.equal(forAlice.drop.length, 2);
+  assert.equal(JSON.stringify(forAlice.keep).includes("Sam"), false);
+  assert.equal(queueForUser([], "alice").keep.length, 0);
+
   assert.equal(reminderRpcOutcome(null), "ok");
   assert.equal(reminderRpcOutcome({ code: "PGRST202", message: "Could not find the function public.schedule_nudge_reminder" }), "missing");
   assert.equal(reminderRpcOutcome({ code: "42883" }), "missing");
@@ -282,4 +311,81 @@ test("turning off show-text stores an empty line, and turning it back on restore
   assert.equal(turnedOff.rewrite, true);
   assert.equal(turnedOff.gate.showText, false);
   assert.equal(changeShowText(turnedOff.gate, false).rewrite, false);
+});
+
+test("a temporary delivery failure is tried again, and a gone device is not", () => {
+  const now = Date.parse("2026-12-06T20:00:00.000Z");
+  const later = "2026-12-06T20:15:00.000Z";
+  const blip = { sent: 0, transient: 1, liveLeft: 1 };
+
+  assert.equal(classifyPushStatus("network"), "transient");
+  assert.equal(classifyPushStatus(429), "transient");
+  assert.equal(classifyPushStatus(503), "transient");
+  assert.equal(classifyPushStatus(500), "transient");
+  assert.equal(classifyPushStatus(410), "gone");
+  assert.equal(classifyPushStatus(404), "gone");
+  assert.equal(classifyPushStatus(201), "ok");
+  assert.equal(classifyPushStatus(400), "other");
+  assert.equal(classifyExpoTicket("ok", undefined), "ok");
+  assert.equal(classifyExpoTicket("error", "DeviceNotRegistered"), "gone");
+  assert.equal(classifyExpoTicket(undefined, undefined), "transient");
+  assert.equal(classifyExpoTicket("error", "MessageTooBig"), "other");
+
+  const first = decideNudgeDelivery(blip, 0, now, "expo 503");
+  assert.equal(first.action, "release");
+  if (first.action !== "release") return;
+  assert.equal(first.attempts, 1);
+  assert.equal(first.lastError, "expo 503");
+  assert.equal(first.sendAt, later);
+  assert.equal("clearLine" in first, false);
+
+  const second = decideNudgeDelivery(blip, 1, now, "web 429");
+  assert.equal(second.action, "release");
+  if (second.action !== "release") return;
+  assert.equal(second.attempts, 2);
+
+  const third = decideNudgeDelivery(blip, 2, now, "web network");
+  assert.equal(third.action, "keep");
+  if (third.action !== "keep") return;
+  assert.equal(third.clearLine, true);
+  assert.equal(third.attempts, 3);
+  assert.equal(third.lastError, "web network");
+
+  const delivered = decideNudgeDelivery({ sent: 1, transient: 1, liveLeft: 2 }, 0, now, "expo 503");
+  assert.deepEqual(delivered, { action: "keep", clearLine: true });
+
+  const gone = decideNudgeDelivery({ sent: 0, transient: 0, liveLeft: 0 }, 0, now, "gone");
+  assert.deepEqual(gone, { action: "keep", clearLine: true });
+  const noDevice = decideNudgeDelivery({ sent: 0, transient: 1, liveLeft: 0 }, 0, now, "expo network");
+  assert.equal(noDevice.action, "keep");
+  if (noDevice.action !== "keep") return;
+  assert.equal(noDevice.attempts, undefined);
+
+  const permanent = decideNudgeDelivery({ sent: 0, transient: 0, liveLeft: 1 }, 0, now, "web 400");
+  assert.deepEqual(permanent, { action: "keep", clearLine: true });
+
+  const long = "x".repeat(250);
+  assert.equal(clipNudgeError(long).length, 200);
+  assert.equal(clipNudgeError("  "), "temporary delivery failure");
+  const clipped = decideNudgeDelivery(blip, 0, now, long);
+  if (clipped.action !== "release") return;
+  assert.equal(clipped.lastError.length, 200);
+  assert.equal(clipped.lastError.includes(" "), false);
+});
+
+test("the lock-screen question is once per account, and skipping leaves the words on", () => {
+  assert.equal(lockScreenStorageKey("alice"), "omeora-nudge-lock-screen:alice");
+  assert.equal(lockScreenStorageKey("bob"), "omeora-nudge-lock-screen:bob");
+  assert.notEqual(lockScreenStorageKey("alice"), lockScreenStorageKey("bob"));
+  assert.equal(lockScreenStorageKey(null), "omeora-nudge-lock-screen:guest");
+  assert.equal(lockScreenStorageKey("  "), "omeora-nudge-lock-screen:guest");
+  assert.equal(lockScreenAlreadyAsked("asked"), true);
+  assert.equal(lockScreenAlreadyAsked(null), false);
+  assert.equal(lockScreenAlreadyAsked("words"), false);
+
+  assert.equal(showTextAfterLockChoice(true, "skip"), true);
+  assert.equal(showTextAfterLockChoice(true, null), true);
+  assert.equal(showTextAfterLockChoice(false, "skip"), false);
+  assert.equal(showTextAfterLockChoice(true, "private"), false);
+  assert.equal(showTextAfterLockChoice(false, "words"), true);
 });

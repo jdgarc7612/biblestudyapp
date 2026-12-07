@@ -266,14 +266,129 @@ export function planNudgeSends(
 export interface ReminderJob {
   op: "schedule" | "cancel";
   itemId: string;
+  /** The account that queued this. A job without one is dropped, never run for someone else. */
+  userId?: string;
   sendAt?: string;
   title?: string;
   line?: string;
 }
 
-/** One waiting call per nudge. The latest schedule or cancel replaces the earlier one. */
+function sameQueuedNudge(a: ReminderJob, b: ReminderJob): boolean {
+  if (a.itemId !== b.itemId) return false;
+  if (a.userId && b.userId) return a.userId === b.userId;
+  return true;
+}
+
+/** One waiting call per nudge, for that account. Another account's job for the same id stays. */
 export function reduceReminderQueue(queue: readonly ReminderJob[], job: ReminderJob): ReminderJob[] {
-  return [...queue.filter((item) => item.itemId !== job.itemId), job];
+  return [...queue.filter((item) => !sameQueuedNudge(item, job)), job];
+}
+
+/**
+ * Jobs this signed-in account may run. Anything queued by someone else, or with no account,
+ * is dropped and never sent.
+ */
+export function queueForUser(queue: readonly ReminderJob[], userId: string): { keep: ReminderJob[]; drop: ReminderJob[] } {
+  const keep: ReminderJob[] = [];
+  const drop: ReminderJob[] = [];
+  for (const job of queue) {
+    if (job.userId === userId) keep.push(job);
+    else drop.push(job);
+  }
+  return { keep, drop };
+}
+
+/** How many times a nudge notification may fail for a temporary reason before we stop. */
+export const NUDGE_MAX_ATTEMPTS = 3;
+/** Wait this long before the next try, matching the 15-minute schedule. */
+export const NUDGE_RETRY_MS = 15 * 60 * 1000;
+export const NUDGE_ERROR_MAX = 200;
+
+export type PushFailureKind = "ok" | "gone" | "transient" | "other";
+
+/**
+ * A Web Push or Expo HTTP result. Network, 429, and 5xx can be tried again. 404 and 410 mean
+ * the device is gone. Anything else is left as it is.
+ */
+export function classifyPushStatus(status: number | "network"): PushFailureKind {
+  if (status === "network") return "transient";
+  if (status >= 200 && status < 300) return "ok";
+  if (status === 404 || status === 410) return "gone";
+  if (status === 429 || status >= 500) return "transient";
+  return "other";
+}
+
+/**
+ * One Expo ticket after the HTTP call itself succeeded. A missing ticket is a blip. The push
+ * service saying the device is gone is not.
+ */
+export function classifyExpoTicket(status: string | undefined, error: string | null | undefined): PushFailureKind {
+  if (status === "ok") return "ok";
+  if (error === "DeviceNotRegistered") return "gone";
+  if (!status) return "transient";
+  return "other";
+}
+
+/** Stored on the row. Never the nudge's words, and never longer than the column allows. */
+export function clipNudgeError(message: string): string {
+  const clean = message.replace(/\s+/g, " ").trim() || "temporary delivery failure";
+  return clean.length <= NUDGE_ERROR_MAX ? clean : clean.slice(0, NUDGE_ERROR_MAX);
+}
+
+export interface NudgeDeliveryFacts {
+  /** Devices that accepted the notification. */
+  sent: number;
+  /** Devices that failed because of the network, HTTP 429, or HTTP 5xx. */
+  transient: number;
+  /** Devices still registered for this person after the attempt. */
+  liveLeft: number;
+}
+
+export type NudgeDeliveryDecision =
+  | { action: "keep"; clearLine: true; attempts?: number; lastError?: string }
+  | { action: "release"; attempts: number; lastError: string; sendAt: string };
+
+/**
+ * What to do after the row was claimed. A successful send stays claimed, and so does a failure
+ * that isn't worth another try: no live device left, or a result that isn't a temporary blip
+ * (a device the push service says is gone, or any status other than network, 429, or 5xx).
+ * A temporary failure with a device still registered releases the claim, counts the attempt,
+ * and waits 15 minutes. The third such failure stays claimed.
+ */
+export function decideNudgeDelivery(
+  facts: NudgeDeliveryFacts,
+  attempts: number,
+  now: number,
+  error: string
+): NudgeDeliveryDecision {
+  const retry = facts.sent === 0 && facts.transient > 0 && facts.liveLeft > 0;
+  if (!retry) return { action: "keep", clearLine: true };
+  const next = attempts + 1;
+  const lastError = clipNudgeError(error);
+  if (next >= NUDGE_MAX_ATTEMPTS) return { action: "keep", clearLine: true, attempts: next, lastError };
+  return { action: "release", attempts: next, lastError, sendAt: new Date(now + NUDGE_RETRY_MS).toISOString() };
+}
+
+/** Local mark that this person has already been asked about the lock screen. One key per account. */
+export function lockScreenStorageKey(userId: string | null | undefined): string {
+  const id = userId?.trim();
+  return `omeora-nudge-lock-screen:${id ? id : "guest"}`;
+}
+
+export function lockScreenAlreadyAsked(stored: string | null | undefined): boolean {
+  return stored === "asked";
+}
+
+export type LockScreenChoice = "words" | "private" | "skip";
+
+/**
+ * What `nudge_show_text` becomes. Skip, or being asked again, leaves the current value, which
+ * starts on. Showing their words turns it on. Keeping it private turns it off.
+ */
+export function showTextAfterLockChoice(current: boolean, choice: LockScreenChoice | null): boolean {
+  if (choice === "private") return false;
+  if (choice === "words") return true;
+  return current;
 }
 
 /**

@@ -80,7 +80,5 @@ export function verseCheckNote(check: VerseCheck): string {
     return `${list} ${verb} in the Bible, so ${missing.length === 1 ? "it isn't" : "they aren't"} linked. Treat that part with care.`;
   }
   if (!real) return "";
-  return real === 1
-    ? "The verse cited here is in the Bible. Tap it to read it in context."
-    : `All ${real} verses cited here are in the Bible. Tap one to read it in context.`;
+  return "Every verse Ora cites opens right in your Bible, so you can check it.";
 }
