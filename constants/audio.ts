@@ -5,6 +5,9 @@
  */
 export const AUDIO_BASE = "https://pub-3949372ba9834f148e30c24d3d6079ab.r2.dev";
 
+/** Credit for Omeora’s pre-generated recording, not device text-to-speech. */
+export const BSB_AUDIO_CREDIT = "AI narration by Omeora, based on the Berean Standard Bible";
+
 /** Playback speeds offered in the player, slowest first. */
 export const AUDIO_RATES = [1, 1.25, 1.5, 1.75, 2] as const;
 
