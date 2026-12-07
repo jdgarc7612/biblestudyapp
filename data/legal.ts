@@ -31,7 +31,7 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "The short version",
     body: [
-      "Omeora is a Bible study app. We collect as little as we can, we never sell your information, and there are no ads. We use Google Analytics to count visits and see which screens get used, without your name, email or anything you write. If you don't make an account, your study stays on your device.",
+      "Omeora is a Bible study app. We collect as little as we can, we never sell your information, and there are no ads. This policy covers the Omeora app. The public website and its early-access signup have a separate privacy notice.",
     ],
   },
   {
@@ -73,16 +73,16 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "Google Analytics",
     body: [
-      "On the web app and on omeora.com, we use Google Analytics to understand traffic: how many people visit, which pages and screens they open, and a few actions like signing up, adding a memory verse, finishing a memory review or playing a verse aloud. Google sees your IP address and browser details, as it does for any site it measures.",
-      "We send only the page address, never your email, name, account, notes, prayers, nudges, journal or AI conversations. We've turned off Google's advertising features, we don't use it for ads, and we don't sell this data. The iPhone and Android apps don't use it. You can block it with your browser's privacy settings or an ad blocker, and the app works the same.",
+      "In the web app at app.omeora.com, we use Google Analytics to understand which screens and features people use. The app reports page paths and selected actions such as signing up, adding a memory verse, finishing a memory review or playing a verse aloud. Google sees your IP address and browser details, as it does for any site it measures.",
+      "Our app's analytics code does not include your email, name, account ID, notes, prayers, nudges, journal entries or AI conversations in the events it sends. The app does not use Google Analytics for ads. The native iPhone and Android apps don't use Google Analytics.",
     ],
   },
   {
     heading: "Cookies",
     body: [
-      "Some cookies and browser storage are needed for Omeora to work: keeping you signed in, saving your study on your device when you don't have an account, and remembering your cookie choice (a cookie called omeora_consent, kept for a year).",
-      "Google Analytics sets its own cookies (named _ga) on omeora.com and the web app to tell visits apart. If you're in the EU, the EEA, the UK or Switzerland, we ask first, and Google Analytics only runs if you choose Accept. Everywhere else it's on unless you turn it off.",
-      "You can change your choice anytime with Cookie settings at the bottom of omeora.com or Change your cookie choice at the end of this page, or block cookies in your browser.",
+      "The web app uses cookies and browser storage to keep you signed in and to save study data on your device when you don't have an account. It uses a separate cookie called omeora_consent to remember your analytics choice for one year.",
+      "When Google Analytics runs in the web app, it uses cookies such as _ga. The web app uses your browser's time zone to decide whether to show its analytics prompt, and sets Google Analytics storage to off by default for the EU, EEA, UK and Switzerland. If the app shows the prompt, it waits for your choice before loading Google Analytics. For other visitors, analytics can start unless declined.",
+      "In the web app, use Change your cookie choice at the end of this page to update your preference. You can also block cookies in your browser.",
     ],
   },
   {
@@ -118,8 +118,8 @@ export const PRIVACY: LegalSection[] = [
       "• Supabase stores accounts, synced study, test activity and feedback.",
       "• Cloudflare runs our Ask Ora server. It sees your IP address, which we use only to slow down floods of requests.",
       "• Anthropic writes Ask Ora answers, study hints, reflections and verse suggestions.",
-      "• GitHub hosts the Omeora website.",
-      "• Google Analytics counts visits and page views on the website and web app.",
+      "• For services used to host the public website or manage early access, see the separate website privacy notice.",
+      "• Google Analytics measures activity in the web app.",
       "• Apple and Google, only if you choose to sign in with them.",
       "• Expo, Apple and Google deliver reminder notifications on the phone apps. Web push delivers them in the browser.",
       "Each of them handles data under its own privacy policy. We don't share your information with anyone else, and we never sell it.",
