@@ -193,7 +193,8 @@ export const TERMS: LegalSection[] = [
   {
     heading: "Bible text and sources",
     body: [
-      "The Berean Standard Bible, World English Bible and King James Version are in the public domain. Original-language data comes from the Berean interlinear (public domain) and STEPBible lexicons (CC BY 4.0). Cross-references come from OpenBible.info (CC BY). Place locations come from OpenBible.info's Bible Geocoding Data (CC BY 4.0), and maps are drawn from Natural Earth (public domain).",
+      "Omeora’s audio narration is AI-generated from the Berean Standard Bible. It is not Berean’s official recording.",
+      "The Berean Standard Bible and World English Bible texts are dedicated to the public domain. Rights in the King James Version can vary by country. Original-language data comes from the Berean interlinear (public domain) and STEPBible lexicons (CC BY 4.0). Cross-references come from OpenBible.info (CC BY). Place locations come from OpenBible.info's Bible Geocoding Data (CC BY 4.0), and maps are drawn from Natural Earth (public domain).",
     ],
   },
   {

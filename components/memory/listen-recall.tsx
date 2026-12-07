@@ -3,6 +3,7 @@ import { useFocusEffect } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
+import { BSB_AUDIO_CREDIT } from "../../constants/audio";
 import { serifFont } from "../../constants/fonts";
 import { analyticsEvent } from "../../lib/analytics";
 import {
@@ -268,7 +269,7 @@ export function ListenRecall({
               />
             </View>
             <Text className="text-xs text-gray-500 dark:text-gray-400 text-center mt-3">
-              {recording ? "Read by the BSB Audio Bible" : "Read by your device's voice"}
+              {recording ? BSB_AUDIO_CREDIT : "Read by your device's voice"}
             </Text>
           </>
         ) : (
