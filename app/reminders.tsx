@@ -233,6 +233,36 @@ export default function RemindersScreen() {
                       </View>
                     );
                   })}
+                  <View className="flex-row items-center px-4 py-3.5" style={{ borderTopWidth: 1, borderTopColor: "#9CA3AF26" }}>
+                    <Ionicons name="footsteps-outline" size={19} color={settings.nudges ? BLUE : "#9CA3AF"} />
+                    <View className="flex-1 ml-3 pr-2">
+                      <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">Nudges</Text>
+                      <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">At the time you chose for a nudge you saved</Text>
+                    </View>
+                    <Switch
+                      value={settings.nudges}
+                      onValueChange={(v) => void save({ ...settings, nudges: v })}
+                      trackColor={{ false: dark ? "#374151" : "#D1D5DB", true: BLUE }}
+                      thumbColor="#FFFFFF"
+                      {...({ activeThumbColor: "#FFFFFF" } as object)}
+                      accessibilityLabel="Nudges"
+                    />
+                  </View>
+                  <View className="flex-row items-center px-4 py-3.5" style={{ borderTopWidth: 1, borderTopColor: "#9CA3AF26" }}>
+                    <Ionicons name="chatbubble-ellipses-outline" size={19} color={settings.nudge_show_text ? BLUE : "#9CA3AF"} />
+                    <View className="flex-1 ml-3 pr-2">
+                      <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">Show what I wrote in the notification</Text>
+                      <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Off, it only says to open your nudge</Text>
+                    </View>
+                    <Switch
+                      value={settings.nudge_show_text}
+                      onValueChange={(v) => void save({ ...settings, nudge_show_text: v })}
+                      trackColor={{ false: dark ? "#374151" : "#D1D5DB", true: BLUE }}
+                      thumbColor="#FFFFFF"
+                      {...({ activeThumbColor: "#FFFFFF" } as object)}
+                      accessibilityLabel="Show what I wrote in the notification"
+                    />
+                  </View>
                 </View>
                 <Text className="text-xs text-gray-400 dark:text-gray-400 mt-2 px-1 leading-5">
                   Times are in your time zone ({deviceTimeZone().replace(/_/g, " ")}). Reminders set for the same time arrive together.

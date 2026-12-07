@@ -25,7 +25,9 @@ import { StorageNotice } from "../../components/home/storage-notice";
 import { RestoreStreakCard } from "../../components/home/restore-streak";
 import { liveStreak } from "../../lib/journey";
 import { listPrayers, nextCheckIn, type PrayerItem } from "../../lib/journal";
+import { snoozeAt } from "../../lib/nudge-reminders";
 import { homeNudgeCard, type WalkStepItem } from "../../lib/nudges";
+import { deviceTimeZone } from "../../lib/reminder-facts";
 import { buildReviewQueue, deckSummary } from "../../lib/memory";
 import { finishedADayOn, getPlan, nextDay, readingsLabel, type StudyPlan } from "../../lib/plans";
 import { getVerseOfTheDay } from "../../lib/verse-of-the-day";
@@ -649,6 +651,13 @@ function HomeNudgesCard() {
               </Pressable>
             ))}
           </View>
+          <Pressable
+            onPress={() => setStepReminder(step.id, snoozeAt(Date.now(), deviceTimeZone()))}
+            accessibilityRole="button"
+            className="self-start mt-2.5 active:opacity-60"
+          >
+            <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">Remind me later</Text>
+          </Pressable>
         </>
       )}
     </View>

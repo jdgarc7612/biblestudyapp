@@ -26,6 +26,11 @@ export interface WalkStep {
   verse?: JournalVerse;
   /** When to come back to it, or none. */
   remindAt?: number | null;
+  /**
+   * The notification line, when they edited it to differ from `text`. Absent means the
+   * notification uses their nudge. Never a note about how it went.
+   */
+  notifyLine?: string;
   /** How it went, in their words (optional), once they did it. */
   outcomeNote?: string;
   /** When it was marked done or let go. */
@@ -55,8 +60,24 @@ export function withStepVerse(step: WalkStep, verse: JournalVerse | null, now: n
   return { ...rest, ...(verse ? { verse } : {}), updatedAt: now };
 }
 
-export function withReminder(step: WalkStep, at: number | null, now: number): WalkStep {
-  return { ...step, remindAt: at, updatedAt: now };
+/**
+ * Sets when to come back. A line that differs from the nudge is kept for the notification;
+ * the same words, or clearing the time, don't keep a separate line.
+ */
+export function withReminder(step: WalkStep, at: number | null, now: number, line?: string | null): WalkStep {
+  if (at == null) {
+    const { notifyLine: _drop, ...rest } = step;
+    return { ...rest, remindAt: null, updatedAt: now };
+  }
+  const next: WalkStep = { ...step, remindAt: at, updatedAt: now };
+  if (line === undefined) return next;
+  const chosen = (line ?? "").trim().slice(0, 120);
+  const base = step.text.trim().slice(0, 120);
+  if (!chosen || chosen === base) {
+    const { notifyLine: _drop, ...rest } = next;
+    return rest;
+  }
+  return { ...next, notifyLine: chosen };
 }
 
 /**

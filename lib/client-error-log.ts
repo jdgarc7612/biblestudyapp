@@ -1,7 +1,8 @@
 /**
  * The rules for the crash log (lib/client-errors.ts), kept free of app imports so tests can run
  * them with plain Node. Only the error's name and message, the screen and the app version are
- * kept: never note, journal, prayer or AI text.
+ * kept: never note, journal, prayer, nudge or AI text. A nudge address is stored as the screen
+ * only, so a line in the path or the query never lands in the crash log.
  */
 
 export const MAX_ERRORS_PER_SESSION = 5;
@@ -20,6 +21,14 @@ export type SendResult = { code?: string } | null;
 /** PostgREST and Postgres codes for "there's no client_errors table yet". */
 const MISSING_TABLE = new Set(["PGRST205", "42P01", "PGRST106"]);
 
+/** The screen to store. Query strings are dropped, and a nudge path never keeps what follows. */
+export function safeErrorScreen(screen: string | null): string | null {
+  if (!screen) return null;
+  const path = screen.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  if (path === "/nudge" || path.startsWith("/nudge/")) return "/nudge";
+  return path.slice(0, 200);
+}
+
 export function errorRow(
   error: unknown,
   screen: string | null,
@@ -31,7 +40,7 @@ export function errorRow(
   return {
     name: (err?.name || "Error").slice(0, 120),
     message: (message || "Unknown error").slice(0, 500),
-    screen: screen ? screen.slice(0, 200) : null,
+    screen: safeErrorScreen(screen),
     app_version: appVersion.slice(0, 40) || null,
     platform: platform.slice(0, 40) || null,
   };

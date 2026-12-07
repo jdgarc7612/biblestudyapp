@@ -67,7 +67,7 @@ export const PRIVACY: LegalSection[] = [
     heading: "How you use Omeora (during the test)",
     body: [
       "While Omeora is in its private test, we record which screens and features you use when you're signed in, such as opening a chapter, a Setting card or Go Deeper, asking AI, or finishing a memory review, with the time, the book and chapter, and your device type. We use it only to see what's helpful and improve the app.",
-      "We never record the text of your notes, your Ask Ora questions or answers, your guided study answers, your study journal, or your journal entries, prayers and nudges this way. Only Josh can see this activity, and it's deleted with your account.",
+      "We never record the text of your notes, your Ask Ora questions or answers, your guided study answers, your study journal, or your journal entries, prayers and nudges this way. A nudge reminder's words aren't recorded here either. Only Josh can see this activity, and it's deleted with your account.",
     ],
   },
   {
@@ -105,6 +105,14 @@ export const PRIVACY: LegalSection[] = [
     ],
   },
   {
+    heading: "Nudge reminders",
+    body: [
+      "If you pick a time to come back to a nudge, we store that time and the short reminder line (what you wrote, or a line you edit) so we can send it then. We don't store how it went, or a history of old reminders.",
+      "The reminder passes through Expo and then Apple or Google on the iPhone and Android apps, or through web push in the browser, to reach your device. It can show on your lock screen. Turn off Show what I wrote in the notification and the notification only says to open your nudge. Your words aren't included.",
+      "The reminder line is deleted when you remove the reminder, delete the nudge, or delete your account.",
+    ],
+  },
+  {
     heading: "Who helps us run Omeora",
     body: [
       "• Supabase stores accounts, synced study, test activity and feedback.",
@@ -113,6 +121,7 @@ export const PRIVACY: LegalSection[] = [
       "• GitHub hosts the Omeora website.",
       "• Google Analytics counts visits and page views on the website and web app.",
       "• Apple and Google, only if you choose to sign in with them.",
+      "• Expo, Apple and Google deliver reminder notifications on the phone apps. Web push delivers them in the browser.",
       "Each of them handles data under its own privacy policy. We don't share your information with anyone else, and we never sell it.",
     ],
   },

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { createErrorLogger, errorRow, MAX_ERRORS_PER_SESSION, type ClientErrorRow } from "../lib/client-error-log";
+import { createErrorLogger, errorRow, MAX_ERRORS_PER_SESSION, safeErrorScreen, type ClientErrorRow } from "../lib/client-error-log";
 
 test("a crash row keeps only the name, message, screen and version, trimmed", () => {
   const err = new TypeError("x".repeat(900));
@@ -11,6 +11,8 @@ test("a crash row keeps only the name, message, screen and version, trimmed", ()
   assert.deepEqual(Object.keys(row).sort(), ["app_version", "message", "name", "platform", "screen"]);
   assert.equal(errorRow("boom", null, "", "ios").message, "boom");
   assert.equal(errorRow({}, null, "", "ios").name, "Error");
+  assert.equal(errorRow(new Error("x"), "/nudge?id=step-1&line=Call%20Sam", "1", "web").screen, "/nudge");
+  assert.equal(safeErrorScreen("/nudge/Call Sam about Sunday"), "/nudge");
 });
 
 test("at most five crashes are sent in a session", async () => {

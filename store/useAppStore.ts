@@ -81,6 +81,8 @@ import {
   type PrayerCategory,
   type PrayerRequest,
 } from "../lib/journal";
+import { cancelNudgePush, syncNudgeReminder } from "../lib/nudge-push";
+import { snapQuarterHour } from "../lib/nudge-reminders";
 import {
   deletedStep,
   makeStepId,
@@ -378,8 +380,8 @@ interface AppState {
   saveNudge: (id: string | null, text: string, verse?: JournalVerse) => string | null;
   /** Ties a nudge to a passage or, with null, to none. */
   setStepVerse: (id: string, verse: JournalVerse | null) => void;
-  /** When to come back to a nudge, or null for no reminder. */
-  setStepReminder: (id: string, at: number | null) => void;
+  /** When to come back to a nudge, or null for no reminder. `line` is the notification line, if they edited it. */
+  setStepReminder: (id: string, at: number | null, line?: string | null) => void;
   /** Did it, not yet, let it go, or back to open; with a note on how it went when done. */
   setStepStatus: (id: string, status: StepStatus, note?: string) => void;
   setStepOutcome: (id: string, note: string) => void;
@@ -1017,7 +1019,10 @@ export const useAppStore = create<AppState>()(
           return newId;
         }
         if (!trimmed || trimmed === existing.text) return id;
+        const next = withText(existing, trimmed, Date.now());
         set((state) => ({ walkSteps: { ...state.walkSteps, [id!]: withText(existing, trimmed, Date.now()) } }));
+        // A future reminder is rescheduled. The words themselves are not logged.
+        if (next.remindAt && next.remindAt > Date.now()) syncNudgeReminder(id!, next);
         return id;
       },
 
@@ -1028,19 +1033,31 @@ export const useAppStore = create<AppState>()(
           return { walkSteps: { ...state.walkSteps, [id]: withStepVerse(step, verse, Date.now()) } };
         }),
 
-      setStepReminder: (id, at) =>
+      setStepReminder: (id, at, line) => {
+        const step = get().walkSteps[id];
+        if (!step || step.deleted) return;
+        // A time still ahead snaps to the quarter hour. One that has passed stays, so Home can ask how it went.
+        const when = at == null ? null : at <= Date.now() ? at : snapQuarterHour(at);
+        const next = withReminder(step, when, Date.now(), line);
         set((state) => {
-          const step = state.walkSteps[id];
-          if (!step || step.deleted) return state;
-          return { walkSteps: { ...state.walkSteps, [id]: withReminder(step, at, Date.now()) } };
-        }),
+          const current = state.walkSteps[id];
+          if (!current || current.deleted) return state;
+          return { walkSteps: { ...state.walkSteps, [id]: withReminder(current, when, Date.now(), line) } };
+        });
+        syncNudgeReminder(id, next);
+      },
 
-      setStepStatus: (id, status, note) =>
+      setStepStatus: (id, status, note) => {
+        const step = get().walkSteps[id];
+        if (!step || step.deleted) return;
+        const next = withStatus(step, status, Date.now(), note);
         set((state) => {
-          const step = state.walkSteps[id];
-          if (!step || step.deleted) return state;
-          return { walkSteps: { ...state.walkSteps, [id]: withStatus(step, status, Date.now(), note) } };
-        }),
+          const current = state.walkSteps[id];
+          if (!current || current.deleted) return state;
+          return { walkSteps: { ...state.walkSteps, [id]: withStatus(current, status, Date.now(), note) } };
+        });
+        if (next.status === "acted" || next.status === "let_go") void cancelNudgePush(id);
+      },
 
       setStepOutcome: (id, note) =>
         set((state) => {
@@ -1049,12 +1066,16 @@ export const useAppStore = create<AppState>()(
           return { walkSteps: { ...state.walkSteps, [id]: withOutcome(step, note, Date.now()) } };
         }),
 
-      deleteStep: (id) =>
+      deleteStep: (id) => {
+        const step = get().walkSteps[id];
+        if (!step || step.deleted) return;
         set((state) => {
-          const step = state.walkSteps[id];
-          if (!step || step.deleted) return state;
-          return { walkSteps: { ...state.walkSteps, [id]: deletedStep(step, Date.now()) } };
-        }),
+          const current = state.walkSteps[id];
+          if (!current || current.deleted) return state;
+          return { walkSteps: { ...state.walkSteps, [id]: deletedStep(current, Date.now()) } };
+        });
+        void cancelNudgePush(id);
+      },
 
       markNudgeTipSeen: () => set({ nudgeTipSeen: true }),
       markNudgeTipShown: (at) => set({ nudgeTipShownAt: at, nudgeTipSeen: true }),

@@ -12,6 +12,8 @@ test("chapter addresses count as reading a chapter", () => {
 test("ids are dropped from answer addresses, plans keep their id", () => {
   assert.deepEqual(normalizeScreen("/answers/abc123"), { screen: "/answers/[id]", detail: null });
   assert.deepEqual(normalizeScreen("/study/plans/meet-jesus"), { screen: "/study/plans/[id]", detail: "meet-jesus" });
+  assert.deepEqual(normalizeScreen("/nudge?id=step-1"), { screen: "/nudge", detail: null });
+  assert.deepEqual(normalizeScreen("/nudge/call-sam-about-sunday"), { screen: "/nudge", detail: null });
   assert.deepEqual(normalizeScreen("/"), { screen: "/", detail: null });
   assert.deepEqual(normalizeScreen("/profile/"), { screen: "/profile", detail: null });
 });

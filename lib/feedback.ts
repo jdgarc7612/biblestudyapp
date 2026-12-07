@@ -24,8 +24,11 @@ let lastScreen = "";
 const SKIP = ["/profile", "/feedback", "/privacy", "/terms", "/sign-in"];
 
 export function noteScreen(pathname: string) {
-  if (!pathname || SKIP.some((p) => pathname === p)) return;
-  lastScreen = pathname;
+  if (!pathname) return;
+  const path = pathname.split(/[?#]/)[0].replace(/\/+$/, "") || "/";
+  const screen = path === "/nudge" || path.startsWith("/nudge/") ? "/nudge" : path;
+  if (SKIP.some((p) => screen === p)) return;
+  lastScreen = screen;
 }
 
 export function appVersion() {

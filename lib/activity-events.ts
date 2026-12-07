@@ -3,8 +3,8 @@
  * Plain helpers (no React, no Supabase) so they can be tested. See lib/activity.ts.
  *
  * Only event names, screens and short details the app builds itself (a book and chapter, a plan
- * id, a study tab) are ever recorded. Never note text, Ask AI questions or answers, or study
- * answers.
+ * id, a study tab) are ever recorded. Never note text, Ask AI questions or answers, study
+ * answers, or a nudge's words.
  */
 
 export const ACTIVITY_EVENTS = {
@@ -79,6 +79,7 @@ const SCREEN_LABELS: Record<string, string> = {
   "/terms": "Terms of Use",
   "/shop": "Shop",
   "/reminders": "Reminders",
+  "/nudge": "A nudge",
   "/whats-new": "What's new",
   "/sign-in": "Sign in",
   "/welcome": "Welcome",
@@ -105,6 +106,8 @@ export function normalizeScreen(pathname: string): { screen: string; detail: str
   if ((parts[0] === "study" || parts[0] === "read") && parts[1] === "plans" && parts.length === 3) {
     return { screen: "/study/plans/[id]", detail: parts[2].slice(0, 80) };
   }
+  // A nudge's words stay out of the address we record. The id in the query is dropped with it.
+  if (parts[0] === "nudge") return { screen: "/nudge", detail: null };
   if (parts[0] === "answers" && parts.length === 2) return { screen: "/answers/[id]", detail: null };
   if (parts[0] === "memory" && parts[1] === "collection" && parts.length === 3) {
     return { screen: "/memory/collection/[id]", detail: parts[2].slice(0, 80) };

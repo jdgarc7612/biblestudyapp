@@ -44,13 +44,15 @@ export interface ReminderPrefs {
 }
 
 export interface ReminderMessage {
-  kind: ReminderType | "streak" | "memory-nudge" | "study-nudge" | "combined" | "test";
+  kind: ReminderType | "streak" | "memory-nudge" | "study-nudge" | "saved-nudge" | "combined" | "test";
   title: string;
   body: string;
   /** One line for when several reminders arrive at the same time and are sent as one. */
   short?: string;
   /** Where a tap opens, as an app path. */
   url: string;
+  /** Keeps two notifications from replacing each other. Never the person's words. */
+  tag?: string;
 }
 
 /** How long after the chosen time a missed run may still send (then the day is skipped). */

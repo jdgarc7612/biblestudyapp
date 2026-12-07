@@ -1,8 +1,9 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 
-import { DEEP_EARTH, EARTH } from "./journal/journal-ui";
+import { deviceTimeZone } from "../lib/reminder-facts";
+import { isQuietMoment, momentTitle, notificationLine, snapQuarterHour, snoozeAt, stepQuarterMinute } from "../lib/nudge-reminders";
 import {
   REMINDER_TIMES,
   canShiftMonth,
@@ -20,6 +21,7 @@ import {
   type ReminderTime,
 } from "../lib/nudges";
 import { useAppStore } from "../store/useAppStore";
+import { DEEP_EARTH, EARTH } from "./journal/journal-ui";
 
 const WEEK = ["S", "M", "T", "W", "T", "F", "S"];
 
@@ -31,20 +33,40 @@ function face(hour: number, minute: number) {
 
 /**
  * When to come back to a nudge: the quick Morning–Evening chips for the next week, or a specific
- * day and time. The reminder stays on this device and shows up on Home. Nothing is sent.
+ * day and time. It shows on Home. With reminders on, a notification goes out then too. The line
+ * they see here is the one on the notification, and they can change it before it's saved.
  */
 export function NudgeReminder({ id, remindAt }: { id: string; remindAt?: number | null }) {
   const setStepReminder = useAppStore((s) => s.setStepReminder);
+  const step = useAppStore((s) => s.walkSteps[id]);
   const now = Date.now();
   const [day, setDay] = useState<number | null>(null);
   const [custom, setCustom] = useState(false);
   const [clock, setClock] = useState<ReminderClock>(() => defaultReminderClock(now));
-  const at = dateFromClock(clock);
-  const past = at <= now;
+  const [picked, setPicked] = useState<number | null>(null);
+  const [line, setLine] = useState<string | null>(null);
+  const rawAt = dateFromClock(clock);
+  const at = snapQuarterHour(rawAt, now);
+  const past = rawAt <= now;
+  const chosen = custom ? (past ? null : at) : picked;
+  const previewLine = line ?? notificationLine(step?.text ?? "", step?.notifyLine);
+  const zone = deviceTimeZone();
   const shown = face(clock.hour, clock.minute);
   const grid = monthGrid(clock.year, clock.month);
 
   const setClockTo = (next: ReminderClock) => setClock(clampClockDay(next));
+  const stepMinute = (direction: 1 | -1) => {
+    const stepped = stepQuarterMinute(clock.minute, direction);
+    setClockTo({ ...clock, hour: (clock.hour + stepped.hourDelta + 24) % 24, minute: stepped.minute });
+  };
+  const saveChosen = () => {
+    if (chosen == null) return;
+    setStepReminder(id, chosen, previewLine);
+    setPicked(null);
+    setLine(null);
+    setDay(null);
+    setCustom(false);
+  };
 
   return (
     <View className="rounded-2xl bg-gray-50 dark:bg-gray-800/60 px-4 py-3.5 mb-4">
@@ -54,10 +76,20 @@ export function NudgeReminder({ id, remindAt }: { id: string; remindAt?: number 
         <Text className="text-xs text-gray-400 dark:text-gray-400">optional</Text>
       </View>
       {remindAt ? (
-        <View className="flex-row items-center mt-1.5">
-          <Text className="text-[14px] text-gray-700 dark:text-gray-200 flex-1">{whenLabel(remindAt, now)}</Text>
-          <Pressable onPress={() => setStepReminder(id, null)} hitSlop={8} accessibilityLabel="Remove the reminder">
-            <Ionicons name="close" size={16} color="#9CA3AF" />
+        <View className="mt-1.5">
+          <View className="flex-row items-center">
+            <Text className="text-[14px] text-gray-700 dark:text-gray-200 flex-1">{whenLabel(remindAt, now)}</Text>
+            <Pressable onPress={() => setStepReminder(id, null)} hitSlop={8} accessibilityLabel="Remove the reminder">
+              <Ionicons name="close" size={16} color="#9CA3AF" />
+            </Pressable>
+          </View>
+          <Pressable
+            onPress={() => setStepReminder(id, snoozeAt(now, zone))}
+            hitSlop={6}
+            className="self-start mt-2 active:opacity-60"
+            accessibilityRole="button"
+          >
+            <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">Remind me later</Text>
           </Pressable>
         </View>
       ) : (
@@ -85,19 +117,20 @@ export function NudgeReminder({ id, remindAt }: { id: string; remindAt?: number 
               {REMINDER_TIMES.map((t) => {
                 const when = reminderAt(day, t.id as ReminderTime, now);
                 const gone = when <= now;
+                const on = !custom && picked === when;
                 return (
                   <Pressable
                     key={t.id}
                     disabled={gone}
                     onPress={() => {
-                      setStepReminder(id, when);
-                      setDay(null);
+                      setCustom(false);
+                      setPicked(when);
                     }}
                     accessibilityState={{ disabled: gone }}
-                    className={`rounded-full px-3 py-1.5 bg-white dark:bg-gray-900 active:opacity-70 ${gone ? "opacity-40" : ""}`}
-                    style={{ borderWidth: 1, borderColor: `${EARTH}55` }}
+                    className={`rounded-full px-3 py-1.5 active:opacity-70 ${gone ? "opacity-40" : ""} ${on ? "" : "bg-white dark:bg-gray-900"}`}
+                    style={on ? { backgroundColor: EARTH } : { borderWidth: 1, borderColor: `${EARTH}55` }}
                   >
-                    <Text className="text-[13px] font-semibold" style={{ color: DEEP_EARTH }}>
+                    <Text className="text-[13px] font-semibold" style={{ color: on ? "#FFFFFF" : DEEP_EARTH }}>
                       {t.label} · {whenLabel(when, now).split(" at ")[1]}
                     </Text>
                   </Pressable>
@@ -190,12 +223,7 @@ export function NudgeReminder({ id, remindAt }: { id: string; remindAt?: number 
                   onLater={() => setClockTo({ ...clock, hour: (clock.hour + 1) % 24 })}
                 />
                 <Text className="text-[16px] font-semibold text-gray-500">:</Text>
-                <ClockStep
-                  label="Minute"
-                  value={shown.m}
-                  onEarlier={() => setClockTo({ ...clock, minute: (Math.round(clock.minute / 5) * 5 + 55) % 60 })}
-                  onLater={() => setClockTo({ ...clock, minute: (Math.round(clock.minute / 5) * 5 + 5) % 60 })}
-                />
+                <ClockStep label="Minute" value={shown.m} onEarlier={() => stepMinute(-1)} onLater={() => stepMinute(1)} />
                 <Pressable
                   onPress={() => setClockTo({ ...clock, hour: clock.hour < 12 ? clock.hour + 12 : clock.hour - 12 })}
                   accessibilityRole="button"
@@ -209,21 +237,47 @@ export function NudgeReminder({ id, remindAt }: { id: string; remindAt?: number 
                 </Pressable>
               </View>
 
+              {past ? (
+                <View className="mt-3 rounded-full py-2.5 items-center opacity-40" style={{ backgroundColor: EARTH }}>
+                  <Text className="text-[14px] font-semibold text-white">That time has already passed</Text>
+                </View>
+              ) : null}
+            </View>
+          ) : null}
+
+          {chosen != null ? (
+            <View className="mt-3 rounded-2xl bg-white dark:bg-gray-900 px-3.5 py-3" style={{ borderWidth: 1, borderColor: `${EARTH}55` }}>
+              <Text className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">Notification</Text>
+              <Text className="text-[14px] font-semibold text-gray-900 dark:text-white mt-1">{momentTitle(chosen)}</Text>
+              <TextInput
+                value={previewLine}
+                onChangeText={(value) => setLine(value.slice(0, 120))}
+                placeholder="The line on the notification"
+                placeholderTextColor="#9CA3AF"
+                multiline
+                maxLength={120}
+                accessibilityLabel="Notification line"
+                className="text-[14px] leading-5 text-gray-700 dark:text-gray-200 mt-0.5"
+              />
+              <Text className="text-[11px] leading-4 text-gray-400 mt-1">
+                {isQuietMoment(chosen, zone)
+                  ? "After 9 PM the notification waits until 7 AM. It can show on your lock screen."
+                  : "This can show on your lock screen. You can change the line."}
+              </Text>
               <Pressable
-                disabled={past}
-                onPress={() => setStepReminder(id, at)}
-                accessibilityState={{ disabled: past }}
-                className={`mt-3 rounded-full py-2.5 items-center active:opacity-80 ${past ? "opacity-40" : ""}`}
+                onPress={saveChosen}
+                accessibilityRole="button"
+                className="mt-3 rounded-full py-2.5 items-center active:opacity-80"
                 style={{ backgroundColor: EARTH }}
               >
-                <Text className="text-[14px] font-semibold text-white">
-                  {past ? "That time has already passed" : `Remind me ${whenLabel(at, now)}`}
-                </Text>
+                <Text className="text-[14px] font-semibold text-white">Remind me {whenLabel(chosen, now)}</Text>
               </Pressable>
             </View>
           ) : null}
 
-          <Text className="text-xs leading-5 text-gray-500 dark:text-gray-400 mt-2">It&apos;ll come back on your Home screen then.</Text>
+          <Text className="text-xs leading-5 text-gray-500 dark:text-gray-400 mt-2">
+            It&apos;ll come back on your Home screen then. With reminders on, a notification comes too.
+          </Text>
         </>
       )}
     </View>

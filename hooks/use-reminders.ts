@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { AppState } from "react-native";
 
 import { useAccount } from "../lib/auth/account";
+import { flushNudgeReminders } from "../lib/nudge-push";
 import { onReminderTap, refreshThisDevice } from "../lib/push";
 import { reminderFacts } from "../lib/reminder-facts";
 import { forgetSyncedFacts, syncReminderFacts } from "../lib/reminder-settings";
@@ -34,7 +35,10 @@ export function useReminders() {
 
   useEffect(() => {
     if (!userId) return;
-    const sync = () => void syncReminderFacts(reminderFacts(useAppStore.getState())).catch(() => {});
+    const sync = () => {
+      void syncReminderFacts(reminderFacts(useAppStore.getState())).catch(() => {});
+      void flushNudgeReminders();
+    };
     const timer = setTimeout(sync, 3000);
     const sub = AppState.addEventListener("change", (status) => status === "active" && sync());
     return () => {

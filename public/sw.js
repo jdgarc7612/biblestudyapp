@@ -17,7 +17,7 @@ self.addEventListener("push", (event) => {
       body: data.body || "",
       icon: "/icons/icon-192.png",
       badge: "/icons/badge-96.png",
-      tag: data.kind ? `omeora-${data.kind}` : "omeora",
+      tag: data.tag ? `omeora-${data.tag}` : data.kind ? `omeora-${data.kind}` : "omeora",
       data: { url: typeof data.url === "string" && data.url.startsWith("/") ? data.url : "/" },
     })
   );
