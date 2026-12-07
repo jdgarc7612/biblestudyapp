@@ -107,9 +107,9 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "Nudge reminders",
     body: [
-      "If you pick a time to come back to a nudge, we store that time and the short reminder line (what you wrote, or a line you edit) so we can send it then. We don't store how it went, or a history of old reminders.",
-      "The reminder passes through Expo and then Apple or Google on the iPhone and Android apps, or through web push in the browser, to reach your device. It can show on your lock screen. Turn off Show what I wrote in the notification and the notification only says to open your nudge. Your words aren't included.",
-      "The reminder line is deleted when you remove the reminder, delete the nudge, or delete your account.",
+      "If you pick a time to come back to a nudge, we store that time so we can send a reminder. When Show what I wrote in the notification is on, we also store the short reminder line (what you wrote, or a line you edit) so it can be the notification. When that switch is off, the line isn't stored. We don't store how it went, or a history of old reminders.",
+      "The reminder passes through Expo and then Apple or Google on the iPhone and Android apps, or through web push in the browser, to reach your device. It can show on your lock screen. With the switch off, the notification only says to open your nudge, and your words aren't stored for it.",
+      "Turning that switch off clears the line from reminders that haven't been sent yet. A stored line is also deleted when you remove the reminder, delete the nudge, or delete your account.",
     ],
   },
   {

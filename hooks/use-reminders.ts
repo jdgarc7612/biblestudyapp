@@ -1,12 +1,12 @@
 import { useRouter, type Href } from "expo-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { AppState } from "react-native";
 
 import { useAccount } from "../lib/auth/account";
-import { flushNudgeReminders } from "../lib/nudge-push";
+import { flushNudgeReminders, forgetNudgeShowText, learnNudgeShowText, nudgeShowTextOn, resyncPendingNudgeLines, subscribeNudgeShowText } from "../lib/nudge-push";
 import { onReminderTap, refreshThisDevice } from "../lib/push";
 import { reminderFacts } from "../lib/reminder-facts";
-import { forgetSyncedFacts, syncReminderFacts } from "../lib/reminder-settings";
+import { forgetSyncedFacts, loadReminderSettings, syncReminderFacts } from "../lib/reminder-settings";
 import { useAppStore } from "../store/useAppStore";
 
 /**
@@ -24,13 +24,33 @@ export function useReminders() {
   const plan = useAppStore((s) => s.activePlanId);
   const progress = useAppStore((s) => s.planProgress);
   const translation = useAppStore((s) => s.translation);
+  const walkSteps = useAppStore((s) => s.walkSteps);
+  const [showTextTick, setShowTextTick] = useState(0);
 
   useEffect(() => onReminderTap((url) => setTimeout(() => router.push(url as Href), 300)), [router]);
 
+  useEffect(() => subscribeNudgeShowText(() => setShowTextTick((n) => n + 1)), []);
+
+  // While the line isn't stored, write that again whenever nudges finish loading or change.
+  useEffect(() => {
+    if (!userId || nudgeShowTextOn()) return;
+    resyncPendingNudgeLines(walkSteps);
+  }, [userId, walkSteps, showTextTick]);
+
   useEffect(() => {
     forgetSyncedFacts();
+    forgetNudgeShowText();
     if (!userId) return;
     void refreshThisDevice();
+    let live = true;
+    void loadReminderSettings()
+      .then((settings) => {
+        if (live && settings) learnNudgeShowText(settings.nudge_show_text, useAppStore.getState().walkSteps);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
   }, [userId]);
 
   useEffect(() => {

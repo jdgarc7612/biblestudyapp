@@ -173,6 +173,16 @@ async function sendDueNudges(db: SupabaseClient, now: Date) {
     .filter((row) => row.sent_at)
     .map((row) => ({ userId: row.user_id, sentAt: row.sent_at }));
 
+  // The switch is off: their words must not stay on the row, even one that's about to go out.
+  await Promise.all(
+    due.map(async (row) => {
+      const pref = prefs.get(row.user_id);
+      if (!pref || pref.showText || !row.line) return;
+      row.line = "";
+      await db.from("nudge_reminders").update({ line: "" }).eq("id", row.id).is("sent_at", null);
+    })
+  );
+
   const nudges: DueNudge[] = due.map((row) => ({
     id: row.id,
     userId: row.user_id,

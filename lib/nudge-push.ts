@@ -4,7 +4,17 @@
  * here and tries again. The line is kept only so the call can be retried. It is never logged.
  */
 import { isFinished, type WalkStep } from "./nudges";
-import { reduceReminderQueue, reminderRpcOutcome, scheduleBody, type ReminderJob } from "./nudge-reminders";
+import {
+  FRESH_SHOW_TEXT,
+  changeShowText,
+  learnShowText,
+  pendingReminderBodies,
+  reduceReminderQueue,
+  reminderRpcOutcome,
+  scheduleBody,
+  type ReminderJob,
+  type ShowTextGate,
+} from "./nudge-reminders";
 import storage from "./storage";
 import { getSupabase } from "./supabase";
 
@@ -14,6 +24,24 @@ const RETRY_MS = 30_000;
 let memory: ReminderJob[] | null = null;
 let flushing = false;
 let retryTimer: ReturnType<typeof setTimeout> | null = null;
+let showTextGate: ShowTextGate = { ...FRESH_SHOW_TEXT };
+const showTextListeners = new Set<() => void>();
+
+function remember(next: ShowTextGate) {
+  if (next.known === showTextGate.known && next.showText === showTextGate.showText) return;
+  showTextGate = next;
+  showTextListeners.forEach((fn) => fn());
+}
+
+/** True once we know the line may be stored. Unknown starts as on, matching the database default. */
+export function nudgeShowTextOn(): boolean {
+  return showTextGate.showText;
+}
+
+export function subscribeNudgeShowText(fn: () => void): () => void {
+  showTextListeners.add(fn);
+  return () => showTextListeners.delete(fn);
+}
 
 async function loadQueue(): Promise<ReminderJob[]> {
   if (memory) return memory;
@@ -53,11 +81,45 @@ async function enqueue(job: ReminderJob): Promise<void> {
   void flushNudgeReminders();
 }
 
-/** Stores a future reminder for this nudge, replacing any earlier one. */
+/** Stores a future reminder for this nudge, replacing any earlier one. The line is empty when they've turned that off. */
 export async function scheduleNudgePush(itemId: string, step: WalkStep): Promise<void> {
-  const body = scheduleBody(itemId, step);
+  const body = scheduleBody(itemId, step, Date.now(), showTextGate.showText);
   if (!body || !(await signedIn())) return;
   await enqueue({ op: "schedule", itemId, sendAt: body.sendAt, title: body.title, line: body.line });
+}
+
+/** Writes every still-waiting reminder again, with or without the line, matching the switch. */
+export function resyncPendingNudgeLines(steps: Record<string, WalkStep> | undefined): void {
+  const bodies = pendingReminderBodies(steps, showTextGate.showText);
+  if (!bodies.length) return;
+  void (async () => {
+    if (!(await signedIn())) return;
+    for (const body of bodies) {
+      await enqueue({ op: "schedule", itemId: body.itemId, sendAt: body.sendAt, title: body.title, line: body.line });
+    }
+  })();
+}
+
+/**
+ * The first reading of the switch. When it is off, waiting reminders are stored again with an
+ * empty line. A later reading does nothing, so a toggle on the Reminders screen isn't undone.
+ */
+export function learnNudgeShowText(on: boolean, steps: Record<string, WalkStep> | undefined): void {
+  const next = learnShowText(showTextGate, on);
+  remember(next.gate);
+  if (next.rewrite) resyncPendingNudgeLines(steps);
+}
+
+/** The person turned the switch. Waiting reminders are stored again, with the line or without it. */
+export function changeNudgeShowText(on: boolean, steps: Record<string, WalkStep> | undefined): void {
+  const next = changeShowText(showTextGate, on);
+  remember(next.gate);
+  if (next.rewrite) resyncPendingNudgeLines(steps);
+}
+
+/** The next signed-in account starts from the default (the line is shown) until its settings load. */
+export function forgetNudgeShowText(): void {
+  remember({ ...FRESH_SHOW_TEXT });
 }
 
 /** Drops a reminder that hasn't been sent. */

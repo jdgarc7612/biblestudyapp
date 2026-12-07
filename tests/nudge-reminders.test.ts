@@ -4,6 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  FRESH_SHOW_TEXT,
   GENERIC_NUDGE_BODY,
   NUDGE_TITLE_FALLBACK,
   atLocal,
@@ -14,6 +15,9 @@ import {
   planNudgeSends,
   reduceReminderQueue,
   reminderRpcOutcome,
+  changeShowText,
+  learnShowText,
+  pendingReminderBodies,
   scheduleBody,
   snapQuarterHour,
   snoozeAt,
@@ -93,6 +97,11 @@ test("scheduling keeps a future quarter-hour time and their line", () => {
   assert.equal(new Date(body!.sendAt).getMinutes(), 0);
   assert.equal(body!.title, "Evening");
   assert.equal(body!.line, "Call Sam about Sunday");
+  const hidden = scheduleBody("step-abc", { text: "Call Sam about Sunday", notifyLine: "Call Sam", remindAt: at }, NOW_MS, false);
+  assert.ok(hidden);
+  assert.equal(hidden!.line, "");
+  assert.equal(hidden!.title, "Evening");
+  assert.equal(JSON.stringify(hidden).includes("Sam"), false);
   assert.equal(scheduleBody("step-abc", { text: "Call Sam", remindAt: NOW_MS - 1000 }, NOW_MS), null);
   assert.equal(nudgeOpenUrl("step-abc"), "/nudge?id=step-abc");
   assert.equal(nudgeOpenUrl("step abc").includes(" "), false);
@@ -213,4 +222,42 @@ test("the offline queue keeps the latest call per nudge, and a missing function 
   assert.equal(reminderRpcOutcome({ code: "PGRST202", message: "Could not find the function public.schedule_nudge_reminder" }), "missing");
   assert.equal(reminderRpcOutcome({ code: "42883" }), "missing");
   assert.equal(reminderRpcOutcome({ message: "Failed to fetch" }), "retry");
+
+  const blanked = reduceReminderQueue(first, { op: "schedule", itemId: "step-a", sendAt: "t1", title: "Morning", line: "" });
+  assert.equal(blanked.length, 1);
+  assert.equal(blanked[0].line, "");
+  assert.equal(JSON.stringify(blanked).includes("Sam"), false);
+});
+
+test("turning off show-text stores an empty line, and turning it back on restores theirs", () => {
+  const later = new Date(2026, 11, 6, 18).getTime();
+  const steps = {
+    a: { text: "Call Sam about Sunday", notifyLine: "Call Sam", remindAt: later, status: "open" },
+    b: { text: "Already due", remindAt: NOW_MS - 1000, status: "open" },
+    c: { text: "Did it", remindAt: later, status: "acted" },
+    d: { text: "Deleted", remindAt: later, status: "open", deleted: true },
+  };
+  const off = pendingReminderBodies(steps, false, NOW_MS);
+  assert.equal(off.length, 1);
+  assert.equal(off[0].itemId, "a");
+  assert.equal(off[0].line, "");
+  assert.equal(JSON.stringify(off).includes("Sam"), false);
+
+  const on = pendingReminderBodies(steps, true, NOW_MS);
+  assert.equal(on.length, 1);
+  assert.equal(on[0].line, "Call Sam");
+
+  const learnedOff = learnShowText(FRESH_SHOW_TEXT, false);
+  assert.equal(learnedOff.rewrite, true);
+  assert.equal(learnedOff.gate.showText, false);
+  assert.equal(learnShowText(learnedOff.gate, false).rewrite, false, "a second reading doesn't rewrite");
+  assert.equal(learnShowText(FRESH_SHOW_TEXT, true).rewrite, false, "learning that it's on leaves stored lines alone");
+
+  const turnedOn = changeShowText(learnedOff.gate, true);
+  assert.equal(turnedOn.rewrite, true);
+  assert.equal(turnedOn.gate.showText, true);
+  const turnedOff = changeShowText(turnedOn.gate, false);
+  assert.equal(turnedOff.rewrite, true);
+  assert.equal(turnedOff.gate.showText, false);
+  assert.equal(changeShowText(turnedOff.gate, false).rewrite, false);
 });

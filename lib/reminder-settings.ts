@@ -19,7 +19,7 @@ export interface ReminderSettings {
   encouragement_at: string;
   /** A notification at the time they chose for a nudge they saved. */
   nudges: boolean;
-  /** When off, the notification doesn't include what they wrote. */
+  /** When off, the notification line isn't stored and the notification doesn't include what they wrote. */
   nudge_show_text: boolean;
 }
 

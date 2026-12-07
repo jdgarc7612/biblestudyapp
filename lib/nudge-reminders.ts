@@ -270,16 +270,65 @@ export function reminderRpcOutcome(error: { code?: string; message?: string } | 
   return "retry";
 }
 
-/** What the app asks the server to store. Null when there's no future time or no line. */
+/**
+ * What the app asks the server to store. Null when the time has passed or, with the line shown,
+ * there is nothing to say. When `showText` is off the line is empty: their words are not included.
+ */
 export function scheduleBody(
   itemId: string,
   step: { text: string; notifyLine?: string | null; remindAt?: number | null },
-  now: number = Date.now()
+  now: number = Date.now(),
+  showText: boolean = true
 ): { itemId: string; sendAt: string; title: string; line: string } | null {
   if (!step.remindAt || step.remindAt <= now) return null;
   const at = snapQuarterHour(step.remindAt, now);
   if (at <= now) return null;
-  const line = notificationLine(step.text, step.notifyLine);
-  if (!line) return null;
+  const line = showText ? notificationLine(step.text, step.notifyLine) : "";
+  if (showText && !line) return null;
   return { itemId, sendAt: new Date(at).toISOString(), title: momentTitle(at).slice(0, NUDGE_LINE_MAX), line };
+}
+
+type PendingStep = {
+  text: string;
+  notifyLine?: string | null;
+  remindAt?: number | null;
+  deleted?: boolean;
+  status?: string;
+};
+
+/** Reminders still ahead. Finished and deleted ones are skipped. The line is empty when `showText` is off. */
+export function pendingReminderBodies(
+  steps: Record<string, PendingStep> | undefined,
+  showText: boolean,
+  now: number = Date.now()
+): { itemId: string; sendAt: string; title: string; line: string }[] {
+  const out: { itemId: string; sendAt: string; title: string; line: string }[] = [];
+  for (const [id, step] of Object.entries(steps ?? {})) {
+    if (!step || step.deleted || step.status === "acted" || step.status === "let_go") continue;
+    const body = scheduleBody(id, step, now, showText);
+    if (body) out.push(body);
+  }
+  return out;
+}
+
+export interface ShowTextGate {
+  known: boolean;
+  showText: boolean;
+}
+
+export const FRESH_SHOW_TEXT: ShowTextGate = { known: false, showText: true };
+
+/**
+ * The first time we learn the switch is off, pending lines should be cleared. Learning that it
+ * is on, or learning again, does not rewrite them.
+ */
+export function learnShowText(gate: ShowTextGate, on: boolean): { gate: ShowTextGate; rewrite: boolean } {
+  if (gate.known) return { gate, rewrite: false };
+  return { gate: { known: true, showText: on }, rewrite: !on };
+}
+
+/** A change of the switch rewrites pending lines. The same value again does not. */
+export function changeShowText(gate: ShowTextGate, on: boolean): { gate: ShowTextGate; rewrite: boolean } {
+  if (gate.known && gate.showText === on) return { gate, rewrite: false };
+  return { gate: { known: true, showText: on }, rewrite: true };
 }
