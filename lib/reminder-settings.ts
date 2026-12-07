@@ -17,6 +17,10 @@ export interface ReminderSettings {
   study_at: string;
   encouragement: boolean;
   encouragement_at: string;
+  /** A notification at the time they chose for a nudge they saved. */
+  nudges: boolean;
+  /** When off, the notification line isn't stored and the notification doesn't include what they wrote. */
+  nudge_show_text: boolean;
 }
 
 export const DEFAULT_REMINDERS: ReminderSettings = {
@@ -29,9 +33,22 @@ export const DEFAULT_REMINDERS: ReminderSettings = {
   study_at: "19:00",
   encouragement: false,
   encouragement_at: "07:00",
+  nudges: true,
+  nudge_show_text: true,
 };
 
 const COLUMNS = Object.keys(DEFAULT_REMINDERS).join(", ");
+/** The columns from before nudge reminders, so a database without the migration still loads. */
+const BASE_COLUMNS = Object.keys(DEFAULT_REMINDERS)
+  .filter((key) => key !== "nudges" && key !== "nudge_show_text")
+  .join(", ");
+
+function missingNudgeColumn(error: { code?: string; message?: string } | null): boolean {
+  if (!error) return false;
+  if (error.code === "42703" || error.code === "PGRST204") return true;
+  const message = (error.message ?? "").toLowerCase();
+  return message.includes("nudge_show_text") || (message.includes("nudges") && message.includes("column"));
+}
 
 const hhmm = (t: unknown, fallback: string) =>
   typeof t === "string" && /^\d{2}:\d{2}/.test(t) ? t.slice(0, 5) : fallback;
@@ -48,7 +65,11 @@ export async function loadReminderSettings(): Promise<ReminderSettings | null> {
   const supabase = getSupabase();
   const uid = await userId();
   if (!supabase || !uid) return null;
-  const { data, error } = await supabase.from("reminder_prefs").select(COLUMNS).eq("user_id", uid).maybeSingle();
+  let { data, error } = await supabase.from("reminder_prefs").select(COLUMNS).eq("user_id", uid).maybeSingle();
+  // The migration isn't applied yet. Load the rest and keep the nudge switches at their defaults.
+  if (error && missingNudgeColumn(error)) {
+    ({ data, error } = await supabase.from("reminder_prefs").select(BASE_COLUMNS).eq("user_id", uid).maybeSingle());
+  }
   if (error) throw error;
   if (!data) return { ...DEFAULT_REMINDERS };
   const row = data as unknown as Record<string, unknown>;
@@ -65,11 +86,24 @@ export async function saveReminderSettings(settings: ReminderSettings, facts: Re
   const supabase = getSupabase();
   const uid = await userId();
   if (!supabase || !uid) return false;
+  const stamp = new Date().toISOString();
   const { error } = await supabase
     .from("reminder_prefs")
-    .upsert({ user_id: uid, ...settings, ...facts, updated_at: new Date().toISOString() }, { onConflict: "user_id" });
-  if (!error) lastFacts = JSON.stringify(facts);
-  return !error;
+    .upsert({ user_id: uid, ...settings, ...facts, updated_at: stamp }, { onConflict: "user_id" });
+  if (!error) {
+    lastFacts = JSON.stringify(facts);
+    return true;
+  }
+  // Nudge columns aren't there yet. Save the rest, and don't bother the person about it.
+  if (!missingNudgeColumn(error)) return false;
+  const rest: Partial<ReminderSettings> = { ...settings };
+  delete rest.nudges;
+  delete rest.nudge_show_text;
+  const again = await supabase
+    .from("reminder_prefs")
+    .upsert({ user_id: uid, ...rest, ...facts, updated_at: stamp }, { onConflict: "user_id" });
+  if (!again.error) lastFacts = JSON.stringify(facts);
+  return !again.error;
 }
 
 let lastFacts = "";

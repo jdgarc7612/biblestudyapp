@@ -12,6 +12,7 @@
 
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { generateVapidKeys, sendWebPush, type VapidKeys } from "./webpush.ts";
+import { planNudgeSends, type DueNudge, type NudgePushPrefs, type SentMark } from "../../../lib/nudge-reminders.ts";
 import { combine, dueTypes, localClock, messageFor, TEST_MESSAGE, type ReminderMessage, type ReminderPrefs } from "./pick.ts";
 
 const SUBJECT = "mailto:hello@omeora.com";
@@ -55,7 +56,13 @@ async function deliver(db: SupabaseClient, keys: VapidKeys, devices: Device[], m
   let sent = 0;
   const gone: string[] = [];
   const failed: Device[] = [];
-  const payload = { title: message.title, body: message.body, url: message.url, kind: message.kind };
+  const payload = {
+    title: message.title,
+    body: message.body,
+    url: message.url,
+    kind: message.kind,
+    tag: message.tag ?? message.kind,
+  };
 
   await Promise.all(
     devices
@@ -121,14 +128,122 @@ async function devicesFor(db: SupabaseClient, userIds: string[]): Promise<Device
   return (data ?? []) as Device[];
 }
 
+/**
+ * Sends nudge reminders that are due, before the daily reminders. A database without the
+ * table yet is skipped, so the daily reminders still run. The line is sent as stored, or left
+ * out when they've turned that off. Nothing here is written to a log.
+ */
+async function sendDueNudges(db: SupabaseClient, now: Date) {
+  const totals = { nudgeDue: 0, nudgeSent: 0, nudgeDeferred: 0 };
+  const { data: rows, error } = await db
+    .from("nudge_reminders")
+    .select("id, user_id, item_id, send_at, title, line")
+    .is("sent_at", null)
+    .is("cancelled_at", null)
+    .lte("send_at", now.toISOString())
+    .order("send_at", { ascending: true })
+    .limit(200);
+  if (error || !rows?.length) return totals;
+
+  const due = rows as { id: string; user_id: string; item_id: string; send_at: string; title: string; line: string }[];
+  const userIds = [...new Set(due.map((row) => row.user_id))];
+  const { data: prefRows, error: prefError } = await db
+    .from("reminder_prefs")
+    .select("user_id, enabled, nudges, nudge_show_text, time_zone")
+    .in("user_id", userIds);
+  if (prefError) return totals;
+
+  const prefs = new Map<string, NudgePushPrefs>();
+  for (const row of (prefRows ?? []) as { user_id: string; enabled: boolean; nudges: boolean | null; nudge_show_text: boolean | null; time_zone: string | null }[]) {
+    prefs.set(row.user_id, {
+      enabled: row.enabled,
+      nudges: row.nudges !== false,
+      showText: row.nudge_show_text !== false,
+      timeZone: row.time_zone || "America/Chicago",
+    });
+  }
+
+  const since = new Date(now.getTime() - 36 * 60 * 60 * 1000).toISOString();
+  const { data: sentRows } = await db
+    .from("nudge_reminders")
+    .select("user_id, sent_at")
+    .in("user_id", userIds)
+    .gte("sent_at", since);
+  const sent: SentMark[] = ((sentRows ?? []) as { user_id: string; sent_at: string }[])
+    .filter((row) => row.sent_at)
+    .map((row) => ({ userId: row.user_id, sentAt: row.sent_at }));
+
+  // The switch is off: their words must not stay on the row, even one that's about to go out.
+  await Promise.all(
+    due.map(async (row) => {
+      const pref = prefs.get(row.user_id);
+      if (!pref || pref.showText || !row.line) return;
+      row.line = "";
+      await db.from("nudge_reminders").update({ line: "" }).eq("id", row.id).is("sent_at", null);
+    })
+  );
+
+  const nudges: DueNudge[] = due.map((row) => ({
+    id: row.id,
+    userId: row.user_id,
+    itemId: row.item_id,
+    sendAt: row.send_at,
+    title: row.title,
+    line: row.line,
+  }));
+  const plans = planNudgeSends(nudges, prefs, sent, now);
+  totals.nudgeDue = plans.length;
+  if (!plans.length) return totals;
+
+  const devices = await devicesFor(db, userIds);
+  const withDevice = new Set(devices.map((device) => device.user_id));
+  let keys: Awaited<ReturnType<typeof loadKeys>> | null = null;
+
+  for (const plan of plans) {
+    if (plan.action === "defer") {
+      // A night-time wait doesn't need a device. A cap wait does, so an unsent day isn't lost.
+      if (plan.reason === "cap" && !withDevice.has(plan.userId)) continue;
+      await db
+        .from("nudge_reminders")
+        .update({ send_at: plan.sendAt })
+        .eq("id", plan.id)
+        .is("sent_at", null)
+        .is("cancelled_at", null);
+      totals.nudgeDeferred++;
+      continue;
+    }
+    if (!withDevice.has(plan.userId)) continue;
+    const { data: claimed } = await db
+      .from("nudge_reminders")
+      .update({ sent_at: now.toISOString() })
+      .eq("id", plan.id)
+      .is("sent_at", null)
+      .is("cancelled_at", null)
+      .select("id");
+    if (!claimed?.length) continue;
+    keys ??= await loadKeys(db);
+    const message: ReminderMessage = {
+      kind: "saved-nudge",
+      title: plan.title,
+      body: plan.body,
+      url: plan.url,
+      tag: `nudge-${plan.id}`,
+    };
+    const result = await deliver(db, keys, devices.filter((device) => device.user_id === plan.userId), message);
+    totals.nudgeSent += result.sent;
+  }
+  return totals;
+}
+
 async function runSchedule(db: SupabaseClient) {
   const now = new Date();
+  const nudges = await sendDueNudges(db, now);
   const { data: rows, error } = await db.from("reminder_prefs").select("*").eq("enabled", true);
-  if (error) return json({ error: error.message }, 500);
+  if (error) return json({ error: error.message, ...nudges }, 500);
   const due = ((rows ?? []) as (ReminderPrefs & { user_id: string })[])
     .map((p) => ({ p, types: dueTypes(p, now) }))
     .filter((d) => d.types.length);
-  if (!due.length) return json({ ok: true, due: 0 });
+  if (!due.length) return json({ ok: true, due: 0, ...nudges });
 
   const keys = await loadKeys(db);
   const devices = await devicesFor(db, due.map((d) => d.p.user_id));
@@ -164,7 +279,7 @@ async function runSchedule(db: SupabaseClient) {
     totals.removed += r.removed;
     totals.failed += r.failed;
   }
-  return json({ ok: true, ...totals });
+  return json({ ok: true, ...totals, ...nudges });
 }
 
 Deno.serve(async (req) => {

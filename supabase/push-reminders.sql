@@ -41,6 +41,8 @@ create table if not exists public.reminder_prefs (
   last_study_on date,
   memory_nudged_on date,
   study_nudged_on date,
+  nudges boolean not null default true,
+  nudge_show_text boolean not null default true,
   updated_at timestamptz not null default now()
 );
 

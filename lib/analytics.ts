@@ -79,7 +79,7 @@ function loadScript() {
 /** The path GA sees: no query or hash, and ids replaced by the route's pattern. */
 export function analyticsPath(pathname: string): string {
   const { screen } = normalizeScreen(pathname);
-  if (screen === "/answers/[id]" || screen === "/memory/collection/[id]") return screen;
+  if (screen === "/answers/[id]" || screen === "/memory/collection/[id]" || screen === "/nudge") return screen;
   return (pathname || "/").split(/[?#]/)[0].replace(/\/+$/, "") || "/";
 }
 
