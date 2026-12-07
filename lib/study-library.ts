@@ -1,0 +1,53 @@
+import type { PlanProgress } from "../store/useAppStore";
+import { nextDay, STUDY_PLANS, type StudyPlan } from "./plans";
+
+export const STUDY_CATEGORIES = [
+  { id: "start", label: "Start here", description: "Get to know Jesus, the Bible, and the basics of faith." },
+  { id: "scripture", label: "Explore Scripture", description: "Spend time in a book of the Bible or a passage you want to understand." },
+  { id: "practice", label: "Everyday faith", description: "Make space for prayer, find encouragement, and put faith into practice." },
+] as const;
+
+export type StudyCategory = (typeof STUDY_CATEGORIES)[number]["id"];
+
+export function studyCategory(plan: StudyPlan): StudyCategory {
+  switch (plan.tag) {
+    case "Great first plan":
+    case "New to faith":
+    case "Big questions":
+      return "start";
+    case "For hard days":
+    case "Faith in practice":
+    case "Grow closer":
+      return "practice";
+    default:
+      return "scripture";
+  }
+}
+
+/** Each study belongs to one shelf. Completion wins over the active pointer or a saved flag. */
+export function studyShelves(
+  activePlanId: string | null,
+  progress: Record<string, PlanProgress>,
+  savedPlans: Record<string, { saved: boolean; updatedAt: number }>,
+) {
+  let active: StudyPlan | undefined;
+  const inProgress: StudyPlan[] = [];
+  const completed: StudyPlan[] = [];
+  const saved: StudyPlan[] = [];
+  const library: Record<StudyCategory, StudyPlan[]> = { start: [], scripture: [], practice: [] };
+
+  for (const plan of STUDY_PLANS) {
+    const entry = progress[plan.id];
+    if (nextDay(plan, entry) === null) completed.push(plan);
+    else if (plan.id === activePlanId) active = plan;
+    else if (entry) inProgress.push(plan);
+    else if (savedPlans[plan.id]?.saved) saved.push(plan);
+    else library[studyCategory(plan)].push(plan);
+  }
+
+  const recentProgress = (a: StudyPlan, b: StudyPlan) => progress[b.id].updatedAt - progress[a.id].updatedAt;
+  inProgress.sort(recentProgress);
+  completed.sort(recentProgress);
+  saved.sort((a, b) => savedPlans[b.id].updatedAt - savedPlans[a.id].updatedAt);
+  return { active, inProgress, completed, saved, library };
+}

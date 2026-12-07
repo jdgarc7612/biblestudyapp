@@ -1,5 +1,5 @@
 import { Children, Fragment, type ReactNode } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, Text, View, type AccessibilityState } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont, serifTitle } from "../../constants/fonts";
@@ -165,6 +165,8 @@ export function GrowRow({
   right,
   onPress,
   accessibilityLabel,
+  accessibilityState,
+  chevron = "chevron-forward",
 }: {
   icon?: keyof typeof Ionicons.glyphMap;
   /** The icon's fill: what kind of thing the row is (blue reading, earth memory, rose prayer...). */
@@ -179,6 +181,8 @@ export function GrowRow({
   right?: ReactNode;
   onPress?: () => void;
   accessibilityLabel?: string;
+  accessibilityState?: AccessibilityState;
+  chevron?: "chevron-forward" | "chevron-up" | "chevron-down";
 }) {
   return (
     <View className="flex-row items-center">
@@ -186,6 +190,7 @@ export function GrowRow({
         onPress={onPress}
         disabled={!onPress}
         accessibilityRole={onPress ? "button" : undefined}
+        accessibilityState={accessibilityState}
         accessibilityLabel={accessibilityLabel ?? `${title}${sub ? `. ${sub}` : ""}`}
         className="flex-1 flex-row items-center pl-4 py-3 active:opacity-70"
       >
@@ -208,7 +213,7 @@ export function GrowRow({
             </Text>
           ) : null}
         </View>
-        {!right && onPress ? <Ionicons name="chevron-forward" size={15} color="#9CA3AF" style={{ marginRight: 14 }} /> : null}
+        {!right && onPress ? <Ionicons name={chevron} size={15} color="#9CA3AF" style={{ marginRight: 14 }} /> : null}
       </Pressable>
       {right ? <View className="pr-3">{right}</View> : null}
     </View>
