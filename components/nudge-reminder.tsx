@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 
 import { deviceTimeZone } from "../lib/reminder-facts";
-import { isQuietMoment, momentTitle, notificationLine, snapQuarterHour, snoozeAt, stepQuarterMinute } from "../lib/nudge-reminders";
+import { isQuietMoment, nudgeTitle, notificationLine, snapQuarterHour, snoozeAt, stepQuarterMinute } from "../lib/nudge-reminders";
 import {
   REMINDER_TIMES,
   canShiftMonth,
@@ -248,7 +248,7 @@ export function NudgeReminder({ id, remindAt }: { id: string; remindAt?: number 
           {chosen != null ? (
             <View className="mt-3 rounded-2xl bg-white dark:bg-gray-900 px-3.5 py-3" style={{ borderWidth: 1, borderColor: `${EARTH}55` }}>
               <Text className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">Notification</Text>
-              <Text className="text-[14px] font-semibold text-gray-900 dark:text-white mt-1">{momentTitle(chosen)}</Text>
+              <Text className="text-[14px] font-semibold text-gray-900 dark:text-white mt-1">{nudgeTitle(step?.createdAt, chosen)}</Text>
               <TextInput
                 value={previewLine}
                 onChangeText={(value) => setLine(value.slice(0, 120))}
