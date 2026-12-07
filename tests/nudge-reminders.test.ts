@@ -9,7 +9,7 @@ import {
   NUDGE_TITLE_FALLBACK,
   atLocal,
   isQuietMoment,
-  momentTitle,
+  nudgeTitle,
   notificationLine,
   nudgeOpenUrl,
   planNudgeSends,
@@ -44,7 +44,7 @@ function due(over: Partial<DueNudge> = {}): DueNudge {
     userId: "person",
     itemId: "step-abc",
     sendAt: "2026-12-06T20:00:00.000Z", // 2:00 PM Chicago
-    title: "Afternoon",
+    title: "Your nudge from this morning",
     line: "Call Sam about Sunday",
     ...over,
   };
@@ -78,12 +78,33 @@ test("a snooze is three hours on, and a night-time one waits until 7 AM", () => 
   assert.equal(isQuietMoment(new Date(2026, 11, 6, 20, 0).getTime(), ZONE), false);
 });
 
-test("the title is their moment, and the line is their words, capped", () => {
-  assert.equal(momentTitle(new Date(2026, 11, 6, 8).getTime()), "Morning");
-  assert.equal(momentTitle(new Date(2026, 11, 6, 12).getTime()), "Midday");
-  assert.equal(momentTitle(new Date(2026, 11, 6, 15).getTime()), "Afternoon");
-  assert.equal(momentTitle(new Date(2026, 11, 6, 18).getTime()), "Evening");
-  assert.equal(momentTitle(new Date(2026, 11, 6, 22).getTime()), NUDGE_TITLE_FALLBACK);
+test("the title is when they saved the nudge, and the line is their words, capped", () => {
+  // Sunday, Dec 6 2026. The send time is later that evening unless a test says otherwise.
+  const send = new Date(2026, 11, 6, 18).getTime();
+  const at = (month: number, day: number, hour: number, minute = 0) => new Date(2026, month, day, hour, minute).getTime();
+
+  assert.equal(nudgeTitle(at(11, 6, 8), send), "Your nudge from this morning");
+  assert.equal(nudgeTitle(at(11, 6, 11, 59), send), "Your nudge from this morning");
+  assert.equal(nudgeTitle(at(11, 6, 12), send), "Your nudge from this afternoon");
+  assert.equal(nudgeTitle(at(11, 6, 16, 59), send), "Your nudge from this afternoon");
+  assert.equal(nudgeTitle(at(11, 6, 17), send), "Your nudge from this evening");
+  assert.equal(nudgeTitle(at(11, 6, 22), send), "Your nudge from this evening");
+
+  assert.equal(nudgeTitle(at(11, 5, 10), send), "Your nudge from Saturday");
+  assert.equal(nudgeTitle(at(11, 1, 9), send), "Your nudge from Tuesday");
+  assert.equal(nudgeTitle(at(10, 30, 9), send), "Your nudge from Monday");
+  assert.equal(nudgeTitle(at(10, 30, 9), new Date(2026, 11, 7, 12).getTime()), "Your nudge from Nov 30");
+  assert.equal(nudgeTitle(at(10, 29, 9), send), "Your nudge from Nov 29");
+
+  assert.equal(nudgeTitle(undefined, send), "Your nudge");
+  assert.equal(nudgeTitle(null, send), "Your nudge");
+  assert.equal(nudgeTitle(Number.NaN, send), "Your nudge");
+  assert.equal(nudgeTitle(0, send), "Your nudge");
+  assert.equal(nudgeTitle(at(11, 7, 8), send), "Your nudge");
+  assert.equal(NUDGE_TITLE_FALLBACK, "Your nudge");
+  assert.ok(nudgeTitle(at(11, 6, 8), send).length <= 120);
+  assert.ok(nudgeTitle(at(10, 30, 9), new Date(2026, 11, 7, 12).getTime()).length <= 120);
+
   assert.equal(notificationLine("  Call Sam  ", null), "Call Sam");
   assert.equal(notificationLine("Call Sam about the long version", "Call Sam"), "Call Sam");
   assert.equal(notificationLine("x".repeat(200), "").length, 120);
@@ -91,18 +112,19 @@ test("the title is their moment, and the line is their words, capped", () => {
 
 test("scheduling keeps a future quarter-hour time and their line", () => {
   const at = new Date(2026, 11, 6, 18, 7).getTime();
-  const body = scheduleBody("step-abc", { text: "Call Sam about Sunday", remindAt: at }, NOW_MS);
+  const savedThisMorning = { text: "Call Sam about Sunday", remindAt: at, createdAt: NOW_MS };
+  const body = scheduleBody("step-abc", savedThisMorning, NOW_MS);
   assert.ok(body);
   assert.equal(new Date(body!.sendAt).getHours(), 18);
   assert.equal(new Date(body!.sendAt).getMinutes(), 0);
-  assert.equal(body!.title, "Evening");
+  assert.equal(body!.title, "Your nudge from this morning");
   assert.equal(body!.line, "Call Sam about Sunday");
-  const hidden = scheduleBody("step-abc", { text: "Call Sam about Sunday", notifyLine: "Call Sam", remindAt: at }, NOW_MS, false);
+  const hidden = scheduleBody("step-abc", { text: "Call Sam about Sunday", notifyLine: "Call Sam", remindAt: at, createdAt: NOW_MS }, NOW_MS, false);
   assert.ok(hidden);
   assert.equal(hidden!.line, "");
-  assert.equal(hidden!.title, "Evening");
+  assert.equal(hidden!.title, "Your nudge from this morning");
   assert.equal(JSON.stringify(hidden).includes("Sam"), false);
-  assert.equal(scheduleBody("step-abc", { text: "Call Sam", remindAt: NOW_MS - 1000 }, NOW_MS), null);
+  assert.equal(scheduleBody("step-abc", { text: "Call Sam", remindAt: NOW_MS - 1000, createdAt: NOW_MS }, NOW_MS), null);
   assert.equal(nudgeOpenUrl("step-abc"), "/nudge?id=step-abc");
   assert.equal(nudgeOpenUrl("step abc").includes(" "), false);
 });
@@ -182,11 +204,11 @@ test("two nudge notifications a day, then the rest wait until the same time tomo
 test("the notification uses their line, or a generic one when that's turned off", () => {
   const now = new Date("2026-12-06T21:00:00.000Z");
   const line = "Call Sam about Sunday";
-  const shown = planNudgeSends([due({ line, title: "Afternoon" })], new Map([["person", prefs({ showText: true })]]), [], now);
+  const shown = planNudgeSends([due({ line, title: "Your nudge from this morning" })], new Map([["person", prefs({ showText: true })]]), [], now);
   assert.equal(shown[0].action, "send");
   if (shown[0].action !== "send") return;
   assert.equal(shown[0].body, line);
-  assert.equal(shown[0].title, "Afternoon");
+  assert.equal(shown[0].title, "Your nudge from this morning");
   assert.equal(shown[0].url, "/nudge?id=step-abc");
   assert.equal(shown[0].url.includes(line), false);
 

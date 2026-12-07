@@ -11,7 +11,7 @@
 export const NUDGE_LINE_MAX = 120;
 export const NUDGE_DAILY_CAP = 2;
 export const GENERIC_NUDGE_BODY = "Tap to open your nudge";
-export const NUDGE_TITLE_FALLBACK = "A nudge you saved";
+export const NUDGE_TITLE_FALLBACK = "Your nudge";
 /** 9:00 PM, in minutes past local midnight. Quiet hours start here. */
 export const QUIET_START_MIN = 21 * 60;
 /** 7:00 AM. Quiet hours end here, and a deferred notification waits until then. */
@@ -108,14 +108,39 @@ export function stepQuarterMinute(minute: number, direction: 1 | -1): { minute: 
   return { minute: next, hourDelta };
 }
 
-/** Morning, midday, afternoon, evening, or the plain fallback outside those hours. */
-export function momentTitle(at: number): string {
-  const hour = new Date(at).getHours();
-  if (hour >= 5 && hour < 11) return "Morning";
-  if (hour >= 11 && hour < 14) return "Midday";
-  if (hour >= 14 && hour < 17) return "Afternoon";
-  if (hour >= 17 && hour < 21) return "Evening";
-  return NUDGE_TITLE_FALLBACK;
+function validCreatedAt(createdAt: unknown): createdAt is number {
+  return typeof createdAt === "number" && Number.isFinite(createdAt) && createdAt > 0;
+}
+
+function startOfLocalDay(at: number): number {
+  const d = new Date(at);
+  d.setHours(0, 0, 0, 0);
+  return d.getTime();
+}
+
+/**
+ * The notification title, from when they saved the nudge, relative to when the reminder goes out.
+ * Same calendar day uses morning, afternoon, or evening. One to six days earlier uses the weekday.
+ * A week or more earlier uses the short month and day. A missing time is just "Your nudge".
+ */
+export function nudgeTitle(createdAt: number | null | undefined, sendAt: number): string {
+  if (!validCreatedAt(createdAt) || !Number.isFinite(sendAt)) return NUDGE_TITLE_FALLBACK;
+  const saved = new Date(createdAt);
+  if (Number.isNaN(saved.getTime())) return NUDGE_TITLE_FALLBACK;
+  const days = Math.round((startOfLocalDay(sendAt) - startOfLocalDay(createdAt)) / 86_400_000);
+  if (days < 0) return NUDGE_TITLE_FALLBACK;
+  let title: string;
+  if (days === 0) {
+    const hour = saved.getHours();
+    if (hour < 12) title = "Your nudge from this morning";
+    else if (hour < 17) title = "Your nudge from this afternoon";
+    else title = "Your nudge from this evening";
+  } else if (days <= 6) {
+    title = `Your nudge from ${saved.toLocaleDateString("en-US", { weekday: "long" })}`;
+  } else {
+    title = `Your nudge from ${saved.toLocaleDateString("en-US", { month: "short", day: "numeric" })}`;
+  }
+  return title.slice(0, NUDGE_LINE_MAX);
 }
 
 /** The line they will see. Their edited line, or their nudge, cut only to the length we can store. */
@@ -276,7 +301,7 @@ export function reminderRpcOutcome(error: { code?: string; message?: string } | 
  */
 export function scheduleBody(
   itemId: string,
-  step: { text: string; notifyLine?: string | null; remindAt?: number | null },
+  step: { text: string; notifyLine?: string | null; remindAt?: number | null; createdAt?: number | null },
   now: number = Date.now(),
   showText: boolean = true
 ): { itemId: string; sendAt: string; title: string; line: string } | null {
@@ -285,13 +310,14 @@ export function scheduleBody(
   if (at <= now) return null;
   const line = showText ? notificationLine(step.text, step.notifyLine) : "";
   if (showText && !line) return null;
-  return { itemId, sendAt: new Date(at).toISOString(), title: momentTitle(at).slice(0, NUDGE_LINE_MAX), line };
+  return { itemId, sendAt: new Date(at).toISOString(), title: nudgeTitle(step.createdAt, at), line };
 }
 
 type PendingStep = {
   text: string;
   notifyLine?: string | null;
   remindAt?: number | null;
+  createdAt?: number | null;
   deleted?: boolean;
   status?: string;
 };
