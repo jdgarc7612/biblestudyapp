@@ -1,6 +1,6 @@
 // Called by a database trigger on each new row in public.early_access.
 // Sends the person a branded "You're on the list" email and pings the admin
-// (public.beta_settings.admin_email).
+// (public.beta_settings.admin_email). The admin ping has no email address in it.
 //
 // Secret (set in Supabase, never in code): RESEND_API_KEY, a Resend sending
 // key for omeora.com. SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY come from
@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
     const when = new Date(row.created_at).toLocaleString("en-US", {
       timeZone: "America/Chicago", dateStyle: "medium", timeStyle: "short",
     });
-    await send(settings.admin_email, signupPing(email, when, total ?? 0));
+    await send(settings.admin_email, signupPing(when, total ?? 0));
   }
   return json({ ok: true, sent });
 });
