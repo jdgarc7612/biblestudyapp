@@ -109,17 +109,22 @@ export function waitlistEmail(): { subject: string; html: string; text: string }
   return { subject, html, text };
 }
 
-export function signupPing(email: string, whenLocal: string, total: number): { subject: string; html: string; text: string } {
-  const subject = `New Omeora sign-up: ${email}`;
+export const EARLY_ACCESS_TABLE_URL =
+  "https://supabase.com/dashboard/project/vhdgzetrzcypkanpqzrz/editor";
+
+// Admin ping. Deliberately contains no email address, so signups aren't copied into an inbox.
+export function signupPing(whenLocal: string, total: number): { subject: string; html: string; text: string } {
+  const subject = "New Omeora sign-up";
   const html = layout({
-    preheader: `${email} joined the early-access list.`,
+    preheader: "Someone joined the early-access list.",
     heading: "New early-access sign-up",
     bodyHtml:
-      p(`<strong style="color:${C.text};">${esc(email)}</strong>`) +
+      p("A new early-access sign-up arrived.") +
       p(`${esc(whenLocal)} &middot; ${total} on the list`),
+    button: { label: "Open the early_access table", url: EARLY_ACCESS_TABLE_URL },
     footer: "Sent to you because someone signed up at omeora.com.",
   });
-  const text = `New early-access sign-up\n\n${email}\n${whenLocal} · ${total} on the list`;
+  const text = `New early-access sign-up\n\nA new early-access sign-up arrived.\n${whenLocal} · ${total} on the list\n\nOpen the early_access table: ${EARLY_ACCESS_TABLE_URL}`;
   return { subject, html, text };
 }
 
