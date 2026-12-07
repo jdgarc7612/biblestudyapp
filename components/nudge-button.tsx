@@ -78,22 +78,31 @@ export function NudgeButton({
   );
 }
 
-/** The Home hint under the icon. Tapping the words opens capture; the × or a tap outside dismisses it. */
-export function NudgeTip({ onOpen, onDismiss }: { onOpen: () => void; onDismiss: () => void }) {
+/** The hint under the icon. Tapping the words opens capture; the × dismisses it. `align` puts the caret on the icon. */
+export function NudgeTip({
+  onOpen,
+  onDismiss,
+  align = "start",
+}: {
+  onOpen: () => void;
+  onDismiss: () => void;
+  align?: "start" | "end";
+}) {
   const dark = useColorScheme() === "dark";
   const bubble = dark ? "#FFFFFF" : "#1F2937";
   const ink = dark ? "#111827" : "#FFFFFF";
+  const atEnd = align === "end";
   return (
-    <View style={{ marginTop: 8, width: 168, alignSelf: "flex-start" }}>
+    <View style={{ marginTop: 8, width: 168, alignSelf: atEnd ? "flex-end" : "flex-start", zIndex: 30 }}>
       <View
         style={{
           position: "absolute",
           top: -4,
-          left: 13,
           width: 10,
           height: 10,
           backgroundColor: bubble,
           transform: [{ rotate: "45deg" }],
+          ...(atEnd ? { right: 13 } : { left: 13 }),
         }}
       />
       <View

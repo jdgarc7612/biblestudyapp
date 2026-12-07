@@ -172,13 +172,13 @@ export function lastNudgeSavedAt(steps: Record<string, WalkStep> | undefined): n
   return latest;
 }
 
-/** Seven days, for the Home tip and for "hasn't saved one in a while". */
+/** Seven days, for the nudge tip and for "hasn't saved one in a while". */
 export const NUDGE_TIP_GAP_MS = 7 * 24 * 60 * 60 * 1000;
 
 /**
- * Whether Home should point at the nudge icon. Never during the first-run goal question, never
- * while a nudge is still open, never within a week of saving one or of the tip last showing.
- * `legacyTipSeen` is the old one-time tip: until a date is stored for it, the new tip waits.
+ * Whether the icon tip is allowed. Never during the first-run goal question, never while a nudge
+ * is still open, never within a week of saving one or of the tip last showing. `legacyTipSeen` is
+ * the old one-time tip: until a date is stored for it, the new tip waits.
  */
 export function nudgeTipEligible(input: {
   now: number;
@@ -213,6 +213,24 @@ export function homeNudgeCard(steps: Record<string, WalkStep> | undefined, now: 
   const { open } = listSteps(steps, now);
   if (open.length === 0) return { kind: "prompt" };
   return { kind: "list", items: open.slice(0, HOME_NUDGE_PREVIEW), total: open.length };
+}
+
+export type NudgeTipPlace = "home" | "read" | "grow";
+
+/**
+ * Whether to open the icon tip, and the date to store if it opens. Home's empty card already says
+ * "Felt a nudge? Save it.", so the tip stays off Home then and `recordShownAt` is null: hiding it
+ * does not use up the week. Read and Grow still follow `nudgeTipEligible`.
+ */
+export function nudgeTipDecision(input: {
+  place: NudgeTipPlace;
+  eligible: boolean;
+  homeCard: HomeNudgeCard["kind"];
+  now: number;
+}): { show: boolean; recordShownAt: number | null } {
+  const blockedByEmptyHomeCard = input.place === "home" && input.homeCard === "prompt";
+  const show = input.eligible && !blockedByEmptyHomeCard;
+  return { show, recordShownAt: show ? input.now : null };
 }
 
 /** A chosen calendar day and clock time, in the person's own time zone. Month is 0–11. */

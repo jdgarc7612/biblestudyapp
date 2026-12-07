@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AppState, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "../../components/safe-area-view";
 
@@ -10,7 +10,7 @@ import { growHref } from "../../constants/nav";
 import { AI_PURPLE } from "../../constants/ai";
 import { serifFont, serifTitle } from "../../constants/fonts";
 import { CARD, GrowList, GrowRow, KICKER, type IconColor } from "../../components/grow/ui";
-import { useAccount } from "../../lib/auth/account";
+import { useSettled } from "../../hooks/use-nudge-tip";
 import { chapterTitle, getBook } from "../../lib/bible";
 import { localDateString } from "../../lib/date";
 import {
@@ -25,13 +25,13 @@ import { StorageNotice } from "../../components/home/storage-notice";
 import { RestoreStreakCard } from "../../components/home/restore-streak";
 import { liveStreak } from "../../lib/journey";
 import { listPrayers, nextCheckIn, type PrayerItem } from "../../lib/journal";
-import { homeNudgeCard, lastNudgeSavedAt, nudgeTipEligible, openNudgeCount, type WalkStepItem } from "../../lib/nudges";
+import { homeNudgeCard, type WalkStepItem } from "../../lib/nudges";
 import { buildReviewQueue, deckSummary } from "../../lib/memory";
 import { finishedADayOn, getPlan, nextDay, readingsLabel, type StudyPlan } from "../../lib/plans";
 import { getVerseOfTheDay } from "../../lib/verse-of-the-day";
 import { useAppStore } from "../../store/useAppStore";
 import { WhyNote } from "../../components/ui/why-note";
-import { NUDGE_FILL, NudgeButton, NudgeTip } from "../../components/nudge-button";
+import { NUDGE_FILL, NudgeButton } from "../../components/nudge-button";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -44,19 +44,6 @@ function getGreeting() {
 }
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-
-/** True once this device's saved data is loaded and, if signed in, the account's copy is merged in. */
-function useSettled() {
-  const [hydrated, setHydrated] = useState(() => useAppStore.persist.hasHydrated());
-  useEffect(() => {
-    if (useAppStore.persist.hasHydrated()) setHydrated(true);
-    return useAppStore.persist.onFinishHydration(() => setHydrated(true));
-  }, []);
-  const accountReady = useAccount((s) => s.ready);
-  const userId = useAccount((s) => s.user?.id ?? null);
-  const syncedUserId = useAppStore((s) => s.syncedUserId);
-  return hydrated && accountReady && (!userId || syncedUserId === userId);
-}
 
 type Tile = "reading" | "study" | "memory" | "journal";
 
@@ -79,10 +66,6 @@ export default function HomeScreen() {
   const activePlanId = useAppStore((s) => s.activePlanId);
   const planProgress = useAppStore((s) => s.planProgress);
   const homeGoal = useAppStore((s) => s.homeGoal);
-  const walkSteps = useAppStore((s) => s.walkSteps);
-  const nudgeTipShownAt = useAppStore((s) => s.nudgeTipShownAt);
-  const nudgeTipSeen = useAppStore((s) => s.nudgeTipSeen);
-  const markNudgeTipShown = useAppStore((s) => s.markNudgeTipShown);
   const goal: HomeGoal | null = isHomeGoal(homeGoal) ? homeGoal : null;
 
   // The first time someone reaches Home, ask what brings them here. Waits for the account's
@@ -91,30 +74,6 @@ export default function HomeScreen() {
   useEffect(() => {
     if (settled && homeGoal === null) router.push("/goal");
   }, [settled, homeGoal, router]);
-
-  // The nudge hint points at the icon. The old one-time tip counts as a showing, so the two never stack.
-  const [tipOpen, setTipOpen] = useState(false);
-  const tipStarted = useRef(false);
-  useEffect(() => {
-    if (!settled || tipStarted.current) return;
-    if (nudgeTipSeen && nudgeTipShownAt == null) {
-      tipStarted.current = true;
-      markNudgeTipShown(Date.now());
-      return;
-    }
-    const eligible = nudgeTipEligible({
-      now: Date.now(),
-      onboardingDone: homeGoal != null,
-      openCount: openNudgeCount(walkSteps),
-      lastSavedAt: lastNudgeSavedAt(walkSteps),
-      lastShownAt: nudgeTipShownAt,
-      legacyTipSeen: nudgeTipSeen,
-    });
-    if (!eligible) return;
-    tipStarted.current = true;
-    setTipOpen(true);
-    markNudgeTipShown(Date.now());
-  }, [settled, homeGoal, walkSteps, nudgeTipShownAt, nudgeTipSeen, markNudgeTipShown]);
 
   // Re-check the date when the app comes back to the foreground, so the verse
   // turns over at midnight even if the app was left open.
@@ -356,35 +315,20 @@ export default function HomeScreen() {
           contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 24 }}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
-          onScrollBeginDrag={() => {
-            if (tipOpen) setTipOpen(false);
-          }}
         >
-          {tipOpen ? (
-            <Pressable
-              onPress={() => setTipOpen(false)}
-              accessibilityRole="button"
-              accessibilityLabel="Dismiss"
-              style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, zIndex: 5 }}
-            />
-          ) : null}
-          <View style={{ zIndex: 20 }}>
           <BackButton onlyAfterLink className="self-start -ml-1 mb-3" />
           <View className="flex-row items-start justify-between mb-6" style={{ zIndex: 10 }}>
-            <Pressable style={{ flex: 1 }} disabled={!tipOpen} accessible={false} onPress={() => setTipOpen(false)}>
+            <View className="flex-1">
               <Text className="text-sm font-medium text-gray-500 dark:text-gray-400">{today}</Text>
               <Text style={serifTitle} className="text-[30px] leading-10 text-gray-900 dark:text-white mt-0.5">
                 {getGreeting()}
               </Text>
-            </Pressable>
+            </View>
             <View className="items-end" style={{ zIndex: 10 }}>
               <View className="flex-row items-center mt-0.5" style={{ gap: 8 }}>
-                <NudgeButton onDismissTip={() => setTipOpen(false)} />
+                <NudgeButton />
                 <Pressable
-                  onPress={() => {
-                    if (tipOpen) setTipOpen(false);
-                    setStatsKey((v) => !v);
-                  }}
+                  onPress={() => setStatsKey((v) => !v)}
                   className="flex-row items-center rounded-full bg-[#F4F5F7] dark:bg-[#1C2433] px-3 py-2 active:opacity-70"
                   style={{ gap: 10 }}
                   accessibilityRole="button"
@@ -405,17 +349,7 @@ export default function HomeScreen() {
                   onClose={() => setStatsKey(false)}
                 />
               ) : null}
-              {tipOpen ? (
-                <NudgeTip
-                  onOpen={() => {
-                    setTipOpen(false);
-                    router.push("/nudge");
-                  }}
-                  onDismiss={() => setTipOpen(false)}
-                />
-              ) : null}
             </View>
-          </View>
           </View>
 
           <StorageNotice />

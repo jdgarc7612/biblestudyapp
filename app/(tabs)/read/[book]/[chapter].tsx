@@ -98,8 +98,9 @@ import {
 } from "../../../../lib/reading-prefs";
 import { AI_PURPLE } from "../../../../constants/ai";
 import { READ_ENGAGEMENT_SECONDS } from "../../../../lib/rewards";
-import { NudgeButton } from "../../../../components/nudge-button";
-import { nextPlayVisibility, pickChapterLabel, readerPillSlot, READER_BAR_PAD, READER_CLUSTER_GAP, READER_ICON_GAP } from "../../../../lib/reader-bar";
+import { NudgeButton, NudgeTip } from "../../../../components/nudge-button";
+import { useNudgeTip } from "../../../../hooks/use-nudge-tip";
+import { nextPlayVisibility, pickChapterLabel, readerPillSlot, READER_BAR_PAD, READER_CLUSTER_GAP, READER_ICON, READER_ICON_GAP } from "../../../../lib/reader-bar";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -190,6 +191,7 @@ function ChapterReader({
   resumeVerse?: number;
 }) {
   const router = useRouter();
+  const nudgeTip = useNudgeTip("read");
   const dark = useColorScheme() === "dark";
   const readerTextSize = useAppStore((state) => state.readerTextSize);
   const readingTheme = useAppStore((state) => state.readingTheme);
@@ -1475,8 +1477,29 @@ function ChapterReader({
           </Pressable>
         </View>
       </View>
+      {nudgeTip.open ? (
+        <View style={{ alignItems: "flex-end", paddingRight: READER_BAR_PAD + READER_ICON + (inRow ? READER_ICON + READER_ICON_GAP : 0) + READER_ICON_GAP, zIndex: 30 }}>
+          <NudgeTip
+            align="end"
+            onDismiss={nudgeTip.dismiss}
+            onOpen={() => {
+              nudgeTip.dismiss();
+              router.push({ pathname: "/nudge", params: { book: bookId, chapter: String(chapterNum) } });
+            }}
+          />
+        </View>
+      ) : null}
 
-      <View ref={readerRef} className="flex-1" style={{ minHeight: 0 }} onLayout={keepSelectionInView} {...swipeResponder.panHandlers}>
+      <View
+        ref={readerRef}
+        className="flex-1"
+        style={{ minHeight: 0 }}
+        onLayout={keepSelectionInView}
+        onTouchStart={() => {
+          if (nudgeTip.open) nudgeTip.dismiss();
+        }}
+        {...swipeResponder.panHandlers}
+      >
       <Animated.View style={{ flex: 1, opacity: fade, transform: [{ translateX: slideX }] }}>
       <ScrollView
         ref={scrollRef}
@@ -1491,7 +1514,10 @@ function ChapterReader({
         }}
         showsVerticalScrollIndicator={false}
         onScroll={handleScroll}
-        onScrollBeginDrag={() => (userScrolledAtRef.current = Date.now())}
+        onScrollBeginDrag={() => {
+          userScrolledAtRef.current = Date.now();
+          if (nudgeTip.open) nudgeTip.dismiss();
+        }}
         onMomentumScrollEnd={() => revealPlay(true)}
         onLayout={(ev) => (viewportHeightRef.current = ev.nativeEvent.layout.height)}
         scrollEventThrottle={32}

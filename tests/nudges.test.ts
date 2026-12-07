@@ -10,6 +10,7 @@ import {
   dueStep,
   homeNudgeCard,
   lastNudgeSavedAt,
+  nudgeTipDecision,
   listSteps,
   monthGrid,
   newNudge,
@@ -129,6 +130,23 @@ test("the nudge tip waits for onboarding, an open nudge, a recent save, and a we
   assert.equal(nudgeTipEligible({ ...base, lastShownAt: NOW - NUDGE_TIP_GAP_MS }), true);
   assert.equal(nudgeTipEligible({ ...base, legacyTipSeen: true }), false, "the old one-time tip still counts");
   assert.equal(nudgeTipEligible({ ...base, legacyTipSeen: true, lastShownAt: NOW - NUDGE_TIP_GAP_MS - HOUR }), true);
+});
+
+test("the empty Home card hides the tip and does not use up the week", () => {
+  const eligible = nudgeTipEligible({ now: NOW, onboardingDone: true, openCount: 0, lastSavedAt: null, lastShownAt: null });
+  assert.equal(eligible, true);
+  assert.equal(homeNudgeCard({}, NOW).kind, "prompt");
+  const hidden = nudgeTipDecision({ place: "home", eligible, homeCard: "prompt", now: NOW });
+  assert.equal(hidden.show, false);
+  assert.equal(hidden.recordShownAt, null);
+  const onRead = nudgeTipDecision({ place: "read", eligible, homeCard: "prompt", now: NOW });
+  const onGrow = nudgeTipDecision({ place: "grow", eligible, homeCard: "prompt", now: NOW });
+  assert.equal(onRead.show, true);
+  assert.equal(onRead.recordShownAt, NOW);
+  assert.equal(onGrow.show, true);
+  assert.equal(onGrow.recordShownAt, NOW);
+  assert.equal(nudgeTipDecision({ place: "read", eligible: false, homeCard: "prompt", now: NOW }).show, false);
+  assert.equal(nudgeTipDecision({ place: "home", eligible, homeCard: "list", now: NOW }).recordShownAt, NOW);
 });
 
 test("a specific day and time is a moment on that calendar day", () => {
