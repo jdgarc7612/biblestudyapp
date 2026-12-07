@@ -1,69 +1,119 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useFocusEffect, useRouter } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useRouter } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 
-import { DEEP_EARTH } from "./journal/journal-ui";
+import { useColorScheme } from "../hooks/use-color-scheme";
+import { openNudgeCount } from "../lib/nudges";
 import { useAppStore } from "../store/useAppStore";
 
-const TIP_MS = 6000;
+/** Warm fill so the footsteps read as a control on Home, Read, and Grow, in either theme. */
+export const NUDGE_FILL = "#A56B3C";
+export const NUDGE_ON_FILL = "#FFFFFF";
 
 /**
- * The small icon in the top bar of Home, Read and Grow that saves a nudge in two taps. The first
- * time it's seen it shows a "Save a nudge" tip, once. In Read, `book` and `chapter` attach the
- * open chapter (easy to remove). `tint` and `background` match a reading theme.
+ * The footsteps icon on Home, Read, and Grow. One tap opens the sheet to save a nudge. In Read,
+ * `book` and `chapter` attach the open chapter. A count sits on the icon while nudges are still
+ * open. Home shows the hint separately, under the icon.
  */
-export function NudgeButton({ book, chapter, tint, background }: { book?: string; chapter?: number; tint?: string; background?: string }) {
+export function NudgeButton({
+  book,
+  chapter,
+  onDismissTip,
+}: {
+  book?: string;
+  chapter?: number;
+  onDismissTip?: () => void;
+}) {
   const router = useRouter();
-  const tipSeen = useAppStore((s) => s.nudgeTipSeen);
-  const markTipSeen = useAppStore((s) => s.markNudgeTipSeen);
-  const [focused, setFocused] = useState(false);
-
-  useFocusEffect(
-    useCallback(() => {
-      setFocused(true);
-      return () => setFocused(false);
-    }, [])
-  );
-
-  const showTip = focused && !tipSeen;
-  useEffect(() => {
-    if (!showTip) return;
-    const t = setTimeout(markTipSeen, TIP_MS);
-    return () => clearTimeout(t);
-  }, [showTip, markTipSeen]);
+  const steps = useAppStore((s) => s.walkSteps);
+  const count = openNudgeCount(steps);
 
   const open = () => {
-    markTipSeen();
+    onDismissTip?.();
     router.push({ pathname: "/nudge", params: book && chapter ? { book, chapter: String(chapter) } : {} });
   };
 
   return (
-    <View style={{ zIndex: 20 }}>
+    <View>
       <Pressable
         onPress={open}
         hitSlop={6}
-        className={`w-9 h-9 rounded-full items-center justify-center active:opacity-70 ${background ? "" : "bg-[#F4F5F7] dark:bg-[#1C2433]"}`}
-        style={background ? { backgroundColor: background } : undefined}
+        className="w-9 h-9 rounded-full items-center justify-center active:opacity-80"
+        style={{
+          backgroundColor: NUDGE_FILL,
+          shadowColor: "#6B3E1F",
+          shadowOpacity: 0.28,
+          shadowRadius: 4,
+          shadowOffset: { width: 0, height: 1 },
+          elevation: 2,
+        }}
         accessibilityRole="button"
-        accessibilityLabel="Save a nudge"
+        accessibilityLabel={count > 0 ? `Save a nudge, ${count} open` : "Save a nudge"}
       >
-        <Ionicons name="footsteps-outline" size={18} color={tint ?? DEEP_EARTH} />
+        <Ionicons name="footsteps" size={18} color={NUDGE_ON_FILL} />
+        {count > 0 ? (
+          <View
+            style={{
+              position: "absolute",
+              top: -4,
+              right: -4,
+              minWidth: 16,
+              height: 16,
+              paddingHorizontal: 3,
+              borderRadius: 8,
+              backgroundColor: "#FFF8F0",
+              borderWidth: 1.5,
+              borderColor: NUDGE_FILL,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Text style={{ color: "#6B3E1F", fontSize: 10, lineHeight: 12, fontWeight: "700" }}>
+              {count > 9 ? "9+" : String(count)}
+            </Text>
+          </View>
+        ) : null}
       </Pressable>
-      {showTip ? (
-        <Pressable
-          onPress={open}
-          className="absolute right-0 rounded-xl px-3 py-2 bg-gray-900 dark:bg-white"
-          style={{ top: 44, width: 120, alignItems: "center", elevation: 6, shadowColor: "#000", shadowOpacity: 0.15, shadowRadius: 8, shadowOffset: { width: 0, height: 3 } }}
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-        >
-          <View className="absolute -top-1 right-3.5 w-2.5 h-2.5 rotate-45 bg-gray-900 dark:bg-white" />
-          <Text numberOfLines={1} className="text-[13px] font-semibold text-white dark:text-gray-900">
-            Save a nudge
-          </Text>
+    </View>
+  );
+}
+
+/** The Home hint under the icon. Tapping the words opens capture; the × or a tap outside dismisses it. */
+export function NudgeTip({ onOpen, onDismiss }: { onOpen: () => void; onDismiss: () => void }) {
+  const dark = useColorScheme() === "dark";
+  const bubble = dark ? "#FFFFFF" : "#1F2937";
+  const ink = dark ? "#111827" : "#FFFFFF";
+  return (
+    <View style={{ marginTop: 8, width: 168, alignSelf: "flex-start" }}>
+      <View
+        style={{
+          position: "absolute",
+          top: -4,
+          left: 13,
+          width: 10,
+          height: 10,
+          backgroundColor: bubble,
+          transform: [{ rotate: "45deg" }],
+        }}
+      />
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          backgroundColor: bubble,
+          borderRadius: 12,
+          paddingLeft: 12,
+          paddingRight: 4,
+          paddingVertical: 8,
+        }}
+      >
+        <Pressable onPress={onOpen} style={{ flex: 1 }} accessibilityRole="button" accessibilityLabel="Felt a nudge? Save it.">
+          <Text style={{ color: ink, fontSize: 13, lineHeight: 18, fontWeight: "600" }}>Felt a nudge? Save it.</Text>
         </Pressable>
-      ) : null}
+        <Pressable onPress={onDismiss} hitSlop={8} accessibilityRole="button" accessibilityLabel="Dismiss" style={{ padding: 4 }}>
+          <Ionicons name="close" size={16} color={dark ? "#6B7280" : "#D1D5DB"} />
+        </Pressable>
+      </View>
     </View>
   );
 }

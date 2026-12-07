@@ -3,7 +3,7 @@
  * which does nothing.
  *
  * Only page paths and a few named events are sent. Never an email, name, account id, note,
- * prayer, journal text or AI text. The address sent is always the path alone, so a sign-in
+ * prayer, nudge, journal text or AI text. The address sent is always the path alone, so a sign-in
  * code or anything else in a link's query or hash never reaches Google. Paths that carry an
  * id (an answer, a memory collection) are sent as their pattern.
  *

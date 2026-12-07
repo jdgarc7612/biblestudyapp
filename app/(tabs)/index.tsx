@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AppState, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "../../components/safe-area-view";
 
@@ -25,13 +25,13 @@ import { StorageNotice } from "../../components/home/storage-notice";
 import { RestoreStreakCard } from "../../components/home/restore-streak";
 import { liveStreak } from "../../lib/journey";
 import { listPrayers, nextCheckIn, type PrayerItem } from "../../lib/journal";
-import { dueStep, type WalkStepItem } from "../../lib/nudges";
+import { homeNudgeCard, lastNudgeSavedAt, nudgeTipEligible, openNudgeCount, type WalkStepItem } from "../../lib/nudges";
 import { buildReviewQueue, deckSummary } from "../../lib/memory";
 import { finishedADayOn, getPlan, nextDay, readingsLabel, type StudyPlan } from "../../lib/plans";
 import { getVerseOfTheDay } from "../../lib/verse-of-the-day";
 import { useAppStore } from "../../store/useAppStore";
 import { WhyNote } from "../../components/ui/why-note";
-import { NudgeButton } from "../../components/nudge-button";
+import { NUDGE_FILL, NudgeButton, NudgeTip } from "../../components/nudge-button";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -79,6 +79,10 @@ export default function HomeScreen() {
   const activePlanId = useAppStore((s) => s.activePlanId);
   const planProgress = useAppStore((s) => s.planProgress);
   const homeGoal = useAppStore((s) => s.homeGoal);
+  const walkSteps = useAppStore((s) => s.walkSteps);
+  const nudgeTipShownAt = useAppStore((s) => s.nudgeTipShownAt);
+  const nudgeTipSeen = useAppStore((s) => s.nudgeTipSeen);
+  const markNudgeTipShown = useAppStore((s) => s.markNudgeTipShown);
   const goal: HomeGoal | null = isHomeGoal(homeGoal) ? homeGoal : null;
 
   // The first time someone reaches Home, ask what brings them here. Waits for the account's
@@ -87,6 +91,30 @@ export default function HomeScreen() {
   useEffect(() => {
     if (settled && homeGoal === null) router.push("/goal");
   }, [settled, homeGoal, router]);
+
+  // The nudge hint points at the icon. The old one-time tip counts as a showing, so the two never stack.
+  const [tipOpen, setTipOpen] = useState(false);
+  const tipStarted = useRef(false);
+  useEffect(() => {
+    if (!settled || tipStarted.current) return;
+    if (nudgeTipSeen && nudgeTipShownAt == null) {
+      tipStarted.current = true;
+      markNudgeTipShown(Date.now());
+      return;
+    }
+    const eligible = nudgeTipEligible({
+      now: Date.now(),
+      onboardingDone: homeGoal != null,
+      openCount: openNudgeCount(walkSteps),
+      lastSavedAt: lastNudgeSavedAt(walkSteps),
+      lastShownAt: nudgeTipShownAt,
+      legacyTipSeen: nudgeTipSeen,
+    });
+    if (!eligible) return;
+    tipStarted.current = true;
+    setTipOpen(true);
+    markNudgeTipShown(Date.now());
+  }, [settled, homeGoal, walkSteps, nudgeTipShownAt, nudgeTipSeen, markNudgeTipShown]);
 
   // Re-check the date when the app comes back to the foreground, so the verse
   // turns over at midnight even if the app was left open.
@@ -328,20 +356,35 @@ export default function HomeScreen() {
           contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 24 }}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
+          onScrollBeginDrag={() => {
+            if (tipOpen) setTipOpen(false);
+          }}
         >
+          {tipOpen ? (
+            <Pressable
+              onPress={() => setTipOpen(false)}
+              accessibilityRole="button"
+              accessibilityLabel="Dismiss"
+              style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, zIndex: 5 }}
+            />
+          ) : null}
+          <View style={{ zIndex: 20 }}>
           <BackButton onlyAfterLink className="self-start -ml-1 mb-3" />
           <View className="flex-row items-start justify-between mb-6" style={{ zIndex: 10 }}>
-            <View className="flex-1">
+            <Pressable style={{ flex: 1 }} disabled={!tipOpen} accessible={false} onPress={() => setTipOpen(false)}>
               <Text className="text-sm font-medium text-gray-500 dark:text-gray-400">{today}</Text>
               <Text style={serifTitle} className="text-[30px] leading-10 text-gray-900 dark:text-white mt-0.5">
                 {getGreeting()}
               </Text>
-            </View>
+            </Pressable>
             <View className="items-end" style={{ zIndex: 10 }}>
               <View className="flex-row items-center mt-0.5" style={{ gap: 8 }}>
-                <NudgeButton />
+                <NudgeButton onDismissTip={() => setTipOpen(false)} />
                 <Pressable
-                  onPress={() => setStatsKey((v) => !v)}
+                  onPress={() => {
+                    if (tipOpen) setTipOpen(false);
+                    setStatsKey((v) => !v);
+                  }}
                   className="flex-row items-center rounded-full bg-[#F4F5F7] dark:bg-[#1C2433] px-3 py-2 active:opacity-70"
                   style={{ gap: 10 }}
                   accessibilityRole="button"
@@ -362,7 +405,17 @@ export default function HomeScreen() {
                   onClose={() => setStatsKey(false)}
                 />
               ) : null}
+              {tipOpen ? (
+                <NudgeTip
+                  onOpen={() => {
+                    setTipOpen(false);
+                    router.push("/nudge");
+                  }}
+                  onDismiss={() => setTipOpen(false)}
+                />
+              ) : null}
             </View>
+          </View>
           </View>
 
           <StorageNotice />
@@ -397,7 +450,8 @@ export default function HomeScreen() {
             <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300 mt-2.5">Read and study ›</Text>
           </Pressable>
 
-          <NudgeCheckIn />
+          <HomeNudgesCard />
+          <PrayerCheckIn />
 
           <View className="mt-7">
             <GrowList label="Your other habits">
@@ -599,18 +653,18 @@ interface TileProps {
  * how has it gone? Answered opens it to write how; Still praying sends it on to its next check-in.
  */
 /**
- * A nudge whose time to come back has come, asking how it went; with none due, a prayer check-in.
- * Only one of the two shows, so Home stays calm.
+ * Nudges on Home, under today's verse. A due nudge asks how it went. Otherwise a few of their
+ * own words, or a short invitation to save one. Prayer check-in is its own card.
  */
-function NudgeCheckIn() {
+function HomeNudgesCard() {
   const router = useRouter();
   const steps = useAppStore((s) => s.walkSteps);
   const setStepStatus = useAppStore((s) => s.setStepStatus);
   const setStepReminder = useAppStore((s) => s.setStepReminder);
   const [letGo, setLetGo] = useState<WalkStepItem | null>(null);
-  const due = dueStep(steps);
-  const step = letGo ?? due;
-  if (!step) return <PrayerCheckIn />;
+  const card = homeNudgeCard(steps);
+  const step = letGo ?? (card.kind === "check-in" ? card.step : null);
+  if (step) {
   const open = (outcome?: "did" | "later") => router.push({ pathname: "/nudge", params: { id: step.id, ...(outcome ? { outcome } : {}) } });
 
   return (
@@ -663,6 +717,53 @@ function NudgeCheckIn() {
           </View>
         </>
       )}
+    </View>
+  );
+  }
+
+  if (card.kind === "list") {
+    return (
+      <View className={`${CARD} px-4 py-4 mt-4`}>
+        <View className="flex-row items-center mb-1" style={{ gap: 6 }}>
+          <Ionicons name="footsteps" size={14} color={NUDGE_FILL} />
+          <Text className={KICKER}>Nudges</Text>
+        </View>
+        {card.items.map((item) => (
+          <Pressable
+            key={item.id}
+            onPress={() => router.push({ pathname: "/nudge", params: { id: item.id } })}
+            accessibilityRole="button"
+            accessibilityLabel={item.text}
+            className="py-1.5 active:opacity-70"
+          >
+            <Text style={{ fontFamily: serifFont }} numberOfLines={2} className="text-[16px] leading-6 text-gray-900 dark:text-gray-100">
+              {item.text}
+            </Text>
+          </Pressable>
+        ))}
+        <Pressable
+          onPress={() => router.push(growHref("pray"))}
+          accessibilityRole="link"
+          className="self-start mt-1.5 active:opacity-60"
+        >
+          <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">See all in Pray</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  return (
+    <View className={`${CARD} px-4 py-4 mt-4`}>
+      <Text className="text-[15px] leading-6 text-gray-800 dark:text-gray-100">Felt a nudge? Save it.</Text>
+      <Pressable
+        onPress={() => router.push("/nudge")}
+        accessibilityRole="button"
+        accessibilityLabel="Save a nudge"
+        className="self-start mt-3 rounded-full px-4 py-2 active:opacity-80"
+        style={{ backgroundColor: NUDGE_FILL }}
+      >
+        <Text className="text-[14px] font-semibold text-white">Save a nudge</Text>
+      </Pressable>
     </View>
   );
 }

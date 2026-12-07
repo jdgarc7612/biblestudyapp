@@ -10,7 +10,7 @@
  */
 
 export const LEGAL_DRAFT = false;
-export const LEGAL_UPDATED = "December 6, 2026";
+export const LEGAL_UPDATED = "December 7, 2026";
 /** Temporary until the app has its own address. */
 export const CONTACT_EMAIL = "hello@omeora.com";
 /** Who runs Omeora. */
@@ -74,7 +74,7 @@ export const PRIVACY: LegalSection[] = [
     heading: "Google Analytics",
     body: [
       "On the web app and on omeora.com, we use Google Analytics to understand traffic: how many people visit, which pages and screens they open, and a few actions like signing up, adding a memory verse, finishing a memory review or playing a verse aloud. Google sees your IP address and browser details, as it does for any site it measures.",
-      "We send only the page address, never your email, name, account, notes, prayers, journal or AI conversations. We've turned off Google's advertising features, we don't use it for ads, and we don't sell this data. The iPhone and Android apps don't use it. You can block it with your browser's privacy settings or an ad blocker, and the app works the same.",
+      "We send only the page address, never your email, name, account, notes, prayers, nudges, journal or AI conversations. We've turned off Google's advertising features, we don't use it for ads, and we don't sell this data. The iPhone and Android apps don't use it. You can block it with your browser's privacy settings or an ad blocker, and the app works the same.",
     ],
   },
   {

@@ -29,6 +29,7 @@ import { SettingCard } from "../../../../components/read/setting-card";
 import { DeepDiveSheet } from "../../../../components/read/deep-dive-sheet";
 import { AskAIChat, type AskAIParams } from "../../../../components/ai/ask-ai-chat";
 import { hasDeepDive } from "../../../../data/study/deep-dive";
+import { ListenFab } from "../../../../components/read/listen-fab";
 import { ReaderTitlePill } from "../../../../components/read/reader-title-pill";
 import { AudioPlayerBar } from "../../../../components/read/audio-player-bar";
 import {
@@ -98,6 +99,7 @@ import {
 import { AI_PURPLE } from "../../../../constants/ai";
 import { READ_ENGAGEMENT_SECONDS } from "../../../../lib/rewards";
 import { NudgeButton } from "../../../../components/nudge-button";
+import { nextPlayVisibility, pickChapterLabel, readerPillSlot, READER_BAR_PAD, READER_CLUSTER_GAP, READER_ICON_GAP } from "../../../../lib/reader-bar";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -247,6 +249,12 @@ function ChapterReader({
 
   const engagementLoggedRef = useRef(false);
   const scrollYRef = useRef(0);
+  const lastScrollYRef = useRef(0);
+  const playShownRef = useRef(true);
+  const playIdle = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [playShown, setPlayShown] = useState(true);
+  const [pillSlot, setPillSlot] = useState(0);
+  const [titleClipped, setTitleClipped] = useState(false);
   useEffect(() => {
     engagementLoggedRef.current = false;
     const timer = setTimeout(() => {
@@ -259,6 +267,7 @@ function ChapterReader({
   const verseSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
     if (verseSaveTimer.current) clearTimeout(verseSaveTimer.current);
+    if (playIdle.current) clearTimeout(playIdle.current);
   }, []);
   const rememberVerse = () => {
     if (verseSaveTimer.current) clearTimeout(verseSaveTimer.current);
@@ -277,15 +286,24 @@ function ChapterReader({
     }, 1200);
   };
 
+  const revealPlay = (show: boolean) => {
+    if (playShownRef.current === show) return;
+    playShownRef.current = show;
+    setPlayShown(show);
+  };
   const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    scrollYRef.current = e.nativeEvent.contentOffset.y;
-    rememberVerse();
-    if (engagementLoggedRef.current) return;
     const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
-    if (contentOffset.y + layoutMeasurement.height >= contentSize.height - 40) {
+    scrollYRef.current = contentOffset.y;
+    rememberVerse();
+    const atEnd = contentOffset.y + layoutMeasurement.height >= contentSize.height - 48;
+    if (!engagementLoggedRef.current && contentOffset.y + layoutMeasurement.height >= contentSize.height - 40) {
       engagementLoggedRef.current = true;
       logReadEngagement({ book: bookId, chapter: chapterNum });
     }
+    revealPlay(nextPlayVisibility({ shown: playShownRef.current, y: contentOffset.y, previousY: lastScrollYRef.current, atEnd }));
+    lastScrollYRef.current = contentOffset.y;
+    if (playIdle.current) clearTimeout(playIdle.current);
+    playIdle.current = setTimeout(() => revealPlay(true), 240);
   };
 
   // `anchor` is the first verse tapped; `focus` is the most recently tapped verse.
@@ -318,9 +336,6 @@ function ChapterReader({
   // Open and sideways, Ask Ora and Go Deeper open in the side panel beside the chapter, and the
   // panel can be hidden so the chapter fills the screen. Anything opened there shows it again.
   const inRow = split === "row";
-  // The bar's two sides share the width so the chapter pill sits centered; on a narrow phone there
-  // isn't room for that beside three buttons, so each side takes what it needs and the pill the rest.
-  const sideStyle = inRow || windowWidth >= 420 ? { flex: 1 } : { flexGrow: 1, flexBasis: "auto" as const };
   const [aiParams, setAiParams] = useState<AskAIParams | null>(null);
   const [aiKey, setAiKey] = useState(0);
   const [paneHidden, setPaneHidden] = useState(false);
@@ -1376,6 +1391,20 @@ function ChapterReader({
     </>
   );
 
+  const iconCount = 2 + (inRow ? 1 : 0);
+  const barGuess = inRow ? Math.round(windowWidth / 2 - (duo?.tabs === "left" ? duo.railWidth : 0)) : windowWidth;
+  const slot = pillSlot || readerPillSlot(barGuess, iconCount);
+  const fullTitle = chapterTitle(book.name, chapterNum);
+  const shortTitle = chapterTitle(book.short, chapterNum);
+  const fittedTitle = pickChapterLabel(fullTitle, shortTitle, slot);
+  const visibleTitle = titleClipped && fittedTitle === fullTitle ? shortTitle : fittedTitle;
+  useEffect(() => {
+    setTitleClipped(false);
+  }, [fittedTitle, slot]);
+  const listenLabel = selection
+    ? "Listen to this chapter, from the selected verse"
+    : "Listen to this chapter";
+
   return (
     <SafeAreaView
       className="flex-1 bg-white dark:bg-gray-900"
@@ -1391,24 +1420,32 @@ function ChapterReader({
         }}
       >
       <View
-        className="flex-row items-center px-4 py-2.5 border-b border-gray-100 dark:border-gray-800"
-        style={themeColors ? { borderBottomColor: `${themeColors.accent}33` } : undefined}
+        className="flex-row items-center py-2.5 border-b border-gray-100 dark:border-gray-800"
+        style={[
+          { paddingHorizontal: READER_BAR_PAD, gap: READER_CLUSTER_GAP },
+          themeColors ? { borderBottomColor: `${themeColors.accent}33` } : null,
+        ]}
       >
-        <View className="flex-row" style={sideStyle}>
+        <View style={{ flexShrink: 0 }}>
           <BackButton fallback="/read" pills tint={themeColors?.accent} className="" />
         </View>
-        <ReaderTitlePill
-          title={chapterTitle(book.name, chapterNum)}
-          onChooseChapter={() => setPickerOpen(true)}
-          themeColors={themeColors}
-        />
-        <View className="flex-row justify-end" style={[sideStyle, { gap: 8 }]}>
-          <NudgeButton
-            book={bookId}
-            chapter={chapterNum}
-            tint={themeColors?.accent}
-            background={themeColors ? `${themeColors.accent}1F` : undefined}
+        <View
+          style={{ flex: 1, minWidth: 0, alignItems: "center" }}
+          onLayout={(e) => {
+            const w = Math.round(e.nativeEvent.layout.width);
+            setPillSlot((prev) => (prev === w ? prev : w));
+          }}
+        >
+          <ReaderTitlePill
+            title={visibleTitle}
+            spoken={fullTitle}
+            onChooseChapter={() => setPickerOpen(true)}
+            onClip={visibleTitle === fullTitle ? () => setTitleClipped(true) : undefined}
+            themeColors={themeColors}
           />
+        </View>
+        <View className="flex-row items-center" style={{ flexShrink: 0, gap: READER_ICON_GAP }}>
+          <NudgeButton book={bookId} chapter={chapterNum} />
           {inRow ? (
             <Pressable
               onPress={() => setPaneHidden((hidden) => !hidden)}
@@ -1426,29 +1463,6 @@ function ChapterReader({
               />
             </Pressable>
           ) : null}
-          <Pressable
-            onPress={listen}
-            hitSlop={6}
-            accessibilityRole="button"
-            accessibilityLabel={
-              audioHere
-                ? "Stop and close the audio Bible"
-                : selection
-                  ? "Listen to this chapter, from the selected verse"
-                  : "Listen to this chapter"
-            }
-            accessibilityState={{ expanded: audioHere }}
-            className={`w-9 h-9 rounded-full items-center justify-center active:opacity-60 ${themeColors ? "" : "bg-gray-100 dark:bg-gray-800"}`}
-            style={
-              audioHere
-                ? { backgroundColor: themeColors?.accent ?? BLUE }
-                : themeColors
-                  ? { backgroundColor: `${themeColors.accent}1F` }
-                  : undefined
-            }
-          >
-            <Ionicons name={audioHere ? "headset" : "headset-outline"} size={18} color={audioHere ? "#FFFFFF" : (themeColors?.accent ?? BLUE)} />
-          </Pressable>
           <Pressable
             onPress={() => setReadingOpen(true)}
             hitSlop={6}
@@ -1478,8 +1492,9 @@ function ChapterReader({
         showsVerticalScrollIndicator={false}
         onScroll={handleScroll}
         onScrollBeginDrag={() => (userScrolledAtRef.current = Date.now())}
+        onMomentumScrollEnd={() => revealPlay(true)}
         onLayout={(ev) => (viewportHeightRef.current = ev.nativeEvent.layout.height)}
-        scrollEventThrottle={200}
+        scrollEventThrottle={32}
       >
         {/* The chapter's name is in the top bar's pill, so the page opens straight on the text. */}
         {headingsAboveTitle.length > 0 ? (
@@ -1633,6 +1648,15 @@ function ChapterReader({
           accessibilityLabel={`Hide extra actions for ${verseReference}`}
         />
       ) : null}
+      {audioHere ? null : (
+        <ListenFab
+          visible={playShown}
+          label={listenLabel}
+          onPress={listen}
+          color={themeColors?.accent ?? BLUE}
+          background={themeColors ? `${themeColors.background}EB` : dark ? "rgba(28,36,51,0.9)" : "rgba(255,255,255,0.92)"}
+        />
+      )}
       </View>
 
       {playerBesideMenu ? (

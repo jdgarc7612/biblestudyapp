@@ -148,6 +148,136 @@ function hourLabel(h: number): string {
   return `${h % 12 === 0 ? 12 : h % 12} ${h < 12 ? "AM" : "PM"}`;
 }
 
+const MONTHS_LONG = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+/** How many open nudges (saved, not done and not let go) a person has. */
+export function openNudgeCount(steps: Record<string, WalkStep> | undefined): number {
+  let count = 0;
+  for (const step of Object.values(steps ?? {})) {
+    if (step && !step.deleted && !isFinished(step)) count += 1;
+  }
+  return count;
+}
+
+/** When they last saved a nudge, including ones later finished or deleted. Null if they never have. */
+export function lastNudgeSavedAt(steps: Record<string, WalkStep> | undefined): number | null {
+  let latest: number | null = null;
+  for (const step of Object.values(steps ?? {})) {
+    if (!step || typeof step.createdAt !== "number") continue;
+    if (latest === null || step.createdAt > latest) latest = step.createdAt;
+  }
+  return latest;
+}
+
+/** Seven days, for the Home tip and for "hasn't saved one in a while". */
+export const NUDGE_TIP_GAP_MS = 7 * 24 * 60 * 60 * 1000;
+
+/**
+ * Whether Home should point at the nudge icon. Never during the first-run goal question, never
+ * while a nudge is still open, never within a week of saving one or of the tip last showing.
+ * `legacyTipSeen` is the old one-time tip: until a date is stored for it, the new tip waits.
+ */
+export function nudgeTipEligible(input: {
+  now: number;
+  onboardingDone: boolean;
+  openCount: number;
+  lastSavedAt: number | null;
+  lastShownAt: number | null;
+  legacyTipSeen?: boolean;
+}): boolean {
+  if (!input.onboardingDone) return false;
+  if (input.openCount > 0) return false;
+  if (input.legacyTipSeen && input.lastShownAt == null) return false;
+  if (input.lastSavedAt != null && input.now - input.lastSavedAt < NUDGE_TIP_GAP_MS) return false;
+  if (input.lastShownAt != null && input.now - input.lastShownAt < NUDGE_TIP_GAP_MS) return false;
+  return true;
+}
+
+const HOME_NUDGE_PREVIEW = 3;
+
+/**
+ * The Home card. A nudge whose time has come takes the whole card ("How did it go?"). Otherwise
+ * a few of their own open nudges, or a short invitation to save one.
+ */
+export type HomeNudgeCard =
+  | { kind: "prompt" }
+  | { kind: "list"; items: WalkStepItem[]; total: number }
+  | { kind: "check-in"; step: WalkStepItem };
+
+export function homeNudgeCard(steps: Record<string, WalkStep> | undefined, now: number = Date.now()): HomeNudgeCard {
+  const due = dueStep(steps, now);
+  if (due) return { kind: "check-in", step: due };
+  const { open } = listSteps(steps, now);
+  if (open.length === 0) return { kind: "prompt" };
+  return { kind: "list", items: open.slice(0, HOME_NUDGE_PREVIEW), total: open.length };
+}
+
+/** A chosen calendar day and clock time, in the person's own time zone. Month is 0–11. */
+export interface ReminderClock {
+  year: number;
+  month: number;
+  day: number;
+  hour: number;
+  minute: number;
+}
+
+export function clockFromDate(at: number): ReminderClock {
+  const d = new Date(at);
+  return { year: d.getFullYear(), month: d.getMonth(), day: d.getDate(), hour: d.getHours(), minute: d.getMinutes() };
+}
+
+/** Tomorrow at 8:00, so the picker opens on a time that hasn't passed. */
+export function defaultReminderClock(now: number = Date.now()): ReminderClock {
+  const d = new Date(now);
+  return clockFromDate(new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1, 8, 0, 0, 0).getTime());
+}
+
+export function dateFromClock(clock: ReminderClock): number {
+  return new Date(clock.year, clock.month, clock.day, clock.hour, clock.minute, 0, 0).getTime();
+}
+
+/** Sunday-first cells for one month. Nulls pad the first and last week. */
+export function monthGrid(year: number, month: number): (number | null)[] {
+  const first = new Date(year, month, 1).getDay();
+  const count = new Date(year, month + 1, 0).getDate();
+  const cells: (number | null)[] = Array.from({ length: first }, () => null);
+  for (let day = 1; day <= count; day += 1) cells.push(day);
+  while (cells.length % 7 !== 0) cells.push(null);
+  return cells;
+}
+
+export function monthTitle(year: number, month: number): string {
+  return `${MONTHS_LONG[month]} ${year}`;
+}
+
+export function shiftMonth(year: number, month: number, delta: number): { year: number; month: number } {
+  const d = new Date(year, month + delta, 1);
+  return { year: d.getFullYear(), month: d.getMonth() };
+}
+
+/** Current month through a year ahead. Earlier months, and anything further, stay put. */
+export function canShiftMonth(year: number, month: number, delta: number, now: number = Date.now()): boolean {
+  const n = new Date(now);
+  const current = n.getFullYear() * 12 + n.getMonth();
+  const target = year * 12 + month + delta;
+  return target >= current && target <= current + 12;
+}
+
+export function dayIsPast(year: number, month: number, day: number, now: number = Date.now()): boolean {
+  const n = new Date(now);
+  const today = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
+  return new Date(year, month, day).getTime() < today;
+}
+
+/** Keep the day when the month changes (March 31 becomes April 30). */
+export function clampClockDay(clock: ReminderClock): ReminderClock {
+  const last = new Date(clock.year, clock.month + 1, 0).getDate();
+  return clock.day > last ? { ...clock, day: last } : clock;
+}
+
 /** "Today at 6 PM", "Tomorrow at 8 AM", "Friday at 12 PM", or "Dec 14 at 8 AM". */
 export function whenLabel(at: number, now: number = Date.now()): string {
   const d = new Date(at);

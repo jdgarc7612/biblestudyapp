@@ -245,6 +245,8 @@ interface AppState {
   walkSteps: Record<string, WalkStep>;
   /** The one-time "Save a nudge" tip on the nudge icon has been seen (this device only). */
   nudgeTipSeen: boolean;
+  /** When Home last showed the nudge tip, so it waits a week. This device only. */
+  nudgeTipShownAt: number | null;
 
   // Read streak
   currentReadStreak: number;
@@ -383,6 +385,8 @@ interface AppState {
   setStepOutcome: (id: string, note: string) => void;
   deleteStep: (id: string) => void;
   markNudgeTipSeen: () => void;
+  /** Records that Home showed the nudge tip, so it doesn't return for a week. */
+  markNudgeTipShown: (at: number) => void;
   /** Makes a plan the active one, starting it fresh if it's new or already finished. */
   startPlan: (id: string, totalDays: number) => void;
   /** Starts a plan over from day 1. */
@@ -533,6 +537,7 @@ export const useAppStore = create<AppState>()(
       prayerRequests: {},
       walkSteps: {},
       nudgeTipSeen: false,
+      nudgeTipShownAt: null,
 
       deletedCardIds: [],
       syncedUserId: null,
@@ -1052,6 +1057,7 @@ export const useAppStore = create<AppState>()(
         }),
 
       markNudgeTipSeen: () => set({ nudgeTipSeen: true }),
+      markNudgeTipShown: (at) => set({ nudgeTipShownAt: at, nudgeTipSeen: true }),
 
       logReadEngagement: (chapter) => {
         const today = localDateString();

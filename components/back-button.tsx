@@ -154,7 +154,7 @@ function Arrow({
       accessibilityLabel={action?.label ?? (direction === "back" ? "Back" : "Forward")}
       accessibilityState={{ disabled: !action }}
       className="h-full items-center justify-center active:opacity-50"
-      style={{ width: 40, opacity: action ? 1 : 0.3 }}
+      style={{ width: 36, opacity: action ? 1 : 0.3 }}
     >
       <Ionicons name={direction === "back" ? "chevron-back" : "chevron-forward"} size={18} color={color} />
     </Pressable>

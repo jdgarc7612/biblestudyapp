@@ -9,6 +9,7 @@ import { StudiesSection, studyDayWaiting } from "../../../components/grow/studie
 import { GROW_SECTIONS, GROW_TAB, isGrowSection, type GrowSection } from "../../../constants/nav";
 import { MemoryPanel } from "../../../components/study/memory-panel";
 import { nextCheckIn } from "../../../lib/journal";
+import { dueStep } from "../../../lib/nudges";
 import { reviewNudgeCount } from "../../../lib/memory";
 import { useAppStore } from "../../../store/useAppStore";
 import { BackButton } from "../../../components/back-button";
@@ -46,11 +47,12 @@ export default function GrowScreen() {
   const activePlanId = useAppStore((s) => s.activePlanId);
   const planProgress = useAppStore((s) => s.planProgress);
   const prayers = useAppStore((s) => s.prayerRequests);
+  const walkSteps = useAppStore((s) => s.walkSteps);
   const memoryDeck = useAppStore((s) => s.memoryDeck);
   const reviewDoneDate = useAppStore((s) => s.memoryReviewDoneDate);
   const waiting: Record<GrowSection, boolean> = {
     studies: studyDayWaiting(activePlanId, planProgress),
-    pray: nextCheckIn(prayers) !== null,
+    pray: nextCheckIn(prayers) !== null || dueStep(walkSteps) !== null,
     memory: reviewNudgeCount(memoryDeck, reviewDoneDate, null) > 0,
     journal: false,
   };
