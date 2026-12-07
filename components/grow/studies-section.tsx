@@ -145,7 +145,7 @@ function StudyShelf({
           title={title}
           sub={`${plans.length} ${plans.length === 1 ? "study" : "studies"}`}
           onPress={() => setExpanded((open) => !open)}
-          accessibilityState={{ expanded }}
+          expanded={expanded}
           chevron={expanded ? "chevron-up" : "chevron-down"}
         />
       </View>

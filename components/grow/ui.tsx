@@ -1,5 +1,5 @@
 import { Children, Fragment, type ReactNode } from "react";
-import { Pressable, Text, View, type AccessibilityState } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont, serifTitle } from "../../constants/fonts";
@@ -165,7 +165,7 @@ export function GrowRow({
   right,
   onPress,
   accessibilityLabel,
-  accessibilityState,
+  expanded,
   chevron = "chevron-forward",
 }: {
   icon?: keyof typeof Ionicons.glyphMap;
@@ -181,7 +181,7 @@ export function GrowRow({
   right?: ReactNode;
   onPress?: () => void;
   accessibilityLabel?: string;
-  accessibilityState?: AccessibilityState;
+  expanded?: boolean;
   chevron?: "chevron-forward" | "chevron-up" | "chevron-down";
 }) {
   return (
@@ -190,7 +190,7 @@ export function GrowRow({
         onPress={onPress}
         disabled={!onPress}
         accessibilityRole={onPress ? "button" : undefined}
-        accessibilityState={accessibilityState}
+        aria-expanded={expanded}
         accessibilityLabel={accessibilityLabel ?? `${title}${sub ? `. ${sub}` : ""}`}
         className="flex-1 flex-row items-center pl-4 py-3 active:opacity-70"
       >
@@ -246,7 +246,7 @@ export function GrowChips<T extends string>({ items, value, onChange }: { items:
             key={it.id}
             onPress={() => onChange(it.id)}
             accessibilityRole="tab"
-            accessibilityState={{ selected: on }}
+            aria-selected={on}
             className={`rounded-full px-3.5 py-1.5 ${on ? "" : "bg-[#F4F5F7] dark:bg-[#1C2433]"}`}
             style={on ? { backgroundColor: BLUE } : undefined}
           >
