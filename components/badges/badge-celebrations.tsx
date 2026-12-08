@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AccessibilityInfo, Animated, Easing, Modal, Pressable, ScrollView, Text, View } from "react-native";
 
 import { serifFont } from "../../constants/fonts";
 import { useBadges } from "../../hooks/use-badges";
 import { useSettled } from "../../hooks/use-nudge-tip";
+import { getAiConsentState, subscribeAiConsent } from "../../lib/ai-consent";
 import { useAccount } from "../../lib/auth/account";
 import { badgeKey, freshBadgeAwards, storedTiers, type BadgeState } from "../../lib/badges";
 import { getRemoteSyncRevision } from "../../lib/sync";
+import { subscribeWhatsNew, whatsNewPending } from "../../lib/whats-new-popup";
 import { useAppStore } from "../../store/useAppStore";
 import { BadgeArt } from "./badge-art";
 
@@ -36,8 +38,10 @@ function AwardQueue() {
     store.recordBadges(keys);
   }, [badges]);
 
+  const releasePending = useSyncExternalStore(subscribeWhatsNew, whatsNewPending, whatsNewPending);
+  const aiConsent = useSyncExternalStore(subscribeAiConsent, getAiConsentState, getAiConsentState);
   const current = queue[0];
-  if (!current) return null;
+  if (!current || releasePending || aiConsent.open) return null;
   return <Award badge={current} onClose={() => setQueue((items) => items.slice(1))} more={queue.length > 1} />;
 }
 
