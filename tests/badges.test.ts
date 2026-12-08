@@ -124,9 +124,12 @@ test("reading logs from two devices combine day by day", () => {
   assert.deepEqual(merged, { "2026-12-01": ["john:1", "john:2"], "2026-12-02": [] });
 });
 
-test("badge art draws the metal tip only when there's a number", () => {
+test("badge art shows a centered number in the metal tip without its unit", () => {
   const withNumber = badgeSvg({ id: "a", glyph: "lamp", color: "#4A6FA5", tier: 2, metal: 2, label: { number: "30", unit: "days" } });
-  assert.match(withNumber, /DAYS/);
+  assert.match(withNumber, /<text x="60" y="112"[^>]*>30<\/text>/);
+  assert.doesNotMatch(withNumber, /DAYS/);
+  const small = badgeSvg({ id: "small", glyph: "lamp", color: "#4A6FA5", tier: 2, metal: 2, label: { number: "100", unit: "days" }, tipText: "none" });
+  assert.doesNotMatch(small, /<text/);
   assert.match(withNumber, /#B9C6D6/);
   const plain = badgeSvg({ id: "b", glyph: "dove", color: "#B4664D", tier: 0 });
   assert.doesNotMatch(plain, /<text/);

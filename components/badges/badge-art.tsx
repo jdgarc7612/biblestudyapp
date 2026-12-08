@@ -9,8 +9,7 @@ import { planCover } from "../../lib/plan-covers";
 /**
  * One badge's art at the given width (the shield is 7:6 tall). Greyed out until earned. A finished
  * guided study's badge shows that study's cover in a round frame on the shield. The metal tip writes
- * only what stays readable at this size: number and unit from 100 wide, the number alone from 64,
- * and nothing smaller, where the caller shows the level as text (see `badgeLevel`).
+ * only the number from 64 wide, and nothing smaller. The surrounding copy supplies the unit.
  */
 export function BadgeArt({ badge, size }: { badge: BadgeState; size: number }) {
   const { def, tier, label } = badge;
@@ -26,7 +25,7 @@ export function BadgeArt({ badge, size }: { badge: BadgeState; size: number }) {
         label,
         locked: tier === 0,
         medallion: !!cover && tier > 0,
-        tipText: size >= 100 ? "full" : size >= 64 ? "number" : "none",
+        tipText: size >= 64 ? "number" : "none",
       }),
     [def, tier, label, cover, size]
   );
