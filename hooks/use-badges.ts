@@ -1,13 +1,12 @@
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 
 import { useAccount } from "../lib/auth/account";
-import { badgeFacts, badgeKey, badgeStates, storedTiers, type BadgeState } from "../lib/badges";
+import { badgeFacts, badgeStates, storedTiers, type BadgeState } from "../lib/badges";
 import { useSocial } from "../lib/friends";
 import { useAppStore } from "../store/useAppStore";
 
 /**
- * Every badge with the tier earned, worked out from what the app keeps. New tiers are saved to
- * milestonesAchieved, so a badge stays earned if what earned it is later deleted.
+ * Every badge with the tier earned, using current activity plus previously recorded awards.
  */
 export function useBadges(): BadgeState[] {
   const lastReadDate = useAppStore((s) => s.lastReadDate);
@@ -27,7 +26,6 @@ export function useBadges(): BadgeState[] {
   const badgeLog = useAppStore((s) => s.badgeLog);
   const memoryChallenges = useAppStore((s) => s.memoryChallenges);
   const milestonesAchieved = useAppStore((s) => s.milestonesAchieved);
-  const recordBadges = useAppStore((s) => s.recordBadges);
   const friends = useSocial((s) => s.social?.friends.length ?? 0);
   const groups = useSocial((s) => s.groups);
   const joinedAt = useAccount((s) => s.user?.createdAt ?? null);
@@ -77,11 +75,6 @@ export function useBadges(): BadgeState[] {
     joinedAt,
     milestonesAchieved,
   ]);
-
-  useEffect(() => {
-    const keys = states.filter((b) => b.tier > 0).map((b) => badgeKey(b.def.id, b.tier));
-    if (keys.some((k) => !milestonesAchieved.includes(k))) recordBadges(keys);
-  }, [states, milestonesAchieved, recordBadges]);
 
   return states;
 }

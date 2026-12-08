@@ -10,9 +10,9 @@
 import { BOOKS } from "./bible";
 import { localDateString } from "./date";
 import { listEntries, listPrayers, type JournalEntry, type PrayerRequest } from "./journal";
-import type { MemoryCard } from "./memory";
+import { isSecure, type MemoryCard } from "./memory";
 import { challengeProgress, type MemoryChallenge } from "./memory-challenge";
-import { doneDays, getPlan, nextDay } from "./plans";
+import { doneDays, getPlan, nextDay, STUDY_PLANS } from "./plans";
 import { listStudies, STUDY_METHODS, type StudyEntry } from "./study-journal";
 
 export type BadgeArea = "reading" | "studies" | "memory" | "prayer" | "journal" | "ai" | "friends" | "seasons";
@@ -51,7 +51,13 @@ export type BadgeGlyph =
   | "wreath"
   | "cross"
   | "sunrise"
-  | "star";
+  | "star"
+  | "calendar"
+  | "trail"
+  | "tablets"
+  | "sealed"
+  | "steps"
+  | "anchor";
 
 export const BADGE_AREAS: { id: BadgeArea; name: string; color: string; for: string }[] = [
   { id: "reading", name: "Reading", color: "#4A6FA5", for: "A daily habit in the Word, and finishing whole books." },
@@ -108,6 +114,12 @@ export interface BadgeFacts {
   originalWords: number;
   // From the dated log of chapters read
   booksRead: number;
+  readingDays: number;
+  bibleChapters: number;
+  lawComplete: boolean;
+  prisonLetters: boolean;
+  guidedDays: number;
+  secureMemory: number;
   gospels: boolean;
   psalmsProverbs: boolean;
   newTestament: boolean;
@@ -145,16 +157,22 @@ export const BADGES: BadgeDef[] = [
   { id: "psalms-proverbs", area: "reading", glyph: "lyre", name: "Psalms and Proverbs", goals: [1], what: () => "Read all 150 Psalms and 31 Proverbs", value: (f) => yes(f.psalmsProverbs) },
   { id: "read-with-care", area: "reading", glyph: "lens", name: "Read with care", goals: [10, 50, 100], unit: "chapters", what: (g) => `Pass the quick check after ${g} chapters`, value: (f) => f.quickChecks, ref: "2 Timothy 2:15" },
   { id: "through-bible", area: "reading", glyph: "summit", name: "Through the Bible", goals: [1, 2], what: (g) => (g === 1 ? "Read the whole New Testament" : "Read the whole Bible"), value: (f) => (f.wholeBible ? 2 : f.newTestament ? 1 : 0), ref: "2 Timothy 3:16" },
+  { id: "days-in-the-word", area: "reading", glyph: "calendar", name: "Days in the Word", goals: [14, 60, 180, 365], unit: "days", what: (g) => `Read on ${g} different days, not necessarily in a row`, value: (f) => f.readingDays },
+  { id: "chapters-explored", area: "reading", glyph: "trail", name: "Chapters explored", goals: [25, 100, 300, 600], unit: "chapters", what: (g) => `Read ${g} different chapters of the Bible`, value: (f) => f.bibleChapters },
+  { id: "books-of-moses", area: "reading", glyph: "tablets", name: "Books of Moses", goals: [1], what: () => "Read Genesis, Exodus, Leviticus, Numbers and Deuteronomy", value: (f) => yes(f.lawComplete) },
+  { id: "prison-letters", area: "reading", glyph: "sealed", name: "Letters from prison", goals: [1], what: () => "Read Ephesians, Philippians, Colossians and Philemon", value: (f) => yes(f.prisonLetters) },
   // Studies
-  { id: "studies-finished", area: "studies", glyph: "laurel", name: "Studies finished", goals: [5, 10, 25], unit: "studies", what: (g) => `Finish ${g} guided studies`, value: (f) => f.finishedPlans.length },
+  { id: "studies-finished", area: "studies", glyph: "laurel", name: "Studies finished", goals: [5, 10, 14], unit: "studies", what: (g) => `Finish ${g} guided studies`, value: (f) => f.finishedPlans.length },
   { id: "passage-studies", area: "studies", glyph: "highlight", name: "Passage studies", goals: [5, 15, 40], unit: "studies", what: (g) => `Finish ${g} passage studies`, value: (f) => f.passageStudies },
   { id: "every-method", area: "studies", glyph: "signpost", name: "Every method", goals: [Object.keys(STUDY_METHODS).length], what: () => "Finish a passage study with each study method", value: (f) => f.methodsUsed },
+  { id: "guided-days", area: "studies", glyph: "steps", name: "Day by day", goals: [10, 30, 75], unit: "days", what: (g) => `Finish ${g} different days across guided studies`, value: (f) => f.guidedDays },
   // Memory
   { id: "memory-streak", area: "memory", glyph: "sprout", name: "Memory streak", goals: [7, 30, 100], unit: "days", what: (g) => `Practice memory verses ${g} days in a row`, value: (f) => f.longestMemory },
   { id: "verses-hidden", area: "memory", glyph: "heart", name: "Verses hidden", goals: [10, 25, 50, 100], unit: "verses", what: (g) => `Add ${g} verses to memorize`, value: (f) => f.verses, ref: "Psalm 119:11" },
   { id: "whole-passage", area: "memory", glyph: "cards", name: "A whole passage", goals: [1], what: () => "Memorize a passage of 5 or more verses, like Psalm 23", value: (f) => yes(f.longestPassage >= 5) },
   { id: "perfect-recall", area: "memory", glyph: "target", name: "Perfect recall", goals: [10], unit: "reviews", what: (g) => `Finish a memory review without a miss on ${g} days`, value: (f) => f.perfectRecalls },
   { id: "challenge-finished", area: "memory", glyph: "flag", name: "Challenge finished", goals: [1], what: () => "Learn every verse of a memory challenge with friends", value: (f) => yes(f.challengesFinished > 0), ref: "Colossians 3:16" },
+  { id: "steady-recall", area: "memory", glyph: "anchor", name: "Steady recall", goals: [5, 20, 50], unit: "cards", what: (g) => `Build strong recall on ${g} memory cards`, value: (f) => f.secureMemory },
   // Prayer
   { id: "first-prayer", area: "prayer", glyph: "hands", name: "First prayer", goals: [1], what: () => "Write your first prayer", value: (f) => yes(f.prayers > 0) },
   { id: "answered", area: "prayer", glyph: "dove", name: "Answered", goals: [1, 10, 25], unit: "answered", what: (g) => (g === 1 ? "Mark your first answered prayer" : `Mark ${g} prayers answered`), value: (f) => f.answered, ref: "Psalm 66:19" },
@@ -186,7 +204,7 @@ export const BADGES: BadgeDef[] = [
 export function studyBadge(planId: string): BadgeDef | null {
   const plan = getPlan(planId);
   if (!plan) return null;
-  return { id: `study-${planId}`, area: "studies", glyph: "book", name: plan.title, goals: [1], what: () => "Finished the whole study", value: (f) => yes(f.finishedPlans.includes(planId)) };
+  return { id: `study-${planId}`, area: "studies", glyph: "book", name: plan.title, goals: [1], what: () => "Finish every day of this guided study", value: (f) => yes(f.finishedPlans.includes(planId)) };
 }
 
 // ---- Tiers -------------------------------------------------------------------------------------
@@ -235,16 +253,10 @@ export interface BadgeState {
 
 export function badgeStates(facts: BadgeFacts, stored: Record<string, number> = {}): BadgeState[] {
   const defs = [...BADGES];
-  // Study badges go right after the other studies badges.
-  const studyDefs = facts.finishedPlans.map(studyBadge).filter((d): d is BadgeDef => !!d);
-  const afterStudies = defs.findIndex((d) => d.id === "every-method") + 1;
+  // Every guided study badge is discoverable, not just those a reader already earned.
+  const studyDefs = STUDY_PLANS.map((p) => studyBadge(p.id)).filter((d): d is BadgeDef => !!d);
+  const afterStudies = defs.findIndex((d) => d.id === "guided-days") + 1;
   defs.splice(afterStudies, 0, ...studyDefs);
-  for (const id of Object.keys(stored)) {
-    if (id.startsWith("study-") && !defs.some((d) => d.id === id)) {
-      const d = studyBadge(id.slice("study-".length));
-      if (d) defs.splice(afterStudies, 0, d);
-    }
-  }
   return defs.map((def) => {
     const value = def.value(facts);
     const tier = Math.max(tierFor(def, value), stored[def.id] ?? 0);
@@ -253,6 +265,13 @@ export function badgeStates(facts: BadgeFacts, stored: Record<string, number> = 
     const label = def.unit && tier > 0 && shown > 1 ? { number: String(shown), unit: shown === 1 ? def.unit.replace(/s$/, "") : def.unit } : null;
     return { def, tier, value, next, label };
   });
+}
+
+/** First load (and a remote merge) establishes a baseline without replaying old awards. */
+export function freshBadgeAwards(previous: BadgeState[] | null, current: BadgeState[], stored: Record<string, number>): BadgeState[] {
+  if (!previous) return [];
+  const had = new Map(previous.map((b) => [b.def.id, b.tier]));
+  return current.filter((b) => b.tier > Math.max(had.get(b.def.id) ?? 0, stored[b.def.id] ?? 0));
 }
 
 /** The level a badge's tip shows, as words for beside a small badge ("30 days"), or null. */
@@ -321,6 +340,10 @@ export function readingLogFacts(readLog: Record<string, string[]>) {
 
   return {
     booksRead: finished.length,
+    readingDays: days.size,
+    bibleChapters: read.size,
+    lawComplete: all(["genesis", "exodus", "leviticus", "numbers", "deuteronomy"]),
+    prisonLetters: all(["ephesians", "philippians", "colossians", "philemon"]),
     gospels: all(["matthew", "mark", "luke", "john"]),
     psalmsProverbs: all(["psalms", "proverbs"]),
     newTestament: BOOKS.filter((b) => b.testament === "NT").every((b) => finishedIds.has(b.id)),
@@ -394,6 +417,8 @@ export function badgeFacts(s: BadgeSources, today: string = localDateString()): 
     longestRead: s.longestReadStreak ?? 0,
     longestMemory: s.longestMemoryStreak ?? 0,
     finishedPlans,
+    guidedDays: STUDY_PLANS.reduce((n, p) => n + p.days.filter((_, i) => !!s.planProgress?.[p.id]?.done[i + 1]).length, 0),
+    secureMemory: deck.filter(isSecure).length,
     passageStudies: studies.length,
     methodsUsed: new Set(studies.map((e) => e.method ?? "soap")).size,
     verses: (s.memoryDeck ?? []).length,

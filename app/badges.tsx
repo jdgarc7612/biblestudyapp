@@ -30,13 +30,13 @@ export default function BadgesScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
-      <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 48 }} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 16, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }} showsVerticalScrollIndicator={false}>
         <BackButton className="self-start -ml-1 mb-3" />
         <Text style={{ fontFamily: serifFont }} className="text-[30px] leading-9 text-gray-900 dark:text-white">
           Badges
         </Text>
         <Text className="text-[15px] leading-[22px] text-gray-500 dark:text-gray-400 mt-1 mb-6">
-          {earned} of {badges.length} earned. Badges with a number grow from bronze to silver to gold.
+          {earned} of {badges.length} earned. Tap any badge to see how to earn it or reach the next tier.
         </Text>
 
         {BADGE_AREAS.map((area) => {

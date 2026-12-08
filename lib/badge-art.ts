@@ -1,16 +1,20 @@
 /**
- * Draws a badge as an SVG string: the flat shield of faith (Ephesians 6:16) in its area's colour,
- * one white icon, pips for the tier, and, for badges with a number, the point of the shield cast
- * in the tier's metal with the number set into it. The art matches the approved "Omeora Badge Art".
+ * A die-struck shield with a recessed enamel face and a raised emblem.
+ * The same vector art scales from Profile thumbnails to the unlock celebration.
  */
 import type { BadgeGlyph } from "./badges";
 
 const SHIELD = "M14 18 Q14 10 22 10 H98 Q106 10 106 18 V62 C106 94 86 116 60 130 C34 116 14 94 14 62Z";
 const METAL = { 1: "#C9975E", 2: "#B9C6D6", 3: "#E2B84E" } as const;
-const W = "#ffffff";
+const W = "url(#stamp)";
 const T = "rgba(255,255,255,.38)";
-const G = "#F6CF7A";
-const INK = "#1d2433";
+const G = "url(#metal)";
+const INK = "#241D16";
+const ALLOYS = {
+  1: ["#FFE1B9", "#8F4C2C", "#542616"],
+  2: ["#F8FCFF", "#64758B", "#273647"],
+  3: ["#FFF2BC", "#A6732F", "#59350D"],
+} as const;
 const FONT = "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif";
 
 const GLYPHS: Record<BadgeGlyph, (c: string) => string> = {
@@ -133,14 +137,26 @@ const GLYPHS: Record<BadgeGlyph, (c: string) => string> = {
       .join("");
     return `${rays}<path d="M40 76 A20 20 0 0 1 80 76Z" fill="${G}"/><rect x="30" y="76" width="60" height="4" rx="2" fill="${W}"/><path d="M38 86 H82" stroke="${T}" stroke-width="3" stroke-linecap="round"/>`;
   },
+  calendar: () =>
+    `<rect x="37" y="38" width="46" height="48" rx="6" fill="${W}"/><path d="M37 53 H83" stroke="${G}" stroke-width="3"/><path d="M48 32 V44 M72 32 V44" stroke="${G}" stroke-width="5" stroke-linecap="round"/><path d="M49 67 L56 74 L72 61" fill="none" stroke="#534332" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+  trail: () =>
+    `<path d="M32 43 L51 36 L69 43 L87 36 V82 L69 89 L51 82 L32 89Z" fill="${W}"/><path d="M51 36 V82 M69 43 V89" stroke="#574836" stroke-opacity=".45" stroke-width="1.5"/><path d="M41 75 C49 66 56 75 63 63 S76 59 79 51" stroke="#584538" stroke-width="2.8" stroke-dasharray="2 4" stroke-linecap="round" fill="none"/><circle cx="79" cy="51" r="4.2" fill="${G}"/>`,
+  tablets: () =>
+    `<path d="M35 83 V50 A12 12 0 0 1 59 50 V83Z M62 83 V50 A12 12 0 0 1 86 50 V83Z" fill="${W}"/><path d="M42 56 H52 M42 64 H52 M42 72 H52 M69 56 H79 M69 64 H79 M69 72 H79" stroke="#534332" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>`,
+  sealed: () =>
+    `<rect x="31" y="46" width="58" height="34" rx="5" fill="${W}"/><path d="M33 49 L60 68 L87 49 M33 77 L49 63 M87 77 L71 63" fill="none" stroke="#715641" stroke-width="1.6"/><circle cx="60" cy="68" r="7.8" fill="${G}" stroke="#6A4532" stroke-width="1.1"/><path d="M60 64 V72 M56 67 H64" stroke="#6A4532" stroke-width="1.3"/>`,
+  steps: () =>
+    `<path d="M34 82 H48 V69 H61 V57 H74 V43 H87 V89 H34Z" fill="${W}"/><path d="M37 69 L49 57 L49 63 L63 48 L63 53 L76 39" stroke="${G}" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="39" r="3.5" fill="${G}"/>`,
+  anchor: () =>
+    `<circle cx="60" cy="43" r="7.5" fill="none" stroke="${W}" stroke-width="4"/><path d="M60 51 V86 M47 61 H73 M35 68 C38 81 51 88 60 88 C69 88 82 81 85 68 M35 68 L34 78 M85 68 L86 78" fill="none" stroke="${W}" stroke-width="4" stroke-linecap="round"/><path d="M35 68 L44 72 M85 68 L76 72" stroke="${G}" stroke-width="3.5" stroke-linecap="round"/>`,
   star: () =>
     `<path d="M60 38 L66.5 55 L84 56.5 L70.5 68 L75 85 L60 75.5 L45 85 L49.5 68 L36 56.5 L53.5 55Z" fill="${W}"/><circle cx="60" cy="63" r="6" fill="${G}"/>`,
 };
 
-const mix = (hex: string) =>
+const mix = (hex: string, lift: number) =>
   "#" +
   [1, 3, 5]
-    .map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.45 + 255 * 0.55).toString(16).padStart(2, "0"))
+    .map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - Math.abs(lift)) + (lift > 0 ? 255 * lift : 0)).toString(16).padStart(2, "0"))
     .join("");
 
 const inner = (s: number) => `transform="translate(60 70) scale(${s}) translate(-60 -70)"`;
@@ -174,18 +190,20 @@ export interface BadgeArtOptions {
 
 export function badgeSvg(o: BadgeArtOptions): string {
   const color = o.locked ? "#9AA1AD" : o.color;
-  const trim = o.locked ? "#C9CDD4" : o.tier && o.metal ? METAL[o.metal] : mix(o.color);
+  const metal = o.locked ? 2 : (o.metal ?? 1);
+  const trim = METAL[metal];
+  const [light, shade, deep] = ALLOYS[metal];
   const clip = `b${o.id.replace(/[^a-z0-9]/gi, "")}`;
   const label = o.locked ? null : o.label;
   const pips =
     o.tier > 0 && !o.locked
       ? Array.from({ length: Math.min(o.tier, 4) }, (_, i) => {
           const x = 60 + (i - (Math.min(o.tier, 4) - 1) / 2) * 9;
-          return `<path d="M${x} 17 l1.4 3.2 3.2 1.4 -3.2 1.4 -1.4 3.2 -1.4 -3.2 -3.2 -1.4 3.2 -1.4Z" fill="${trim}"/>`;
+          return `<path d="M${x} 17 l1.4 3.2 3.2 1.4 -3.2 1.4 -1.4 3.2 -1.4 -3.2 -3.2 -1.4 3.2 -1.4Z" fill="url(#stamp)" stroke="${deep}" stroke-width=".7"/>`;
         }).join("")
       : "";
   const glyph = o.medallion
-    ? `<circle cx="${MEDALLION.cx}" cy="${MEDALLION.cy}" r="${MEDALLION.r + 3}" fill="${W}"/><circle cx="${MEDALLION.cx}" cy="${MEDALLION.cy}" r="${MEDALLION.r}" fill="${T}"/>`
+    ? `<circle cx="${MEDALLION.cx}" cy="${MEDALLION.cy}" r="${MEDALLION.r + 3}" fill="url(#metal)" stroke="${light}" stroke-width="1.2"/><circle cx="${MEDALLION.cx}" cy="${MEDALLION.cy}" r="${MEDALLION.r}" fill="${deep}"/>`
     : GLYPHS[o.glyph](color);
   const moved = label ? `<g transform="translate(60 52) scale(.86) translate(-60 -64)">${glyph}</g>` : glyph;
   const long = (label?.number.length ?? 0) > 2;
@@ -193,7 +211,7 @@ export function badgeSvg(o: BadgeArtOptions): string {
   const number = (size: number, y: number) =>
     `<text x="60" y="${y}" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="${size}" fill="${INK}" letter-spacing="-.3">${escape(label!.number)}</text>`;
   const tip = label
-    ? `<g clip-path="url(#${clip})"><rect x="0" y="94" width="120" height="50" fill="${trim}"/><rect x="0" y="94" width="120" height="1.4" fill="#fff" opacity=".6"/></g>` +
+    ? `<g clip-path="url(#${clip})"><rect x="0" y="94" width="120" height="50" fill="url(#metal)"/><rect x="0" y="94" width="120" height="1.4" fill="#fff" opacity=".6"/></g>` +
       (text === "full"
         ? number(long ? 13 : 15, long ? 110 : 111) +
           `<text x="60" y="118.5" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="5.6" fill="${INK}" fill-opacity=".75" letter-spacing="1">${escape(label.unit.toUpperCase())}</text>`
@@ -203,10 +221,27 @@ export function badgeSvg(o: BadgeArtOptions): string {
     : "";
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">` +
-    `<defs><clipPath id="${clip}"><path d="${SHIELD}" ${inner(0.9)}/></clipPath></defs>` +
-    `<path d="${SHIELD}" fill="${trim}"/><path d="${SHIELD}" ${inner(0.9)} fill="${color}"/>` +
-    `<g clip-path="url(#${clip})"><path d="M0 0 L120 0 L120 30 L0 74Z" fill="#fff" opacity=".07"/><g${o.locked ? ' opacity=".75"' : ""}>${moved}</g></g>` +
-    `<path d="${SHIELD}" ${inner(0.81)} fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.3"/>${pips}${tip}</svg>`
+    `<defs><clipPath id="${clip}"><path d="${SHIELD}" ${inner(.86)}/></clipPath>
+      <linearGradient id="metal" x1="0" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+        <stop stop-color="${light}"/><stop offset=".28" stop-color="${trim}"/><stop offset=".5" stop-color="${shade}"/>
+        <stop offset=".66" stop-color="${light}"/><stop offset=".86" stop-color="${trim}"/><stop offset="1" stop-color="${shade}"/>
+      </linearGradient>
+      <linearGradient id="face" x2=".85" y2="1"><stop stop-color="${mix(color,.24)}"/><stop offset=".42" stop-color="${color}"/><stop offset="1" stop-color="${mix(color,-.6)}"/></linearGradient>
+      <linearGradient id="stamp" x2=".45" y2="1"><stop stop-color="#fff8e8"/><stop offset=".42" stop-color="${light}"/><stop offset="1" stop-color="${trim}"/></linearGradient>
+      <linearGradient id="bevel" x2="1" y2="1"><stop stop-color="${light}"/><stop offset=".49" stop-color="${shade}"/><stop offset="1" stop-color="${deep}"/></linearGradient>
+      <radialGradient id="shadow"><stop stop-color="#12151a" stop-opacity=".32"/><stop offset="1" stop-color="#12151a" stop-opacity="0"/></radialGradient>
+    </defs>` +
+    `<ellipse cx="62" cy="128" rx="42" ry="10" fill="url(#shadow)"/>
+      <path d="${SHIELD}" transform="translate(1.2 4)" fill="${deep}"/>
+      <path d="${SHIELD}" fill="url(#bevel)" stroke="${shade}" stroke-width=".7"/>
+      <path d="${SHIELD}" ${inner(.95)} fill="url(#metal)"/>
+      <path d="${SHIELD}" ${inner(.86)} fill="url(#face)" stroke="${deep}" stroke-width="1.7"/>
+      <path d="${SHIELD}" ${inner(.8)} fill="none" stroke="${light}" stroke-opacity=".36" stroke-width="1"/>
+      <g clip-path="url(#${clip})">
+        <path d="M0 0 L120 0 L120 29 L0 74Z" fill="#fff" opacity=".09"/>
+        ${o.medallion ? "" : `<g transform="translate(.7 2)" opacity=".3">${moved.replace(/fill="(?!none)[^"]+"/g, 'fill="#16130f"').replace(/stroke="(?!none)[^"]+"/g, 'stroke="#16130f"')}</g>`}
+        ${moved}
+      </g>${pips}${tip}</svg>`
   );
 }
 

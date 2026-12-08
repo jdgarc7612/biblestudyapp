@@ -25,7 +25,7 @@ export function BadgeArt({ badge, size }: { badge: BadgeState; size: number }) {
         metal: def.goals.length > 1 && tier > 0 ? tierMetal(tier, def.goals.length) : undefined,
         label,
         locked: tier === 0,
-        medallion: !!cover,
+        medallion: !!cover && tier > 0,
         tipText: size >= 100 ? "full" : size >= 64 ? "number" : "none",
       }),
     [def, tier, label, cover, size]
@@ -34,7 +34,7 @@ export function BadgeArt({ badge, size }: { badge: BadgeState; size: number }) {
   return (
     <View style={{ width: size, height: size * (140 / 120), opacity: tier === 0 ? 0.55 : 1 }}>
       <Image source={{ uri }} style={{ width: size, height: (size * 140) / 120 }} contentFit="contain" accessible={false} />
-      {cover ? (
+      {cover && tier > 0 ? (
         <Image
           source={cover}
           contentFit="cover"
