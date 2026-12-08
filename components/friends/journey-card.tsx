@@ -1,4 +1,5 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
 import { serifFont } from "../../constants/fonts";
@@ -26,6 +27,10 @@ const STREAK_LOOK = {
   memory: { icon: "flame" as const, color: "#C19A6B", name: "memory streak" },
 };
 
+const BADGE_COLUMNS = 4;
+const BADGE_GAP = 6;
+const MAX_BADGE_SIZE = 64;
+
 const plural = (n: number) => `${n} ${n === 1 ? "day" : "days"}`;
 
 /**
@@ -44,6 +49,7 @@ export function JourneyCard({
   badges?: BadgeState[];
   onSeeAll?: () => void;
 }) {
+  const [badgeSize, setBadgeSize] = useState(54);
   const earned = (badges ?? []).filter((b) => b.tier > 0).sort((a, b) => b.tier - a.tier);
   return (
     <View className={`${CARD} px-4 pt-4 pb-4 mb-6`}>
@@ -112,17 +118,25 @@ export function JourneyCard({
               Read a chapter, write a prayer or add a memory verse to earn your first badge.
             </Text>
           ) : (
-            <View className="flex-row" style={{ gap: 8 }}>
-              {earned.slice(0, 4).map((b) => {
+            <View
+              className="flex-row"
+              style={{ gap: BADGE_GAP }}
+              onLayout={({ nativeEvent: { layout: { width } } }) => {
+                if (width > BADGE_GAP * (BADGE_COLUMNS - 1)) {
+                  setBadgeSize(Math.min(MAX_BADGE_SIZE, Math.floor((width - BADGE_GAP * (BADGE_COLUMNS - 1)) / BADGE_COLUMNS)));
+                }
+              }}
+            >
+              {earned.slice(0, BADGE_COLUMNS).map((b) => {
                 const level = badgeLevel(b);
                 return (
                   <View
                     key={b.def.id}
-                    className="flex-1 items-center"
+                    className="flex-1 min-w-0 items-center"
                     accessible
                     accessibilityLabel={level ? `${b.def.name}, ${level}` : b.def.name}
                   >
-                    <BadgeArt badge={b} size={64} />
+                    <BadgeArt badge={b} size={badgeSize} />
                     <Text className="text-[12px] leading-[15px] font-semibold text-center text-gray-800 dark:text-gray-100 mt-1.5" numberOfLines={2}>
                       {b.def.name}
                     </Text>
@@ -135,7 +149,7 @@ export function JourneyCard({
                 );
               })}
               {/* Keep four columns when fewer are earned, so each badge stays the same width. */}
-              {Array.from({ length: Math.max(0, 4 - earned.length) }, (_, i) => (
+              {Array.from({ length: Math.max(0, BADGE_COLUMNS - earned.length) }, (_, i) => (
                 <View key={`gap-${i}`} className="flex-1" />
               ))}
             </View>
