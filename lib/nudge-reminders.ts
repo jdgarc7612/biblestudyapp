@@ -8,6 +8,12 @@
  * A nudge's words never belong in a log, a crash report, or an address.
  */
 
+// Also imported by the push function; keep this module independent of platform and Bible data.
+export const liveItStepId = (sourceId: string) => `live-${sourceId}`;
+export const isLiveItStepId = (id: string | undefined) => id?.startsWith("live-") ?? false;
+export const LIVE_IT_REMINDER_TITLE = "A saved step";
+export const LIVE_IT_REMINDER_BODY = "Open Omeora to come back to it.";
+
 export const NUDGE_LINE_MAX = 120;
 export const NUDGE_DAILY_CAP = 2;
 export const GENERIC_NUDGE_BODY = "Tap to open your nudge";
@@ -189,7 +195,7 @@ export interface SentMark {
 }
 
 export type NudgePlan =
-  | { action: "send"; id: string; userId: string; title: string; body: string; url: string }
+  | { action: "send"; id: string; userId: string; title: string; body: string; url: string; liveIt?: true }
   | { action: "defer"; id: string; userId: string; sendAt: string; reason: "quiet" | "cap" };
 
 function countSentOn(sent: readonly SentMark[], userId: string, timeZone: string, today: string): number {
@@ -249,14 +255,16 @@ export function planNudgeSends(
       continue;
     }
     planned.set(row.userId, (planned.get(row.userId) ?? 0) + 1);
+    const liveIt = isLiveItStepId(row.itemId);
     const line = row.line.trim();
     const show = prefs.showText && line.length > 0;
     plans.push({
       action: "send",
       id: row.id,
       userId: row.userId,
-      title: (row.title.trim() || NUDGE_TITLE_FALLBACK).slice(0, NUDGE_LINE_MAX),
-      body: show ? line.slice(0, NUDGE_LINE_MAX) : GENERIC_NUDGE_BODY,
+      title: liveIt ? LIVE_IT_REMINDER_TITLE : (row.title.trim() || NUDGE_TITLE_FALLBACK).slice(0, NUDGE_LINE_MAX),
+      body: liveIt ? LIVE_IT_REMINDER_BODY : show ? line.slice(0, NUDGE_LINE_MAX) : GENERIC_NUDGE_BODY,
+      ...(liveIt ? { liveIt: true } : {}),
       url: nudgeOpenUrl(row.itemId),
     });
   }
@@ -423,6 +431,11 @@ export function scheduleBody(
   if (!step.remindAt || step.remindAt <= now) return null;
   const at = snapQuarterHour(step.remindAt, now);
   if (at <= now) return null;
+  // A Scripture response always has a generic lock-screen preview, even when the
+  // account has opted into showing the words of personal Nudges.
+  if (isLiveItStepId(itemId)) {
+    return { itemId, sendAt: new Date(at).toISOString(), title: LIVE_IT_REMINDER_TITLE, line: "" };
+  }
   const line = showText ? notificationLine(step.text, step.notifyLine) : "";
   if (showText && !line) return null;
   return { itemId, sendAt: new Date(at).toISOString(), title: nudgeTitle(step.createdAt, at), line };

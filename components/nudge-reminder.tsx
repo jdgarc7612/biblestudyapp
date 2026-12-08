@@ -2,10 +2,11 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 
+import { LIVE_IT_REMINDER_BODY, LIVE_IT_REMINDER_TITLE, isQuietMoment, nudgeTitle, notificationLine, snapQuarterHour, snoozeAt, stepQuarterMinute } from "../lib/nudge-reminders";
 import { deviceTimeZone } from "../lib/reminder-facts";
-import { isQuietMoment, nudgeTitle, notificationLine, snapQuarterHour, snoozeAt, stepQuarterMinute } from "../lib/nudge-reminders";
 import {
   REMINDER_TIMES,
+  getSavedStep,
   canShiftMonth,
   clampClockDay,
   dateFromClock,
@@ -38,7 +39,8 @@ function face(hour: number, minute: number) {
  * they see here is the one on the notification, and they can change it before it's saved.
  */
 export function NudgeReminder({ id, remindAt }: { id: string; remindAt?: number | null }) {
-  const step = useAppStore((s) => s.walkSteps[id]);
+  const step = useAppStore((s) => getSavedStep(s, id));
+  const liveIt = step?.origin === "live_it";
   const now = Date.now();
   const [day, setDay] = useState<number | null>(null);
   const [custom, setCustom] = useState(false);
@@ -62,7 +64,7 @@ export function NudgeReminder({ id, remindAt }: { id: string; remindAt?: number 
   const saveChosen = () => {
     if (chosen == null) return;
     const when = chosen;
-    const words = previewLine;
+    const words = liveIt ? undefined : previewLine;
     void setNudgeReminder(id, when, words).then(() => {
       setPicked(null);
       setLine(null);
@@ -104,8 +106,9 @@ export function NudgeReminder({ id, remindAt }: { id: string; remindAt?: number 
                 <Pressable
                   key={d.offset}
                   onPress={() => setDay(on ? null : d.offset)}
+                  accessibilityRole="button"
                   accessibilityState={{ selected: on }}
-                  className={`rounded-full px-3 py-1.5 active:opacity-70 ${on ? "" : "bg-white dark:bg-gray-900"}`}
+                  className={`min-h-[44px] justify-center rounded-full px-3 py-1.5 active:opacity-70 ${on ? "" : "bg-white dark:bg-gray-900"}`}
                   style={on ? { backgroundColor: EARTH } : { borderWidth: 1, borderColor: `${EARTH}55` }}
                 >
                   <Text className="text-[13px] font-semibold" style={{ color: on ? "#FFFFFF" : DEEP_EARTH }}>
@@ -129,8 +132,9 @@ export function NudgeReminder({ id, remindAt }: { id: string; remindAt?: number 
                       setCustom(false);
                       setPicked(when);
                     }}
-                    accessibilityState={{ disabled: gone }}
-                    className={`rounded-full px-3 py-1.5 active:opacity-70 ${gone ? "opacity-40" : ""} ${on ? "" : "bg-white dark:bg-gray-900"}`}
+                    accessibilityRole="button"
+                    accessibilityState={{ disabled: gone, selected: on }}
+                    className={`min-h-[44px] justify-center rounded-full px-3 py-1.5 active:opacity-70 ${gone ? "opacity-40" : ""} ${on ? "" : "bg-white dark:bg-gray-900"}`}
                     style={on ? { backgroundColor: EARTH } : { borderWidth: 1, borderColor: `${EARTH}55` }}
                   >
                     <Text className="text-[13px] font-semibold" style={{ color: on ? "#FFFFFF" : DEEP_EARTH }}>
@@ -251,8 +255,10 @@ export function NudgeReminder({ id, remindAt }: { id: string; remindAt?: number 
           {chosen != null ? (
             <View className="mt-3 rounded-2xl bg-white dark:bg-gray-900 px-3.5 py-3" style={{ borderWidth: 1, borderColor: `${EARTH}55` }}>
               <Text className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">Notification</Text>
-              <Text className="text-[14px] font-semibold text-gray-900 dark:text-white mt-1">{nudgeTitle(step?.createdAt, chosen)}</Text>
-              <TextInput
+              <Text className="text-[14px] font-semibold text-gray-900 dark:text-white mt-1">{liveIt ? LIVE_IT_REMINDER_TITLE : nudgeTitle(step?.createdAt, chosen)}</Text>
+              {liveIt ? (
+                <Text className="text-[14px] leading-5 text-gray-700 dark:text-gray-200 mt-0.5">{LIVE_IT_REMINDER_BODY}</Text>
+              ) : <TextInput
                 value={previewLine}
                 onChangeText={(value) => setLine(value.slice(0, 120))}
                 placeholder="The line on the notification"
@@ -261,11 +267,15 @@ export function NudgeReminder({ id, remindAt }: { id: string; remindAt?: number 
                 maxLength={120}
                 accessibilityLabel="Notification line"
                 className="text-[14px] leading-5 text-gray-700 dark:text-gray-200 mt-0.5"
-              />
-              <Text className="text-[11px] leading-4 text-gray-400 mt-1">
-                {isQuietMoment(chosen, zone)
-                  ? "After 9 PM the notification waits until 7 AM. It can show on your lock screen."
-                  : "This can show on your lock screen. You can change the line."}
+              />}
+              <Text className="text-xs leading-4 text-gray-600 dark:text-gray-300 mt-1">
+                {liveIt
+                  ? isQuietMoment(chosen, zone)
+                    ? "Notifications wait until 7 AM. Your step and passage stay off the lock screen."
+                    : "Your step and passage stay off the lock screen."
+                  : isQuietMoment(chosen, zone)
+                    ? "After 9 PM the notification waits until 7 AM. It can show on your lock screen."
+                    : "This can show on your lock screen. You can change the line."}
               </Text>
               <Pressable
                 onPress={saveChosen}

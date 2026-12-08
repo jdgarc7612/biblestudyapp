@@ -99,6 +99,7 @@ export const SYNCED_KEYS = [
   "journalEntries",
   "prayerRequests",
   "walkSteps",
+  "liveItSteps",
   "ownedReadingThemes",
   "aiAnswers",
   "currentReadStreak",
@@ -127,6 +128,19 @@ export function snapshot(state: Store): SyncData {
   const data = { updatedAt: state.syncUpdatedAt } as SyncData;
   for (const key of SYNCED_KEYS) (data as Record<string, unknown>)[key] = state[key];
   return data;
+}
+
+/**
+ * Older clients replace user_data.data on each sync. Live It stays in its own column so
+ * they can neither mistake it for a nudge nor discard the steps when writing their copy.
+ */
+export function accountProgressPayload(state: Store, liveItAvailable: boolean) {
+  const { liveItSteps, ...data } = snapshot(state);
+  return { data, ...(liveItAvailable ? { live_it_steps: liveItSteps } : {}) };
+}
+
+export function missingLiveItColumn(error: { code?: string; message?: string } | null) {
+  return (error?.code === "42703" || error?.code === "PGRST204") && /live_it_steps/i.test(error.message ?? "");
 }
 
 const union = <T,>(a: T[] = [], b: T[] = []) => Array.from(new Set([...a, ...b]));
@@ -198,6 +212,7 @@ export function mergeSyncData(local: SyncData, remote: SyncData, accountFirst: b
   merged.journalEntries = mergeByUpdatedAt(local.journalEntries, remote.journalEntries);
   merged.prayerRequests = mergeByUpdatedAt(local.prayerRequests, remote.prayerRequests);
   merged.walkSteps = mergeByUpdatedAt(local.walkSteps, remote.walkSteps);
+  merged.liveItSteps = mergeByUpdatedAt(local.liveItSteps, remote.liveItSteps);
   const bonusDates = [local.aiStudyBonusDate, remote.aiStudyBonusDate].filter((d): d is string => !!d).sort();
   merged.aiStudyBonusDate = bonusDates[bonusDates.length - 1] ?? null;
   const shopDates = [local.aiShopBonusDate, remote.aiShopBonusDate].filter((d): d is string => !!d).sort();

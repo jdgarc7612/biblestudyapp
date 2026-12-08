@@ -246,8 +246,8 @@ export default function RemindersScreen() {
                   <View className="flex-row items-center px-4 py-3.5" style={{ borderTopWidth: 1, borderTopColor: "#9CA3AF26" }}>
                     <Ionicons name="footsteps-outline" size={19} color={settings.nudges ? BLUE : "#9CA3AF"} />
                     <View className="flex-1 ml-3 pr-2">
-                      <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">Nudges</Text>
-                      <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">At the time you chose for a nudge you saved</Text>
+                      <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">Nudges and saved steps</Text>
+                      <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">At the time you chose for a nudge or a saved step</Text>
                     </View>
                     <Switch
                       value={settings.nudges}
@@ -255,7 +255,7 @@ export default function RemindersScreen() {
                       trackColor={{ false: dark ? "#374151" : "#D1D5DB", true: BLUE }}
                       thumbColor="#FFFFFF"
                       {...({ activeThumbColor: "#FFFFFF" } as object)}
-                      accessibilityLabel="Nudges"
+                      accessibilityLabel="Nudges and saved steps"
                     />
                   </View>
                   <View className="flex-row items-center px-4 py-3.5" style={{ borderTopWidth: 1, borderTopColor: "#9CA3AF26" }}>

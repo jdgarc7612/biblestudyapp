@@ -287,7 +287,7 @@ async function sendDueNudges(db: SupabaseClient, now: Date) {
       kind: "saved-nudge",
       title: plan.title,
       // The switch wins over whatever line is still stored.
-      body: showText ? plan.body : GENERIC_NUDGE_BODY,
+      body: plan.liveIt || showText ? plan.body : GENERIC_NUDGE_BODY,
       url: plan.url,
       tag: `nudge-${plan.id}`,
     };

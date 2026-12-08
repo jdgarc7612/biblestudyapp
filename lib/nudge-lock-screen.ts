@@ -6,6 +6,7 @@
 import { useSyncExternalStore } from "react";
 
 import { useAccount } from "./auth/account";
+import { isLiveItStepId } from "./nudge-reminders";
 import { changeNudgeShowText, nudgeShowTextOn } from "./nudge-push";
 import {
   lockScreenAlreadyAsked,
@@ -84,7 +85,7 @@ async function applyChoice(choice: LockScreenChoice) {
  * applies the answer before the reminder is stored, so the line follows the switch.
  */
 export async function setNudgeReminder(id: string, at: number | null, line?: string | null): Promise<void> {
-  if (at != null && at > Date.now()) {
+  if (!isLiveItStepId(id) && at != null && at > Date.now()) {
     const userId = useAccount.getState().user?.id ?? null;
     const choice = await askOnce(userId);
     if (choice) await applyChoice(choice);

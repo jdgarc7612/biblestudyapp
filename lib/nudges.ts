@@ -1,13 +1,14 @@
 /**
  * Nudges: the small things a person felt nudged to do (or not do), saved in their own words so
  * they can come back to them and see how it went. Each is a "step" in one record that Live it
- * (steps taken from a passage) will share later; `origin` says where a step came from.
+ * (steps taken from a passage) shares; `origin` says where a step came from.
  *
  * Steps are private like the journal: synced to the person's own account only, never logged in
  * activity, never sent to the AI. A deleted one keeps only a small mark (no text), so a sync
  * doesn't bring it back. Plain helpers (no React, no Supabase) so they can be tested.
  */
 import type { JournalVerse } from "./journal";
+import { isLiveItStepId } from "./nudge-reminders";
 
 /**
  * open: saved, not looked back on yet. not_yet: looked back on, still to do.
@@ -16,7 +17,8 @@ import type { JournalVerse } from "./journal";
 export type StepStatus = "open" | "not_yet" | "acted" | "let_go";
 
 export interface WalkStep {
-  origin: "nudge";
+  origin: "nudge" | "live_it";
+  sourceId?: string;
   /** What they felt nudged to do (or not do), in their own words. */
   text: string;
   status: StepStatus;
@@ -51,11 +53,34 @@ export function newNudge(text: string, now: number = Date.now(), verse?: Journal
   return { origin: "nudge", text: text.trim(), status: "open", createdAt: now, updatedAt: now, ...(verse ? { verse } : {}), visibility: "private" };
 }
 
+/** Live It uses the same follow-through model, with a fixed passage and no default reminder. */
+export function newLiveItStep(sourceId: string, text: string, verse: JournalVerse, now: number): WalkStep {
+  return { ...newNudge(text, now, verse), origin: "live_it", sourceId };
+}
+
+export function getSavedStep(state: { walkSteps: Record<string, WalkStep>; liveItSteps: Record<string, WalkStep> }, id: string) {
+  return state[savedStepKey(id)][id];
+}
+
+/** A guest can take their own steps into a new session, but account-owned steps never cross accounts. */
+export function scopeLiveItAccount(
+  state: { liveItOwnerId: string | null; liveItSteps: Record<string, WalkStep> },
+  userId: string | null
+) {
+  if (state.liveItOwnerId === userId) return null;
+  return { liveItOwnerId: userId, liveItSteps: state.liveItOwnerId ? {} : state.liveItSteps };
+}
+
+export function savedStepKey(id: string): "liveItSteps" | "walkSteps" {
+  return isLiveItStepId(id) ? "liveItSteps" : "walkSteps";
+}
+
 export function withText(step: WalkStep, text: string, now: number): WalkStep {
   return { ...step, text: text.trim(), updatedAt: now };
 }
 
 export function withStepVerse(step: WalkStep, verse: JournalVerse | null, now: number): WalkStep {
+  if (step.origin === "live_it") return step;
   const { verse: _drop, ...rest } = step;
   return { ...rest, ...(verse ? { verse } : {}), updatedAt: now };
 }

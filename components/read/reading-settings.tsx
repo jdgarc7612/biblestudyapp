@@ -34,6 +34,8 @@ export function ReadingSettingsSheet({
   const readerFont = useAppStore((state) => state.readerFont);
   const setReaderFont = useAppStore((state) => state.setReaderFont);
   const readingFont = useReadingFont();
+  const liveIt = useAppStore((state) => state.liveItCard);
+  const setLiveIt = useAppStore((state) => state.setLiveItCard);
   const quickCheck = useAppStore((state) => state.chapterQuickCheck);
   const setQuickCheck = useAppStore((state) => state.setChapterQuickCheck);
 
@@ -224,6 +226,13 @@ export function ReadingSettingsSheet({
             detail="A few simple questions at the end of each chapter"
             value={quickCheck}
             onChange={setQuickCheck}
+            dark={dark}
+          />
+          <AidRow
+            title="One way to respond"
+            detail="A small, optional step from the chapter you just read"
+            value={liveIt}
+            onChange={setLiveIt}
             dark={dark}
           />
           </ScrollView>

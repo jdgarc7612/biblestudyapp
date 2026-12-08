@@ -85,6 +85,7 @@ import { useAppStore } from "../../../../store/useAppStore";
 import { BackButton } from "../../../../components/back-button";
 import { BookPickerSheet } from "../../../../components/read/book-picker-sheet";
 import { ReadingSettingsSheet } from "../../../../components/read/reading-settings";
+import { LiveItCard } from "../../../../components/read/live-it-card";
 import { ChapterQuickCheck } from "../../../../components/read/quick-check";
 import { useColorScheme } from "../../../../hooks/use-color-scheme";
 import {
@@ -1653,6 +1654,15 @@ function ChapterReader({
               themeColors={themeColors}
               onSeeVerse={seeVerse}
               onGrow={() => scrollRef.current?.scrollToEnd({ animated: true })}
+            />
+            <LiveItCard
+              key={`live-it-${bookId}-${chapterNum}`}
+              book={bookId}
+              chapter={chapterNum}
+              dark={dark}
+              theme={themeColors}
+              fontSize={textSize.fontSize}
+              onSeeVerse={seeVerse}
             />
             <JournalNudge
               passage={{ book: bookId, chapter: chapterNum, start: 1, end: WHOLE_CHAPTER }}

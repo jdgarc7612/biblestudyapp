@@ -10,7 +10,7 @@
  */
 
 export const LEGAL_DRAFT = false;
-export const LEGAL_UPDATED = "December 7, 2026";
+export const LEGAL_UPDATED = "December 8, 2026";
 /** Temporary until the app has its own address. */
 export const CONTACT_EMAIL = "hello@omeora.com";
 /** Who runs Omeora. */
@@ -37,7 +37,7 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "If you use Omeora without an account",
     body: [
-      "Your reading progress, notes, guided study answers, study journal entries, journal entries, prayers and nudges, memory verses, streaks and Ask Ora conversations are saved only on your device (or in your browser). We can't see them. Clearing the app's data or your browser's site data erases them.",
+      "Your reading progress, notes, guided study answers, study journal entries, journal entries, prayers, nudges and saved Live It steps, memory verses, streaks and Ask Ora conversations are saved only on your device (or in your browser). We can't see them. Clearing the app's data or your browser's site data erases them.",
     ],
   },
   {
@@ -45,7 +45,7 @@ export const PRIVACY: LegalSection[] = [
     body: [
       "We keep your email address (or the account details Apple or Google share when you sign in with them) so you can sign in.",
       "We keep a copy of your study so it follows you to any device:",
-      "• your notes, guided study answers, study journal entries, and your journal entries, prayers and nudges",
+      "• your notes, guided study answers, study journal entries, and your journal entries, prayers, nudges and saved Live It steps",
       "• your memory verses and review schedule",
       "• your reading and guided study progress, streaks, badges and tokens",
       "• your settings, such as your first name and preferred translation",
@@ -59,7 +59,7 @@ export const PRIVACY: LegalSection[] = [
       "Friends are optional. If you choose a username, other people can find you by searching for that exact username. Nobody can find you by your email, and search shows only usernames.",
       "Your friends, people who send you a friend request, and people in a study group with you see your username and the name you chose for friends.",
       "When you do a guided study with a group, its members see which days you've finished, the answers you choose to share with the group, and the prayer requests you add. Your other answers, notes and journal stay private.",
-      "If you turn on Share my activity, your friends see your highlights, the guided study days you finish and the verses you add to memorize, for 30 days. Never your notes, answers, journal, prayers or nudges. Turning it off removes what you shared.",
+      "If you turn on Share my activity, your friends see your highlights, the guided study days you finish and the verses you add to memorize, for 30 days. Never your notes, answers, journal, prayers, nudges or Live It steps. Turning it off removes what you shared.",
       "If you block someone, they can't find you, send you requests or join a study with you, and they aren't told. If you report someone, we keep the report, including the words reported, so we can review it, even if either account is later deleted.",
     ],
   },
@@ -67,14 +67,14 @@ export const PRIVACY: LegalSection[] = [
     heading: "How you use Omeora (during the test)",
     body: [
       "While Omeora is in its private test, we record which screens and features you use when you're signed in, such as opening a chapter, a Setting card or Go Deeper, asking AI, or finishing a memory review, with the time, the book and chapter, and your device type. We use it only to see what's helpful and improve the app.",
-      "We never record the text of your notes, your Ask Ora questions or answers, your guided study answers, your study journal, or your journal entries, prayers and nudges this way. A nudge reminder's words aren't recorded here either. Only Josh can see this activity, and it's deleted with your account.",
+      "We never record the text of your notes, your Ask Ora questions or answers, your guided study answers, your study journal, or your journal entries, prayers, nudges or saved Live It steps this way. A nudge reminder's words aren't recorded here either. Only Josh can see this activity, and it's deleted with your account.",
     ],
   },
   {
     heading: "Google Analytics",
     body: [
       "In the web app at app.omeora.com, we use Google Analytics to understand which screens and features people use. The app reports page paths and selected actions such as signing up, adding a memory verse, finishing a memory review or playing a verse aloud. Google sees your IP address and browser details, as it does for any site it measures.",
-      "Our app's analytics code does not include your email, name, account ID, notes, prayers, nudges, journal entries or AI conversations in the events it sends. The app does not use Google Analytics for ads. The native iPhone and Android apps don't use Google Analytics.",
+      "Our app's analytics code does not include your email, name, account ID, notes, prayers, nudges, Live It steps, journal entries or AI conversations in the events it sends. The app does not use Google Analytics for ads. The native iPhone and Android apps don't use Google Analytics.",
     ],
   },
   {
@@ -105,10 +105,11 @@ export const PRIVACY: LegalSection[] = [
     ],
   },
   {
-    heading: "Nudge reminders",
+    heading: "Reminders for nudges and saved steps",
     body: [
       "If you pick a time to come back to a nudge, we store that time so we can send a reminder. When Show what I wrote in the notification is on, we also store the short reminder line (what you wrote, or a line you edit) so it can be the notification. When that switch is off, the line isn't stored. We don't store how it went, or a history of old reminders.",
       "The reminder passes through Expo and then Apple or Google on the iPhone and Android apps, or through web push in the browser, to reach your device. It can show on your lock screen. With the switch off, the notification only says to open your nudge, and your words aren't stored for it.",
+      "Live It offers written responses to Scripture, not AI suggestions. If you set a reminder for a Live It step, we store the scheduled time; the notification preview never shows the step’s words or passage. Your steps and edits aren’t sent to Ora.",
       "Turning that switch off clears the line from reminders that haven't been sent yet. A stored line is also deleted when you remove the reminder, delete the nudge, or delete your account.",
     ],
   },
