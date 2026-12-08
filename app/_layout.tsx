@@ -1,3 +1,4 @@
+import { BadgeCelebrations } from "../components/badges/badge-celebrations";
 import { type ErrorBoundaryProps, Stack, useNavigationContainerRef, usePathname, useRouter } from "expo-router";
 import Head from "expo-router/head";
 import { useEffect } from "react";
@@ -187,6 +188,7 @@ export default function RootLayout() {
       <AiConsentSheet />
       <NudgeLockScreenSheet />
       <WhatsNewPopup appOpen={open} />
+      {open ? <BadgeCelebrations /> : null}
     </>
   );
 }

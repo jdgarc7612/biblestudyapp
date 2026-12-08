@@ -26,6 +26,9 @@ let retryStep = 0;
 let unsent = false;
 let changeCount = 0;
 let applyingRemote = false;
+let remoteRevision = 0;
+/** Lets the on-device badge display distinguish remote history from a local unlock. */
+export const getRemoteSyncRevision = () => remoteRevision;
 let pushTimer: ReturnType<typeof setTimeout> | null = null;
 /** The account copy's updated_at (ms) as this device last read or wrote it. */
 let lastServerAt: number | null = null;
@@ -150,6 +153,7 @@ async function doPull(forUser: string, pulls: number): Promise<boolean> {
   if (remote) {
     const merged = mergeSyncData(snapshot(state), remote, joining);
     const { updatedAt, ...fields } = merged;
+    remoteRevision++;
     applyingRemote = true;
     useAppStore.setState({ ...fields, syncUpdatedAt: updatedAt, syncedUserId: forUser });
     applyingRemote = false;

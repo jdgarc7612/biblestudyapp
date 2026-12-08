@@ -6,6 +6,7 @@ import { withBadgeEvent } from "../lib/badge-log";
 import {
   BADGES,
   badgeFacts,
+  freshBadgeAwards,
   badgeStates,
   chapterKey,
   easterSunday,
@@ -42,8 +43,8 @@ const empty: BadgeSources = {
 
 const byId = (states: ReturnType<typeof badgeStates>, id: string) => states.find((s) => s.def.id === id)!;
 
-test("35 fixed badges plus one per study, each with an id of its own", () => {
-  assert.equal(BADGES.length, 35);
+test("41 fixed badges plus every guided study badge, each with an id of its own", () => {
+  assert.equal(BADGES.length, 41);
   assert.equal(new Set(BADGES.map((b) => b.id)).size, BADGES.length);
 });
 
@@ -123,9 +124,12 @@ test("reading logs from two devices combine day by day", () => {
   assert.deepEqual(merged, { "2026-12-01": ["john:1", "john:2"], "2026-12-02": [] });
 });
 
-test("badge art draws the metal tip only when there's a number", () => {
+test("badge art shows a centered number in the metal tip without its unit", () => {
   const withNumber = badgeSvg({ id: "a", glyph: "lamp", color: "#4A6FA5", tier: 2, metal: 2, label: { number: "30", unit: "days" } });
-  assert.match(withNumber, /DAYS/);
+  assert.match(withNumber, /<text x="60" y="112"[^>]*>30<\/text>/);
+  assert.doesNotMatch(withNumber, /DAYS/);
+  const small = badgeSvg({ id: "small", glyph: "lamp", color: "#4A6FA5", tier: 2, metal: 2, label: { number: "100", unit: "days" }, tipText: "none" });
+  assert.doesNotMatch(small, /<text/);
   assert.match(withNumber, /#B9C6D6/);
   const plain = badgeSvg({ id: "b", glyph: "dove", color: "#B4664D", tier: 0 });
   assert.doesNotMatch(plain, /<text/);
@@ -150,4 +154,33 @@ test("reading logs from two devices combine day by day, and so do badge counts",
 
 test("each badge has art of its own", () => {
   assert.equal(new Set(BADGES.map((b) => b.glyph)).size, BADGES.length);
+});
+
+test("the gallery exposes all guided study awards before anything is earned", () => {
+  const states = badgeStates(badgeFacts(empty));
+  const studyAwards = states.filter((b) => b.def.id.startsWith("study-"));
+  assert.equal(studyAwards.length, 14);
+  assert.ok(studyAwards.every((b) => b.tier === 0));
+});
+
+test("a local badge or tier fires once, not on initial history or when already saved", () => {
+  const initial = badgeStates(badgeFacts(empty));
+  const current = badgeStates(badgeFacts({ ...empty, longestReadStreak: 31 }));
+  assert.deepEqual(freshBadgeAwards(null, current, {}), []);
+  assert.deepEqual(freshBadgeAwards(initial, current, {}).map((b) => [b.def.id, b.tier]), [["read-streak", 2]]);
+  assert.deepEqual(freshBadgeAwards(initial, current, { "read-streak": 2 }), []);
+  assert.deepEqual(freshBadgeAwards(current, current, {}), []);
+  const higher = badgeStates(badgeFacts({ ...empty, longestReadStreak: 105 }));
+  assert.deepEqual(freshBadgeAwards(current, higher, { "read-streak": 2 }).map((b) => b.tier), [3]);
+});
+
+test("additional reading milestones count distinct days and chapters, not streaks or repeats", () => {
+  const reading = { "2026-11-25": ["john:1", "john:2"], "2026-12-01": ["john:1"] };
+  const facts = badgeFacts({ ...empty, readLog: reading }, "2026-12-01");
+  assert.equal(facts.readingDays, 2);
+  assert.equal(facts.bibleChapters, 2);
+  assert.equal(facts.longestRead, 0);
+  const states = badgeStates(facts);
+  assert.equal(byId(states, "days-in-the-word").next, 14);
+  assert.equal(byId(states, "chapters-explored").value, 2);
 });
