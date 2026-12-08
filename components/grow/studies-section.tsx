@@ -1,12 +1,15 @@
 import { useRouter } from "expo-router";
-import { View } from "react-native";
+import { useState } from "react";
+import { Pressable, Text, View } from "react-native";
 
+import { serifTitle } from "../../constants/fonts";
 import { PlanCover } from "../plans/plan-cover";
 import { localDateString } from "../../lib/date";
-import { doneDays, getPlan, isDayOpen, nextDay, readingsLabel, STUDY_PLANS, type StudyPlan } from "../../lib/plans";
+import { doneDays, getPlan, isDayOpen, nextDay, readingsLabel, type StudyPlan } from "../../lib/plans";
 import { listStudies, methodInfo } from "../../lib/study-journal";
+import { STUDY_CATEGORIES, studyShelves, type StudyCategory } from "../../lib/study-library";
 import { useAppStore } from "../../store/useAppStore";
-import { GrowList, GrowRow, RowPill, UpNextCard } from "./ui";
+import { CARD, GrowChips, GrowList, GrowRow, RowPill, UpNextCard } from "./ui";
 
 /** Whether today's plan day is open and not yet done, for the dot on Studies. */
 export function studyDayWaiting(activePlanId: string | null, planProgress: Record<string, Parameters<typeof nextDay>[1]>) {
@@ -18,7 +21,7 @@ export function studyDayWaiting(activePlanId: string | null, planProgress: Recor
 }
 
 /**
- * Studies in Grow: the plan day up next, studying a passage on your own, then the guided studies.
+ * Studies in Grow: pick up an active study, study on your own, or browse by purpose.
  */
 export function StudiesSection({ onYourStudies }: { onYourStudies: () => void }) {
   const router = useRouter();
@@ -26,44 +29,22 @@ export function StudiesSection({ onYourStudies }: { onYourStudies: () => void })
   const planProgress = useAppStore((s) => s.planProgress);
   const savedPlans = useAppStore((s) => s.savedPlans);
   const studyEntries = useAppStore((s) => s.studyEntries);
-  const active = getPlan(activePlanId);
+  const { active, inProgress, completed, saved, library } = studyShelves(activePlanId, planProgress, savedPlans);
 
   const openPlan = (plan: StudyPlan, day?: number | null) =>
     router.push({ pathname: "/study/plans/[id]", params: { id: plan.id, ...(day ? { day: String(day) } : {}) } });
   const studyAny = () => router.push("/journal/entry");
 
-  const isStarted = (p: StudyPlan) => doneDays(planProgress[p.id]).length > 0;
-  const others = STUDY_PLANS.filter((p) => p.id !== active?.id);
-  const started = others.filter(isStarted);
-  const saved = others
-    .filter((p) => !isStarted(p) && savedPlans[p.id]?.saved)
-    .sort((a, b) => (savedPlans[b.id]?.updatedAt ?? 0) - (savedPlans[a.id]?.updatedAt ?? 0));
-  const fresh = others.filter((p) => !isStarted(p) && !savedPlans[p.id]?.saved);
-  // With no plan followed, Up next suggests one (saved first), and it leaves the list below.
-  const suggested = active ? undefined : (saved[0] ?? fresh[0]);
-
   const studies = listStudies(studyEntries);
-  const inProgress = studies.filter((s) => !s.finishedAt).slice(0, 2);
+  const passageDrafts = studies.filter((s) => !s.finishedAt).slice(0, 2);
 
   return (
     <View>
-      {active ? (
-        <PlanUpNext plan={active} onOpen={openPlan} onStudyAny={studyAny} />
-      ) : suggested ? (
-        <UpNextCard
-          context={`${suggested.days.length} days · ${suggested.tag}`}
-          title={suggested.title}
-          line={suggested.summary}
-          action="See this study"
-          onAction={() => openPlan(suggested)}
-        />
-      ) : (
-        <UpNextCard title="Study any passage" line="Go through a passage step by step, at your own pace." action="Start a study" onAction={studyAny} />
-      )}
-
+      {active ? <PlanUpNext plan={active} onOpen={openPlan} /> : null}
+      <PlanList label="In progress" plans={inProgress} planProgress={planProgress} onOpen={openPlan} />
       <GrowList label="Study a passage" action={studies.length > 0 ? "Your studies" : undefined} onAction={onYourStudies}>
         <GrowRow icon="create-outline" title="Study any passage" sub="SOAP, Listen and pray, or Inductive" onPress={studyAny} />
-        {inProgress.map((s) => {
+        {passageDrafts.map((s) => {
           const open = () => router.push({ pathname: "/journal/entry", params: { id: s.id } });
           return (
             <GrowRow
@@ -78,14 +59,101 @@ export function StudiesSection({ onYourStudies }: { onYourStudies: () => void })
         })}
       </GrowList>
 
-      <PlanList label="Saved for later" plans={saved.filter((p) => p !== suggested)} planProgress={planProgress} onOpen={openPlan} />
-      <PlanList label="Started" plans={started} planProgress={planProgress} onOpen={openPlan} />
-      <PlanList
-        label={active || saved.length > 0 || started.length > 0 ? "More guided studies" : "Guided studies"}
-        plans={fresh.filter((p) => p !== suggested)}
-        planProgress={planProgress}
-        onOpen={openPlan}
-      />
+      {(saved.length > 0 || completed.length > 0) && (
+        <View className="mb-4">
+          <StudyShelf title="Saved for later" icon="bookmark-outline" plans={saved} planProgress={planProgress} onOpen={openPlan} />
+          <StudyShelf title="Completed" icon="checkmark-circle-outline" plans={completed} planProgress={planProgress} onOpen={openPlan} />
+        </View>
+      )}
+      <StudyLibrary library={library} onOpen={openPlan} />
+    </View>
+  );
+}
+
+function StudyLibrary({
+  library,
+  onOpen,
+}: {
+  library: ReturnType<typeof studyShelves>["library"];
+  onOpen: (plan: StudyPlan) => void;
+}) {
+  const [selected, setSelected] = useState<StudyCategory>(() =>
+    STUDY_CATEGORIES.find((category) => library[category.id].length > 0)?.id ?? "start",
+  );
+  const description = STUDY_CATEGORIES.find((category) => category.id === selected)?.description;
+  const plans = library[selected];
+
+  return (
+    <View className="mb-7">
+      <Text accessibilityRole="header" style={serifTitle} className="text-[22px] leading-8 text-gray-900 dark:text-white">
+        Study library
+      </Text>
+      <Text className="text-[13px] leading-5 text-gray-500 dark:text-gray-400 mb-3">
+        Find a guided study for where you are today.
+      </Text>
+      <GrowChips<StudyCategory> items={[...STUDY_CATEGORIES]} value={selected} onChange={setSelected} />
+      <Text className="text-[13px] leading-5 text-gray-600 dark:text-gray-300 mb-3">{description}</Text>
+      {plans.length > 0 ? (
+        <View className="flex-row flex-wrap" style={{ marginHorizontal: -6 }}>
+          {plans.map((plan) => (
+            <View key={plan.id} style={{ width: "50%", paddingHorizontal: 6, paddingBottom: 12 }}>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={`${plan.title}, ${plan.days.length} days, ${plan.tag}`}
+                onPress={() => onOpen(plan)}
+                className={`${CARD} flex-1 overflow-hidden active:opacity-70`}
+              >
+                <PlanCover plan={plan} rounded={0} style={{ aspectRatio: 16 / 9 }} />
+                <View className="px-3 py-3" style={{ gap: 4 }}>
+                  <Text className="text-[14px] leading-5 font-semibold text-gray-900 dark:text-white">{plan.title}</Text>
+                  <Text className="text-[12px] leading-4 text-gray-600 dark:text-gray-300">{plan.days.length} days · {plan.tag}</Text>
+                </View>
+              </Pressable>
+            </View>
+          ))}
+        </View>
+      ) : (
+        <Text className={`${CARD} px-4 py-3 text-[13px] leading-5 text-gray-600 dark:text-gray-300`}>
+          No new studies here right now. Try another category or revisit a study you’ve saved or completed.
+        </Text>
+      )}
+    </View>
+  );
+}
+
+function StudyShelf({
+  title,
+  icon,
+  plans,
+  planProgress,
+  onOpen,
+}: {
+  title: string;
+  icon: "bookmark-outline" | "checkmark-circle-outline";
+  plans: StudyPlan[];
+  planProgress: Record<string, Parameters<typeof nextDay>[1]>;
+  onOpen: (plan: StudyPlan) => void;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  if (plans.length === 0) return null;
+  return (
+    <View className="mb-3">
+      <View className={CARD}>
+        <GrowRow
+          icon={icon}
+          color={icon === "checkmark-circle-outline" ? "green" : "earth"}
+          title={title}
+          sub={`${plans.length} ${plans.length === 1 ? "study" : "studies"}`}
+          onPress={() => setExpanded((open) => !open)}
+          expanded={expanded}
+          chevron={expanded ? "chevron-up" : "chevron-down"}
+        />
+      </View>
+      {expanded ? (
+        <View className="mt-2">
+          <PlanList plans={plans} planProgress={planProgress} onOpen={onOpen} />
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -93,31 +161,16 @@ export function StudiesSection({ onYourStudies }: { onYourStudies: () => void })
 function PlanUpNext({
   plan,
   onOpen,
-  onStudyAny,
 }: {
   plan: StudyPlan;
   onOpen: (plan: StudyPlan, day?: number | null) => void;
-  onStudyAny: () => void;
 }) {
   const progress = useAppStore((s) => s.planProgress[plan.id]);
   const total = plan.days.length;
   const done = doneDays(progress).length;
   const next = nextDay(plan, progress);
 
-  if (next === null) {
-    return (
-      <UpNextCard
-        context={plan.title}
-        title={`You finished ${plan.title}`}
-        line="Pick another guided study below, or study a passage on your own."
-        progress={1}
-        action="Study any passage"
-        onAction={onStudyAny}
-        link="See plan"
-        onLink={() => onOpen(plan)}
-      />
-    );
-  }
+  if (next === null) return null;
 
   const day = plan.days[next - 1];
   const open = isDayOpen(plan, progress, next, localDateString());
@@ -156,7 +209,7 @@ function PlanList({
   planProgress,
   onOpen,
 }: {
-  label: string;
+  label?: string;
   plans: StudyPlan[];
   planProgress: Record<string, Parameters<typeof nextDay>[1]>;
   onOpen: (plan: StudyPlan) => void;
@@ -166,9 +219,8 @@ function PlanList({
     <GrowList label={label}>
       {plans.map((p) => {
         const total = p.days.length;
-        const done = doneDays(planProgress[p.id]).length;
         const next = nextDay(p, planProgress[p.id]);
-        const status = next === null ? "Finished" : done > 0 ? `Day ${next} of ${total}` : `${total} days`;
+        const status = next === null ? "Finished" : label === "In progress" ? `Day ${next} of ${total}` : `${total} days`;
         return (
           <GrowRow
             key={p.id}

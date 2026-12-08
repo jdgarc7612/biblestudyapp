@@ -165,6 +165,8 @@ export function GrowRow({
   right,
   onPress,
   accessibilityLabel,
+  expanded,
+  chevron = "chevron-forward",
 }: {
   icon?: keyof typeof Ionicons.glyphMap;
   /** The icon's fill: what kind of thing the row is (blue reading, earth memory, rose prayer...). */
@@ -179,6 +181,8 @@ export function GrowRow({
   right?: ReactNode;
   onPress?: () => void;
   accessibilityLabel?: string;
+  expanded?: boolean;
+  chevron?: "chevron-forward" | "chevron-up" | "chevron-down";
 }) {
   return (
     <View className="flex-row items-center">
@@ -186,6 +190,7 @@ export function GrowRow({
         onPress={onPress}
         disabled={!onPress}
         accessibilityRole={onPress ? "button" : undefined}
+        aria-expanded={expanded}
         accessibilityLabel={accessibilityLabel ?? `${title}${sub ? `. ${sub}` : ""}`}
         className="flex-1 flex-row items-center pl-4 py-3 active:opacity-70"
       >
@@ -208,7 +213,7 @@ export function GrowRow({
             </Text>
           ) : null}
         </View>
-        {!right && onPress ? <Ionicons name="chevron-forward" size={15} color="#9CA3AF" style={{ marginRight: 14 }} /> : null}
+        {!right && onPress ? <Ionicons name={chevron} size={15} color="#9CA3AF" style={{ marginRight: 14 }} /> : null}
       </Pressable>
       {right ? <View className="pr-3">{right}</View> : null}
     </View>
@@ -241,7 +246,7 @@ export function GrowChips<T extends string>({ items, value, onChange }: { items:
             key={it.id}
             onPress={() => onChange(it.id)}
             accessibilityRole="tab"
-            accessibilityState={{ selected: on }}
+            aria-selected={on}
             className={`rounded-full px-3.5 py-1.5 ${on ? "" : "bg-[#F4F5F7] dark:bg-[#1C2433]"}`}
             style={on ? { backgroundColor: BLUE } : undefined}
           >
