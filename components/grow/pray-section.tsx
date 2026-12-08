@@ -1,9 +1,9 @@
 import { useRouter } from "expo-router";
 import { useMemo, useState } from "react";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 import { PrayerCategoryFilter } from "../journal/journal-ui";
-import { serifFont } from "../../constants/fonts";
+import { serifFont, serifTitle } from "../../constants/fonts";
 import { formatReference, getBook, useChapter } from "../../lib/bible";
 import { listenReference, todaysListenPassage } from "../../lib/listen";
 import {
@@ -18,7 +18,7 @@ import {
 import { dueStep, listSteps, whenLabel, type WalkStepItem } from "../../lib/nudges";
 import { useAppStore } from "../../store/useAppStore";
 import { PrivateNote } from "./private-note";
-import { GrowList, GrowRow, RowPill, UpNextCard } from "./ui";
+import { GrowList, GrowRow, RowPill, SEPARATOR, SquareIcon, UpNextCard } from "./ui";
 
 const SHOWN = 3;
 /** The category chips only help once there are a few prayers to sort. */
@@ -27,9 +27,7 @@ const FILTER_FROM = 5;
 const day = (at: number) => new Date(at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 
 /**
- * Pray, in the Grow tab: Listen and pray up next (prayer that starts with listening), then what
- * you're praying for and the nudges you saved, then a look back at how God has answered and, below
- * that, the nudges you followed or let go. Private to you.
+ * Pray, in the Grow tab: Nudges up front, then Listen and pray, prayer requests and answered prayers.
  */
 export function PraySection() {
   const router = useRouter();
@@ -53,6 +51,8 @@ export function PraySection() {
 
   return (
     <View>
+      <NudgesCard />
+
       <UpNextCard
         context="Today's passage"
         title={`Listen and pray: ${listenReference(today)}`}
@@ -93,8 +93,6 @@ export function PraySection() {
         )}
       </GrowList>
 
-      <OpenNudges />
-
       {answered.length > 0 && (
         <GrowList
           label={`Answered · ${answered.length}`}
@@ -108,19 +106,19 @@ export function PraySection() {
         </GrowList>
       )}
 
-      <NudgeLookBack />
-
       <PrivateNote />
     </View>
   );
 }
 
-/** Nudges saved and not looked back on yet. */
-function OpenNudges() {
+/** One place to save a nudge, follow through, or look back. */
+function NudgesCard() {
   const router = useRouter();
   const steps = useAppStore((s) => s.walkSteps);
   const now = Date.now();
-  const { open } = listSteps(steps, now);
+  const { open, done } = listSteps(steps, now);
+  const [showAll, setShowAll] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
   const due = dueStep(steps, now);
   const openStep = (id: string, outcome?: "did") => router.push({ pathname: "/nudge", params: { id, ...(outcome ? { outcome } : {}) } });
 
@@ -130,18 +128,35 @@ function OpenNudges() {
     return `${when}${s.status === "not_yet" ? " · not yet" : ""}${s.verse ? ` · ${s.verse.reference}` : ""}`;
   };
 
+  // The same reminder Home surfaces should also be the first item here.
+  const ordered = due ? [due, ...open.filter((s) => s.id !== due.id)] : open;
+  const visible = showAll ? ordered : ordered.slice(0, 1);
+
   return (
-    <GrowList
-      label={open.length > 0 ? `Nudges · ${open.length}` : "Nudges"}
-      action="+ Add"
-      onAction={() => router.push("/nudge")}
-    >
-      {open.length === 0 ? (
-        <GrowRow icon="add" color="earth" title="Save a nudge you felt" sub="Something you felt nudged to do, or not do" onPress={() => router.push("/nudge")} />
-      ) : (
-        open.map((s) => (
+    <View className="mb-5 rounded-2xl border border-[#E8D8C4] bg-[#FAF5ED] dark:border-[#4E4034] dark:bg-[#27221F]">
+      <View className="px-4 pt-4 pb-3">
+        <View className="flex-row items-center" style={{ gap: 10 }}>
+          <SquareIcon icon="footsteps" color="earth" size={34} />
+          <Text accessibilityRole="header" style={serifTitle} className="flex-1 text-[21px] leading-7 text-gray-900 dark:text-white">
+            Nudges
+          </Text>
+        </View>
+        <Text className="mt-2 text-[14px] leading-5 text-gray-700 dark:text-gray-300">
+          Save what you feel prompted to do (or not do), and come back to it when you’re ready.
+        </Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Add a nudge"
+          onPress={() => router.push("/nudge")}
+          className="self-start mt-3 min-h-[44px] justify-center rounded-xl bg-[#88572F] dark:bg-[#E0B27D] px-4 py-2 active:opacity-75"
+        >
+          <Text className="text-[14px] font-semibold text-white dark:text-[#281C12]">+ Add a nudge</Text>
+        </Pressable>
+      </View>
+      {visible.map((s) => (
+        <View key={s.id}>
+          <View className={SEPARATOR} />
           <GrowRow
-            key={s.id}
             icon="footsteps-outline"
             color="earth"
             serif
@@ -150,39 +165,43 @@ function OpenNudges() {
             onPress={() => openStep(s.id)}
             right={<RowPill label="Did it" onPress={() => openStep(s.id, "did")} accessibilityLabel={`Did it: ${s.text}`} />}
           />
-        ))
-      )}
-    </GrowList>
-  );
-}
-
-/** Nudges followed or let go, under the answered prayers so the prayer lists stay together. */
-function NudgeLookBack() {
-  const router = useRouter();
-  const steps = useAppStore((s) => s.walkSteps);
-  const [allDone, setAllDone] = useState(false);
-  const { done } = listSteps(steps);
-  if (done.length === 0) return null;
-  const openStep = (id: string) => router.push({ pathname: "/nudge", params: { id } });
-
-  return (
-    <GrowList
-      label={`Looking back · ${done.length}`}
-      action={done.length > SHOWN ? (allDone ? "Show fewer" : "See all") : undefined}
-      onAction={() => setAllDone((v) => !v)}
-    >
-      {(allDone ? done : done.slice(0, SHOWN)).map((s) => (
-        <GrowRow
-          key={s.id}
-          icon={s.status === "acted" ? "checkmark" : "leaf-outline"}
-          color={s.status === "acted" ? "green" : "earth"}
-          serif
-          title={s.text}
-          sub={s.status === "acted" ? `Did it ${day(s.doneAt ?? s.updatedAt)}${s.outcomeNote ? ` · ${s.outcomeNote}` : ""}` : `Let go ${day(s.doneAt ?? s.updatedAt)}`}
-          onPress={() => openStep(s.id)}
-        />
+        </View>
       ))}
-    </GrowList>
+      {(open.length > 1 || done.length > 0) && (
+        <>
+          <View className={SEPARATOR} />
+          <View className="flex-row flex-wrap items-center gap-x-5 px-4">
+            {open.length > 1 && (
+              <Pressable accessibilityRole="button" aria-expanded={showAll} onPress={() => setShowAll((v) => !v)} className="min-h-[44px] justify-center active:opacity-70">
+                <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">
+                  {showAll ? "Show fewer" : `See all ${open.length} open nudges`}
+                </Text>
+              </Pressable>
+            )}
+            {done.length > 0 && (
+              <Pressable accessibilityRole="button" aria-expanded={showHistory} onPress={() => setShowHistory((v) => !v)} className="min-h-[44px] justify-center active:opacity-70">
+                <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">
+                  {showHistory ? "Hide nudge history" : `Nudge history · ${done.length}`}
+                </Text>
+              </Pressable>
+            )}
+          </View>
+        </>
+      )}
+      {showHistory && done.map((s) => (
+        <View key={s.id}>
+          <View className={SEPARATOR} />
+          <GrowRow
+            icon={s.status === "acted" ? "checkmark" : "leaf-outline"}
+            color={s.status === "acted" ? "green" : "earth"}
+            serif
+            title={s.text}
+            sub={s.status === "acted" ? `Did it ${day(s.doneAt ?? s.updatedAt)}${s.outcomeNote ? ` · ${s.outcomeNote}` : ""}` : `Let go ${day(s.doneAt ?? s.updatedAt)}`}
+            onPress={() => openStep(s.id)}
+          />
+        </View>
+      ))}
+    </View>
   );
 }
 
