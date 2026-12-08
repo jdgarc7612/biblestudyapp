@@ -128,8 +128,10 @@ test("badge art shows a centered number in the metal tip without its unit", () =
   const withNumber = badgeSvg({ id: "a", glyph: "lamp", color: "#4A6FA5", tier: 2, metal: 2, label: { number: "30", unit: "days" } });
   assert.match(withNumber, /<text x="60" y="112"[^>]*>30<\/text>/);
   assert.doesNotMatch(withNumber, /DAYS/);
-  const small = badgeSvg({ id: "small", glyph: "lamp", color: "#4A6FA5", tier: 2, metal: 2, label: { number: "100", unit: "days" }, tipText: "none" });
-  assert.doesNotMatch(small, /<text/);
+  const small = badgeSvg({ id: "small", glyph: "lamp", color: "#4A6FA5", tier: 2, metal: 2, label: { number: "100", unit: "days" } });
+  assert.match(small, /<text x="60" y="112"[^>]*>100<\/text>/);
+  const locked = badgeSvg({ id: "locked", glyph: "lamp", color: "#4A6FA5", tier: 0, locked: true, label: { number: "100", unit: "days" } });
+  assert.doesNotMatch(locked, /<text/);
   assert.match(withNumber, /#B9C6D6/);
   const plain = badgeSvg({ id: "b", glyph: "dove", color: "#B4664D", tier: 0 });
   assert.doesNotMatch(plain, /<text/);

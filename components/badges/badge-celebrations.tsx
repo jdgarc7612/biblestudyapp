@@ -48,10 +48,12 @@ function AwardQueue() {
   const aiConsent = useSyncExternalStore(subscribeAiConsent, getAiConsentState, getAiConsentState);
   const current = queue[0];
   if (!current || releasePending || aiConsent.open) return null;
-  return <Award badge={current} onClose={() => setQueue((items) => items.slice(1))} more={queue.length > 1} />;
+  return <BadgeCelebration badge={current} onClose={() => setQueue((items) => items.slice(1))} more={queue.length > 1} />;
 }
 
-function Award({ badge, onClose, more }: { badge: BadgeState; onClose: () => void; more: boolean }) {
+export function BadgeCelebration({ badge, onClose, more = false, preview = false }: {
+  badge: BadgeState; onClose: () => void; more?: boolean; preview?: boolean;
+}) {
   const id = badgeKey(badge.def.id, badge.tier);
   const [detailedId, setDetailedId] = useState<string | null>(null);
   const details = detailedId === id;
@@ -75,7 +77,7 @@ function Award({ badge, onClose, more }: { badge: BadgeState; onClose: () => voi
         <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: "center", paddingVertical: 24 }} keyboardShouldPersistTaps="handled">
           <View accessibilityViewIsModal className="self-center w-full rounded-3xl bg-white dark:bg-[#192333] px-6 pt-7 pb-5" style={{ maxWidth: 400 }}>
             <Text className="text-center text-xs uppercase tracking-widest font-bold text-[#8A602E] dark:text-[#F1C884]">
-              {badge.tier > 1 ? "New tier earned" : "Badge earned"}
+              {preview ? "Preview · Badge earned" : badge.tier > 1 ? "New tier earned" : "Badge earned"}
             </Text>
             <Animated.View
               style={{

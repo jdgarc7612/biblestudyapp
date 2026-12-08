@@ -4,10 +4,19 @@ import { SafeAreaView } from "../components/safe-area-view";
 
 import { BackButton } from "../components/back-button";
 import { BadgeArt } from "../components/badges/badge-art";
+import { BadgeCelebration } from "../components/badges/badge-celebrations";
 import { Sheet } from "../components/friends/ui";
 import { serifFont } from "../constants/fonts";
 import { useBadges } from "../hooks/use-badges";
-import { BADGE_AREAS, tierMetal, type BadgeState } from "../lib/badges";
+import { BADGE_AREAS, BADGES, tierMetal, type BadgeState } from "../lib/badges";
+
+// A sample award, not a change to the reader's progress or the app-wide award queue.
+const previewDef = BADGES.find((badge) => badge.id === "studies-finished")!;
+const previewGoal = previewDef.goals[0];
+const PREVIEW: BadgeState = {
+  def: previewDef, tier: 1, value: previewGoal, next: previewDef.goals[1],
+  label: { number: String(previewGoal), unit: previewDef.unit! },
+};
 
 const METAL_NAME = { 1: "Bronze", 2: "Silver", 3: "Gold" } as const;
 
@@ -26,6 +35,7 @@ function standing(b: BadgeState): string {
 export default function BadgesScreen() {
   const badges = useBadges();
   const [open, setOpen] = useState<BadgeState | null>(null);
+  const [preview, setPreview] = useState(false);
   const earned = badges.filter((b) => b.tier > 0).length;
 
   return (
@@ -35,9 +45,17 @@ export default function BadgesScreen() {
         <Text style={{ fontFamily: serifFont }} className="text-[30px] leading-9 text-gray-900 dark:text-white">
           Badges
         </Text>
-        <Text className="text-[15px] leading-[22px] text-gray-500 dark:text-gray-400 mt-1 mb-6">
+        <Text className="text-[15px] leading-[22px] text-gray-500 dark:text-gray-400 mt-1 mb-2">
           {earned} of {badges.length} earned. Tap any badge to see how to earn it or reach the next tier.
         </Text>
+
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => setPreview(true)}
+          className="self-start min-h-[44px] justify-center mb-4 active:opacity-70"
+        >
+          <Text className="text-[14px] font-semibold text-brand-blue">Preview celebration</Text>
+        </Pressable>
 
         {BADGE_AREAS.map((area) => {
           const list = badges.filter((b) => b.def.area === area.id);
@@ -76,6 +94,7 @@ export default function BadgesScreen() {
         })}
       </ScrollView>
 
+      {preview ? <BadgeCelebration badge={PREVIEW} preview onClose={() => setPreview(false)} /> : null}
       {open ? (
         <Sheet visible onClose={() => setOpen(null)}>
           <View className="items-center pt-2 pb-1">
