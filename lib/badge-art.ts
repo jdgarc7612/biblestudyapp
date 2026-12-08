@@ -180,8 +180,6 @@ export interface BadgeArtOptions {
    * MEDALLION instead of the glyph.
    */
   medallion?: boolean;
-  /** The tip can show the milestone number; units stay in the surrounding copy. */
-  tipText?: "number" | "none";
 }
 
 export function badgeSvg(o: BadgeArtOptions): string {
@@ -203,8 +201,8 @@ export function badgeSvg(o: BadgeArtOptions): string {
     : GLYPHS[o.glyph](color);
   const moved = label ? `<g transform="translate(60 52) scale(.86) translate(-60 -64)">${glyph}</g>` : glyph;
   const long = (label?.number.length ?? 0) > 2;
-  const number = label && o.tipText !== "none"
-    ? `<text x="60" y="112" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="${long ? 15 : 18}" fill="${INK}" letter-spacing="-.3">${escape(label.number)}</text>`
+  const number = label
+    ? `<text x="60" y="112" text-anchor="middle" font-family="${FONT}" font-weight="800" font-size="${long ? 17 : 20}" fill="${INK}" letter-spacing="-.3">${escape(label.number)}</text>`
     : "";
   const tip = label
     ? `<g clip-path="url(#${clip})"><rect x="0" y="94" width="120" height="50" fill="url(#metal)"/><rect x="0" y="94" width="120" height="1.4" fill="#fff" opacity=".6"/>${number}</g>`

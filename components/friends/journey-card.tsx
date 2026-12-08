@@ -122,7 +122,7 @@ export function JourneyCard({
                     accessible
                     accessibilityLabel={level ? `${b.def.name}, ${level}` : b.def.name}
                   >
-                    <BadgeArt badge={b} size={58} />
+                    <BadgeArt badge={b} size={64} />
                     <Text className="text-[12px] leading-[15px] font-semibold text-center text-gray-800 dark:text-gray-100 mt-1.5" numberOfLines={2}>
                       {b.def.name}
                     </Text>
