@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { Link, useRouter } from "expo-router";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
@@ -85,9 +85,16 @@ function StudyLibrary({
 
   return (
     <View className="mb-7">
-      <Text accessibilityRole="header" style={serifTitle} className="text-[22px] leading-8 text-gray-900 dark:text-white">
-        Study library
-      </Text>
+      <View className="flex-row items-center justify-between" style={{ gap: 12 }}>
+        <Text accessibilityRole="header" style={serifTitle} className="flex-shrink text-[22px] leading-8 text-gray-900 dark:text-white">
+          Study library
+        </Text>
+        <Link href="/study/library" asChild>
+          <Pressable accessibilityRole="link" accessibilityLabel="See all studies" className="min-h-[44px] justify-center active:opacity-60">
+            <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">See all</Text>
+          </Pressable>
+        </Link>
+      </View>
       <Text className="text-[13px] leading-5 text-gray-500 dark:text-gray-400 mb-3">
         Find a guided study for where you are today.
       </Text>
