@@ -51,3 +51,28 @@ export function studyShelves(
   saved.sort((a, b) => savedPlans[b.id].updatedAt - savedPlans[a.id].updatedAt);
   return { active, inProgress, completed, saved, library };
 }
+
+/** Search discovery metadata, never private answers or study notes. */
+export function findStudies(query: string): StudyPlan[] {
+  const tokens = searchWords(query);
+  return STUDY_PLANS.filter((plan) => {
+    const category = STUDY_CATEGORIES.find(({ id }) => id === studyCategory(plan));
+    const words = searchWords([plan.title, plan.tag, plan.summary, category?.label].join(" "));
+    return tokens.every((token) => words.some((word) => word.startsWith(token)));
+  });
+}
+
+function searchWords(text: string): string[] {
+  return text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+}
+
+export function catalogStudyStatus(
+  plan: StudyPlan,
+  progress: PlanProgress | undefined,
+  active: boolean,
+  saved: boolean,
+): string | undefined {
+  if (nextDay(plan, progress) === null) return "Completed";
+  if (progress || active) return "In progress";
+  if (saved) return "Saved";
+}

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { getPlan, STUDY_PLANS } from "../lib/plans";
-import { studyShelves } from "../lib/study-library";
+import { catalogStudyStatus, findStudies, studyShelves } from "../lib/study-library";
 import type { PlanProgress } from "../store/useAppStore";
 
 const date = "2026-12-07";
@@ -53,4 +53,23 @@ test("a new reader can find every study exactly once across three categories", (
   assert.ok(library.scripture.some((plan) => plan.id === "romans-7-days"));
   assert.ok(library.practice.some((plan) => plan.id === "learning-to-pray"));
   assert.deepEqual(Object.values(library).flat().map((plan) => plan.id).sort(), STUDY_PLANS.map((plan) => plan.id).sort());
+});
+
+test("the full catalog contains every study regardless of discovery shelf", () => {
+  assert.deepEqual(findStudies("   ").map((plan) => plan.id), STUDY_PLANS.map((plan) => plan.id));
+});
+
+test("catalog search matches case-insensitive title and topic words, and ignores punctuation", () => {
+  assert.deepEqual(findStudies(" rOmAnS ").map((plan) => plan.id), ["romans-7-days"]);
+  assert.ok(findStudies("genesis 1–12").some((plan) => plan.id === "genesis-beginnings"));
+  assert.ok(findStudies("Everyday faith").some((plan) => plan.id === "learning-to-pray"));
+  assert.deepEqual(findStudies("no such study xyz"), []);
+});
+
+test("catalog shows completion before active or saved status without hiding any title", () => {
+  const plan = getPlan("meet-jesus-john")!;
+  assert.equal(catalogStudyStatus(plan, progress(plan.days.length), true, true), "Completed");
+  assert.equal(catalogStudyStatus(plan, progress(0), false, true), "In progress");
+  assert.equal(catalogStudyStatus(plan, undefined, false, true), "Saved");
+  assert.equal(catalogStudyStatus(plan, undefined, false, false), undefined);
 });
