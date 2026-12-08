@@ -7,6 +7,7 @@ import { useSettled } from "../../hooks/use-nudge-tip";
 import { getAiConsentState, subscribeAiConsent } from "../../lib/ai-consent";
 import { useAccount } from "../../lib/auth/account";
 import { badgeKey, freshBadgeAwards, storedTiers, type BadgeState } from "../../lib/badges";
+import { useSocial } from "../../lib/friends";
 import { getRemoteSyncRevision } from "../../lib/sync";
 import { subscribeWhatsNew, whatsNewPending } from "../../lib/whats-new-popup";
 import { useAppStore } from "../../store/useAppStore";
@@ -21,22 +22,27 @@ export function BadgeCelebrations() {
 
 function AwardQueue() {
   const badges = useBadges();
-  const previous = useRef<{ badges: BadgeState[]; remoteRevision: number } | null>(null);
+  const socialReady = useSocial((s) => s.loadedFor !== null);
+  const previous = useRef<{ badges: BadgeState[]; remoteRevision: number; socialReady: boolean } | null>(null);
   const [queue, setQueue] = useState<BadgeState[]>([]);
 
   useEffect(() => {
     const store = useAppStore.getState();
     const remoteRevision = getRemoteSyncRevision();
     const before = previous.current;
-    previous.current = { badges, remoteRevision };
+    previous.current = { badges, remoteRevision, socialReady };
     // A local streak can also earn a legacy token milestone on the same tap. That key
     // must not suppress the new badge animation; the previous snapshot handles old streaks.
     const recorded = storedTiers(store.milestonesAchieved.filter((key) => key.startsWith("badge:")));
     const awards = freshBadgeAwards(before?.remoteRevision === remoteRevision ? before.badges : null, badges, recorded);
-    if (awards.length > 0) setQueue((current) => [...current, ...awards]);
+    // Friends and groups finish loading separately from account progress. Their initial
+    // fetch is also history, not an unlock caused by a tap on this device.
+    const local = awards.filter((badge) => before?.socialReady || !socialReady ||
+      (badge.def.id !== "first-friend" && badge.def.id !== "together"));
+    if (local.length > 0) setQueue((current) => [...current, ...local]);
     const keys = badges.filter((badge) => badge.tier > 0).map((badge) => badgeKey(badge.def.id, badge.tier));
     store.recordBadges(keys);
-  }, [badges]);
+  }, [badges, socialReady]);
 
   const releasePending = useSyncExternalStore(subscribeWhatsNew, whatsNewPending, whatsNewPending);
   const aiConsent = useSyncExternalStore(subscribeAiConsent, getAiConsentState, getAiConsentState);
@@ -72,8 +78,10 @@ function Award({ badge, onClose, more }: { badge: BadgeState; onClose: () => voi
               {badge.tier > 1 ? "New tier earned" : "Badge earned"}
             </Text>
             <Animated.View
-              className="items-center justify-center mt-2"
               style={{
+                alignItems: "center",
+                justifyContent: "center",
+                marginTop: 8,
                 opacity: motion.interpolate({ inputRange: [0, 0.28, 1], outputRange: [0.45, 1, 1] }),
                 transform: [{ scale: motion.interpolate({ inputRange: [0, 0.68, 1], outputRange: [0.64, 1.08, 1] }) }, { rotate: motion.interpolate({ inputRange: [0, 1], outputRange: ["-12deg", "0deg"] }) }],
               }}
