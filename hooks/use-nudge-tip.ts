@@ -21,7 +21,7 @@ export function useSettled() {
  * The "Felt a nudge? Save it." hint on Read and Grow. Home's empty card says the same words, so
  * the hint stays off Home then and that silence is not stored as a showing.
  */
-export function useNudgeTip(place: NudgeTipPlace) {
+export function useNudgeTip(place: NudgeTipPlace, enabled = true) {
   const settled = useSettled();
   const homeGoal = useAppStore((s) => s.homeGoal);
   const steps = useAppStore((s) => s.walkSteps);
@@ -32,7 +32,7 @@ export function useNudgeTip(place: NudgeTipPlace) {
   const started = useRef(false);
 
   useEffect(() => {
-    if (!settled || started.current) return;
+    if (!enabled || !settled || started.current) return;
     // The old one-time tip already appeared. Record that so this one waits a week, without opening it.
     if (seen && shownAt == null) {
       started.current = true;
@@ -57,7 +57,7 @@ export function useNudgeTip(place: NudgeTipPlace) {
     started.current = true;
     setOpen(true);
     markShown(decision.recordShownAt);
-  }, [settled, place, homeGoal, steps, shownAt, seen, markShown]);
+  }, [enabled, settled, place, homeGoal, steps, shownAt, seen, markShown]);
 
-  return { open, dismiss: () => setOpen(false) };
+  return { open: enabled && open, dismiss: () => setOpen(false) };
 }

@@ -33,9 +33,10 @@ function sectionFrom(section?: string, tab?: string): GrowSection | null {
  */
 export default function GrowScreen() {
   const router = useRouter();
-  const nudgeTip = useNudgeTip("grow");
   const { section, tab, show } = useLocalSearchParams<{ section?: string; tab?: string; show?: string }>();
   const [side, setSide] = useState<GrowSection>(sectionFrom(section, tab) ?? "studies");
+  // Pray has its own visible Nudges card; don’t cover it with the shortcut hint.
+  const nudgeTip = useNudgeTip("grow", side !== "pray");
   useEffect(() => {
     const next = sectionFrom(section, tab);
     if (next) setSide(next);
