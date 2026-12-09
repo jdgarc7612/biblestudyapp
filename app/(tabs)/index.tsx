@@ -599,7 +599,10 @@ function HomeNudgesCard() {
   const liveItSteps = useAppStore((s) => s.liveItSteps);
   const setStepStatus = useAppStore((s) => s.setStepStatus);
   const [letGo, setLetGo] = useState<WalkStepItem | null>(null);
-  const card = homeNudgeCard({ ...steps, ...liveItSteps });
+  // The list is nudges only. A Live It step saved earlier still comes back here when its time comes.
+  const nudgeCard = homeNudgeCard(steps);
+  const savedStepCard = homeNudgeCard(liveItSteps);
+  const card = nudgeCard.kind !== "check-in" && savedStepCard.kind === "check-in" ? savedStepCard : nudgeCard;
   const step = letGo ?? (card.kind === "check-in" ? card.step : null);
   if (step) {
   const open = (outcome?: "did" | "later") => router.push({ pathname: "/nudge", params: { id: step.id, ...(outcome ? { outcome } : {}) } });
@@ -666,12 +669,11 @@ function HomeNudgesCard() {
   }
 
   if (card.kind === "list") {
-    const hasSteps = card.items.some((item) => item.origin === "live_it");
     return (
       <View className={`${CARD} px-4 py-4 mt-4`}>
         <View className="flex-row items-center mb-1" style={{ gap: 6 }}>
           <Ionicons name="footsteps" size={14} color={NUDGE_FILL} />
-          <Text className={`${KICKER} flex-1`}>{hasSteps ? "Nudges & steps" : "Nudges"}</Text>
+          <Text className={`${KICKER} flex-1`}>Nudges</Text>
           <Pressable
             onPress={() => router.push("/nudge")}
             hitSlop={8}
@@ -687,15 +689,12 @@ function HomeNudgesCard() {
             key={item.id}
             onPress={() => router.push({ pathname: "/nudge", params: { id: item.id } })}
             accessibilityRole="button"
-            accessibilityLabel={item.origin === "live_it" ? `Step from ${item.verse?.reference}: ${item.text}` : item.text}
+            accessibilityLabel={item.text}
             className="min-h-[44px] justify-center py-1.5 active:opacity-70"
           >
             <Text style={{ fontFamily: serifFont }} numberOfLines={2} className="text-[16px] leading-6 text-gray-900 dark:text-gray-100">
               {item.text}
             </Text>
-            {item.origin === "live_it" && item.verse ? (
-              <Text className="text-xs text-gray-600 dark:text-gray-300">Step from {item.verse.reference}</Text>
-            ) : null}
           </Pressable>
         ))}
         <Pressable
@@ -711,7 +710,7 @@ function HomeNudgesCard() {
           accessibilityRole="link"
           className="self-start mt-1.5 active:opacity-60"
         >
-          <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">{hasSteps ? "See nudges and steps" : "View all nudges"}</Text>
+          <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">View all nudges</Text>
         </Pressable>
       </View>
     );
