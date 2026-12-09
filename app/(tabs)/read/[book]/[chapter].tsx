@@ -1652,7 +1652,6 @@ function ChapterReader({
               bookId={bookId}
               bookName={book.id === "psalms" ? "Psalm" : book.name}
               chapter={chapterNum}
-              verses={chapterVerses}
               dark={dark}
               themeColors={themeColors}
               onSeeVerse={seeVerse}

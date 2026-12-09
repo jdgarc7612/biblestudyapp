@@ -5,7 +5,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { serifFont } from "../../constants/fonts";
 import { track } from "../../lib/activity";
 import { localDateString } from "../../lib/date";
-import { loadHeadings, type BookHeadings } from "../../lib/headings";
+import { loadQuickCheck, type QuickCheckChapter } from "../../data/study/quick-check";
 import { buildQuickCheck } from "../../lib/quick-check";
 import type { ThemeColors } from "../../lib/reading-prefs";
 import { useAppStore } from "../../store/useAppStore";
@@ -18,14 +18,13 @@ const NATIVE_DRIVER = Platform.OS !== "web";
 type Stage = "intro" | "asking" | "done" | "hidden";
 
 /**
- * The quick check at the end of a chapter: a few questions built from the chapter itself (no AI),
- * offered, never required. "Not now" hides it for this chapter; Reader settings turns it off.
+ * The quick check at the end of a chapter: a few questions about what the chapter says, written
+ * ahead of time (no AI), offered, never required. Chapters with none written show nothing. "Not now" hides it for this chapter; Reader settings turns it off.
  */
 export function ChapterQuickCheck({
   bookId,
   bookName,
   chapter,
-  verses,
   dark,
   themeColors,
   onSeeVerse,
@@ -34,7 +33,6 @@ export function ChapterQuickCheck({
   bookId: string;
   bookName: string;
   chapter: number;
-  verses: { verse: number; text: string }[];
   dark: boolean;
   themeColors: ThemeColors | null;
   onSeeVerse: (verse: number) => void;
@@ -43,7 +41,7 @@ export function ChapterQuickCheck({
 }) {
   const enabled = useAppStore((s) => s.chapterQuickCheck);
   const setEnabled = useAppStore((s) => s.setChapterQuickCheck);
-  const [headings, setHeadings] = useState<BookHeadings | null>(null);
+  const [written, setWritten] = useState<QuickCheckChapter | null>(null);
   const [stage, setStage] = useState<Stage>("intro");
   const [index, setIndex] = useState(0);
   const [picks, setPicks] = useState<number[]>([]);
@@ -51,19 +49,15 @@ export function ChapterQuickCheck({
 
   useEffect(() => {
     let active = true;
-    loadHeadings(bookId).then((data) => active && setHeadings(data));
+    loadQuickCheck(bookId, chapter)
+      .then((data) => active && setWritten(data))
+      .catch(() => active && setWritten(null));
     return () => {
       active = false;
     };
-  }, [bookId]);
+  }, [bookId, chapter]);
 
-  const questions = useMemo(
-    () =>
-      headings
-        ? buildQuickCheck({ bookName, chapter, verses, headings, seed: localDateString() })
-        : [],
-    [headings, bookName, chapter, verses]
-  );
+  const questions = useMemo(() => buildQuickCheck(written, localDateString()), [written]);
 
   if (!enabled || stage === "hidden" || questions.length < 2) return null;
 
@@ -146,7 +140,7 @@ export function ChapterQuickCheck({
           <View className="flex-row flex-wrap mt-2" style={{ gap: 8 }}>
             {missed.map((q) => (
               <Pressable
-                key={`${q.kind}-${q.verse}`}
+                key={`${q.verse}-${q.prompt}`}
                 onPress={() => onSeeVerse(q.verse)}
                 accessibilityRole="button"
                 className="rounded-full px-3 py-1.5 active:opacity-60"
@@ -247,19 +241,9 @@ export function ChapterQuickCheck({
         </View>
       </View>
 
-      <Text className={`text-[16px] font-semibold ${textClass}`} style={text}>
+      <Text style={[{ fontFamily: serifFont, fontSize: 18, lineHeight: 25, fontWeight: "600" }, text]} className={textClass}>
         {q.prompt}
       </Text>
-      {q.passage ? (
-        <View className="mt-2 pl-3" style={{ borderLeftWidth: 2, borderLeftColor: themeColors?.accent ?? "#C19A6B" }}>
-          <Text style={[{ fontFamily: serifFont, fontSize: 16, lineHeight: 26 }, text]} className={textClass}>
-            {q.passage}
-          </Text>
-          <Text className={`text-[11px] mt-1 ${subClass}`} style={sub}>
-            Verse {q.verse}
-          </Text>
-        </View>
-      ) : null}
 
       <View className="mt-3" style={{ gap: 8 }}>
         {q.choices.map((choice, i) => {
@@ -292,10 +276,21 @@ export function ChapterQuickCheck({
       </View>
 
       {answered ? (
+        <View className="mt-4 pl-3" style={{ borderLeftWidth: 2, borderLeftColor: themeColors?.accent ?? "#C19A6B" }}>
+          <Text className="text-xs font-semibold" style={{ color: picked === q.answer ? GREEN : RED }}>
+            {picked === q.answer ? "Right" : "Not quite"}
+          </Text>
+          <Text style={[{ fontFamily: serifFont, fontSize: 16, lineHeight: 24 }, text]} className={`mt-0.5 ${textClass}`}>
+            {q.why}
+          </Text>
+        </View>
+      ) : null}
+
+      {answered ? (
         <View className="flex-row items-center mt-4">
           <Pressable onPress={() => onSeeVerse(q.verse)} accessibilityRole="button" hitSlop={8} className="flex-1 active:opacity-60">
             <Text className="text-xs font-semibold" style={{ color: themeColors?.accent ?? BLUE }}>
-              {picked === q.answer ? "Right · " : "Not quite · "}see verse {q.verse}
+              See verse {q.verse}
             </Text>
           </Pressable>
           <Pressable

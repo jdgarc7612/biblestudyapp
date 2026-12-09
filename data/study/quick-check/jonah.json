@@ -1,0 +1,142 @@
+[
+ {
+  "chapter": 1,
+  "questions": [
+   {
+    "q": "What does Jonah do when the LORD tells him to go and preach against Nineveh?",
+    "right": "He sets sail for Tarshish to get away from the LORD",
+    "wrong": [
+     "He goes, but warns the city only halfheartedly",
+     "He asks God to send a different prophet instead"
+    ],
+    "why": "Jonah “got up to flee to Tarshish, away from the presence of the LORD” and paid the fare at Joppa.",
+    "v": 3
+   },
+   {
+    "q": "How do the sailors find out who is to blame for the storm?",
+    "right": "They cast lots, and the lot falls on Jonah",
+    "wrong": [
+     "The captain sees Jonah sleeping and accuses him",
+     "Jonah stands up and confesses before they ask"
+    ],
+    "why": "The sailors cast lots “to find out who is responsible for this calamity,” and the lot fell on Jonah.",
+    "v": 7
+   },
+   {
+    "q": "What happens to the sailors after the sea grows calm?",
+    "right": "They fear the LORD greatly and offer Him a sacrifice",
+    "wrong": [
+     "They sail back to Joppa to report what happened",
+     "They pray to their own gods in thanks for rescue"
+    ],
+    "why": "The men “feared the LORD greatly, and they offered a sacrifice to the LORD and made vows to Him.”",
+    "v": 16
+   }
+  ]
+ },
+ {
+  "chapter": 2,
+  "questions": [
+   {
+    "q": "Where is Jonah when he prays this prayer?",
+    "right": "Inside the fish",
+    "wrong": [
+     "On the deck of the ship in the storm",
+     "On the dry land after the fish spits him out"
+    ],
+    "why": "“From inside the fish, Jonah prayed to the LORD his God.”",
+    "v": 1
+   },
+   {
+    "q": "As his life was fading away, what did Jonah do?",
+    "right": "He remembered the LORD and prayed",
+    "wrong": [
+     "He confessed his sin to the sailors",
+     "He promised to go to Nineveh at once"
+    ],
+    "why": "“As my life was fading away, I remembered the LORD. My prayer went up to You, to Your holy temple.”",
+    "v": 7
+   },
+   {
+    "q": "How does Jonah’s prayer end?",
+    "right": "Salvation is from the LORD!",
+    "wrong": [
+     "Let me die rather than live!",
+     "Why have You cast me away forever?"
+    ],
+    "why": "Jonah ends with thanksgiving and a vow: “Salvation is from the LORD!”",
+    "v": 9
+   }
+  ]
+ },
+ {
+  "chapter": 3,
+  "questions": [
+   {
+    "q": "What message does Jonah proclaim in Nineveh?",
+    "right": "In forty more days Nineveh will be overturned",
+    "wrong": [
+     "Turn from your idols and worship the LORD",
+     "God has forgiven you if you will repent"
+    ],
+    "why": "Jonah proclaimed, “Forty more days and Nineveh will be overturned!”",
+    "v": 4
+   },
+   {
+    "q": "What does the king of Nineveh do when he hears the message?",
+    "right": "He puts on sackcloth, sits in ashes and orders a fast",
+    "wrong": [
+     "He has Jonah thrown out of the city",
+     "He asks Jonah to pray for the city"
+    ],
+    "why": "The king left his throne, covered himself with sackcloth, sat in ashes and decreed a fast for man and beast.",
+    "v": 6
+   },
+   {
+    "q": "What does God do when He sees the Ninevites turn from their evil ways?",
+    "right": "He relents from the disaster He had threatened",
+    "wrong": [
+     "He delays the disaster for one generation",
+     "He sends Jonah back with a second warning"
+    ],
+    "why": "When God saw they had turned from their evil ways, “He relented from the disaster He had threatened.”",
+    "v": 10
+   }
+  ]
+ },
+ {
+  "chapter": 4,
+  "questions": [
+   {
+    "q": "Why does Jonah say he ran toward Tarshish in the first place?",
+    "right": "He knew God is gracious and would relent",
+    "wrong": [
+     "He feared the Ninevites would kill him",
+     "He thought Nineveh was too big to reach"
+    ],
+    "why": "Jonah says he fled because “I knew that You are a gracious and compassionate God… One who relents from sending disaster.”",
+    "v": 2
+   },
+   {
+    "q": "What happens to the vine that shaded Jonah?",
+    "right": "God sends a worm and it withers",
+    "wrong": [
+     "A storm tears it from the ground",
+     "Jonah cuts it down in his anger"
+    ],
+    "why": "At dawn “God appointed a worm that attacked the plant so that it withered.”",
+    "v": 7
+   },
+   {
+    "q": "What point does God make with the vine?",
+    "right": "If Jonah cared for a plant, God should care for Nineveh",
+    "wrong": [
+     "Jonah should have built a better shelter",
+     "Nineveh would wither just like the plant"
+    ],
+    "why": "Jonah cared about a plant he did not grow, so “should I not care about the great city of Nineveh?”",
+    "v": 11
+   }
+  ]
+ }
+]
