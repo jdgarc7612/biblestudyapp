@@ -1,0 +1,842 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What assurance does the LORD give Joshua as he takes Moses’ place?",
+        "right": "He will be with Joshua as He was with Moses",
+        "wrong": [
+          "He will send Moses back to lead the crossing",
+          "He will give Joshua a new law to replace the one Moses received"
+        ],
+        "why": "Joshua’s new responsibility comes with the promise that the LORD will not leave him.",
+        "v": 5
+      },
+      {
+        "q": "Why is Joshua told to meditate on the Book of the Law day and night?",
+        "right": "So he will carefully do what is written in it",
+        "wrong": [
+          "So he can preserve it without reading it to others",
+          "So he can decide which parts are still needed"
+        ],
+        "why": "The point of keeping the law in mind is to follow it, not merely recall its words.",
+        "v": 8
+      },
+      {
+        "q": "When may the tribes with land east of the Jordan return to their own inheritance?",
+        "right": "After the other tribes also receive their land and rest",
+        "wrong": [
+          "As soon as provisions for the crossing are ready",
+          "When Joshua finishes assigning the land east of the river"
+        ],
+        "why": "Reuben, Gad, and half of Manasseh are to help the others before settling into their own inheritance.",
+        "v": 15
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "What does Rahab conclude after hearing what happened at the Red Sea and beyond the Jordan?",
+        "right": "The LORD is God in heaven and on earth",
+        "wrong": [
+          "The LORD rules the wilderness but not the cities",
+          "The LORD delivered Israel once but has left them now"
+        ],
+        "why": "Rahab’s words explain why Jericho is afraid and why she takes Israel’s God seriously.",
+        "v": 11
+      },
+      {
+        "q": "Who does Rahab want the Israelites to spare when they come into the land?",
+        "right": "Her parents, her siblings, and all who belong to them",
+        "wrong": [
+          "Only the people of her household who met the two men",
+          "The king’s messengers and those who travel with them"
+        ],
+        "why": "Rahab asks for protection for her wider family, not only for herself.",
+        "v": 13
+      },
+      {
+        "q": "What do the two men tell Joshua when they return?",
+        "right": "The LORD has given the land into their hands, and its people are afraid",
+        "wrong": [
+          "The people of Jericho are ready to make a treaty with Israel",
+          "The people of the land have heard no reports about Israel"
+        ],
+        "why": "Their report to Joshua echoes the fear Rahab described earlier in the chapter.",
+        "v": 24
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "Why are the Israelites told to keep some distance from the ark as they follow it?",
+        "right": "So they can see which way to go on an unfamiliar route",
+        "wrong": [
+          "So the tribes can cross at different points of the river",
+          "So the priests can return with the ark before anyone crosses"
+        ],
+        "why": "The officers tell the people to follow the ark without crowding it, since they have not gone this way before.",
+        "v": 4
+      },
+      {
+        "q": "What does the LORD want Israel to know about Joshua at the crossing?",
+        "right": "The LORD is with Joshua just as He was with Moses",
+        "wrong": [
+          "Joshua is to lead until Moses returns from the wilderness",
+          "Joshua has authority over the priests but not the tribes"
+        ],
+        "why": "The LORD tells Joshua that the crossing will show Israel that He is with their new leader.",
+        "v": 7
+      },
+      {
+        "q": "Where do the priests carrying the ark remain until everyone has crossed?",
+        "right": "On dry ground in the middle of the Jordan",
+        "wrong": [
+          "On the far bank opposite Jericho",
+          "At the edge of the river where the people first camped"
+        ],
+        "why": "The priests stay in the riverbed with the ark until the whole nation has passed.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "Why are the stones carried away from the Jordan set up as a memorial?",
+        "right": "So future generations will hear how the waters stopped at the crossing",
+        "wrong": [
+          "So the tribes can identify the boundaries of their new lands",
+          "So the priests will know where to return the ark every year"
+        ],
+        "why": "The stones invite children to ask about the crossing and give their families a way to tell the story.",
+        "v": 7
+      },
+      {
+        "q": "How does the crossing change the way Israel regards Joshua?",
+        "right": "They come to revere him as they had revered Moses",
+        "wrong": [
+          "They appoint him to guard the place where they crossed",
+          "They ask him to set up a new council to lead them"
+        ],
+        "why": "The chapter says the LORD exalts Joshua before all Israel that day.",
+        "v": 14
+      },
+      {
+        "q": "When do the waters of the Jordan return to their usual course?",
+        "right": "When the priests carrying the ark step onto dry land",
+        "wrong": [
+          "As soon as the twelve men lift the stones from the riverbed",
+          "When the people make camp at Gilgal"
+        ],
+        "why": "The river returns to its banks after the priests come up out of it.",
+        "v": 18
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "What distinguishes the younger generation from those who came out of Egypt?",
+        "right": "Those born in the wilderness had not been circumcised on the journey",
+        "wrong": [
+          "Those born in the wilderness had remained east of the Jordan",
+          "Those born in the wilderness had not grown up receiving manna"
+        ],
+        "why": "The chapter contrasts the generation that left Egypt with their children, who take their place.",
+        "v": 5
+      },
+      {
+        "q": "How does Israel’s source of food change after the Passover at Gilgal?",
+        "right": "They eat Canaan’s crops, and the manna stops",
+        "wrong": [
+          "They return to eating manna after the crops run out",
+          "They rely on grain brought over from the east of the Jordan"
+        ],
+        "why": "After they eat from the land, the provision they received in the wilderness comes to an end.",
+        "v": 12
+      },
+      {
+        "q": "Why is Joshua told to remove his sandals near Jericho?",
+        "right": "The place where he stands is holy",
+        "wrong": [
+          "He must set his sandals aside to enter the camp",
+          "His sandals are to be left as a memorial of the crossing"
+        ],
+        "why": "The commander of the LORD’s army tells Joshua he is standing on holy ground.",
+        "v": 15
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "questions": [
+      {
+        "q": "Who tells Joshua that Jericho has already been given into his hand?",
+        "right": "The LORD, before the city is taken",
+        "wrong": [
+          "Rahab, when the two men return to the city",
+          "The king of Jericho, when the gates are opened"
+        ],
+        "why": "The LORD announces the outcome while Jericho is still closed.",
+        "v": 2
+      },
+      {
+        "q": "Why does Joshua tell the two men to bring Rahab and her family out of the city?",
+        "right": "To keep the promise the men had made to her",
+        "wrong": [
+          "To bring her before the people to renew the promise",
+          "To ask her to explain the city’s refusal to make peace"
+        ],
+        "why": "Joshua directs the same men who made the promise to honor it.",
+        "v": 22
+      },
+      {
+        "q": "What happens to the silver, gold, bronze, and iron from Jericho?",
+        "right": "They are placed in the treasury of the LORD’s house",
+        "wrong": [
+          "They are divided among the families of the tribes",
+          "They are set aside for the priests to rebuild Jericho"
+        ],
+        "why": "The chapter distinguishes these items from the rest of what was in the city.",
+        "v": 24
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "questions": [
+      {
+        "q": "How does Joshua first respond after Israel is turned back at Ai?",
+        "right": "He mourns before the ark with the elders",
+        "wrong": [
+          "He calls the elders together to redraw the allotments",
+          "He leaves the camp to consult the priests at Gilgal"
+        ],
+        "why": "Joshua and the elders fall facedown before the ark, and Joshua brings his distress to the LORD.",
+        "v": 6
+      },
+      {
+        "q": "What does the LORD identify as the problem behind Israel’s defeat?",
+        "right": "Israel took what had been set apart and broke the covenant",
+        "wrong": [
+          "Israel camped close to Jericho after the crossing",
+          "Israel failed to consult the eastern tribes before dividing the land"
+        ],
+        "why": "The LORD directs attention to Israel’s unfaithfulness rather than its numbers at Ai.",
+        "v": 11
+      },
+      {
+        "q": "What does Achan say led him to take what he found?",
+        "right": "He saw the items and wanted them for himself",
+        "wrong": [
+          "He thought the items had already been given to his clan",
+          "He had been asked to keep the items for the elders"
+        ],
+        "why": "Achan’s confession traces his decision from seeing the items to coveting and taking them.",
+        "v": 21
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "questions": [
+      {
+        "q": "How is the instruction about Ai’s possessions different from the one at Jericho?",
+        "right": "Israel is allowed to keep Ai’s livestock and plunder",
+        "wrong": [
+          "Israel is to bring Ai’s belongings into the LORD’s treasury",
+          "Israel is to keep nothing from Ai, including the livestock"
+        ],
+        "why": "The LORD expressly permits them to keep the goods at Ai, unlike the previous command at Jericho.",
+        "v": 2
+      },
+      {
+        "q": "What kind of stones does Joshua use for the altar on Mount Ebal?",
+        "right": "Uncut stones that no iron tool has shaped",
+        "wrong": [
+          "Stones brought from the Jordan as a memorial",
+          "Stones taken from the walls of the city of Ai"
+        ],
+        "why": "The description of the altar connects its uncut stones with what Moses commanded.",
+        "v": 31
+      },
+      {
+        "q": "Who hears Joshua read the law after the altar is built?",
+        "right": "The entire assembly, including children and foreigners",
+        "wrong": [
+          "Only the leaders of the tribes and the priests",
+          "Only the people standing in front of Mount Ebal"
+        ],
+        "why": "Joshua reads all of Moses’ words before the whole gathering, not just those in positions of authority.",
+        "v": 35
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "questions": [
+      {
+        "q": "What did Israel’s men fail to do before making a treaty with Gibeon?",
+        "right": "Seek the LORD’s counsel",
+        "wrong": [
+          "Examine the visitors’ provisions",
+          "Ask the visitors where they came from"
+        ],
+        "why": "They inspected the food and asked questions, but the chapter points out that they did not consult the LORD.",
+        "v": 14
+      },
+      {
+        "q": "Why do Israel’s leaders spare the Gibeonites after discovering they live nearby?",
+        "right": "They have sworn an oath to the Gibeonites by the LORD",
+        "wrong": [
+          "They are convinced the Gibeonites came from far away after all",
+          "They find that Moses had already assigned Gibeon to them"
+        ],
+        "why": "The leaders say the oath still binds them even though they made it on a false understanding.",
+        "v": 19
+      },
+      {
+        "q": "Why do the Gibeonites say they misrepresented where they lived?",
+        "right": "They had heard the LORD’s command to Moses and feared for their lives",
+        "wrong": [
+          "They wanted Israel’s leaders to settle a dispute with another city",
+          "They expected to be given a portion of Israel’s inheritance"
+        ],
+        "why": "Gibeon’s representatives tell Joshua that fear, not a claim to land, motivated their deception.",
+        "v": 24
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "questions": [
+      {
+        "q": "Why does the king of Jerusalem call other kings to act against Gibeon?",
+        "right": "Gibeon has made peace with Joshua and Israel",
+        "wrong": [
+          "Gibeon has refused to let him travel to Jericho",
+          "Gibeon has claimed the city of Jerusalem as its own"
+        ],
+        "why": "The king names Gibeon’s peace agreement with Israel as the reason for his appeal.",
+        "v": 4
+      },
+      {
+        "q": "What does the narrator emphasize about the day the sun stood still?",
+        "right": "The LORD listened to Joshua and fought for Israel",
+        "wrong": [
+          "The kings agreed together to end the fighting",
+          "The people of Gibeon reclaimed the city without Israel’s help"
+        ],
+        "why": "The narrator calls it an unparalleled day because the LORD listened to a man and fought for Israel.",
+        "v": 14
+      },
+      {
+        "q": "Where does Joshua return with Israel at the close of the campaign?",
+        "right": "The camp at Gilgal",
+        "wrong": [
+          "The city of Gibeon",
+          "The camp at Makkedah"
+        ],
+        "why": "Makkedah is a stopping place earlier in the chapter, but the chapter ends with Israel back at Gilgal.",
+        "v": 43
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "questions": [
+      {
+        "q": "What connects the many kings named at the start of this chapter?",
+        "right": "They gather as one force at the waters of Merom",
+        "wrong": [
+          "They agree to make peace with Israel at Shiloh",
+          "They join Gibeon in asking Joshua for protection"
+        ],
+        "why": "Jabin’s messages bring the northern kings and their forces together at Merom.",
+        "v": 5
+      },
+      {
+        "q": "How does the chapter describe the relationship between Moses’ instructions and Joshua’s actions?",
+        "right": "Joshua carries out what the LORD commanded through Moses",
+        "wrong": [
+          "Joshua replaces Moses’ instructions with his own agreement",
+          "Joshua follows only the parts that concern Hazor"
+        ],
+        "why": "The verse draws an unbroken line from the LORD’s command to Moses to Joshua carrying it out.",
+        "v": 15
+      },
+      {
+        "q": "What changes after Joshua gives Israel its inheritance by tribal allotments?",
+        "right": "The land has rest from war",
+        "wrong": [
+          "Every tribe moves its families to the east of the Jordan",
+          "Joshua calls back the tribes to receive new borders"
+        ],
+        "why": "After recounting a long period of fighting, the chapter closes with allotments and rest.",
+        "v": 23
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "questions": [
+      {
+        "q": "Which two kings appear in the chapter’s account of land taken east of the Jordan?",
+        "right": "Sihon of the Amorites and Og of Bashan",
+        "wrong": [
+          "The kings of Jericho and Ai",
+          "The kings of Jerusalem and Hebron"
+        ],
+        "why": "Sihon and Og are named in the eastern account before the list turns to the west.",
+        "v": 4
+      },
+      {
+        "q": "Who receives the land that Moses and the Israelites took east of the Jordan?",
+        "right": "Reuben, Gad, and half the tribe of Manasseh",
+        "wrong": [
+          "Ephraim, Benjamin, and half the tribe of Manasseh",
+          "Judah, Simeon, and the tribe of Dan"
+        ],
+        "why": "The account ties Moses’ eastern campaign to the inheritance he gave those tribes.",
+        "v": 6
+      },
+      {
+        "q": "How does the second list differ from the first list of kings?",
+        "right": "It covers the land west of the Jordan taken under Joshua",
+        "wrong": [
+          "It lists the former rulers of land east of the Jordan under Moses",
+          "It lists the rulers of cities that kept their own land by treaty"
+        ],
+        "why": "The Jordan divides the account into an eastern section connected with Moses and a western one connected with Joshua.",
+        "v": 7
+      }
+    ]
+  },
+  {
+    "chapter": 13,
+    "questions": [
+      {
+        "q": "What does the LORD tell Joshua about the land when Joshua is old?",
+        "right": "Much of it still remains to be possessed",
+        "wrong": [
+          "All of it is already occupied, so no work remains",
+          "The land assigned by Moses must be surveyed again"
+        ],
+        "why": "The opening distinguishes the land Israel has gained from the areas that still remain.",
+        "v": 1
+      },
+      {
+        "q": "What is Joshua to do with the land the LORD says He will clear before Israel?",
+        "right": "Divide it by lot as an inheritance",
+        "wrong": [
+          "Leave it outside the tribal allotments",
+          "Transfer it to the tribes already settled east of the Jordan"
+        ],
+        "why": "Joshua is to assign the land now, while the LORD says He will drive out its inhabitants.",
+        "v": 6
+      },
+      {
+        "q": "Who is named as Levi’s inheritance in the closing verse?",
+        "right": "The LORD, the God of Israel",
+        "wrong": [
+          "The descendants of Ephraim",
+          "The other half of Manasseh"
+        ],
+        "why": "The chapter says Moses did not give Levi a territorial inheritance and instead names the LORD as theirs.",
+        "v": 33
+      }
+    ]
+  },
+  {
+    "chapter": 14,
+    "questions": [
+      {
+        "q": "How are the portions assigned to the nine and a half tribes?",
+        "right": "By lot, as the LORD commanded through Moses",
+        "wrong": [
+          "By appeal to which tribe had settled in each place first",
+          "By each tribe choosing a place in order of its size"
+        ],
+        "why": "The division is described as an assignment by lot made in obedience to an earlier command.",
+        "v": 2
+      },
+      {
+        "q": "How does Caleb describe the difference between his response and that of the other men who went with him?",
+        "right": "They spread fear, but he remained loyal to the LORD",
+        "wrong": [
+          "They were ready to take the land, but he urged them to wait",
+          "They stayed at Kadesh-barnea, but he went alone"
+        ],
+        "why": "Caleb recalls giving an honest report and staying loyal even when the other men discouraged the people.",
+        "v": 8
+      },
+      {
+        "q": "Why does Caleb ask for the hill country despite the Anakim and their fortified cities?",
+        "right": "The LORD had promised it, and Caleb looks to Him for help",
+        "wrong": [
+          "The Anakim have already agreed to give Hebron to him",
+          "Joshua needs Caleb to resolve a border dispute there"
+        ],
+        "why": "Caleb knows what is in the hill country but asks for it on the basis of the LORD’s promise.",
+        "v": 12
+      }
+    ]
+  },
+  {
+    "chapter": 15,
+    "questions": [
+      {
+        "q": "What is the relationship between Caleb’s inheritance and Judah’s allotment?",
+        "right": "Caleb receives Hebron as a portion within Judah",
+        "wrong": [
+          "Caleb receives a separate territory across the Jordan",
+          "Caleb shares a portion of Ephraim instead of Judah"
+        ],
+        "why": "Joshua’s gift to Caleb is described inside the account of Judah’s inheritance, not as a separate tribal territory.",
+        "v": 13
+      },
+      {
+        "q": "What does Acsah ask Caleb to add to the land he gave her in the Negev?",
+        "right": "Springs of water",
+        "wrong": [
+          "Pasturelands outside Hebron",
+          "An additional field in the hill country"
+        ],
+        "why": "Acsah asks for water to go with the land, and Caleb gives her the upper and lower springs.",
+        "v": 19
+      },
+      {
+        "q": "What qualification appears at the end of the description of Judah’s allotment?",
+        "right": "The Jebusites still live among Judah in Jerusalem",
+        "wrong": [
+          "The boundaries of Judah remain undecided at Jerusalem",
+          "Caleb returns Hebron to the people who had lived there"
+        ],
+        "why": "Although the chapter lists Judah’s inheritance, it also says Judah could not drive the Jebusites out of Jerusalem.",
+        "v": 63
+      }
+    ]
+  },
+  {
+    "chapter": 16,
+    "questions": [
+      {
+        "q": "Which two groups receive the inheritance introduced as Joseph’s allotment?",
+        "right": "Ephraim and Manasseh",
+        "wrong": [
+          "Reuben and Gad",
+          "Zebulun and Issachar"
+        ],
+        "why": "The chapter names Joseph’s two sons and then gives the details of Ephraim’s portion.",
+        "v": 4
+      },
+      {
+        "q": "What extra detail is given after the description of Ephraim’s boundary?",
+        "right": "Ephraim also has cities and villages within Manasseh’s inheritance",
+        "wrong": [
+          "Ephraim also shares the cities assigned to the tribe of Judah",
+          "Ephraim receives land that extends east into Bashan"
+        ],
+        "why": "The allotment is not just the main territory within the listed border; it includes settlements among Manasseh’s.",
+        "v": 9
+      },
+      {
+        "q": "What does the chapter say about the Canaanites at Gezer?",
+        "right": "They remain among Ephraim’s people and are made to work for them",
+        "wrong": [
+          "They move away when Ephraim’s boundaries are assigned",
+          "They live beyond Ephraim’s borders as a separate city"
+        ],
+        "why": "The notice about Gezer contrasts the allotment with what happened on the ground.",
+        "v": 10
+      }
+    ]
+  },
+  {
+    "chapter": 17,
+    "questions": [
+      {
+        "q": "On what basis do Zelophehad’s daughters ask for an inheritance?",
+        "right": "The LORD had commanded Moses to give them a share among their relatives",
+        "wrong": [
+          "Their father had received a second portion across the Jordan",
+          "The leaders had promised them land left unclaimed by Ephraim"
+        ],
+        "why": "The daughters appeal to a prior command and Joshua gives them land among their father’s brothers.",
+        "v": 4
+      },
+      {
+        "q": "Why are the descendants of Manasseh unable to occupy some of their assigned cities?",
+        "right": "The Canaanites are determined to remain in the land",
+        "wrong": [
+          "The cities are reassigned to Ephraim before they can move in",
+          "The land is set aside for the priests and their families"
+        ],
+        "why": "The chapter includes a list of Manasseh’s cities, followed by the note that some are not fully occupied.",
+        "v": 12
+      },
+      {
+        "q": "What does Joshua say the house of Joseph can do about its need for more room?",
+        "right": "Clear space in the forested hill country",
+        "wrong": [
+          "Move farther east into Gilead and Bashan",
+          "Exchange its existing allotment for a share of Judah’s land"
+        ],
+        "why": "Joshua points them to the hill country and does not treat the strength of the people in the valley as the final word.",
+        "v": 18
+      }
+    ]
+  },
+  {
+    "chapter": 18,
+    "questions": [
+      {
+        "q": "What is still unfinished when Israel sets up the Tent of Meeting at Shiloh?",
+        "right": "Seven tribes have not yet received their inheritance",
+        "wrong": [
+          "The eastern tribes are waiting for Moses to name their lands",
+          "Benjamin has been assigned land, but the other seven reject their portions"
+        ],
+        "why": "The tent is in place at Shiloh, but the division of the land is not yet complete.",
+        "v": 2
+      },
+      {
+        "q": "What do the men bring back to Joshua after surveying the land?",
+        "right": "A description of the cities divided into seven portions",
+        "wrong": [
+          "A list of tribes that prefer to settle east of the Jordan",
+          "A record of the lots they cast without Joshua"
+        ],
+        "why": "The written survey provides the seven divisions before Joshua casts the lots at Shiloh.",
+        "v": 9
+      },
+      {
+        "q": "Where is the first of these lots, Benjamin’s allotment, located?",
+        "right": "Between the territories of Judah and Joseph",
+        "wrong": [
+          "Beyond the Jordan between Reuben and Gad",
+          "Along the coast between Asher and Dan"
+        ],
+        "why": "The chapter first places Benjamin between Judah and Joseph, then traces its borders.",
+        "v": 11
+      }
+    ]
+  },
+  {
+    "chapter": 19,
+    "questions": [
+      {
+        "q": "Why is part of Judah’s territory assigned to Simeon?",
+        "right": "Judah’s portion is too large for its descendants",
+        "wrong": [
+          "Simeon’s clans are responsible for the Tent of Meeting",
+          "Judah’s descendants are all moving east of the Jordan"
+        ],
+        "why": "Simeon receives an inheritance inside Judah’s portion because Judah has more land than it needs.",
+        "v": 9
+      },
+      {
+        "q": "What does Joshua do with the city he requests as his inheritance?",
+        "right": "He rebuilds it and settles there",
+        "wrong": [
+          "He gives it to the Levites for their pasturelands",
+          "He sets it apart as a meeting place for all Israel"
+        ],
+        "why": "Only after the tribal portions are finished does Joshua receive Timnath-serah, which he rebuilds.",
+        "v": 50
+      },
+      {
+        "q": "Where is the distribution by lot brought to a close?",
+        "right": "At Shiloh, at the entrance to the Tent of Meeting",
+        "wrong": [
+          "At Gilgal, beside the stones from the Jordan",
+          "At Shechem, under the oak near the sanctuary"
+        ],
+        "why": "The closing notice links Eleazar, Joshua, and the family heads with the distribution before the LORD at Shiloh.",
+        "v": 51
+      }
+    ]
+  },
+  {
+    "chapter": 20,
+    "questions": [
+      {
+        "q": "Whom are the cities of refuge intended to shelter?",
+        "right": "A person who kills someone unintentionally",
+        "wrong": [
+          "A person who refuses to appear before the assembly",
+          "A person seeking shelter from any private debt"
+        ],
+        "why": "The reason for these cities is to protect someone in a case of accidental death from immediate revenge.",
+        "v": 3
+      },
+      {
+        "q": "What is a person seeking refuge expected to do on arriving at a city?",
+        "right": "State the case before the elders at the gate",
+        "wrong": [
+          "Wait outside until relatives argue the case at home",
+          "Tell the next priest to travel to the city of origin"
+        ],
+        "why": "The person explains what happened to the elders, who are then to give the person a place to live.",
+        "v": 4
+      },
+      {
+        "q": "Who is included in the provision for cities of refuge?",
+        "right": "Israelites and the foreigners living among them",
+        "wrong": [
+          "Only Israelites with an inheritance on either side of the Jordan",
+          "Only the priests and the families of the appointed elders"
+        ],
+        "why": "The chapter makes the protection available to foreigners as well as Israelites while the case awaits trial.",
+        "v": 9
+      }
+    ]
+  },
+  {
+    "chapter": 21,
+    "questions": [
+      {
+        "q": "What do the Levite family heads ask Israel’s leaders to provide?",
+        "right": "Cities in which to live and pastures for their livestock",
+        "wrong": [
+          "A single territory set apart for all Levite clans",
+          "All the crops grown near the Tent of Meeting"
+        ],
+        "why": "The Levites appeal to what the LORD commanded through Moses concerning homes and pasturelands.",
+        "v": 2
+      },
+      {
+        "q": "What stays with Caleb when Hebron is assigned as a priestly city?",
+        "right": "The fields and villages around the city",
+        "wrong": [
+          "The priestly city itself and its immediate pasturelands",
+          "A replacement city in the territory of Ephraim"
+        ],
+        "why": "The text distinguishes the city and pastureland given to the Levites from the fields and villages that remain Caleb’s.",
+        "v": 12
+      },
+      {
+        "q": "How does the chapter sum up the LORD’s good promises to Israel?",
+        "right": "Every one of them was fulfilled",
+        "wrong": [
+          "Only those made to the eastern tribes were fulfilled",
+          "Some were delayed until the next generation could settle"
+        ],
+        "why": "The closing statement follows Israel receiving land and rest and says that not one good promise failed.",
+        "v": 45
+      }
+    ]
+  },
+  {
+    "chapter": 22,
+    "questions": [
+      {
+        "q": "Why does Joshua release the tribes from east of the Jordan to return home?",
+        "right": "The other tribes have received the rest the LORD promised them",
+        "wrong": [
+          "The eastern tribes no longer agree to serve alongside the others",
+          "The land west of the Jordan is to be assigned a second time"
+        ],
+        "why": "Joshua thanks them for staying with their brothers; the promised rest means they may now go home.",
+        "v": 4
+      },
+      {
+        "q": "Why do the eastern tribes say they built the large altar?",
+        "right": "As a witness that future generations share in worshiping the LORD",
+        "wrong": [
+          "To offer their sacrifices at a separate place east of the Jordan",
+          "To settle which side of the river should claim the tabernacle"
+        ],
+        "why": "They fear their descendants may be excluded and explain that the altar marks their shared faith, not a second place of sacrifice.",
+        "v": 27
+      },
+      {
+        "q": "What happens when Phinehas and the leaders bring back the eastern tribes’ explanation?",
+        "right": "Israel accepts the report, blesses God, and drops talk of war",
+        "wrong": [
+          "Israel demands a second report before accepting the explanation",
+          "Israel decides everyone must move to one side of the river"
+        ],
+        "why": "The explanation satisfies the congregation, and the conflict does not go ahead.",
+        "v": 33
+      }
+    ]
+  },
+  {
+    "chapter": 23,
+    "questions": [
+      {
+        "q": "What does Joshua urge the leaders to remain strong enough to do?",
+        "right": "Keep all that is written in the Law of Moses",
+        "wrong": [
+          "Write a new law for the nations that remain",
+          "Return east to receive a new command from Moses"
+        ],
+        "why": "Joshua links strength to steady obedience, without turning away from the written law.",
+        "v": 6
+      },
+      {
+        "q": "How does Joshua describe the danger if Israel turns away from the LORD?",
+        "right": "The remaining nations will become a snare instead of being driven out",
+        "wrong": [
+          "The nations will move away but carry Israel’s harvest with them",
+          "Only the tribes east of the Jordan will lose their land"
+        ],
+        "why": "The warning reverses the assurance earlier in the speech: the LORD will no longer drive the nations out for them.",
+        "v": 13
+      },
+      {
+        "q": "Why does Joshua recall that the LORD has kept His good promises?",
+        "right": "To underline that the warning also deserves to be taken seriously",
+        "wrong": [
+          "To show that Israel can now stop paying attention to its covenant",
+          "To explain why previous warnings no longer apply in the land"
+        ],
+        "why": "Joshua sets the fulfilled good promises beside the threatened consequences of abandoning the covenant.",
+        "v": 15
+      }
+    ]
+  },
+  {
+    "chapter": 24,
+    "questions": [
+      {
+        "q": "What does the LORD say about the land and settlements Israel now enjoys?",
+        "right": "They received land, cities, and crops they did not work to establish",
+        "wrong": [
+          "They earned their settlements by building every city themselves",
+          "They are still waiting for land where they can grow their own food"
+        ],
+        "why": "The historical review ends by presenting the cities and crops they now use as gifts they did not create.",
+        "v": 13
+      },
+      {
+        "q": "What choice does Joshua put before the people, and which way will his household choose?",
+        "right": "Whom they will serve; his household will serve the LORD",
+        "wrong": [
+          "Where they will settle; his household will stay at Shechem",
+          "Which leader they will follow; his household will follow Eleazar"
+        ],
+        "why": "Joshua contrasts serving the LORD with serving other gods and declares his own household’s choice.",
+        "v": 15
+      },
+      {
+        "q": "What is the large stone at Shechem meant to do?",
+        "right": "Stand as a witness to the words and commitment made there",
+        "wrong": [
+          "Mark the place where Israel first crossed the Jordan",
+          "Identify the land Joshua received as his inheritance"
+        ],
+        "why": "Joshua sets up the stone after recording the covenant, calling it a witness if Israel later denies the LORD.",
+        "v": 27
+      }
+    ]
+  }
+]
