@@ -1,0 +1,737 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "Which tribe does the LORD name first when Israel asks for direction after Joshua’s death?",
+        "right": "Judah",
+        "wrong": [
+          "Simeon",
+          "Benjamin"
+        ],
+        "why": "Judah is named first; Simeon joins after Judah asks for help.",
+        "v": 2
+      },
+      {
+        "q": "What agreement do Judah and Simeon make about their allotted territories?",
+        "right": "They will help one another in each tribe’s territory",
+        "wrong": [
+          "They will combine their territories into one shared allotment",
+          "They will stay in their own territories and work separately"
+        ],
+        "why": "Judah asks Simeon to assist in Judah’s land and offers the same help in return.",
+        "v": 3
+      },
+      {
+        "q": "What does the chapter say about the Canaanites after Israel grows stronger?",
+        "right": "Israel makes them work but does not drive them out entirely",
+        "wrong": [
+          "Israel and the Canaanites divide the land into new tribal allotments",
+          "Israel withdraws and leaves the land under Canaanite rule"
+        ],
+        "why": "The tribes’ growing power does not result in fully occupying the lands described earlier.",
+        "v": 28
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "What does the angel of the LORD say Israel failed to do in the land?",
+        "right": "Tear down the other peoples’ altars and refuse covenants with them",
+        "wrong": [
+          "Build a memorial at each place marked out by Joshua",
+          "Finish dividing the land before returning to Gilgal"
+        ],
+        "why": "The rebuke names the altars and covenants as ways Israel did not obey the LORD’s voice.",
+        "v": 2
+      },
+      {
+        "q": "What changes after the generation that experienced the LORD’s works dies?",
+        "right": "A generation grows up that does not know the LORD or His works",
+        "wrong": [
+          "The new generation immediately calls for the judges to teach the law",
+          "The next generation returns to the wilderness to learn from Moses"
+        ],
+        "why": "The chapter connects the loss of firsthand memory with a generation that turns to the Baals.",
+        "v": 10
+      },
+      {
+        "q": "What pattern follows the death of a judge?",
+        "right": "Israel turns back to other gods and becomes more corrupt",
+        "wrong": [
+          "Israel stays faithful and teaches its neighbors to serve the LORD",
+          "Israel returns to the judge’s hometown to appoint a successor"
+        ],
+        "why": "The rescue while a judge lives does not end the repeated return to other gods.",
+        "v": 19
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What does the chapter say the remaining nations will test in Israel?",
+        "right": "Whether Israel will keep the LORD’s commands given through Moses",
+        "wrong": [
+          "Whether Israel remembers the boundaries among all the tribes",
+          "Whether Israel can appoint a single leader from all its judges"
+        ],
+        "why": "The test is about obedience to the LORD’s commands, not knowledge of Israel’s territory.",
+        "v": 4
+      },
+      {
+        "q": "What happens when Israel first cries out to the LORD in this chapter?",
+        "right": "The LORD raises up Othniel to deliver Israel",
+        "wrong": [
+          "The LORD raises up Ehud to take tribute to Moab",
+          "The LORD sends the people back to the wilderness"
+        ],
+        "why": "Othniel comes in response to the first cry; Ehud is part of the next cycle of oppression and rescue.",
+        "v": 9
+      },
+      {
+        "q": "How does the account describe Israel’s condition after Moab is subdued?",
+        "right": "The land has a long period of rest",
+        "wrong": [
+          "Israel stays under Moab’s rule despite its victory",
+          "Israel immediately comes under another king in the same chapter"
+        ],
+        "why": "The account of Ehud’s deliverance closes with a period of rest for the land.",
+        "v": 30
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "How are the Israelites already relying on Deborah before she calls Barak?",
+        "right": "They go to her for judgment",
+        "wrong": [
+          "They go to her to receive their tribal allotments",
+          "They ask her to offer sacrifices at the Tent of Meeting"
+        ],
+        "why": "Deborah is already serving as judge when Barak enters the story.",
+        "v": 5
+      },
+      {
+        "q": "What condition does Barak give when Deborah summons him?",
+        "right": "He will go only if Deborah comes with him",
+        "wrong": [
+          "He will go after Jabin agrees to meet with him",
+          "He will go only if the other tribes choose a new judge"
+        ],
+        "why": "Barak’s willingness depends on Deborah going with him, and she agrees to do so.",
+        "v": 8
+      },
+      {
+        "q": "What does Deborah tell Barak about the honor he expects to receive?",
+        "right": "The LORD will hand Sisera over to a woman, so Barak will not get the honor",
+        "wrong": [
+          "The honor will be shared equally by the leaders of the two tribes",
+          "The honor can be his only if Deborah stays behind"
+        ],
+        "why": "Deborah’s reply prepares the reader for the unexpected role of a woman in the outcome.",
+        "v": 9
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "What response among the people opens Deborah and Barak’s song of praise?",
+        "right": "Their leaders lead and the people volunteer",
+        "wrong": [
+          "The people wait for another deliverer before responding",
+          "The tribes all stay in their own territories"
+        ],
+        "why": "The opening blessing praises the LORD as leaders take the lead and people offer themselves willingly.",
+        "v": 2
+      },
+      {
+        "q": "How does the song describe Reuben in contrast with the tribes who join Deborah and Barak?",
+        "right": "Reuben is divided in its thinking and stays among the flocks",
+        "wrong": [
+          "Reuben goes into the valley alongside Barak",
+          "Reuben stays by the sea in its harbors"
+        ],
+        "why": "The song describes Reuben’s indecision and asks why they stayed among the sheepfolds.",
+        "v": 16
+      },
+      {
+        "q": "What does the closing prayer ask for those who love the LORD?",
+        "right": "That they shine like the sun at its brightest",
+        "wrong": [
+          "That they all become leaders among Israel’s tribes",
+          "That they receive a new tract of land west of the Jordan"
+        ],
+        "why": "The song closes with a picture of brightness for those who love the LORD, followed by the land’s rest.",
+        "v": 31
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "questions": [
+      {
+        "q": "What instruction does the prophet say Israel did not obey after the LORD rescued them?",
+        "right": "Do not fear the gods of the Amorites",
+        "wrong": [
+          "Return to the land before dividing it by lot",
+          "Keep the same offerings they had made in Egypt"
+        ],
+        "why": "The prophet recalls the rescue from Egypt and says the people did not listen when the LORD warned them about the gods of the land.",
+        "v": 10
+      },
+      {
+        "q": "Why does Gideon think he is an unlikely person to save Israel?",
+        "right": "His clan is weak, and he is the youngest in his household",
+        "wrong": [
+          "He has no clan in Manasseh and must seek one that will receive him",
+          "His father has chosen him to judge a different tribe"
+        ],
+        "why": "Gideon points to his family’s position and his place within it; the LORD responds by promising to be with him.",
+        "v": 15
+      },
+      {
+        "q": "What is Gideon seeking confirmation of when he asks about the fleece?",
+        "right": "That God will save Israel through him as He said",
+        "wrong": [
+          "That the LORD wants Gideon to move his family out of Ophrah",
+          "That another judge should be chosen instead of him"
+        ],
+        "why": "Gideon states the question he wants answered before asking for the sign.",
+        "v": 36
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "questions": [
+      {
+        "q": "Why does the LORD say Gideon’s company is too large?",
+        "right": "Israel might claim that its own strength saved it",
+        "wrong": [
+          "A large group would make Israel choose a different leader",
+          "The people have already received rest and need to go home"
+        ],
+        "why": "The LORD does not want Israel to take credit for the deliverance it is about to receive.",
+        "v": 2
+      },
+      {
+        "q": "What meaning does Gideon overhear a Midianite give to his companion’s dream?",
+        "right": "God has delivered Midian into Gideon’s hand",
+        "wrong": [
+          "Midian will never have to reckon with Israel",
+          "Gideon has decided to return his company to their homes"
+        ],
+        "why": "The dream’s interpretation comes from inside the other camp and leads Gideon to worship.",
+        "v": 14
+      },
+      {
+        "q": "How does the Midianite camp respond when the confrontation begins?",
+        "right": "The army cries out and flees",
+        "wrong": [
+          "The army stays together and asks Gideon for peace",
+          "The army captures Gideon and takes him to its rulers"
+        ],
+        "why": "The chapter emphasizes the reversal: instead of standing against Israel, the army breaks and runs.",
+        "v": 21
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "questions": [
+      {
+        "q": "How does Gideon quiet the anger of the men from Ephraim?",
+        "right": "He recognizes their contribution and says it surpasses his own",
+        "wrong": [
+          "He promises them the right to choose who will rule Israel",
+          "He says their role does not matter now that the conflict is over"
+        ],
+        "why": "Gideon acknowledges what the LORD gave them to accomplish rather than competing over credit.",
+        "v": 3
+      },
+      {
+        "q": "How does Gideon answer when Israel asks him and his descendants to rule?",
+        "right": "Neither he nor his son will rule over them; the LORD will",
+        "wrong": [
+          "He will rule, but his descendants will not succeed him",
+          "His son will rule in his place while he returns to Ophrah"
+        ],
+        "why": "Gideon refuses to establish a family rule and points Israel to the LORD as ruler.",
+        "v": 23
+      },
+      {
+        "q": "How does the story describe the result of Gideon setting up the ephod?",
+        "right": "Israel worships it, and it becomes a snare to his household",
+        "wrong": [
+          "Israel puts it away and never treats it as an object of worship",
+          "Israel gives it to the sanctuary so Gideon is no longer responsible"
+        ],
+        "why": "The ephod becomes an object of worship rather than a faithful reminder of deliverance.",
+        "v": 27
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "questions": [
+      {
+        "q": "Who makes Abimelech their king?",
+        "right": "The leaders of Shechem and Beth-millo",
+        "wrong": [
+          "The surviving members of Gideon’s household",
+          "The same gathering that asked Gideon to rule Israel"
+        ],
+        "why": "The gathering at Shechem is the result of Abimelech’s appeal to his mother’s relatives.",
+        "v": 6
+      },
+      {
+        "q": "What change occurs after the useful trees refuse to rule in Jotham’s story?",
+        "right": "The other trees turn to a thornbush to be their ruler",
+        "wrong": [
+          "The trees agree to let the olive tree rule without giving up its oil",
+          "The trees decide not to anoint a ruler after all"
+        ],
+        "why": "After the olive, fig, and vine decline, the story contrasts them with the thornbush that takes up the offer.",
+        "v": 14
+      },
+      {
+        "q": "How does the narrator connect the ending to Jotham’s speech?",
+        "right": "The wrongdoing of Shechem comes back on them, fulfilling his curse",
+        "wrong": [
+          "The leaders of Shechem honor Jotham and overturn their first decision",
+          "Jotham’s speech brings Abimelech and Shechem back into trust"
+        ],
+        "why": "The closing verse explicitly connects Shechem’s fate with the warning Jotham made.",
+        "v": 57
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "questions": [
+      {
+        "q": "Whose power do the Israelites fall under after they abandon the LORD again?",
+        "right": "The Philistines and the Ammonites",
+        "wrong": [
+          "The Canaanites and the Midianites",
+          "The Moabites and the Amalekites"
+        ],
+        "why": "The chapter names two neighboring peoples who oppress Israel following its turn to other gods.",
+        "v": 7
+      },
+      {
+        "q": "To whom does the LORD tell Israel to cry out when they first ask for deliverance?",
+        "right": "The gods they had chosen",
+        "wrong": [
+          "The elders who served after Jair",
+          "The tribes that had already received land"
+        ],
+        "why": "Following a reminder of past rescues, the LORD tells Israel to seek help from the gods it chose instead.",
+        "v": 14
+      },
+      {
+        "q": "What do the Israelites do after confessing their sin and asking for help again?",
+        "right": "They remove the foreign gods and serve the LORD",
+        "wrong": [
+          "They keep the foreign gods but stop asking them for help",
+          "They leave the land to start a new settlement across the Jordan"
+        ],
+        "why": "Their confession is followed by a change in what they do and whom they serve.",
+        "v": 16
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "questions": [
+      {
+        "q": "Why do Jephthah’s brothers drive him away from their father’s house?",
+        "right": "They say he is the son of another woman and has no claim to inheritance",
+        "wrong": [
+          "They say Jephthah has already accepted an inheritance outside Gilead",
+          "They say Jephthah has refused to serve as Gilead’s leader"
+        ],
+        "why": "The brothers use his parentage to deny him a place in the household inheritance.",
+        "v": 2
+      },
+      {
+        "q": "How does Jephthah answer the Ammonite king’s claim that Israel seized his land?",
+        "right": "He disputes the claim that Israel took the land of Moab or Ammon",
+        "wrong": [
+          "He accepts the claim and offers to return the land",
+          "He says Israel did not cross the Jordan after leaving Egypt"
+        ],
+        "why": "Jephthah’s message contests the king’s account before recounting how Israel came to hold the territory.",
+        "v": 15
+      },
+      {
+        "q": "Why does Jephthah grieve when his daughter comes out to greet him?",
+        "right": "He realizes the vow he made to the LORD now involves her",
+        "wrong": [
+          "He learns that she does not want him to return as leader",
+          "He learns that the elders of Gilead have forced her to leave"
+        ],
+        "why": "Seeing his only child come out to meet him makes him face the consequences of his vow.",
+        "v": 35
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "questions": [
+      {
+        "q": "What does Jephthah say when Ephraim accuses him of excluding them?",
+        "right": "He did call for help, but they did not come to his aid",
+        "wrong": [
+          "He asked Judah to tell them, but Judah refused",
+          "He postponed calling them until after he had made peace"
+        ],
+        "why": "Jephthah disputes their version of events and says they did not respond when he asked for help.",
+        "v": 2
+      },
+      {
+        "q": "Where is Jephthah buried after his time as a judge ends?",
+        "right": "In a city of Gilead",
+        "wrong": [
+          "In Bethlehem, where Ibzan is later buried",
+          "In Pirathon, where Abdon is later buried"
+        ],
+        "why": "The chapter closes Jephthah’s account by placing his burial in Gilead before it names another judge.",
+        "v": 7
+      },
+      {
+        "q": "What is notable about the marriages in the account of Ibzan’s family?",
+        "right": "His sons and daughters marry people outside his clan",
+        "wrong": [
+          "He arranges for all his children to marry within his clan",
+          "He keeps his children unmarried while serving as judge"
+        ],
+        "why": "The notice about Ibzan describes marriages outward for his daughters and wives brought in for his sons.",
+        "v": 9
+      }
+    ]
+  },
+  {
+    "chapter": 13,
+    "questions": [
+      {
+        "q": "What is the promised child set apart to do?",
+        "right": "Begin Israel’s deliverance from the Philistines",
+        "wrong": [
+          "Lead Israel back to the wilderness",
+          "Replace the priests at the Tent of Meeting"
+        ],
+        "why": "The angel says the child will be a Nazirite to God from birth and will begin Israel’s deliverance.",
+        "v": 5
+      },
+      {
+        "q": "Why does Manoah pray for the messenger to return?",
+        "right": "He wants to learn how to raise the promised child",
+        "wrong": [
+          "He wants to ask for a different child than the one promised",
+          "He wants to find out which town his family should move to"
+        ],
+        "why": "Manoah asks for instruction about how he and his wife should raise the boy.",
+        "v": 8
+      },
+      {
+        "q": "Why does Manoah’s wife disagree with his fear that they will die?",
+        "right": "The LORD accepted their offering and chose to speak to them",
+        "wrong": [
+          "She believes they have already fulfilled everything the angel said",
+          "She believes the messenger never accepted an offering"
+        ],
+        "why": "She points to what the LORD has done and said as evidence against Manoah’s fear.",
+        "v": 23
+      }
+    ]
+  },
+  {
+    "chapter": 14,
+    "questions": [
+      {
+        "q": "Why do Samson’s parents question the marriage he requests?",
+        "right": "They expect him to find a wife among his own people",
+        "wrong": [
+          "They think he has already married a woman in another town",
+          "They want him to wait until he can pay for the feast"
+        ],
+        "why": "Their objection is to his choosing a woman from the Philistines rather than from among their own people.",
+        "v": 3
+      },
+      {
+        "q": "What does the narrator tell the reader that Samson’s parents do not know?",
+        "right": "The LORD is seeking an occasion to act against the Philistines",
+        "wrong": [
+          "Samson’s bride already knows the riddle he will tell at the feast",
+          "The Philistines are ready to give up their rule over Israel"
+        ],
+        "why": "The narrator sets the request for marriage within the wider story of Philistine rule and the LORD’s response.",
+        "v": 4
+      },
+      {
+        "q": "How do the guests eventually find out what Samson’s riddle means?",
+        "right": "Samson tells his wife, and she tells her people",
+        "wrong": [
+          "Samson tells his parents, who repeat it to the guests",
+          "The guests discover the answer without anyone telling them"
+        ],
+        "why": "The answer passes to the guests through Samson’s wife after the pressure on her at the feast.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 15,
+    "questions": [
+      {
+        "q": "Why does the woman’s father say he gave her to one of Samson’s companions?",
+        "right": "He thought Samson no longer wanted her",
+        "wrong": [
+          "He believed Samson had asked him to arrange it",
+          "He took Samson’s absence as a sign that he had died"
+        ],
+        "why": "When Samson visits, her father explains that he assumed Samson hated her.",
+        "v": 2
+      },
+      {
+        "q": "What fact do the men of Judah raise when they confront Samson?",
+        "right": "The Philistines rule over them",
+        "wrong": [
+          "The Philistines have offered Judah a judge of its own",
+          "Judah has promised never to speak with the Philistines"
+        ],
+        "why": "Judah’s response to Samson reflects its position under Philistine rule.",
+        "v": 11
+      },
+      {
+        "q": "How does God answer Samson when Samson cries out from thirst?",
+        "right": "Water comes out of a hollow place at Lehi and revives him",
+        "wrong": [
+          "The people of Judah return with food and water for him",
+          "Samson is led back to his father’s well in Zorah"
+        ],
+        "why": "The water comes where Samson is, and the chapter says his strength returns when he drinks.",
+        "v": 19
+      }
+    ]
+  },
+  {
+    "chapter": 16,
+    "questions": [
+      {
+        "q": "What does Samson not realize when he thinks he can escape as before?",
+        "right": "The LORD has departed from him",
+        "wrong": [
+          "His family has already left for Zorah",
+          "The Philistine leaders have stopped looking for him"
+        ],
+        "why": "Samson expects the familiar outcome, but the narrator says the source of his strength is no longer with him.",
+        "v": 20
+      },
+      {
+        "q": "To whom do the Philistine leaders attribute Samson’s capture?",
+        "right": "Their god Dagon",
+        "wrong": [
+          "The men of Judah",
+          "Their own leaders alone"
+        ],
+        "why": "Their celebration is a sacrifice to Dagon because they credit their god with delivering Samson to them.",
+        "v": 23
+      },
+      {
+        "q": "What does Samson ask the LORD to do when he prays near the end of the chapter?",
+        "right": "Remember him and strengthen him once more",
+        "wrong": [
+          "Reunite him with his family before the feast ends",
+          "Make the Philistine leaders recognize him as king"
+        ],
+        "why": "Samson’s prayer appeals to the LORD for strength rather than assuming it is still his to use.",
+        "v": 28
+      }
+    ]
+  },
+  {
+    "chapter": 17,
+    "questions": [
+      {
+        "q": "What does Micah’s mother say the returned silver should be used to make?",
+        "right": "A carved image and a cast idol",
+        "wrong": [
+          "A new offering bowl for the house of God at Shiloh",
+          "A memorial for the family’s inheritance in Ephraim"
+        ],
+        "why": "She speaks of dedicating the silver to the LORD while intending it for images that go in Micah’s house.",
+        "v": 3
+      },
+      {
+        "q": "What description of Israel does the narrator place in the middle of Micah’s story?",
+        "right": "There is no king, and everyone does what is right in their own eyes",
+        "wrong": [
+          "A judge has just been appointed to settle Israel’s disputes",
+          "Every tribe follows the same rules about worship"
+        ],
+        "why": "The narrator describes the wider period just after listing the shrine, idols, and priest Micah arranged for himself.",
+        "v": 6
+      },
+      {
+        "q": "Why is Micah confident that the LORD will be good to him?",
+        "right": "A Levite is now serving as his priest",
+        "wrong": [
+          "He has returned the carved image to his mother",
+          "He has brought his offerings to the house of God"
+        ],
+        "why": "The chapter reports Micah’s own reasoning: he takes having a Levite as his priest as a guarantee of favor.",
+        "v": 13
+      }
+    ]
+  },
+  {
+    "chapter": 18,
+    "questions": [
+      {
+        "q": "What is the tribe of Dan still seeking when this chapter opens?",
+        "right": "Territory where they can settle",
+        "wrong": [
+          "A king to rule all the tribes",
+          "A new name for the house of God"
+        ],
+        "why": "The narrative introduces the Danites as looking for a place to occupy rather than settled in their inheritance.",
+        "v": 1
+      },
+      {
+        "q": "What do the Danites offer the Levite to persuade him to leave Micah?",
+        "right": "A priestly role for a whole tribe rather than one household",
+        "wrong": [
+          "A larger silver payment to stay at Micah’s house",
+          "A position keeping records at the sanctuary in Shiloh"
+        ],
+        "why": "They ask him to compare serving one person’s house with serving a tribe, and he goes with them.",
+        "v": 19
+      },
+      {
+        "q": "What does the closing verse say about where Micah’s image and the house of God are set up?",
+        "right": "The image is with the Danites while the house of God is in Shiloh",
+        "wrong": [
+          "The image and the house of God are both moved to Dan",
+          "The image is put away when the house of God is set up in Shiloh"
+        ],
+        "why": "The narrator sets the Danites’ image alongside the continuing presence of the house of God in Shiloh.",
+        "v": 31
+      }
+    ]
+  },
+  {
+    "chapter": 19,
+    "questions": [
+      {
+        "q": "Why does the Levite refuse the suggestion of spending the night in Jebus?",
+        "right": "He wants to stay in a town where Israelites live",
+        "wrong": [
+          "He has promised his father-in-law to return to Bethlehem",
+          "He has already arranged a place to stay in Jebus the next night"
+        ],
+        "why": "The Levite says he will pass an inhabited town of foreigners and continue toward Gibeah instead.",
+        "v": 12
+      },
+      {
+        "q": "Who finally offers welcome after no one else takes the travelers in at Gibeah?",
+        "right": "An old man from the hill country of Ephraim living in Gibeah",
+        "wrong": [
+          "The ruler of Gibeah, who meets them as they arrive",
+          "A relative who has followed them from Bethlehem"
+        ],
+        "why": "The old man tells them not to spend the night in the square and offers to provide what they need.",
+        "v": 20
+      },
+      {
+        "q": "What do the people who hear about what happened call on Israel to do?",
+        "right": "Think it over, take counsel, and speak up",
+        "wrong": [
+          "Keep the matter within the household in Gibeah",
+          "Wait for the Levite to settle the matter without consulting anyone"
+        ],
+        "why": "The final response emphasizes the gravity of the event and calls for collective deliberation.",
+        "v": 30
+      }
+    ]
+  },
+  {
+    "chapter": 20,
+    "questions": [
+      {
+        "q": "How does the congregation respond to the events at Gibeah at the opening of the chapter?",
+        "right": "People come from across Israel and assemble as one at Mizpah",
+        "wrong": [
+          "Only representatives from Judah go to ask what happened",
+          "The tribes call separate meetings and do not assemble together"
+        ],
+        "why": "The text emphasizes the gathering’s breadth and the people’s unity when they come before the LORD.",
+        "v": 1
+      },
+      {
+        "q": "How does Benjamin respond when Israel demands that the men responsible at Gibeah be handed over?",
+        "right": "Benjamin refuses to listen to the other Israelites",
+        "wrong": [
+          "Benjamin sends the men before the assembly as requested",
+          "Benjamin asks the leaders to try the men at Bethel"
+        ],
+        "why": "Benjamin’s refusal turns the demand for accountability into a conflict between the tribes.",
+        "v": 13
+      },
+      {
+        "q": "How do the Israelites respond at Bethel after suffering another defeat?",
+        "right": "They weep, fast, and bring offerings before the LORD",
+        "wrong": [
+          "They return to their homes and end the assembly",
+          "They name a new judge without seeking the LORD’s counsel"
+        ],
+        "why": "The people gather in grief and worship before asking the LORD what they should do next.",
+        "v": 26
+      }
+    ]
+  },
+  {
+    "chapter": 21,
+    "questions": [
+      {
+        "q": "What makes it difficult for Israel to provide families for Benjamin’s survivors?",
+        "right": "The tribes have sworn not to give their daughters in marriage to Benjamin",
+        "wrong": [
+          "Benjamin has sworn to remain outside Israel’s tribes",
+          "The elders of Benjamin refuse to return to their home cities"
+        ],
+        "why": "The people grieve what has happened but are also bound by the oath they made at Mizpah.",
+        "v": 7
+      },
+      {
+        "q": "What message does the congregation send to the Benjamites at the rock of Rimmon?",
+        "right": "A message of peace",
+        "wrong": [
+          "A summons to return to the assembly for judgment",
+          "A warning to leave the land east of the Jordan"
+        ],
+        "why": "The congregation reaches out to the Benjamites who survived the conflict instead of continuing to fight them.",
+        "v": 13
+      },
+      {
+        "q": "How does the last verse describe Israel in these days?",
+        "right": "There is no king, and people do what is right in their own eyes",
+        "wrong": [
+          "The tribes have chosen a king but disagree about where he should live",
+          "The people follow one judge who resolves their disputes"
+        ],
+        "why": "The book closes by repeating a description of the period that has framed the closing stories.",
+        "v": 25
+      }
+    ]
+  }
+]
