@@ -1,0 +1,947 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "From where does the LORD speak to Moses at the opening of Leviticus?",
+        "right": "From the Tent of Meeting",
+        "wrong": [
+          "From the summit of Mount Sinai",
+          "From the entrance of Moses’ own tent"
+        ],
+        "why": "The book opens with the LORD calling to Moses from the Tent of Meeting.",
+        "v": 1
+      },
+      {
+        "q": "What does the passage say the burnt offering does for the person who brings it?",
+        "right": "It is accepted on that person’s behalf to make atonement",
+        "wrong": [
+          "It assigns that person a share of the priests’ food",
+          "It releases that person from a debt to a neighbor"
+        ],
+        "why": "The chapter connects acceptance of the burnt offering with atonement on the worshiper’s behalf.",
+        "v": 4
+      },
+      {
+        "q": "How does the chapter widen the kinds of burnt offerings it describes after cattle, sheep, and goats?",
+        "right": "It also describes an offering of certain birds",
+        "wrong": [
+          "It also describes an offering of grain and oil",
+          "It also describes redeeming an animal with silver"
+        ],
+        "why": "The final case is a burnt offering of a turtledove or young pigeon, rather than another animal from a herd or flock.",
+        "v": 14
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "Who receives the remainder of the grain offering after its memorial portion is set apart?",
+        "right": "Aaron and his sons",
+        "wrong": [
+          "The household that brought the offering",
+          "The people gathered outside the tent"
+        ],
+        "why": "A memorial portion is presented to the LORD. The rest is assigned to Aaron and his sons as a most holy portion.",
+        "v": 3
+      },
+      {
+        "q": "How does the chapter distinguish leaven and honey as firstfruits from what goes on the altar?",
+        "right": "They can be brought as firstfruits but are not offered on the altar",
+        "wrong": [
+          "They are accepted on the altar only if they are brought as firstfruits",
+          "They are kept out of firstfruits but accepted on the altar separately"
+        ],
+        "why": "The two nearby verses distinguish bringing leaven and honey as firstfruits from burning them on the altar.",
+        "v": 12
+      },
+      {
+        "q": "What ingredient does the LORD explicitly connect with the covenant in this chapter?",
+        "right": "Salt",
+        "wrong": [
+          "Olive oil",
+          "Frankincense"
+        ],
+        "why": "All three appear in the chapter, but only salt is called the salt of God’s covenant.",
+        "v": 13
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What is the requirement for an animal from the herd in a peace offering?",
+        "right": "It may be male or female, but it must be without blemish",
+        "wrong": [
+          "It must be male, but either a blemished or unblemished animal is acceptable",
+          "It must be female and must be presented as the firstborn"
+        ],
+        "why": "The text makes room for either male or female but does not relax the condition of being unblemished.",
+        "v": 1
+      },
+      {
+        "q": "What other offering is already on the altar when the peace offering is presented here?",
+        "right": "A burnt offering",
+        "wrong": [
+          "A grain offering",
+          "A guilt offering"
+        ],
+        "why": "The description places part of the peace offering on top of the burnt offering already on the altar.",
+        "v": 5
+      },
+      {
+        "q": "Does the closing rule about consuming fat and blood apply only at the sanctuary?",
+        "right": "No. It is stated for future generations wherever they live",
+        "wrong": [
+          "Yes. It is stated only for priests while serving at the altar",
+          "Yes. It is stated only for the people camped beside the sanctuary"
+        ],
+        "why": "The closing statute explicitly extends beyond the place of worship to wherever the people live.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "What kind of wrongdoing sets up the cases in this chapter?",
+        "right": "Violating one of the LORD’s commands unintentionally",
+        "wrong": [
+          "Breaking an oath after deciding it no longer applies",
+          "Taking property while knowing it belongs to someone else"
+        ],
+        "why": "The opening frames the cases around doing something forbidden without having intended to disobey.",
+        "v": 2
+      },
+      {
+        "q": "In the first case, why is the sin of the anointed priest more than a private matter?",
+        "right": "It brings guilt on the people",
+        "wrong": [
+          "It makes him responsible for paying the people’s debts",
+          "It cancels the offerings already made by the people"
+        ],
+        "why": "The chapter describes the priest’s wrongdoing as bringing guilt on the people as well as involving the priest.",
+        "v": 3
+      },
+      {
+        "q": "What result does the congregation’s sin offering point toward in the chapter?",
+        "right": "Atonement and forgiveness for the assembly",
+        "wrong": [
+          "A transfer of the assembly’s guilt to its leaders alone",
+          "Forgiveness only for those who first noticed the offense"
+        ],
+        "why": "When the priest makes atonement on behalf of the assembly, the text says the assembly will be forgiven.",
+        "v": 20
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "What response besides bringing an offering does the chapter require after one of the opening cases of guilt?",
+        "right": "Confessing the wrong that was committed",
+        "wrong": [
+          "Waiting until another person reports the wrong",
+          "Finding another witness to take responsibility for the wrong"
+        ],
+        "why": "The chapter calls for acknowledging the specific wrong before it describes the offerings.",
+        "v": 5
+      },
+      {
+        "q": "How does the chapter provide for a person who cannot even afford the birds mentioned earlier?",
+        "right": "It allows fine flour in place of the birds",
+        "wrong": [
+          "It moves the obligation to the person’s nearest relative",
+          "It requires the person to wait until a lamb can be afforded"
+        ],
+        "why": "The chapter offers a less costly form rather than leaving someone without a way to present the offering.",
+        "v": 11
+      },
+      {
+        "q": "What additional responsibility applies when one of the LORD’s holy things has been harmed?",
+        "right": "Restoring its value with an additional fifth",
+        "wrong": [
+          "Offering the item as it is and leaving its loss unaddressed",
+          "Repaying a share of its value to the nearest neighbor"
+        ],
+        "why": "In the case of harm to a holy thing, the guilt offering is accompanied by restitution for the loss.",
+        "v": 16
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "questions": [
+      {
+        "q": "What does the law require for the owner when someone acknowledges having taken or withheld property dishonestly?",
+        "right": "Full restitution plus an additional fifth of its value",
+        "wrong": [
+          "Return of what still remains, with no payment for any loss",
+          "An offering only, without compensation for the owner"
+        ],
+        "why": "The opening case treats making the owner whole as part of acknowledging guilt, alongside the offering described next.",
+        "v": 5
+      },
+      {
+        "q": "What does the text emphasize about the fire on the altar?",
+        "right": "It is to be kept burning continually",
+        "wrong": [
+          "It is to be allowed to go out at the end of each day",
+          "It is to burn only when the whole assembly gathers"
+        ],
+        "why": "The section repeats that the altar fire is not to be extinguished.",
+        "v": 13
+      },
+      {
+        "q": "How is a priest’s own grain offering distinguished from the ordinary grain offering remainder?",
+        "right": "It is entirely given on the altar rather than eaten",
+        "wrong": [
+          "It is taken home and shared with every member of the priest’s family",
+          "It is set aside for the person who previously brought a grain offering"
+        ],
+        "why": "Aaron’s family can eat the remainder of an ordinary grain offering, but the priest’s own offering is not eaten.",
+        "v": 23
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "questions": [
+      {
+        "q": "How does the chapter say a dry grain offering or one mixed with oil is assigned?",
+        "right": "It belongs equally to all Aaron’s sons",
+        "wrong": [
+          "It belongs to the worshiper who brought it",
+          "It belongs only to the priest who presents it"
+        ],
+        "why": "The chapter distinguishes these shared portions from the prepared grain offerings assigned to the presenting priest.",
+        "v": 10
+      },
+      {
+        "q": "How does the chapter distinguish a peace offering for a vow from one for thanksgiving?",
+        "right": "A remainder from a vow offering may be eaten on the next day",
+        "wrong": [
+          "A vow offering must be set aside until the next day",
+          "A vow offering may be kept longer than three days"
+        ],
+        "why": "A vow or freewill offering can have a next-day remainder; the previous verse gives thanksgiving a same-day limit.",
+        "v": 16
+      },
+      {
+        "q": "How does the chapter describe the breast and thigh set aside from Israel’s peace offerings?",
+        "right": "They are a continuing share given to Aaron and his sons",
+        "wrong": [
+          "They are returned to each family after the gathering",
+          "They are kept for a single meal shared by the entire assembly"
+        ],
+        "why": "The LORD calls these a permanent portion given to Aaron and his sons from Israel’s peace offerings.",
+        "v": 34
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "questions": [
+      {
+        "q": "Who is called to gather for the ordination of Aaron and his sons?",
+        "right": "The whole congregation at the entrance to the Tent of Meeting",
+        "wrong": [
+          "Only the other priestly families inside the tent",
+          "Only the elders of Israel outside the camp"
+        ],
+        "why": "The LORD tells Moses to assemble the whole community where the ordination will take place.",
+        "v": 3
+      },
+      {
+        "q": "Besides the priests, what does Moses set apart during the ordination account?",
+        "right": "The tabernacle and everything in it",
+        "wrong": [
+          "Each Israelite family’s dwelling",
+          "The camp where the tribes collect their supplies"
+        ],
+        "why": "The chapter describes the sacred space and its contents as set apart as well as those who serve there.",
+        "v": 10
+      },
+      {
+        "q": "When is the ordination described as complete?",
+        "right": "At the end of seven days at the Tent of Meeting",
+        "wrong": [
+          "As soon as the assembly sees the priests’ garments",
+          "When the priests first return to their own homes"
+        ],
+        "why": "The chapter treats ordination as a period of seven days, not an event finished with the first gathering.",
+        "v": 33
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "questions": [
+      {
+        "q": "What does Moses say the commanded offerings are leading up to on the eighth day?",
+        "right": "The LORD’s glory appearing to the people",
+        "wrong": [
+          "The elders choosing where to move the camp",
+          "The people bringing in the first harvest from Canaan"
+        ],
+        "why": "Moses explains why the assembly has drawn near: the LORD’s glory is to appear to them.",
+        "v": 6
+      },
+      {
+        "q": "Whose need for atonement is Aaron to address at the altar?",
+        "right": "His own as well as the people’s",
+        "wrong": [
+          "Only the people’s, since he is already a priest",
+          "Only the elders’ and members of his own household"
+        ],
+        "why": "Moses explicitly names Aaron and the people; Aaron’s role does not place him outside the need for atonement.",
+        "v": 7
+      },
+      {
+        "q": "How do the people react when fire from the LORD consumes the offering?",
+        "right": "They shout for joy and fall facedown",
+        "wrong": [
+          "They leave the tent in silence and wait for Moses",
+          "They question whether the glory they saw was from the LORD"
+        ],
+        "why": "The account closes with a response that combines joy and reverence.",
+        "v": 24
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "questions": [
+      {
+        "q": "What does the narrator identify as wrong with Nadab and Abihu’s offering?",
+        "right": "They offer an unauthorized fire before the LORD",
+        "wrong": [
+          "They offer a burnt offering at the wrong time of year",
+          "They present the share set aside for the priests’ families"
+        ],
+        "why": "The narrative describes their act as contrary to the LORD’s command, without saying what prompted them.",
+        "v": 1
+      },
+      {
+        "q": "How is the priests’ duty to distinguish holy from common connected to the people?",
+        "right": "It enables them to teach the LORD’s statutes to Israel",
+        "wrong": [
+          "It gives them the authority to replace the statutes Moses received",
+          "It keeps them from having to explain the statutes to anyone else"
+        ],
+        "why": "Distinguishing holy and common, clean and unclean, is linked to the priests’ responsibility to teach.",
+        "v": 11
+      },
+      {
+        "q": "How does Moses respond when Aaron explains why he did not eat the sin offering that day?",
+        "right": "He accepts Aaron’s explanation",
+        "wrong": [
+          "He repeats the command and dismisses Aaron’s concern",
+          "He postpones a decision until the elders can hear it"
+        ],
+        "why": "Aaron asks whether eating it after that day’s events would have been acceptable, and Moses is satisfied with his answer.",
+        "v": 20
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "questions": [
+      {
+        "q": "Why does the pig fail to meet the chapter’s standard for land animals that can be eaten?",
+        "right": "It has divided hooves but does not chew the cud",
+        "wrong": [
+          "It chews the cud but does not have divided hooves",
+          "It has both traits but can only be used as an offering"
+        ],
+        "why": "The pig meets one condition, but the rule for these animals requires both.",
+        "v": 7
+      },
+      {
+        "q": "Which two features does the chapter use together when distinguishing water creatures?",
+        "right": "Fins and scales",
+        "wrong": [
+          "Fins and a shell",
+          "Scales and legs"
+        ],
+        "why": "The pairing applies to creatures in both streams and seas, not just to one kind of water.",
+        "v": 9
+      },
+      {
+        "q": "How does the LORD connect the call to be holy with Israel’s story?",
+        "right": "He brought Israel out of Egypt to be their God",
+        "wrong": [
+          "He gave Israel a king so they could rule the nations",
+          "He kept Israel in the wilderness so they would never settle"
+        ],
+        "why": "The chapter relates the call to holiness to who the LORD is and why He brought Israel out of Egypt.",
+        "v": 45
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "questions": [
+      {
+        "q": "How does the law describe access to the sanctuary during the mother’s purification period?",
+        "right": "She stays away from the sanctuary until the period is complete",
+        "wrong": [
+          "She visits the sanctuary every day until the period is complete",
+          "She enters after the first day if a priest accompanies her"
+        ],
+        "why": "The verse connects the completion of the purification period with access to the sanctuary and sacred things.",
+        "v": 4
+      },
+      {
+        "q": "How does the time described after the birth of a daughter compare with the time after the birth of a son?",
+        "right": "Both the initial period and the time of purification are longer",
+        "wrong": [
+          "The initial period is the same, but purification is shorter",
+          "The initial period is longer, but the purification time is the same"
+        ],
+        "why": "The chapter gives different durations for both periods, while the offering afterward is described for either birth.",
+        "v": 5
+      },
+      {
+        "q": "What does the passage take into account in allowing a different offering after childbirth?",
+        "right": "Whether the mother can afford a lamb",
+        "wrong": [
+          "Whether the child is the family’s firstborn",
+          "Whether the family usually worships at the tent"
+        ],
+        "why": "The text provides an alternative when the mother cannot afford the lamb mentioned in the ordinary case.",
+        "v": 8
+      }
+    ]
+  },
+  {
+    "chapter": 13,
+    "questions": [
+      {
+        "q": "Who is responsible for examining a possible skin condition in the chapter’s ancient purity laws?",
+        "right": "Aaron or one of his sons who serves as a priest",
+        "wrong": [
+          "The head of the person’s tribe",
+          "The elders of the nearest settlement"
+        ],
+        "why": "The chapter puts pronouncing a case clean or unclean in the hands of the priests.",
+        "v": 2
+      },
+      {
+        "q": "Is loss of hair by itself enough for the text to call someone unclean?",
+        "right": "No. Baldness alone does not make the person unclean",
+        "wrong": [
+          "Yes. Baldness is treated the same as an infection in every case",
+          "Yes. Baldness is enough when it occurs away from the forehead"
+        ],
+        "why": "The chapter distinguishes hair loss on its own from a separate case where a sore develops.",
+        "v": 40
+      },
+      {
+        "q": "What concern does the chapter apply to wool, linen, or leather as well as to people?",
+        "right": "Distinguishing what is clean from what is unclean",
+        "wrong": [
+          "Deciding who is entitled to present an offering",
+          "Measuring how much must be repaid for a damaged item"
+        ],
+        "why": "The closing line makes clear that the purity rules also include examined articles of fabric and leather.",
+        "v": 59
+      }
+    ]
+  },
+  {
+    "chapter": 14,
+    "questions": [
+      {
+        "q": "Where does the priest examine the person whose skin condition may have healed?",
+        "right": "Outside the camp",
+        "wrong": [
+          "Inside the Most Holy Place",
+          "In the courtyard of the person’s dwelling"
+        ],
+        "why": "The priest goes out to the person for the examination before the cleansing and return described afterward.",
+        "v": 3
+      },
+      {
+        "q": "Why does the chapter set out a second case for cleansing after a skin condition?",
+        "right": "To make provision for someone unable to afford the usual cost",
+        "wrong": [
+          "To require a second ceremony for everyone in the first case",
+          "To give the person’s household a separate path to ordination"
+        ],
+        "why": "The closing sentence of this section identifies the different provision as one for those who cannot afford the usual offerings.",
+        "v": 32
+      },
+      {
+        "q": "What kind of property does the chapter address besides clothing in its discussion of mildew?",
+        "right": "A house",
+        "wrong": [
+          "A vineyard",
+          "A harvest stored in a field"
+        ],
+        "why": "The summary includes both clothing and a dwelling and describes the chapter’s concern with ceremonial classification.",
+        "v": 55
+      }
+    ]
+  },
+  {
+    "chapter": 15,
+    "questions": [
+      {
+        "q": "How far can ceremonial uncleanness extend in the opening example of a bodily discharge?",
+        "right": "To the bed or furnishings the person uses",
+        "wrong": [
+          "Only to the person, never to things nearby",
+          "To every furnishing throughout the surrounding camp"
+        ],
+        "why": "The law distinguishes articles used by the person from other objects, giving the bed and seat as examples.",
+        "v": 4
+      },
+      {
+        "q": "When does the stated waiting period begin in the case of a woman’s prolonged discharge?",
+        "right": "Once the discharge has ended",
+        "wrong": [
+          "As soon as the discharge first begins",
+          "Only after the priest declares the period complete"
+        ],
+        "why": "The text distinguishes the duration of the condition from a period afterward leading to ceremonial cleanness.",
+        "v": 28
+      },
+      {
+        "q": "Why does the LORD give this chapter’s instructions about uncleanness?",
+        "right": "To guard against defiling His dwelling among Israel",
+        "wrong": [
+          "To keep people with any discharge out of Israel permanently",
+          "To assign a separate sanctuary to each household"
+        ],
+        "why": "The chapter’s stated concern is the tabernacle among the people, not a judgment on the worth of the person.",
+        "v": 31
+      }
+    ]
+  },
+  {
+    "chapter": 16,
+    "questions": [
+      {
+        "q": "What limit does the LORD place on Aaron’s access to the Most Holy Place?",
+        "right": "Aaron may not enter it whenever he wishes",
+        "wrong": [
+          "Aaron may enter freely if no other priest is present",
+          "Aaron may enter only while the whole congregation is with him"
+        ],
+        "why": "The LORD says He appears above the mercy seat, and Aaron’s access is restricted.",
+        "v": 2
+      },
+      {
+        "q": "What does the account say the live goat carries away?",
+        "right": "The wrongs of the Israelites that have been confessed over it",
+        "wrong": [
+          "The grain that remains from the assembly’s offering",
+          "The items the priests no longer need in the tent"
+        ],
+        "why": "This part of the day pictures the people’s wrongs being carried out of the community into a solitary place.",
+        "v": 22
+      },
+      {
+        "q": "How often does the chapter set apart time for this atonement for all Israel’s sins?",
+        "right": "Once a year",
+        "wrong": [
+          "Once at the end of each week",
+          "Once in each Year of Jubilee"
+        ],
+        "why": "The closing statute makes the atonement a yearly observance rather than a one-time event in Aaron’s lifetime.",
+        "v": 34
+      }
+    ]
+  },
+  {
+    "chapter": 17,
+    "questions": [
+      {
+        "q": "What change does the law direct for sacrifices the people had been offering in open fields?",
+        "right": "They are brought to the priest at the Tent of Meeting",
+        "wrong": [
+          "They are moved to private altars inside the camp",
+          "They are offered in the fields only on appointed days"
+        ],
+        "why": "The law takes an existing practice and redirects it to a common place of worship before the LORD.",
+        "v": 5
+      },
+      {
+        "q": "Why does the chapter attach special significance to blood?",
+        "right": "The life of the flesh is in it, and it is given for atonement",
+        "wrong": [
+          "It marks the difference between native-born Israelites and foreigners",
+          "It shows whether an offering was brought in thanksgiving or by vow"
+        ],
+        "why": "The chapter explains the prohibition on eating blood by linking it with life and its assigned place in atonement.",
+        "v": 11
+      },
+      {
+        "q": "What is the situation described by the last specific purity case in the chapter?",
+        "right": "Someone has eaten an animal found dead or mauled by wild beasts",
+        "wrong": [
+          "Someone has eaten grain before bringing an offering of firstfruits",
+          "Someone has eaten a peace offering carried over from the previous day"
+        ],
+        "why": "The closing case is about the ceremonial status of anyone, native or foreign, who eats an animal found dead or mauled.",
+        "v": 15
+      }
+    ]
+  },
+  {
+    "chapter": 18,
+    "questions": [
+      {
+        "q": "What two places are named whose customs Israel is not to follow?",
+        "right": "Egypt and Canaan",
+        "wrong": [
+          "Egypt and the wilderness of Sinai",
+          "Canaan and the land east of the Jordan"
+        ],
+        "why": "The chapter contrasts where Israel used to live with where the LORD is bringing them and tells them to follow His judgments instead.",
+        "v": 3
+      },
+      {
+        "q": "Who is charged with observing the statutes named in the chapter?",
+        "right": "Both native-born Israelites and foreigners living among them",
+        "wrong": [
+          "Only the families that already lived in Canaan",
+          "Only the priests and judges who teach Israel the law"
+        ],
+        "why": "The warning applies to both groups living in the land, not simply to those born into Israel.",
+        "v": 26
+      },
+      {
+        "q": "What warning does the image of the land casting out its inhabitants convey?",
+        "right": "Israel can be driven out if it defiles the land as previous nations did",
+        "wrong": [
+          "Israel will remain there whatever it does once the land is assigned",
+          "The land will reject the preceding nations but cannot reject Israel"
+        ],
+        "why": "The chapter uses the fate of the earlier inhabitants to warn Israel about its own responsibility in the land.",
+        "v": 28
+      }
+    ]
+  },
+  {
+    "chapter": 19,
+    "questions": [
+      {
+        "q": "For whom are the leftover grapes and parts of the harvest to be left?",
+        "right": "People who are poor and foreigners living among them",
+        "wrong": [
+          "Only the workers hired for that particular harvest",
+          "The households that own the fields and their nearest relatives"
+        ],
+        "why": "The law reserves some produce for people who may not have a field or vineyard of their own.",
+        "v": 10
+      },
+      {
+        "q": "What does the LORD put in place of taking revenge or holding a grudge?",
+        "right": "Love your neighbor as yourself",
+        "wrong": [
+          "Wait for your neighbor to apologize before treating them fairly",
+          "Let others take revenge on your behalf while you stay apart"
+        ],
+        "why": "The verse puts love for a neighbor in direct contrast with revenge and resentment.",
+        "v": 18
+      },
+      {
+        "q": "What kind of conduct does the requirement for honest scales protect?",
+        "right": "Fairness in what people measure and weigh",
+        "wrong": [
+          "Giving the same offerings at every celebration",
+          "Dividing the land into equally sized portions"
+        ],
+        "why": "The concrete examples make honest dealing part of the chapter’s call to holiness.",
+        "v": 36
+      }
+    ]
+  },
+  {
+    "chapter": 20,
+    "questions": [
+      {
+        "q": "If others ignore the offense involving Molech, what does the LORD say about accountability?",
+        "right": "He will still hold the offender and those who follow him accountable",
+        "wrong": [
+          "He will regard the offense as resolved because no one reported it",
+          "He will give responsibility only to the priests who heard about it"
+        ],
+        "why": "The passage says the community looking away does not remove the LORD’s response to the offense.",
+        "v": 5
+      },
+      {
+        "q": "Why does the chapter connect keeping the statutes with living in the land?",
+        "right": "Disobedience can lead to being driven out of the land",
+        "wrong": [
+          "The statutes only apply after any land has been lost",
+          "Possessing the land brings the need to obey the statutes to an end"
+        ],
+        "why": "The law speaks of remaining in the land as a responsibility, not a possession without conditions.",
+        "v": 22
+      },
+      {
+        "q": "Why does the LORD say Israel has been set apart from the nations?",
+        "right": "To belong to Him as His own people",
+        "wrong": [
+          "To take the place of the priests from Aaron’s family",
+          "To stop living under the statutes He gave them"
+        ],
+        "why": "The call to be holy is tied to belonging to the LORD, who says He set the people apart.",
+        "v": 26
+      }
+    ]
+  },
+  {
+    "chapter": 21,
+    "questions": [
+      {
+        "q": "What responsibility does the text give for treating the priests as holy?",
+        "right": "They present the LORD’s offerings",
+        "wrong": [
+          "They decide when the tribes inherit their land",
+          "They supervise all sales and loans in the community"
+        ],
+        "why": "The chapter connects the priests’ sacred role to what they present before the LORD.",
+        "v": 6
+      },
+      {
+        "q": "How does the law about contact with the dead distinguish the highest priest from the others?",
+        "right": "The highest priest has no exception even for a parent",
+        "wrong": [
+          "The highest priest can make exceptions for anyone related to him",
+          "The highest priest follows the same family exceptions as other priests"
+        ],
+        "why": "Earlier verses give ordinary priests exceptions for immediate family. The highest priest has a stricter restriction.",
+        "v": 11
+      },
+      {
+        "q": "What may a descendant of Aaron still share under this ancient law even if barred from altar service?",
+        "right": "The holy and most holy food",
+        "wrong": [
+          "The duty of presenting offerings at the altar",
+          "The role of entering near the veil"
+        ],
+        "why": "The chapter distinguishes sharing the priestly food from being allowed to approach the altar or veil.",
+        "v": 22
+      }
+    ]
+  },
+  {
+    "chapter": 22,
+    "questions": [
+      {
+        "q": "What happens to a priest’s access to the sacred food once the period of uncleanness has ended?",
+        "right": "He may share the sacred food again",
+        "wrong": [
+          "He loses his share of the food for the rest of his service",
+          "His food is set aside permanently for another household"
+        ],
+        "why": "The restriction in this case is temporary. The verse says he can eat from the offerings once he is clean.",
+        "v": 7
+      },
+      {
+        "q": "What exception does the chapter describe for a priest’s daughter who returns to her father’s household?",
+        "right": "A widowed or divorced daughter without children may share his food",
+        "wrong": [
+          "Any daughter who comes to visit may share his sacred food",
+          "A daughter returning home may give the food to visiting guests"
+        ],
+        "why": "The text describes a particular return to the household, not a change that opens the food to outsiders.",
+        "v": 13
+      },
+      {
+        "q": "How does the chapter distinguish a freewill offering from one given to fulfill a vow?",
+        "right": "Certain physical defects may be accepted for the former, not for a vow",
+        "wrong": [
+          "A vow offering may have certain defects that a freewill offering cannot",
+          "There is no difference in what can be accepted in the two cases"
+        ],
+        "why": "The limited exception in this verse is for a freewill offering; the same animal is not acceptable for fulfilling a vow.",
+        "v": 23
+      }
+    ]
+  },
+  {
+    "chapter": 23,
+    "questions": [
+      {
+        "q": "What characterizes the seventh day before the chapter lists the yearly observances?",
+        "right": "Complete rest and a sacred assembly wherever the people live",
+        "wrong": [
+          "A harvest gathering that happens only after the crops are brought in",
+          "An observance kept only when it falls during an appointed feast"
+        ],
+        "why": "The weekly Sabbath is presented before the calendar of feasts and is not restricted to one place.",
+        "v": 3
+      },
+      {
+        "q": "What responsibility toward others is repeated in the middle of the harvest observances?",
+        "right": "Leave the edges of the fields and leftover grain for others in need",
+        "wrong": [
+          "Gather the entire harvest so it can all be offered at the sanctuary",
+          "Give only enough to repay families who helped with the harvest"
+        ],
+        "why": "The feast calendar does not displace the instruction to leave part of the harvest for the poor and the foreign resident.",
+        "v": 22
+      },
+      {
+        "q": "What are later generations meant to remember by living in booths for a week?",
+        "right": "The LORD had Israel live in booths when He brought them out of Egypt",
+        "wrong": [
+          "Israel’s families lived in booths only when their farms were being measured",
+          "The priests lived in booths while building the first sanctuary in Canaan"
+        ],
+        "why": "The practice keeps a memory of the departure from Egypt alive for descendants.",
+        "v": 43
+      }
+    ]
+  },
+  {
+    "chapter": 24,
+    "questions": [
+      {
+        "q": "What are the Israelites to supply to keep the sanctuary lights burning?",
+        "right": "Oil from pressed olives",
+        "wrong": [
+          "Fine flour for the bread",
+          "Frankincense for the memorial portion"
+        ],
+        "why": "The chapter begins with the supply of lamp oil. The fine flour and frankincense belong to the description of the bread that follows.",
+        "v": 2
+      },
+      {
+        "q": "On whose behalf is bread set before the LORD every Sabbath?",
+        "right": "The Israelites as a people",
+        "wrong": [
+          "Only the household that provides the flour",
+          "Only Aaron and the sons who eat the bread afterward"
+        ],
+        "why": "The weekly bread represents Israel in the covenant, even though the next verse assigns it to the priests to eat.",
+        "v": 8
+      },
+      {
+        "q": "How does the chapter describe the legal standard for the foreign resident and the native-born?",
+        "right": "The same standard applies to both",
+        "wrong": [
+          "They are subject to different standards for an identical offense",
+          "The standard for foreign residents may be set separately by the tribe"
+        ],
+        "why": "The closing statement explicitly gives the same standard to the foreign resident and the native-born.",
+        "v": 22
+      }
+    ]
+  },
+  {
+    "chapter": 25,
+    "questions": [
+      {
+        "q": "What sets the seventh year apart from the six years before it?",
+        "right": "The land itself is to have a Sabbath of rest",
+        "wrong": [
+          "The people must move their fields to a different territory",
+          "The people must plant and prune more than in an ordinary year"
+        ],
+        "why": "The chapter takes the idea of Sabbath rest and applies it to the land, not only to a day of the week.",
+        "v": 4
+      },
+      {
+        "q": "What return is announced when the Jubilee is proclaimed?",
+        "right": "People return to their own property and clan",
+        "wrong": [
+          "People return to Egypt to renew the covenant",
+          "People return their fields to the family that bought them most recently"
+        ],
+        "why": "Jubilee restores people to their property and family connections rather than making every sale permanent.",
+        "v": 10
+      },
+      {
+        "q": "Why does the LORD say land may not be sold permanently?",
+        "right": "The land belongs to Him, and the people live there with Him",
+        "wrong": [
+          "Buying land is possible only until the crops are harvested",
+          "All land is already owned permanently by the Levitical families"
+        ],
+        "why": "Rules about recovering property are grounded in the LORD’s ownership of the land.",
+        "v": 23
+      }
+    ]
+  },
+  {
+    "chapter": 26,
+    "questions": [
+      {
+        "q": "What promise goes beyond plentiful harvests and safety in the land?",
+        "right": "The LORD will walk among Israel and be their God",
+        "wrong": [
+          "The nations will be invited to choose Israel’s leaders",
+          "The people will no longer have a covenant to remember"
+        ],
+        "why": "The promise of the LORD’s presence goes beyond material provision to a relationship with the people.",
+        "v": 12
+      },
+      {
+        "q": "What does the chapter say will happen to the land’s Sabbaths while Israel is away?",
+        "right": "The land will receive the rest it missed while the people lived there",
+        "wrong": [
+          "The land will continue yielding harvests without any time of rest",
+          "The land will cease to have Sabbaths until the people return"
+        ],
+        "why": "The chapter describes the land’s desolation as a time when it finally receives its neglected rest.",
+        "v": 35
+      },
+      {
+        "q": "What limit does the LORD put on His rejection of Israel even in enemy lands?",
+        "right": "He will not destroy them so as to break His covenant",
+        "wrong": [
+          "He will keep the covenant only with those who never leave the land",
+          "He will make their enemies responsible for keeping His covenant"
+        ],
+        "why": "Even the warnings about exile do not end with the LORD abandoning His covenant with Israel.",
+        "v": 44
+      }
+    ]
+  },
+  {
+    "chapter": 27,
+    "questions": [
+      {
+        "q": "What changes when a person making a vow cannot afford the stated valuation?",
+        "right": "The priest sets the value according to what the person can afford",
+        "wrong": [
+          "The person must pay the full sum regardless of their means",
+          "A neighbor is charged the amount the person cannot pay"
+        ],
+        "why": "The chapter gives the priest responsibility to take the person’s means into account.",
+        "v": 8
+      },
+      {
+        "q": "Who receives a purchased field at Jubilee when the buyer has consecrated it?",
+        "right": "The original owner from whom it was purchased",
+        "wrong": [
+          "The buyer who consecrated the field",
+          "The priest who assessed the field’s value"
+        ],
+        "why": "This case distinguishes purchased land from inherited land: dedicating it does not cancel its return to the original owner.",
+        "v": 24
+      },
+      {
+        "q": "Why is the firstborn of eligible livestock not treated as a new gift that its owner can consecrate?",
+        "right": "It already belongs to the LORD",
+        "wrong": [
+          "Its value can be determined only after the next Jubilee",
+          "It always belongs to the priest who first sees it"
+        ],
+        "why": "The restriction rests on the firstborn’s existing status, not its age or assessed value.",
+        "v": 26
+      }
+    ]
+  }
+]
