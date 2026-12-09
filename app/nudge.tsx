@@ -13,6 +13,9 @@ import { growHref } from "../constants/nav";
 import { useBack } from "../hooks/use-back";
 import { getBook } from "../lib/bible";
 import type { JournalVerse } from "../lib/journal";
+import { getLiveItSuggestion, LIVE_IT_TEXT_LIMIT } from "../lib/live-it";
+import { isLiveItStepId } from "../lib/nudge-reminders";
+import { getSavedStep } from "../lib/nudges";
 import { passageReference, WHOLE_CHAPTER, type Passage } from "../lib/study-journal";
 import { useAppStore } from "../store/useAppStore";
 
@@ -36,8 +39,12 @@ function chapterVerse(book?: string, chapter?: string): JournalVerse | null {
 export default function NudgeScreen() {
   const router = useRouter();
   const back = useBack(growHref("pray"));
-  const { id, book, chapter, saved, outcome } = useLocalSearchParams<{ id?: string; book?: string; chapter?: string; saved?: string; outcome?: string }>();
-  const step = useAppStore((s) => (id ? s.walkSteps[id] : undefined));
+  const { id, book, chapter, saved, outcome, live } = useLocalSearchParams<{ id?: string; book?: string; chapter?: string; saved?: string; outcome?: string; live?: string }>();
+  const step = useAppStore((s) => (id ? getSavedStep(s, id) : undefined));
+  const source = getLiveItSuggestion(live);
+  const liveIt = !!live || isLiveItStepId(id);
+  const saveLiveItStep = useAppStore((s) => s.saveLiveItStep);
+  const editLiveItStep = useAppStore((s) => s.editLiveItStep);
   const translation = useAppStore((s) => s.translation);
   const saveNudge = useAppStore((s) => s.saveNudge);
   const setStepVerse = useAppStore((s) => s.setStepVerse);
@@ -46,7 +53,8 @@ export default function NudgeScreen() {
   const setStepOutcome = useAppStore((s) => s.setStepOutcome);
   const deleteStep = useAppStore((s) => s.deleteStep);
 
-  const [text, setText] = useState(step?.text ?? "");
+  const [text, setText] = useState(step?.text ?? source?.text ?? "");
+  const [editingStep, setEditingStep] = useState(false);
   const [attached, setAttached] = useState<JournalVerse | null>(() => (id ? null : chapterVerse(book, chapter)));
   const [picking, setPicking] = useState(false);
   const [doing, setDoing] = useState(outcome === "did");
@@ -55,9 +63,9 @@ export default function NudgeScreen() {
   const [confirmDelete, setConfirmDelete] = useState(false);
 
   const isNew = !id;
-  const missing = !!id && (!step || step.deleted);
+  const missing = id ? !step || step.deleted : !!live && !source;
   const finished = step?.status === "acted" || step?.status === "let_go";
-  const verse = isNew ? attached : (step?.verse ?? null);
+  const verse = isNew ? source?.verse ?? attached : (step?.verse ?? null);
   const words = usePassageWords(isNew ? null : verse, translation);
 
   // "Not yet" from the Home card: it's still to do, and the old time has passed.
@@ -70,11 +78,11 @@ export default function NudgeScreen() {
   }, [outcome, id, step, finished, setStepStatus, setStepReminder]);
 
   const saveText = () => {
-    if (id && step && !step.deleted && text.trim()) saveNudge(id, text);
+    if (!liveIt && id && step && !step.deleted && text.trim()) saveNudge(id, text);
   };
 
   const save = () => {
-    const newId = saveNudge(null, text, attached ?? undefined);
+    const newId = liveIt ? (source ? saveLiveItStep(source.id, text) : null) : saveNudge(null, text, attached ?? undefined);
     if (newId) router.replace({ pathname: "/nudge", params: { id: newId, saved: "1" } });
   };
 
@@ -82,14 +90,14 @@ export default function NudgeScreen() {
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top", "bottom"]}>
       <View className="flex-row items-center px-5 py-3 border-b border-gray-100 dark:border-gray-800">
         <BackButton fallback={growHref("pray")} className="p-1 mr-2" />
-        <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1">{isNew ? "Save a nudge" : "A nudge you saved"}</Text>
+        <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1">{liveIt ? (isNew ? "Make it mine" : "A step you saved") : isNew ? "Save a nudge" : "A nudge you saved"}</Text>
       </View>
 
       {missing ? (
         <View className="flex-1 items-center justify-center px-8">
-          <Text className="text-[15px] text-gray-500 dark:text-gray-400 text-center mb-4">This nudge isn&apos;t here any more.</Text>
+          <Text className="text-[15px] text-gray-500 dark:text-gray-400 text-center mb-4">{liveIt ? "This step isn’t available here." : "This nudge isn’t here any more."}</Text>
           <Pressable onPress={() => router.dismissTo(growHref("pray"))} className="rounded-2xl px-5 py-3 active:opacity-80" style={{ backgroundColor: BLUE }}>
-            <Text className="text-[15px] font-semibold text-white">See your nudges</Text>
+            <Text className="text-[15px] font-semibold text-white">{liveIt ? "Go to Pray" : "See your nudges"}</Text>
           </Pressable>
         </View>
       ) : picking ? (
@@ -125,25 +133,56 @@ export default function NudgeScreen() {
               </Text>
             ) : null}
 
-            <View className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 mb-3">
-              <TextInput
-                value={text}
-                onChangeText={setText}
-                onBlur={saveText}
-                placeholder="What did you feel nudged to do (or not do)?"
-                placeholderTextColor="#9CA3AF"
-                multiline
-                autoFocus={isNew}
-                textAlignVertical="top"
-                style={{ fontFamily: serifFont, minHeight: isNew ? 110 : 70 }}
-                className="py-3 text-[17px] leading-7 text-gray-900 dark:text-gray-100"
-                accessibilityLabel="Your nudge"
-              />
-            </View>
+            {liveIt && verse ? (
+              <Text className="text-[14px] font-semibold text-[#78461D] dark:text-[#EDC18F] mb-2">Step from {verse.reference}</Text>
+            ) : null}
+            {liveIt && !isNew && !editingStep ? (
+              <View className="rounded-2xl border border-gray-200 dark:border-gray-700 px-4 py-3 mb-3">
+                <Text style={{ fontFamily: serifFont }} className="text-[17px] leading-7 text-gray-900 dark:text-gray-100">{step?.text}</Text>
+                <Pressable accessibilityRole="button" className="min-h-[44px] self-start justify-center active:opacity-65" onPress={() => {
+                  setText(step?.text ?? "");
+                  setEditingStep(true);
+                }}>
+                  <Text className="text-[14px] font-semibold text-brand-blue dark:text-blue-300">Edit step</Text>
+                </Pressable>
+              </View>
+            ) : (
+              <View className="rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 mb-3">
+                <TextInput
+                  value={text}
+                  onChangeText={setText}
+                  onBlur={liveIt ? undefined : saveText}
+                  placeholder={liveIt ? "Write the step in your own words" : "What did you feel nudged to do (or not do)?"}
+                  placeholderTextColor="#9CA3AF"
+                  multiline
+                  autoFocus={isNew || editingStep}
+                  maxLength={liveIt ? LIVE_IT_TEXT_LIMIT : undefined}
+                  textAlignVertical="top"
+                  style={{ fontFamily: serifFont, minHeight: isNew ? 110 : 70 }}
+                  className="py-3 text-[17px] leading-7 text-gray-900 dark:text-gray-100"
+                  accessibilityLabel={liveIt ? "Your step" : "Your nudge"}
+                />
+                {editingStep && id ? (
+                  <View className="flex-row flex-wrap" style={{ gap: 14 }}>
+                    <Pressable accessibilityRole="button" accessibilityState={{ disabled: !text.trim() }} disabled={!text.trim()} className="min-h-[44px] justify-center active:opacity-65 disabled:opacity-40" onPress={() => {
+                      editLiveItStep(id, text);
+                      setEditingStep(false);
+                    }}>
+                      <Text className="text-[14px] font-semibold text-brand-blue dark:text-blue-300">Save changes</Text>
+                    </Pressable>
+                    <Pressable accessibilityRole="button" className="min-h-[44px] justify-center active:opacity-65" onPress={() => setEditingStep(false)}>
+                      <Text className="text-[14px] font-semibold text-gray-600 dark:text-gray-300">Cancel edit</Text>
+                    </Pressable>
+                  </View>
+                ) : null}
+              </View>
+            )}
 
             {isNew ? (
               <>
-                {attached ? (
+                {liveIt ? (
+                  <Text className="text-[14px] leading-5 text-gray-600 dark:text-gray-300 mb-4">Put this suggestion in your own words. It stays private.</Text>
+                ) : attached ? (
                   <View className="flex-row items-center self-start rounded-full pl-3 pr-2 py-1.5 mb-4 bg-brand-blue/10 dark:bg-blue-300/15">
                     <Ionicons name="book-outline" size={13} color={BLUE} />
                     <Text className="text-xs font-semibold text-brand-blue dark:text-blue-300 ml-1.5 mr-1">With {attached.reference}</Text>
@@ -156,12 +195,13 @@ export default function NudgeScreen() {
                 )}
                 <Pressable
                   onPress={save}
+                  accessibilityRole="button"
                   disabled={!text.trim()}
                   accessibilityState={{ disabled: !text.trim() }}
-                  className="flex-row items-center justify-center rounded-2xl py-3 active:opacity-80"
+                  className="min-h-[44px] flex-row items-center justify-center rounded-2xl py-3 active:opacity-80"
                   style={{ backgroundColor: text.trim() ? BLUE : "#D1D5DB" }}
                 >
-                  <Text className="text-[15px] font-semibold text-white">Save</Text>
+                  <Text className="text-[15px] font-semibold text-white">{liveIt ? "Save this step" : "Save"}</Text>
                 </Pressable>
               </>
             ) : (
@@ -182,9 +222,11 @@ export default function NudgeScreen() {
                       >
                         <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">{verse.reference}</Text>
                       </Pressable>
-                      <Pressable onPress={() => setStepVerse(id!, null)} hitSlop={8} accessibilityLabel={`Remove ${verse.reference} from this nudge`}>
-                        <Ionicons name="close" size={16} color="#9CA3AF" />
-                      </Pressable>
+                      {!liveIt ? (
+                        <Pressable onPress={() => setStepVerse(id!, null)} hitSlop={8} accessibilityLabel={`Remove ${verse.reference} from this nudge`}>
+                          <Ionicons name="close" size={16} color="#9CA3AF" />
+                        </Pressable>
+                      ) : null}
                     </View>
                     {words && verse.end < WHOLE_CHAPTER ? (
                       <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-700 dark:text-gray-200" numberOfLines={4}>
@@ -332,7 +374,7 @@ export default function NudgeScreen() {
                     hitSlop={8}
                     className="active:opacity-60"
                   >
-                    <Text className="text-sm font-semibold text-red-600 dark:text-red-400">Delete nudge</Text>
+                    <Text className="text-sm font-semibold text-red-600 dark:text-red-400">{liveIt ? "Delete step" : "Delete nudge"}</Text>
                   </Pressable>
                 </View>
               ) : (

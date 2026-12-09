@@ -1,8 +1,8 @@
 import { BadgeCelebrations } from "../components/badges/badge-celebrations";
 import { type ErrorBoundaryProps, Stack, useNavigationContainerRef, usePathname, useRouter } from "expo-router";
 import Head from "expo-router/head";
-import { useEffect } from "react";
-import { Image, Pressable, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, Image, Pressable, Text, View } from "react-native";
 import * as SplashScreen from "expo-splash-screen";
 import "../global.css";
 
@@ -98,7 +98,8 @@ export default function RootLayout() {
   const pathname = usePathname();
   const gate = useGateView();
   const open = gate === "open";
-  useReminders();
+  const [gateChecked, setGateChecked] = useState(false);
+  useReminders(open && fontsReady);
   useAppearanceSync();
 
   useEffect(() => {
@@ -107,6 +108,10 @@ export default function RootLayout() {
     initBetaGate();
     initWhatsNew();
   }, []);
+
+  useEffect(() => {
+    if (gate !== "loading") setGateChecked(true);
+  }, [gate]);
 
   // Remembered so feedback can say which screen someone was on.
   useEffect(() => {
@@ -133,6 +138,15 @@ export default function RootLayout() {
   }, [fontsReady]);
 
   if (!fontsReady) return null;
+  // On a cold start, don't let the protected stack discard its initial URL while
+  // the beta check is still running. Once mounted, keep the navigator mounted.
+  if (gate === "loading" && !gateChecked) {
+    return (
+      <View className="flex-1 items-center justify-center bg-white dark:bg-gray-900">
+        <ActivityIndicator accessibilityLabel="Opening Omeora" color={BLUE} />
+      </View>
+    );
+  }
 
   return (
     <>

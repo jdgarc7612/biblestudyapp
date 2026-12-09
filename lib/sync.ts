@@ -3,7 +3,7 @@ import { AppState } from "react-native";
 
 import { useAppStore } from "../store/useAppStore";
 import { getSupabase } from "./supabase";
-import { accountChangedSince, canUpload, mergeSyncData, serverTime, snapshot, SYNCED_KEYS, SyncData } from "./sync-merge";
+import { accountChangedSince, accountProgressPayload, canUpload, mergeSyncData, missingLiveItColumn, serverTime, snapshot, SYNCED_KEYS, SyncData } from "./sync-merge";
 
 // ---------------------------------------------------------------------------
 // Talking to Supabase
@@ -33,6 +33,7 @@ let pushTimer: ReturnType<typeof setTimeout> | null = null;
 /** The account copy's updated_at (ms) as this device last read or wrote it. */
 let lastServerAt: number | null = null;
 let started = false;
+let liveItAvailable = false;
 
 export type SyncStatus = "off" | "syncing" | "synced" | "error";
 const listeners = new Set<(s: SyncStatus) => void>();
@@ -100,7 +101,7 @@ async function push(pulls = 0): Promise<boolean> {
     .from("user_data")
     .upsert({
       user_id: forUser,
-      data: snapshot(useAppStore.getState()),
+      ...accountProgressPayload(useAppStore.getState(), liveItAvailable && useAppStore.getState().liveItOwnerId === forUser),
       updated_at: new Date().toISOString(),
     })
     .select("updated_at")
@@ -135,23 +136,30 @@ async function doPull(forUser: string, pulls: number): Promise<boolean> {
   if (!supabase) return false;
   await whenHydrated();
   setStatus("syncing");
-  const { data, error } = await supabase
+  const primary = await supabase
     .from("user_data")
-    .select("data, updated_at")
+    .select("data, updated_at, live_it_steps")
     .eq("user_id", forUser)
     .maybeSingle();
-  if (userId !== forUser) return false; // signed out or switched accounts meanwhile
+  if (userId !== forUser) return false;
+  const missingColumn = missingLiveItColumn(primary.error);
+  const { data, error } = missingColumn
+    ? await supabase.from("user_data").select("data, updated_at").eq("user_id", forUser).maybeSingle()
+    : primary;
+  if (userId !== forUser || useAppStore.getState().liveItOwnerId !== forUser) return false; // signed out or switched accounts meanwhile
   if (error) {
     setStatus("error");
     scheduleRetry();
     return false;
   }
 
+  liveItAvailable = !missingColumn;
   const state = useAppStore.getState();
   const joining = state.syncedUserId !== forUser;
   const remote = data?.data as SyncData | undefined;
   if (remote) {
-    const merged = mergeSyncData(snapshot(state), remote, joining);
+    const liveItSteps = !missingColumn ? primary.data?.live_it_steps as SyncData["liveItSteps"] | undefined : undefined;
+    const merged = mergeSyncData(snapshot(state), { ...remote, liveItSteps: liveItSteps ?? {} }, joining);
     const { updatedAt, ...fields } = merged;
     remoteRevision++;
     applyingRemote = true;
@@ -218,9 +226,11 @@ function schedulePush() {
  */
 export async function flushSync(): Promise<boolean> {
   if (!userId || !getSupabase()) return true;
-  if (!canUpload(userId, pulledFor)) return pullAndMerge();
-  if (pushTimer || unsent) return push();
-  return true;
+  const saved = !canUpload(userId, pulledFor) || !liveItAvailable
+    ? await pullAndMerge()
+    : pushTimer || unsent ? await push() : true;
+  // While the backend rolls out, protect local steps from the usual "all saved" sign-out.
+  return saved && (liveItAvailable || !Object.values(useAppStore.getState().liveItSteps).some((step) => !step.deleted));
 }
 
 /** Called whenever the signed-in account changes (null when signed out). */
@@ -228,6 +238,7 @@ export async function setSyncUser(id: string | null): Promise<void> {
   if (id === userId) return;
   userId = id;
   pulledFor = null;
+  liveItAvailable = false;
   lastServerAt = null;
   unsent = false;
   clearRetry();

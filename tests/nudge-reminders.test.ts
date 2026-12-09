@@ -389,3 +389,24 @@ test("the lock-screen question is once per account, and skipping leaves the word
   assert.equal(showTextAfterLockChoice(true, "private"), false);
   assert.equal(showTextAfterLockChoice(false, "words"), true);
 });
+
+test("a saved Scripture step never sends its passage or words in a push preview", () => {
+  const itemId = "live-luke-10-a";
+  const sendAt = NOW_MS + 3_600_000;
+  for (const showText of [true, false]) {
+    const body = scheduleBody(itemId, { text: "Private words", notifyLine: "Private preview", remindAt: sendAt }, NOW_MS, showText);
+    assert.equal(body?.title, "A saved step");
+    assert.equal(body?.line, "");
+    const [plan] = planNudgeSends(
+      [due({ itemId, title: "Luke 10", line: "Private words" })],
+      new Map([["person", prefs({ showText })]]),
+      [],
+      new Date(NOW_MS)
+    );
+    assert.equal(plan.action, "send");
+    if (plan.action !== "send") throw new Error("Expected a send");
+    assert.equal(plan.title, "A saved step");
+    assert.equal(plan.body, "Open Omeora to come back to it.");
+    assert.equal(plan.url, "/nudge?id=live-luke-10-a");
+  }
+});

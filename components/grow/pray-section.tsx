@@ -51,7 +51,8 @@ export function PraySection() {
 
   return (
     <View>
-      <NudgesCard />
+      <FollowThroughCard />
+      <FollowThroughCard fromReading />
 
       <UpNextCard
         context="Today's passage"
@@ -112,9 +113,9 @@ export function PraySection() {
 }
 
 /** One place to save a nudge, follow through, or look back. */
-function NudgesCard() {
+function FollowThroughCard({ fromReading = false }: { fromReading?: boolean }) {
   const router = useRouter();
-  const steps = useAppStore((s) => s.walkSteps);
+  const steps = useAppStore((s) => fromReading ? s.liveItSteps : s.walkSteps);
   const now = Date.now();
   const { open, done } = listSteps(steps, now);
   const [showAll, setShowAll] = useState(false);
@@ -125,39 +126,42 @@ function NudgesCard() {
   const sub = (s: WalkStepItem) => {
     const when =
       due?.id === s.id ? "Time to come back to it" : s.remindAt && s.remindAt > now ? `Back ${whenLabel(s.remindAt, now).replace(/^(Today|Tomorrow)/, (m) => m.toLowerCase())}` : `Saved ${day(s.createdAt)}`;
-    return `${when}${s.status === "not_yet" ? " · not yet" : ""}${s.verse ? ` · ${s.verse.reference}` : ""}`;
+    const timing = `${when}${s.status === "not_yet" ? " · not yet" : ""}`;
+    if (fromReading && s.verse) return `Step from ${s.verse.reference} · ${timing}`;
+    return `${timing}${s.verse ? ` · ${s.verse.reference}` : ""}`;
   };
 
   // The same reminder Home surfaces should also be the first item here.
   const ordered = due ? [due, ...open.filter((s) => s.id !== due.id)] : open;
   const visible = showAll ? ordered : ordered.slice(0, 1);
+  if (fromReading && !open.length && !done.length) return null;
 
   return (
     <View className="mb-5 rounded-2xl border border-[#E8D8C4] bg-[#FAF5ED] dark:border-[#4E4034] dark:bg-[#27221F]">
       <View className="px-4 pt-4 pb-3">
         <View className="flex-row items-center" style={{ gap: 10 }}>
-          <SquareIcon icon="footsteps" color="earth" size={34} />
+          <SquareIcon icon={fromReading ? "book-outline" : "footsteps"} color="earth" size={34} />
           <Text accessibilityRole="header" style={serifTitle} className="flex-1 text-[21px] leading-7 text-gray-900 dark:text-white">
-            Nudges
+            {fromReading ? "From your reading" : "Nudges"}
           </Text>
         </View>
         <Text className="mt-2 text-[14px] leading-5 text-gray-700 dark:text-gray-300">
-          Save what you feel prompted to do (or not do), and come back to it when you’re ready.
+          {fromReading ? "Private steps you saved while reading Scripture." : "Save what you feel prompted to do (or not do), and come back to it when you’re ready."}
         </Text>
-        <Pressable
+        {fromReading ? null : <Pressable
           accessibilityRole="button"
           accessibilityLabel="Add a nudge"
           onPress={() => router.push("/nudge")}
           className="self-start mt-3 min-h-[44px] justify-center rounded-xl bg-[#88572F] dark:bg-[#E0B27D] px-4 py-2 active:opacity-75"
         >
           <Text className="text-[14px] font-semibold text-white dark:text-[#281C12]">+ Add a nudge</Text>
-        </Pressable>
+        </Pressable>}
       </View>
       {visible.map((s) => (
         <View key={s.id}>
           <View className={SEPARATOR} />
           <GrowRow
-            icon="footsteps-outline"
+            icon={fromReading ? "book-outline" : "footsteps-outline"}
             color="earth"
             serif
             title={s.text}
@@ -174,14 +178,14 @@ function NudgesCard() {
             {open.length > 1 && (
               <Pressable accessibilityRole="button" aria-expanded={showAll} onPress={() => setShowAll((v) => !v)} className="min-h-[44px] justify-center active:opacity-70">
                 <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">
-                  {showAll ? "Show fewer" : `See all ${open.length} open nudges`}
+                  {showAll ? "Show fewer" : fromReading ? "See all saved steps" : `See all ${open.length} open nudges`}
                 </Text>
               </Pressable>
             )}
             {done.length > 0 && (
               <Pressable accessibilityRole="button" aria-expanded={showHistory} onPress={() => setShowHistory((v) => !v)} className="min-h-[44px] justify-center active:opacity-70">
                 <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">
-                  {showHistory ? "Hide nudge history" : `Nudge history · ${done.length}`}
+                  {fromReading ? (showHistory ? "Hide past steps" : "Past steps") : (showHistory ? "Hide nudge history" : `Nudge history · ${done.length}`)}
                 </Text>
               </Pressable>
             )}
@@ -196,7 +200,7 @@ function NudgesCard() {
             color={s.status === "acted" ? "green" : "earth"}
             serif
             title={s.text}
-            sub={s.status === "acted" ? `Did it ${day(s.doneAt ?? s.updatedAt)}${s.outcomeNote ? ` · ${s.outcomeNote}` : ""}` : `Let go ${day(s.doneAt ?? s.updatedAt)}`}
+            sub={(fromReading && s.verse ? `Step from ${s.verse.reference} · ` : "") + (s.status === "acted" ? `Did it ${day(s.doneAt ?? s.updatedAt)}${s.outcomeNote ? ` · ${s.outcomeNote}` : ""}` : `Let go ${day(s.doneAt ?? s.updatedAt)}`)}
             onPress={() => openStep(s.id)}
           />
         </View>

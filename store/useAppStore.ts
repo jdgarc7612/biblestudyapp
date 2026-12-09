@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
+import { liveItStepId, snapQuarterHour } from "../lib/nudge-reminders";
 import { track } from "../lib/activity";
 import { analyticsEvent } from "../lib/analytics";
 import { AI_DAILY_QUESTION_LIMIT } from "../lib/ai-config";
@@ -82,10 +83,13 @@ import {
   type PrayerRequest,
 } from "../lib/journal";
 import { cancelNudgePush, syncNudgeReminder } from "../lib/nudge-push";
-import { snapQuarterHour } from "../lib/nudge-reminders";
+import { getLiveItSuggestion, LIVE_IT_TEXT_LIMIT } from "../lib/live-it";
 import {
   deletedStep,
+  getSavedStep,
+  savedStepKey,
   makeStepId,
+  newLiveItStep,
   newNudge,
   withOutcome,
   withReminder,
@@ -203,6 +207,8 @@ interface AppState {
   readerFont: ReadingFontId;
   /** Offer a quick check at the end of each chapter in Read (lib/quick-check.ts). This device only. */
   chapterQuickCheck: boolean;
+  liveItCard: boolean;
+  setLiveItCard: (on: boolean) => void;
   /** Dark, light or Auto (lib/appearance.ts). This device only. */
   appearance: Appearance;
   /** The reading theme in use (lib/reading-prefs.ts). Synced. */
@@ -245,6 +251,8 @@ interface AppState {
   prayerRequests: Record<string, PrayerRequest>;
   /** Nudges (lib/nudges.ts), and later Live it steps. Private, synced, never logged or sent to AI. */
   walkSteps: Record<string, WalkStep>;
+  liveItSteps: Record<string, WalkStep>;
+  liveItOwnerId: string | null;
   /** The one-time "Save a nudge" tip on the nudge icon has been seen (this device only). */
   nudgeTipSeen: boolean;
   /** When Home last showed the nudge tip, so it waits a week. This device only. */
@@ -377,6 +385,8 @@ interface AppState {
   setPrayerAnswered: (id: string, answered: { note?: string; differently?: boolean } | null) => void;
   deletePrayer: (id: string) => void;
   /** Saves a nudge's words; with no id, adds a new one, optionally with a passage. Returns its id, or null if empty. */
+  saveLiveItStep: (sourceId: string, text: string) => string | null;
+  editLiveItStep: (id: string, text: string) => void;
   saveNudge: (id: string | null, text: string, verse?: JournalVerse) => string | null;
   /** Ties a nudge to a passage or, with null, to none. */
   setStepVerse: (id: string, verse: JournalVerse | null) => void;
@@ -489,6 +499,7 @@ export const useAppStore = create<AppState>()(
       audioRate: 1,
       readerFont: DEFAULT_READING_FONT,
       chapterQuickCheck: true,
+      liveItCard: true,
       appearance: DEFAULT_APPEARANCE,
       readingTheme: "default",
       ownedReadingThemes: [],
@@ -538,6 +549,8 @@ export const useAppStore = create<AppState>()(
       journalEntries: {},
       prayerRequests: {},
       walkSteps: {},
+      liveItSteps: {},
+      liveItOwnerId: null,
       nudgeTipSeen: false,
       nudgeTipShownAt: null,
 
@@ -711,6 +724,7 @@ export const useAppStore = create<AppState>()(
       setReaderBoldStart: (on) => set({ readerBoldStart: on }),
       setAudioRate: (rate) => set({ audioRate: Math.min(2, Math.max(0.5, rate)) }),
       setReaderFont: (id) => set({ readerFont: getReadingFont(id).id }),
+      setLiveItCard: (on) => set({ liveItCard: on }),
       setChapterQuickCheck: (on) => set({ chapterQuickCheck: on }),
       setAppearance: (appearance) => set({ appearance: normalizeAppearance(appearance) }),
       setReadingTheme: (id) => {
@@ -1007,6 +1021,28 @@ export const useAppStore = create<AppState>()(
           return { prayerRequests: { ...state.prayerRequests, [id]: deletedPrayer(prayer, Date.now()) } };
         }),
 
+      saveLiveItStep: (sourceId, text) => {
+        const source = getLiveItSuggestion(sourceId);
+        const trimmed = text.trim().slice(0, LIVE_IT_TEXT_LIMIT);
+        if (!source || !trimmed) return null;
+        const id = liveItStepId(source.id);
+        const current = get().liveItSteps[id];
+        if (current && !current.deleted) return id;
+        const step = newLiveItStep(source.id, trimmed, source.verse, Math.max(Date.now(), (current?.updatedAt ?? 0) + 1));
+        set((state) => ({ liveItSteps: { ...state.liveItSteps, [id]: step } }));
+        return id;
+      },
+
+      editLiveItStep: (id, text) => {
+        const trimmed = text.trim().slice(0, LIVE_IT_TEXT_LIMIT);
+        if (!trimmed) return;
+        set((state) => {
+          const step = state.liveItSteps[id];
+          if (!step || step.deleted || trimmed === step.text) return state;
+          return { liveItSteps: { ...state.liveItSteps, [id]: withText(step, trimmed, Date.now()) } };
+        });
+      },
+
       saveNudge: (id, text, verse) => {
         const trimmed = text.trim();
         const existing = id ? get().walkSteps[id] : undefined;
@@ -1028,51 +1064,51 @@ export const useAppStore = create<AppState>()(
 
       setStepVerse: (id, verse) =>
         set((state) => {
-          const step = state.walkSteps[id];
+          const step = getSavedStep(state, id);
           if (!step || step.deleted) return state;
-          return { walkSteps: { ...state.walkSteps, [id]: withStepVerse(step, verse, Date.now()) } };
+          return { [savedStepKey(id)]: { ...state[savedStepKey(id)], [id]: withStepVerse(step, verse, Date.now()) } };
         }),
 
       setStepReminder: (id, at, line) => {
-        const step = get().walkSteps[id];
+        const step = getSavedStep(get(), id);
         if (!step || step.deleted) return;
         // A time still ahead snaps to the quarter hour. One that has passed stays, so Home can ask how it went.
         const when = at == null ? null : at <= Date.now() ? at : snapQuarterHour(at);
         const next = withReminder(step, when, Date.now(), line);
         set((state) => {
-          const current = state.walkSteps[id];
+          const current = getSavedStep(state, id);
           if (!current || current.deleted) return state;
-          return { walkSteps: { ...state.walkSteps, [id]: withReminder(current, when, Date.now(), line) } };
+          return { [savedStepKey(id)]: { ...state[savedStepKey(id)], [id]: withReminder(current, when, Date.now(), line) } };
         });
         syncNudgeReminder(id, next);
       },
 
       setStepStatus: (id, status, note) => {
-        const step = get().walkSteps[id];
+        const step = getSavedStep(get(), id);
         if (!step || step.deleted) return;
         const next = withStatus(step, status, Date.now(), note);
         set((state) => {
-          const current = state.walkSteps[id];
+          const current = getSavedStep(state, id);
           if (!current || current.deleted) return state;
-          return { walkSteps: { ...state.walkSteps, [id]: withStatus(current, status, Date.now(), note) } };
+          return { [savedStepKey(id)]: { ...state[savedStepKey(id)], [id]: withStatus(current, status, Date.now(), note) } };
         });
         if (next.status === "acted" || next.status === "let_go") void cancelNudgePush(id);
       },
 
       setStepOutcome: (id, note) =>
         set((state) => {
-          const step = state.walkSteps[id];
+          const step = getSavedStep(state, id);
           if (!step || step.deleted) return state;
-          return { walkSteps: { ...state.walkSteps, [id]: withOutcome(step, note, Date.now()) } };
+          return { [savedStepKey(id)]: { ...state[savedStepKey(id)], [id]: withOutcome(step, note, Date.now()) } };
         }),
 
       deleteStep: (id) => {
-        const step = get().walkSteps[id];
+        const step = getSavedStep(get(), id);
         if (!step || step.deleted) return;
         set((state) => {
-          const current = state.walkSteps[id];
+          const current = getSavedStep(state, id);
           if (!current || current.deleted) return state;
-          return { walkSteps: { ...state.walkSteps, [id]: deletedStep(current, Date.now()) } };
+          return { [savedStepKey(id)]: { ...state[savedStepKey(id)], [id]: deletedStep(current, Date.now()) } };
         });
         void cancelNudgePush(id);
       },

@@ -10,6 +10,7 @@ import { forgetThisDevice } from "../push";
 import { removeAllMyPhotos } from "../avatar";
 import { getSupabase } from "../supabase";
 import { flushSync, setSyncUser, startSync } from "../sync";
+import { scopeLiveItAccount } from "../nudges";
 
 export interface AccountUser {
   id: string;
@@ -83,8 +84,22 @@ export function initAccount() {
   }
   startSync();
   startTogetherWatch();
+  let authRevision = 0;
   supabase.auth.onAuthStateChange((event, session) => {
     const u = session?.user;
+    const revision = ++authRevision;
+    const scopeSteps = () => {
+      if (revision !== authRevision) return;
+      const reScope = scopeLiveItAccount(useAppStore.getState(), u?.id ?? null);
+      if (reScope) useAppStore.setState(reScope);
+    };
+    if (useAppStore.persist.hasHydrated()) scopeSteps();
+    else {
+      const unsubscribe = useAppStore.persist.onFinishHydration(() => {
+        unsubscribe();
+        scopeSteps();
+      });
+    }
     if (event === "SIGNED_IN" && u) reportSignIn(u);
     useAccount.setState({
       ready: true,
@@ -92,6 +107,7 @@ export function initAccount() {
     });
     // Supabase asks that no other Supabase call runs inside this callback, so defer the sync.
     setTimeout(() => {
+      if (revision !== authRevision) return;
       setActivityUser(u?.id ?? null);
       setSocialUser(u?.id ?? null);
       void setSyncUser(u?.id ?? null).then(() => {

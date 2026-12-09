@@ -51,11 +51,12 @@ export default function GrowScreen() {
   const planProgress = useAppStore((s) => s.planProgress);
   const prayers = useAppStore((s) => s.prayerRequests);
   const walkSteps = useAppStore((s) => s.walkSteps);
+  const liveItSteps = useAppStore((s) => s.liveItSteps);
   const memoryDeck = useAppStore((s) => s.memoryDeck);
   const reviewDoneDate = useAppStore((s) => s.memoryReviewDoneDate);
   const waiting: Record<GrowSection, boolean> = {
     studies: studyDayWaiting(activePlanId, planProgress),
-    pray: nextCheckIn(prayers) !== null || dueStep(walkSteps) !== null,
+    pray: nextCheckIn(prayers) !== null || dueStep(walkSteps) !== null || dueStep(liveItSteps) !== null,
     memory: reviewNudgeCount(memoryDeck, reviewDoneDate, null) > 0,
     journal: false,
   };
