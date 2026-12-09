@@ -1,0 +1,107 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What gives Paul a reason to thank God for the Thessalonians?",
+        "right": "Their faith is growing and their love for one another is increasing",
+        "wrong": [
+          "Their city has accepted their faith and stopped opposing them",
+          "They have reached a point where they no longer need prayer"
+        ],
+        "why": "Paul gives thanks for growth in faith and love even before he talks about their endurance under pressure.",
+        "v": 3
+      },
+      {
+        "q": "What does Paul say the people who are afflicted can look forward to?",
+        "right": "Relief when the Lord Jesus is revealed",
+        "wrong": [
+          "A promise that the people who harm them will reward them now",
+          "A duty to bring judgment on their opponents themselves"
+        ],
+        "why": "Paul puts their relief in the Lord’s hands and looks forward to it with them.",
+        "v": 7
+      },
+      {
+        "q": "What does Paul ask God to do with their desires to do good and their works of faith?",
+        "right": "Fulfill them by His power",
+        "wrong": [
+          "Replace them with a sign visible to their opponents",
+          "Count those intentions as enough without any action at all"
+        ],
+        "why": "Paul’s prayer includes both their good purposes and the work that comes from faith.",
+        "v": 11
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "What claim does Paul tell the readers not to be shaken by?",
+        "right": "That the day of the Lord has already come",
+        "wrong": [
+          "That the Lord will never gather His people",
+          "That Paul has decided not to visit them again"
+        ],
+        "why": "Paul names messages, reports, and even letters attributed to him as possible sources of the false alarm.",
+        "v": 2
+      },
+      {
+        "q": "What does Paul say is already at work, even before the lawless one is revealed?",
+        "right": "The mystery of lawlessness",
+        "wrong": [
+          "The final gathering that some say has already taken place",
+          "A public agreement among the believers about when the Lord will come"
+        ],
+        "why": "Paul distinguishes a hidden working already underway from a later revealing.",
+        "v": 7
+      },
+      {
+        "q": "What does Paul urge the believers to hold on to while standing firm?",
+        "right": "The teaching they received from him, spoken or written",
+        "wrong": [
+          "Only the teachings they heard in person, not any letters",
+          "Any new report that arrives in the name of the apostles"
+        ],
+        "why": "Paul directs them to what they actually learned from him, rather than giving them a reason to chase reports.",
+        "v": 15
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What does Paul ask them to pray will happen to the Lord’s message?",
+        "right": "It will spread quickly and be honored",
+        "wrong": [
+          "It will stay within the churches that already know it",
+          "It will prove that Paul deserves more personal honor"
+        ],
+        "why": "Paul wants the word to be received elsewhere as it was among them.",
+        "v": 1
+      },
+      {
+        "q": "Why does Paul point to the hard work he and his companions did among them?",
+        "right": "They did not want to burden anyone and meant to set an example",
+        "wrong": [
+          "They wanted to show no messenger has a right to be supported",
+          "They had decided work mattered more than sharing the gospel"
+        ],
+        "why": "Paul says next that they had a right to support but chose to model what they taught about working.",
+        "v": 8
+      },
+      {
+        "q": "How should the community treat someone who disregards the letter’s instruction?",
+        "right": "Warn the person as a fellow believer, not as an enemy",
+        "wrong": [
+          "Treat the person as an enemy until they admit every mistake",
+          "Ignore the problem so the person does not feel unwelcome"
+        ],
+        "why": "Paul asks for correction without hostility, even when the community must take disobedience seriously.",
+        "v": 15
+      }
+    ]
+  }
+]
