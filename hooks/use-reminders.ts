@@ -14,7 +14,7 @@ import { useAppStore } from "../store/useAppStore";
  * day read and the current study, so each reminder only comes when there's something to do;
  * renews this device's push sign-up; and opens the right screen when a reminder is tapped.
  */
-export function useReminders() {
+export function useReminders(canOpenLinks: boolean) {
   const router = useRouter();
   const userId = useAccount((s) => s.user?.id ?? null);
   const deck = useAppStore((s) => s.memoryDeck);
@@ -27,7 +27,18 @@ export function useReminders() {
   const walkSteps = useAppStore((s) => s.walkSteps);
   const [showTextTick, setShowTextTick] = useState(0);
 
-  useEffect(() => onReminderTap((url) => setTimeout(() => router.push(url as Href), 300)), [router]);
+  useEffect(() => {
+    if (!canOpenLinks) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const stop = onReminderTap((url) => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => router.push(url as Href), 300);
+    });
+    return () => {
+      stop();
+      if (timer) clearTimeout(timer);
+    };
+  }, [canOpenLinks, router]);
 
   useEffect(() => subscribeNudgeShowText(() => setShowTextTick((n) => n + 1)), []);
 
