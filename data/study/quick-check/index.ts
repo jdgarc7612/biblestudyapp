@@ -7,7 +7,15 @@ type Loader = () => Promise<{ default: QuickCheckChapter[] }>;
 
 /** Written Quick Check questions, one JSON file per book, loaded when a chapter is read. */
 export const quickCheckLoaders: Record<string, Loader> = {
+  ezra: () => import("./ezra.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
+  jonah: () => import("./jonah.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
+  micah: () => import("./micah.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
+  nahum: () => import("./nahum.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
+  habakkuk: () => import("./habakkuk.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
+  zephaniah: () => import("./zephaniah.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
+  haggai: () => import("./haggai.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
   romans: () => import("./romans.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
+  "2corinthians": () => import("./2corinthians.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
 };
 
 const cache = new Map<string, Promise<QuickCheckChapter[]>>();
