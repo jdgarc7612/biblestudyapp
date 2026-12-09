@@ -1,0 +1,107 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What makes the hope of eternal life trustworthy in Paul’s opening?",
+        "right": "It rests on the promise of God, who cannot lie",
+        "wrong": [
+          "It rests on the leaders Titus is about to appoint",
+          "It depends on whether people can remember a time before the promise"
+        ],
+        "why": "Paul describes the hope as grounded in God’s character and a promise made before the ages.",
+        "v": 2
+      },
+      {
+        "q": "What two responsibilities explain why Paul left Titus in Crete?",
+        "right": "Set unfinished matters in order and appoint elders in every town",
+        "wrong": [
+          "Visit briefly for news and then leave before appointing anyone",
+          "Move the churches to one city and appoint a single local elder"
+        ],
+        "why": "Paul names both the unfinished work and an instruction that applies across the towns.",
+        "v": 5
+      },
+      {
+        "q": "Why should an elder hold firmly to the trustworthy message?",
+        "right": "To encourage with sound teaching and answer those who oppose it",
+        "wrong": [
+          "To preserve the message without having to teach it to anyone",
+          "To give elders authority to go beyond what they received"
+        ],
+        "why": "Paul links holding to the message with the ability to build up and correct others.",
+        "v": 9
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "How does Paul say Titus should support what he teaches younger people?",
+        "right": "Let his own good works set an example",
+        "wrong": [
+          "Use examples only from people older than himself",
+          "Keep his conduct separate from the credibility of his teaching"
+        ],
+        "why": "Paul pairs being a model of good works with integrity and dignity in teaching.",
+        "v": 7
+      },
+      {
+        "q": "What does God’s grace train people to do now?",
+        "right": "Turn away from ungodliness and live with self-control and godliness",
+        "wrong": [
+          "Postpone changing how they live until their future hope appears",
+          "Avoid other people rather than learning to live differently around them"
+        ],
+        "why": "Paul presents grace as active in present conduct as well as in bringing salvation.",
+        "v": 12
+      },
+      {
+        "q": "What future hope does Paul say believers are waiting for?",
+        "right": "The appearing of the glory of Jesus Christ",
+        "wrong": [
+          "The first appearance of grace to people on earth",
+          "The day when upright living no longer takes effort"
+        ],
+        "why": "The grace that has appeared already teaches them how to live while they await Jesus’ appearing in glory.",
+        "v": 13
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What attitude does Paul call for toward all people?",
+        "right": "Gentleness and courtesy rather than slander or quarrels",
+        "wrong": [
+          "Gentleness only toward people who already agree with them",
+          "Silence about all wrongdoing so that people will not quarrel"
+        ],
+        "why": "Paul says not to speak evil of people and calls for a considerate way of dealing with everyone.",
+        "v": 2
+      },
+      {
+        "q": "What reason does Paul give for God saving people?",
+        "right": "God’s mercy, not righteous deeds they had done",
+        "wrong": [
+          "A record of good deeds that outweighed their former failures",
+          "Their ability to renew themselves before coming to God"
+        ],
+        "why": "Paul traces salvation to mercy and describes renewal by the Holy Spirit.",
+        "v": 5
+      },
+      {
+        "q": "Why does Paul tell Titus to avoid foolish controversies and quarrels over the law?",
+        "right": "They are unprofitable and useless",
+        "wrong": [
+          "They matter only when others can see who wins them",
+          "They should be saved for people with greater authority"
+        ],
+        "why": "Paul contrasts disputes that accomplish nothing with the good works he has just urged people to pursue.",
+        "v": 9
+      }
+    ]
+  }
+]
