@@ -1,0 +1,142 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What change is Paul grateful that the Father has brought about?",
+        "right": "He rescued them from darkness and brought them into His Son’s kingdom",
+        "wrong": [
+          "He promised they could escape darkness once they found enough wisdom",
+          "He gave them authority to build a kingdom of their own"
+        ],
+        "why": "Paul describes a rescue and a transfer to the kingdom of the beloved Son, where there is redemption.",
+        "v": 13
+      },
+      {
+        "q": "What role does Christ have in relation to all things, according to Paul?",
+        "right": "He is before them all, and they hold together in Him",
+        "wrong": [
+          "He appeared after creation to teach people how to care for it",
+          "He has authority only over the parts of creation people can see"
+        ],
+        "why": "Paul’s description extends Christ’s place beyond one time or corner of creation.",
+        "v": 17
+      },
+      {
+        "q": "What goal guides Paul’s warning and teaching of everyone?",
+        "right": "Presenting everyone mature in Christ",
+        "wrong": [
+          "Gathering only the people who already understand God’s mystery",
+          "Making himself known as the teacher of the church"
+        ],
+        "why": "Paul measures his work by the maturity of the people he serves, not by his own standing.",
+        "v": 28
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "Where does Paul say the treasures of wisdom and knowledge are found?",
+        "right": "In Christ",
+        "wrong": [
+          "In secret teachings available only to a few",
+          "In traditions that add to what people received in Christ"
+        ],
+        "why": "Paul points to Christ so the readers will not be moved away by persuasive words.",
+        "v": 3
+      },
+      {
+        "q": "What does God do with the record of debt that stood against them?",
+        "right": "Takes it away by nailing it to the cross",
+        "wrong": [
+          "Keeps it open until they prove they can obey",
+          "Transfers it to people who haven’t kept the same rules"
+        ],
+        "why": "Paul uses the canceled record to picture what forgiveness means for those who were dead in sin.",
+        "v": 14
+      },
+      {
+        "q": "What is Paul’s criticism of rules that look wise because they are strict?",
+        "right": "Their appearance of wisdom does not give them power over indulgence",
+        "wrong": [
+          "They are useless because none of them demands enough effort",
+          "They work only if enough people adopt the same rules"
+        ],
+        "why": "Self-imposed worship and harsh treatment of the body can look impressive but do not deliver the change they promise.",
+        "v": 23
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "How does Paul explain why believers should seek things above?",
+        "right": "They have died and their life is hidden with Christ in God",
+        "wrong": [
+          "They can earn a place with Christ by ignoring ordinary life",
+          "They have already received all the glory they will ever see"
+        ],
+        "why": "Paul grounds this new focus in their life with Christ, whose glory will be revealed.",
+        "v": 3
+      },
+      {
+        "q": "What does Paul say is to rule in their hearts within the one body?",
+        "right": "The peace of Christ",
+        "wrong": [
+          "The judgment of whoever speaks first",
+          "The desire to avoid every disagreement"
+        ],
+        "why": "Paul treats peace as part of the people’s shared calling and pairs it with thankfulness.",
+        "v": 15
+      },
+      {
+        "q": "Whom should the readers keep in view when doing their work wholeheartedly?",
+        "right": "The Lord, rather than simply the people supervising them",
+        "wrong": [
+          "People who will be in a position to reward them later",
+          "Only the people doing the same kind of work"
+        ],
+        "why": "Paul redirects the motive for the work: serve the Lord, not merely the people who notice it.",
+        "v": 23
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "What opportunity does Paul ask them to pray for while he is in chains?",
+        "right": "An open door to speak about Christ",
+        "wrong": [
+          "permission to stop teaching until he is free",
+          "A private audience with rulers before he speaks to anyone else"
+        ],
+        "why": "The door he asks God to open is an opportunity for the message, not simply a door out of prison.",
+        "v": 3
+      },
+      {
+        "q": "How does Paul want them to speak so they know how to answer each person?",
+        "right": "With grace, seasoned with salt",
+        "wrong": [
+          "With the same rehearsed answer no matter who is asking",
+          "With blunt words that leave no space for questions"
+        ],
+        "why": "Paul pairs wise conduct toward outsiders with gracious speech fitted to the person.",
+        "v": 6
+      },
+      {
+        "q": "How does Paul present Onesimus to the Colossians?",
+        "right": "A faithful, beloved brother who is one of them",
+        "wrong": [
+          "A stranger whose trustworthiness remains untested",
+          "An official coming to decide who will lead them"
+        ],
+        "why": "Paul introduces Onesimus as part of their own community and trusts him to bring news.",
+        "v": 9
+      }
+    ]
+  }
+]
