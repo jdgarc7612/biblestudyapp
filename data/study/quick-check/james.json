@@ -1,0 +1,177 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What does James tell someone to do when they need wisdom?",
+        "right": "Ask God, who gives generously without faultfinding",
+        "wrong": [
+          "Wait until they can pray without needing help",
+          "Look for wisdom only after the trial has ended"
+        ],
+        "why": "Wisdom is something to ask God for in the middle of need. James says God gives without reproach.",
+        "v": 5
+      },
+      {
+        "q": "Where does James say the pull of temptation comes from?",
+        "right": "A person’s own desires entice and drag them away",
+        "wrong": [
+          "God entices people to see if they will resist",
+          "The temptation comes only from people around them"
+        ],
+        "why": "James does not pin temptation on God. He traces the pull toward sin to desires within us.",
+        "v": 14
+      },
+      {
+        "q": "What makes the attentive reader different from the person who forgets a face in a mirror?",
+        "right": "They stay with what they hear and put it into practice",
+        "wrong": [
+          "They can remember more of the words they heard",
+          "They notice problems but leave the remedy to others"
+        ],
+        "why": "James contrasts a forgetful hearer with a person who keeps looking into God’s teaching and acts on it.",
+        "v": 25
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "What’s wrong with giving the person in fine clothes the best seat and making the poor person stand?",
+        "right": "They turn outward differences into judgments about people",
+        "wrong": [
+          "They have made invitations more generous than their space allows",
+          "They need to make sure the rich person understands the customs first"
+        ],
+        "why": "James asks whether this welcome has made them judges with evil thoughts.",
+        "v": 4
+      },
+      {
+        "q": "What does James say triumphs over judgment?",
+        "right": "Mercy",
+        "wrong": [
+          "Strictly enforcing every rule in the same way",
+          "Knowing which failures deserve the most blame"
+        ],
+        "why": "James warns against judging without mercy and gives mercy the last word.",
+        "v": 13
+      },
+      {
+        "q": "Why does James describe someone saying “stay warm and well fed” without providing anything?",
+        "right": "To show how empty words are when they don’t lead to action",
+        "wrong": [
+          "To show that people should avoid speaking to someone in need",
+          "To show that hunger and cold are always signs of weak faith"
+        ],
+        "why": "A blessing without help leaves the need untouched. James uses the example to explain faith without works.",
+        "v": 16
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What is James showing when he compares speech to a fire that starts small?",
+        "right": "A small thing we say can cause damage well beyond itself",
+        "wrong": [
+          "Speech only becomes dangerous if it is repeated publicly",
+          "The people who speak least are the ones whose words matter most"
+        ],
+        "why": "The tongue is small, but a small fire can kindle a large forest.",
+        "v": 5
+      },
+      {
+        "q": "What inconsistency does James point out in the way people speak?",
+        "right": "Praising God and cursing people can come from the same mouth",
+        "wrong": [
+          "People speak more sincerely in private than in public",
+          "People ask for wisdom but do not always receive an answer"
+        ],
+        "why": "James says the same mouth should not bless God and curse people made in His likeness.",
+        "v": 10
+      },
+      {
+        "q": "Which kind of conduct fits the wisdom James calls “from above”?",
+        "right": "Making peace and showing mercy without favoritism",
+        "wrong": [
+          "Winning arguments so that others accept right teaching",
+          "Keeping the peace by overlooking every wrong"
+        ],
+        "why": "James describes heavenly wisdom as pure, peace-loving, merciful, impartial, and sincere.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "What reason does James give for some requests going unanswered?",
+        "right": "The requests aim to serve the people’s own pleasures",
+        "wrong": [
+          "The people have asked too often to be heard again",
+          "The people have asked for help instead of proving they can cope"
+        ],
+        "why": "James distinguishes asking God from asking with motives that are still directed toward getting what we want.",
+        "v": 3
+      },
+      {
+        "q": "What does James say will happen when people draw near to God?",
+        "right": "God will draw near to them",
+        "wrong": [
+          "They will no longer need to face their divided motives",
+          "They will be able to see why every prayer was answered"
+        ],
+        "why": "James pairs the promise of God’s nearness with a call to turn from sin and divided loyalties.",
+        "v": 8
+      },
+      {
+        "q": "What does James say people should acknowledge when making plans?",
+        "right": "Their life and plans depend on the Lord’s will",
+        "wrong": [
+          "They should make plans only after an unmistakable sign",
+          "They should keep plans private until they can guarantee them"
+        ],
+        "why": "The problem is boasting as if tomorrow is ours. James gives language for holding plans humbly.",
+        "v": 15
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "What specific injustice does James say has reached the Lord’s ears?",
+        "right": "Laborers have been denied wages they earned",
+        "wrong": [
+          "Laborers have been asked to work alongside people with more wealth",
+          "Landowners have sold fields before the harvest came in"
+        ],
+        "why": "James says both the withheld pay and the cries of those who did the work speak against the rich.",
+        "v": 4
+      },
+      {
+        "q": "How does the farmer illustrate the patience James wants believers to have?",
+        "right": "The farmer waits for the crop and the rains instead of forcing the timing",
+        "wrong": [
+          "The farmer keeps changing fields until one produces immediately",
+          "The farmer goes looking for someone who can guarantee a good season"
+        ],
+        "why": "The farmer cares about the harvest but must wait for the right conditions. James applies that patience to waiting for the Lord.",
+        "v": 7
+      },
+      {
+        "q": "What does James urge people to do for one another in connection with healing?",
+        "right": "Confess their sins to one another and pray for one another",
+        "wrong": [
+          "Keep every struggle private and rely only on personal prayer",
+          "Wait until they are well again before asking others to pray"
+        ],
+        "why": "James describes confession and prayer as shared practices, not only private ones.",
+        "v": 16
+      }
+    ]
+  }
+]
