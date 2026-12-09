@@ -1,0 +1,142 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What does Paul remember about Timothy’s faith?",
+        "right": "It is sincere, as was the faith of his grandmother and mother",
+        "wrong": [
+          "It began only after Paul appointed him to teach",
+          "It was inherited instead of becoming personally his own"
+        ],
+        "why": "Paul sees the same kind of sincere faith in Timothy that he saw in Lois and Eunice.",
+        "v": 5
+      },
+      {
+        "q": "What does Paul say comes from God rather than a spirit of fear?",
+        "right": "Power, love, and self-control",
+        "wrong": [
+          "Influence without responsibility",
+          "Freedom from ever feeling afraid"
+        ],
+        "why": "Paul’s encouragement is grounded in what God gives, not in an assurance that Timothy will face nothing difficult.",
+        "v": 7
+      },
+      {
+        "q": "How does Paul tell Timothy to guard what has been entrusted to him?",
+        "right": "With the help of the Holy Spirit who dwells in them",
+        "wrong": [
+          "By keeping it from anyone who might pass it on",
+          "By relying on his own strength to preserve it"
+        ],
+        "why": "Paul calls what Timothy received a good deposit and points him to the Spirit’s help in guarding it.",
+        "v": 14
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "What should Timothy do with the teaching he heard from Paul?",
+        "right": "Entrust it to faithful people who can teach others",
+        "wrong": [
+          "Keep it to himself until the original witnesses are gone",
+          "Teach it only to people who will never leave his group"
+        ],
+        "why": "Paul describes teaching that can pass from Timothy to others and on to those they teach.",
+        "v": 2
+      },
+      {
+        "q": "What two things about Jesus does Paul particularly tell Timothy to remember?",
+        "right": "He was raised from the dead and descended from David",
+        "wrong": [
+          "He traveled with twelve disciples and preached in Galilee",
+          "He was welcomed in Jerusalem and rejected in His hometown"
+        ],
+        "why": "Paul names both resurrection and descent from David as he summarizes his gospel.",
+        "v": 8
+      },
+      {
+        "q": "How should a servant of the Lord act toward people inclined to quarrel?",
+        "right": "Be kind, able to teach, and patient rather than quarrelsome",
+        "wrong": [
+          "Refuse to teach anyone whose first response is opposition",
+          "Use stronger arguments until the other person is embarrassed"
+        ],
+        "why": "Paul calls for conduct that serves correction without being drawn into a fight.",
+        "v": 24
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What contrast does Paul draw about the outward appearance of some people?",
+        "right": "They appear godly but deny its power",
+        "wrong": [
+          "They lack public recognition but are growing in faith",
+          "They teach privately but refuse to teach before the church"
+        ],
+        "why": "An appearance of godliness is no assurance that people live by what they present.",
+        "v": 5
+      },
+      {
+        "q": "What does Paul say about the persecutions he experienced?",
+        "right": "The Lord rescued him out of them all",
+        "wrong": [
+          "They ended permanently when he appointed Timothy",
+          "They happened because his teaching had been mistaken"
+        ],
+        "why": "Paul names what he endured and gives the Lord credit for rescuing him.",
+        "v": 11
+      },
+      {
+        "q": "What does Paul say Scripture is useful for?",
+        "right": "Teaching, rebuking, correcting, and training in righteousness",
+        "wrong": [
+          "Replacing the need to practice what is learned",
+          "Determining who can know the most difficult teachings"
+        ],
+        "why": "Paul says Scripture is breathed out by God and equips people for good work through correction and training.",
+        "v": 16
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "Why does Paul say some people will gather teachers around themselves?",
+        "right": "They want to hear what suits their own desires",
+        "wrong": [
+          "They want to learn what has already made them uncomfortable",
+          "They want to hear only from people who knew Paul personally"
+        ],
+        "why": "Paul contrasts sound teaching with accumulating teachers who tell us what we want to hear.",
+        "v": 3
+      },
+      {
+        "q": "How does Paul describe the work he is nearing the end of?",
+        "right": "He has fought the good fight, finished the race, and kept the faith",
+        "wrong": [
+          "He has reached a place where faith is no longer needed",
+          "He has passed on the race because he could not complete it"
+        ],
+        "why": "His images point to perseverance to the finish, not to an easy course.",
+        "v": 7
+      },
+      {
+        "q": "Who stood with Paul and gave him strength when people failed to support him?",
+        "right": "The Lord",
+        "wrong": [
+          "The people who brought the charges against him",
+          "The friends who had promised to stay for his first defense"
+        ],
+        "why": "Paul distinguishes the lack of human support from the Lord’s presence and strength to proclaim the message.",
+        "v": 17
+      }
+    ]
+  }
+]
