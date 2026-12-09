@@ -1,0 +1,177 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "How does Paul describe the gospel’s arrival in Thessalonica?",
+        "right": "It came with more than words: with power, the Spirit, and conviction",
+        "wrong": [
+          "It came with strong arguments but without a change in anyone’s life",
+          "It came only after the Thessalonians asked the other churches for instruction"
+        ],
+        "why": "Paul recalls how the message came and the kind of people its messengers proved to be among them.",
+        "v": 5
+      },
+      {
+        "q": "What was surprising about how the Thessalonians received the message?",
+        "right": "They received it with joy from the Spirit even amid suffering",
+        "wrong": [
+          "They welcomed it only after the pressure on them had passed",
+          "They received it gladly but did not want others to know"
+        ],
+        "why": "Joy and affliction appear together. Paul does not treat their difficulties as proof that the message failed.",
+        "v": 6
+      },
+      {
+        "q": "What turn in the Thessalonians’ lives did people report?",
+        "right": "They turned from idols to serve the living and true God",
+        "wrong": [
+          "They added the worship of God to the idols they already served",
+          "They stopped worshiping idols but chose not to serve anyone"
+        ],
+        "why": "Paul describes a change in whom they serve, and he connects it with waiting for God’s Son.",
+        "v": 9
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "What does Paul say he did not use to win a hearing for the gospel?",
+        "right": "Flattery or a cover for greed",
+        "wrong": [
+          "Words the Thessalonians had not heard before",
+          "The example of how he and his companions lived"
+        ],
+        "why": "Paul contrasts honest service with speech designed to win personal advantage.",
+        "v": 5
+      },
+      {
+        "q": "Why did Paul and his companions labor night and day while preaching?",
+        "right": "They wanted to avoid being a burden to the community",
+        "wrong": [
+          "They hoped to receive payment from the same people later",
+          "They believed they could preach only when their work was finished"
+        ],
+        "why": "Paul asks the readers to remember the effort the messengers took on while bringing them the gospel.",
+        "v": 9
+      },
+      {
+        "q": "How did the Thessalonians receive the message they heard from Paul’s group?",
+        "right": "As God’s word at work in people who believe",
+        "wrong": [
+          "As a helpful human opinion alongside other opinions",
+          "As a message meant for people in Judea but not for them"
+        ],
+        "why": "Paul thanks God that the readers recognized more than the voices of the people speaking.",
+        "v": 13
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What had Paul told the Thessalonians about hardship before it came?",
+        "right": "They should expect to face affliction",
+        "wrong": [
+          "They would be protected from every trial after believing",
+          "Hardship would come only if they rejected his teaching"
+        ],
+        "why": "Paul reminds them that the trouble they now face was not unexpected.",
+        "v": 4
+      },
+      {
+        "q": "What news from Timothy reassures Paul?",
+        "right": "Their faith and love remain, and they still remember him warmly",
+        "wrong": [
+          "Their difficulties are over and they no longer need encouragement",
+          "They want Timothy to stay because they no longer wish to see Paul"
+        ],
+        "why": "Timothy’s report shows that the trouble did not break their faith or their affection.",
+        "v": 6
+      },
+      {
+        "q": "What does Paul pray will increase among the Thessalonians?",
+        "right": "Their love for each other and for everyone",
+        "wrong": [
+          "Their influence over the people who cause them trouble",
+          "Their dependence on Paul before making any decision"
+        ],
+        "why": "Paul asks for love to increase beyond their own group as well as within it.",
+        "v": 12
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "What kind of self-control does Paul connect with God's call to holiness?",
+        "right": "Honoring God in the way they conduct themselves sexually",
+        "wrong": [
+          "Treating desire as private and unrelated to how they follow God",
+          "Leaving questions of honor for other people to decide"
+        ],
+        "why": "Paul links holiness to bodily conduct and warns against wronging another person.",
+        "v": 4
+      },
+      {
+        "q": "What does Paul tell the Thessalonians to make their ambition in daily life?",
+        "right": "Live quietly, attend to their own affairs, and work with their hands",
+        "wrong": [
+          "Win public arguments so the community will be respected",
+          "Leave ordinary work so others can provide for them"
+        ],
+        "why": "Paul sees humble, responsible daily life as part of how they walk before outsiders.",
+        "v": 11
+      },
+      {
+        "q": "Why need the readers not think those who have died in Christ will miss His return?",
+        "right": "The dead in Christ will rise first",
+        "wrong": [
+          "They will be remembered but will not share in the gathering",
+          "Only those who are alive will be brought to the Lord"
+        ],
+        "why": "Paul says the dead are not left behind and uses that promise to encourage those who grieve.",
+        "v": 16
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "What does Paul mean by comparing the Lord’s day to a thief in the night?",
+        "right": "The day comes unexpectedly",
+        "wrong": [
+          "The day comes at a time that can be worked out from signs",
+          "The day will be hidden from everyone who stays awake"
+        ],
+        "why": "Paul calls for alertness rather than claiming believers can calculate the moment.",
+        "v": 2
+      },
+      {
+        "q": "What does Paul tell people to do for each other in light of their hope?",
+        "right": "Encourage and build one another up",
+        "wrong": [
+          "Keep hope to themselves so others can discover it independently",
+          "Judge which people most deserve encouragement"
+        ],
+        "why": "Paul asks them to keep doing the work of encouragement they have already begun.",
+        "v": 11
+      },
+      {
+        "q": "How should the community respond rather than dismissing prophetic words out of hand?",
+        "right": "Test what they hear and hold on to what is good",
+        "wrong": [
+          "Accept every claim as long as the speaker is sincere",
+          "Reject every message that needs to be examined"
+        ],
+        "why": "Paul puts testing alongside openness, rather than asking for either automatic belief or automatic rejection.",
+        "v": 21
+      }
+    ]
+  }
+]
