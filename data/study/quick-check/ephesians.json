@@ -1,0 +1,212 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What is the opening reason Paul gives for blessing God?",
+        "right": "God has given every spiritual blessing in Christ",
+        "wrong": [
+          "God has promised the readers freedom from hardship",
+          "God has rewarded the readers for reaching spiritual maturity"
+        ],
+        "why": "Paul’s praise begins with what God has already given in Christ, not with a list of the readers’ achievements.",
+        "v": 3
+      },
+      {
+        "q": "What happens when the readers hear the gospel and believe?",
+        "right": "They are sealed with the promised Holy Spirit",
+        "wrong": [
+          "They have to wait for the apostles to confirm that they belong",
+          "They immediately receive everything held in their future inheritance"
+        ],
+        "why": "The Spirit marks them as belonging to God and is described next as a pledge of their inheritance.",
+        "v": 13
+      },
+      {
+        "q": "What does Paul pray the readers will be able to see more clearly?",
+        "right": "The hope God has called them to",
+        "wrong": [
+          "Which of them has received the most important gift",
+          "When God will deliver them from every difficulty"
+        ],
+        "why": "Paul wants their hearts enlightened so they can recognize hope, inheritance, and God’s power.",
+        "v": 18
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "How does Paul describe salvation by grace through faith?",
+        "right": "A gift from God, not something we produce ourselves",
+        "wrong": [
+          "Something people earn through good works after belief",
+          "A reward given only to those who understand the whole law"
+        ],
+        "why": "Paul rules out boasting because salvation comes from God, not from works we could claim as our own.",
+        "v": 8
+      },
+      {
+        "q": "What does Christ do about the hostility between the two peoples Paul describes?",
+        "right": "He makes them one and breaks down the dividing wall",
+        "wrong": [
+          "He gives each group a different way of approaching God",
+          "He makes peace by keeping the groups permanently apart"
+        ],
+        "why": "Paul presents Christ Himself as their peace and says both groups have access to the Father.",
+        "v": 14
+      },
+      {
+        "q": "What are the readers being built into together in Paul’s picture?",
+        "right": "A dwelling where God lives by the Spirit",
+        "wrong": [
+          "A replacement for the apostles and prophets",
+          "A set of separate households with no common life"
+        ],
+        "why": "The picture ends with a shared dwelling held together in Christ, not with isolated rooms.",
+        "v": 22
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What place do Gentiles have in the mystery Paul describes?",
+        "right": "They share in the inheritance, body, and promise in Christ",
+        "wrong": [
+          "They can receive a blessing but remain outside the body",
+          "They join the body only after gaining a different inheritance"
+        ],
+        "why": "Paul uses several expressions of sharing to make clear that Gentiles are included through the gospel.",
+        "v": 6
+      },
+      {
+        "q": "Through whom is God’s varied wisdom made known to the rulers and authorities in the heavens?",
+        "right": "Through the church",
+        "wrong": [
+          "Through Paul alone while he is imprisoned",
+          "Through the rulers who had kept it secret"
+        ],
+        "why": "Paul’s account goes beyond how he received the message to what God shows through the whole church.",
+        "v": 10
+      },
+      {
+        "q": "What does Paul pray believers will know even though it surpasses knowledge?",
+        "right": "The love of Christ",
+        "wrong": [
+          "The timing of their future trials",
+          "All the details hidden from earlier generations"
+        ],
+        "why": "Paul prays for them to grasp and experience Christ’s love rather than simply collect more information.",
+        "v": 19
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "What does Paul say the readers should make every effort to preserve?",
+        "right": "The unity of the Spirit through the bond of peace",
+        "wrong": [
+          "Agreement about which gift deserves the most honor",
+          "Peace by avoiding people with different gifts"
+        ],
+        "why": "Paul links humility, patience, and bearing with one another to preserving a unity given by the Spirit.",
+        "v": 3
+      },
+      {
+        "q": "Why are different ministry roles given to the church?",
+        "right": "To equip the saints to serve and build up Christ’s body",
+        "wrong": [
+          "To keep the work of ministry in the hands of a few people",
+          "To give each group a reason to build its own separate body"
+        ],
+        "why": "The people in these roles help equip others for ministry; they do not replace everyone else’s service.",
+        "v": 12
+      },
+      {
+        "q": "What change does Paul ask of someone who has been stealing?",
+        "right": "Do honest work so there is something to share with those in need",
+        "wrong": [
+          "Stop stealing and keep everything earned for themselves",
+          "Give from what they have taken before looking for honest work"
+        ],
+        "why": "Paul’s alternative is not only to stop taking but to work in order to give.",
+        "v": 28
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "Why does Paul tell the readers to live as children of light?",
+        "right": "They were once darkness but are now light in the Lord",
+        "wrong": [
+          "They can make themselves light if they first earn approval",
+          "They need to wait until everyone around them leaves the darkness"
+        ],
+        "why": "The change in how they are called to live follows the change Paul says has already happened in the Lord.",
+        "v": 8
+      },
+      {
+        "q": "What attitude does Paul say should accompany life filled with the Spirit?",
+        "right": "Giving thanks to God in Jesus’ name",
+        "wrong": [
+          "Keeping every prayer silent during gatherings",
+          "Giving thanks only when they can see that circumstances have improved"
+        ],
+        "why": "Alongside singing and making music to the Lord, Paul calls for ongoing gratitude to the Father.",
+        "v": 20
+      },
+      {
+        "q": "What model does Paul give husbands for loving their wives?",
+        "right": "Christ’s love in giving Himself for the church",
+        "wrong": [
+          "The church’s ability to earn a higher place than others",
+          "A ruler’s right to put his own needs first"
+        ],
+        "why": "Paul points to Christ’s self-giving as the model of how a husband is called to love.",
+        "v": 25
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "questions": [
+      {
+        "q": "What does Paul tell fathers to do rather than provoke their children to anger?",
+        "right": "Bring them up in the Lord’s discipline and instruction",
+        "wrong": [
+          "Leave instruction to others so that conflict never comes up",
+          "Demand obedience without explaining what is right"
+        ],
+        "why": "Paul places a responsibility on parents as well as children, contrasting provocation with attentive instruction.",
+        "v": 4
+      },
+      {
+        "q": "Why does Paul say believers need the armor of God?",
+        "right": "Their struggle is against spiritual powers, not flesh and blood",
+        "wrong": [
+          "Their struggle is chiefly against people of another nation",
+          "They need protection only during public disputes"
+        ],
+        "why": "Paul names spiritual forces as the opposition and does not make other people the enemy.",
+        "v": 12
+      },
+      {
+        "q": "What does Paul ask the church to pray for on his behalf?",
+        "right": "Words and boldness to make the gospel known",
+        "wrong": [
+          "Removal of any need for him to speak while imprisoned",
+          "A new position that will bring him public honor"
+        ],
+        "why": "Calling himself an ambassador in chains, Paul asks for help to speak rather than for an easier message.",
+        "v": 19
+      }
+    ]
+  }
+]
