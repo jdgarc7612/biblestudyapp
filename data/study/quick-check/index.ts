@@ -22,6 +22,7 @@ export const quickCheckLoaders: Record<string, Loader> = {
   "2thessalonians": () => import("./2thessalonians.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
   james: () => import("./james.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
   "1peter": () => import("./1peter.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
+  "2peter": () => import("./2peter.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
 };
 
 const cache = new Map<string, Promise<QuickCheckChapter[]>>();
