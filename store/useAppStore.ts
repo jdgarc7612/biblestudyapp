@@ -99,6 +99,7 @@ import {
   type StepStatus,
   type WalkStep,
 } from "../lib/nudges";
+import { deletedReflection, makeReflectionId, newReflection, withReflectionNudge, type ChapterReflection } from "../lib/reflections";
 import {
   applyHighlight,
   type HighlightColor,
@@ -207,6 +208,7 @@ interface AppState {
   readerFont: ReadingFontId;
   /** Offer a quick check at the end of each chapter in Read (lib/quick-check.ts). This device only. */
   chapterQuickCheck: boolean;
+  /** Show the Reflect card at the end of each chapter in Read (components/read/reflect-card.tsx). Kept under its first name, Live It. */
   liveItCard: boolean;
   setLiveItCard: (on: boolean) => void;
   /** Dark, light or Auto (lib/appearance.ts). This device only. */
@@ -249,10 +251,12 @@ interface AppState {
   /** Journal (lib/journal.ts): free entries and prayers. Private, synced, never logged or sent to AI. */
   journalEntries: Record<string, JournalEntry>;
   prayerRequests: Record<string, PrayerRequest>;
-  /** Nudges (lib/nudges.ts), and later Live it steps. Private, synced, never logged or sent to AI. */
+  /** Nudges (lib/nudges.ts), and Live It steps saved before Reflect replaced Live It's card. Private, synced, never logged or sent to AI. */
   walkSteps: Record<string, WalkStep>;
   liveItSteps: Record<string, WalkStep>;
   liveItOwnerId: string | null;
+  /** Reflect answers (lib/reflections.ts), kept with their chapter. Private, synced, never logged or sent to AI. */
+  chapterReflections: Record<string, ChapterReflection>;
   /** The one-time "Save a nudge" tip on the nudge icon has been seen (this device only). */
   nudgeTipSeen: boolean;
   /** When Home last showed the nudge tip, so it waits a week. This device only. */
@@ -388,6 +392,11 @@ interface AppState {
   saveLiveItStep: (sourceId: string, text: string) => string | null;
   editLiveItStep: (id: string, text: string) => void;
   saveNudge: (id: string | null, text: string, verse?: JournalVerse) => string | null;
+  /** Saves an answer to one of a chapter's Reflect questions. Returns its id, or null if empty and not allowed empty. */
+  saveReflection: (book: string, chapter: number, question: number, text: string, allowEmpty?: boolean) => string | null;
+  /** Keeps the nudge saved from an answer's pause with that answer. */
+  linkReflectionNudge: (id: string, nudgeId: string) => void;
+  deleteReflection: (id: string) => void;
   /** Ties a nudge to a passage or, with null, to none. */
   setStepVerse: (id: string, verse: JournalVerse | null) => void;
   /** When to come back to a nudge, or null for no reminder. `line` is the notification line, if they edited it. */
@@ -551,6 +560,7 @@ export const useAppStore = create<AppState>()(
       walkSteps: {},
       liveItSteps: {},
       liveItOwnerId: null,
+      chapterReflections: {},
       nudgeTipSeen: false,
       nudgeTipShownAt: null,
 
@@ -1061,6 +1071,27 @@ export const useAppStore = create<AppState>()(
         if (next.remindAt && next.remindAt > Date.now()) syncNudgeReminder(id!, next);
         return id;
       },
+
+      saveReflection: (book, chapter, question, text, allowEmpty = false) => {
+        if (!text.trim() && !allowEmpty) return null;
+        const id = makeReflectionId();
+        set((state) => ({ chapterReflections: { ...state.chapterReflections, [id]: newReflection(book, chapter, question, text, Date.now()) } }));
+        return id;
+      },
+
+      linkReflectionNudge: (id, nudgeId) =>
+        set((state) => {
+          const r = state.chapterReflections[id];
+          if (!r || r.deleted) return state;
+          return { chapterReflections: { ...state.chapterReflections, [id]: withReflectionNudge(r, nudgeId, Date.now()) } };
+        }),
+
+      deleteReflection: (id) =>
+        set((state) => {
+          const r = state.chapterReflections[id];
+          if (!r || r.deleted) return state;
+          return { chapterReflections: { ...state.chapterReflections, [id]: deletedReflection(r, Date.now()) } };
+        }),
 
       setStepVerse: (id, verse) =>
         set((state) => {

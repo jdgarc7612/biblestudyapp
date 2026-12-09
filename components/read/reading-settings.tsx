@@ -229,8 +229,8 @@ export function ReadingSettingsSheet({
             dark={dark}
           />
           <AidRow
-            title="One way to respond"
-            detail="A small, optional step from the chapter you just read"
+            title="Reflect"
+            detail="A question to answer at the end of each chapter"
             value={liveIt}
             onChange={setLiveIt}
             dark={dark}

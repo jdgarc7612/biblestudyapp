@@ -26,7 +26,7 @@ import { ParallelChapter, otherTranslation } from "../../../../components/read/p
 import { useDuo } from "../../../../hooks/use-duo";
 import { useStableWindow } from "../../../../hooks/use-stable-window";
 import { SettingCard } from "../../../../components/read/setting-card";
-import { DeepDiveSheet } from "../../../../components/read/deep-dive-sheet";
+import { DeepDiveSheet, type DeepDiveTab } from "../../../../components/read/deep-dive-sheet";
 import { AskAIChat, type AskAIParams } from "../../../../components/ai/ask-ai-chat";
 import { hasDeepDive } from "../../../../data/study/deep-dive";
 import { ListenFab } from "../../../../components/read/listen-fab";
@@ -85,7 +85,7 @@ import { useAppStore } from "../../../../store/useAppStore";
 import { BackButton } from "../../../../components/back-button";
 import { BookPickerSheet } from "../../../../components/read/book-picker-sheet";
 import { ReadingSettingsSheet } from "../../../../components/read/reading-settings";
-import { LiveItCard } from "../../../../components/read/live-it-card";
+import { ReflectCard } from "../../../../components/read/reflect-card";
 import { ChapterQuickCheck } from "../../../../components/read/quick-check";
 import { useColorScheme } from "../../../../hooks/use-color-scheme";
 import {
@@ -347,8 +347,10 @@ function ChapterReader({
     setAiKey((k) => k + 1);
     setPaneHidden(false);
   };
-  const openDeepDive = () => {
+  const [deepDiveTab, setDeepDiveTab] = useState<DeepDiveTab>("context");
+  const openDeepDive = (tab: DeepDiveTab = "context") => {
     track("go_deeper", `${bookId} ${chapterNum}`);
+    setDeepDiveTab(tab);
     setDeepDiveOpen(true);
     if (inRow) setPaneHidden(false);
   };
@@ -1192,6 +1194,7 @@ function ChapterReader({
       <DeepDiveSheet
         inline={inline}
         visible={deepDiveOpen}
+        initialTab={deepDiveTab}
         onClose={() => setDeepDiveOpen(false)}
         bookId={bookId}
         chapter={chapterNum}
@@ -1289,7 +1292,7 @@ function ChapterReader({
                 icon="compass-outline"
                 label="Go Deeper"
                 detail="Setting, background and themes"
-                onPress={openDeepDive}
+                onPress={() => openDeepDive()}
               />
             ) : null}
             <PaneAction
@@ -1548,7 +1551,7 @@ function ChapterReader({
             themeText={themeColors?.text}
             onGoDeeper={
               deepDiveAvailable
-                ? openDeepDive
+                ? () => openDeepDive()
                 : undefined
             }
           />
@@ -1655,14 +1658,14 @@ function ChapterReader({
               onSeeVerse={seeVerse}
               onGrow={() => scrollRef.current?.scrollToEnd({ animated: true })}
             />
-            <LiveItCard
-              key={`live-it-${bookId}-${chapterNum}`}
+            <ReflectCard
+              key={`reflect-${bookId}-${chapterNum}`}
               book={bookId}
               chapter={chapterNum}
               dark={dark}
               theme={themeColors}
               fontSize={textSize.fontSize}
-              onSeeVerse={seeVerse}
+              onGoDeeper={deepDiveAvailable ? () => openDeepDive("application") : undefined}
             />
             <JournalNudge
               passage={{ book: bookId, chapter: chapterNum, start: 1, end: WHOLE_CHAPTER }}

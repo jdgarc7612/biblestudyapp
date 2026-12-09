@@ -34,6 +34,7 @@ export function DeepDiveSheet({
   onVerse,
   onPersonalize,
   inline = false,
+  initialTab = "context",
 }: {
   visible: boolean;
   onClose: () => void;
@@ -50,15 +51,17 @@ export function DeepDiveSheet({
   onPersonalize: () => void;
   /** Render in place (the iPhone Duo's side panel) instead of as a slide-up sheet. */
   inline?: boolean;
+  /** The tab it opens on: Context, unless opened from the Reflect card. */
+  initialTab?: DeepDiveTab;
 }) {
   const { height } = useWindowDimensions();
-  const [tab, setTab] = useState<DeepDiveTab>("context");
+  const [tab, setTab] = useState<DeepDiveTab>(initialTab);
   const study = useDeepDive(bookId, chapter, visible);
   const scrollRef = useRef<ScrollView>(null);
 
   useEffect(() => {
-    if (visible) setTab("context");
-  }, [visible]);
+    if (visible) setTab(initialTab);
+  }, [visible, initialTab]);
 
   const pickTab = (next: DeepDiveTab) => {
     setTab(next);

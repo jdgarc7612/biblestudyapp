@@ -32,6 +32,20 @@ export interface WhatsNewRelease {
 
 export const RELEASES: WhatsNewRelease[] = [
   {
+    id: "2026-12-09-reflect",
+    date: "2026-12-09",
+    title: "Reflect",
+    items: [
+      {
+        id: "reflect",
+        icon: "leaf-outline",
+        title: "Reflect at the end of a chapter",
+        line: "Answer one question in your own words, then pause and pray.",
+        href: "/read",
+      },
+    ],
+  },
+  {
     id: "2026-12-06-nudges",
     date: "2026-12-06",
     title: "Nudges, and Ask Ora",
