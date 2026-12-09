@@ -1,0 +1,142 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What does Jonah do instead of going to Nineveh as the Lord tells him?",
+        "right": "He boards a ship bound for Tarshish to get away",
+        "wrong": [
+          "He sails to Nineveh but refuses to speak when he arrives",
+          "He stays in Joppa and waits for another prophet to go"
+        ],
+        "why": "The destination matters because Jonah is trying to flee rather than obey the call to Nineveh.",
+        "v": 3
+      },
+      {
+        "q": "How do the sailors respond at first when Jonah tells them to throw him overboard?",
+        "right": "They row harder to get back to land",
+        "wrong": [
+          "They take him below deck so he can pray",
+          "They immediately do as he says"
+        ],
+        "why": "They try to save everyone without throwing Jonah into the sea, but the storm only gets worse.",
+        "v": 13
+      },
+      {
+        "q": "How do the sailors respond to the Lord after the sea grows calm?",
+        "right": "They fear Him, offer a sacrifice, and make vows",
+        "wrong": [
+          "They decide the calm was due to their own skill",
+          "They wait for Jonah to return and explain the storm"
+        ],
+        "why": "The change in the sea changes the sailors’ response to the God Jonah has named.",
+        "v": 16
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "How does Jonah describe what happened when he cried out in distress?",
+        "right": "The Lord answered him even from the depths",
+        "wrong": [
+          "The Lord waited until Jonah was safely on land to hear him",
+          "Jonah concluded that his prayer could not be heard there"
+        ],
+        "why": "The prayer recalls being heard where Jonah thought he was closest to death.",
+        "v": 2
+      },
+      {
+        "q": "What does Jonah say people give up when they cling to worthless idols?",
+        "right": "The mercy that could be theirs",
+        "wrong": [
+          "The duty to keep the vows they make",
+          "The power to call others to worship"
+        ],
+        "why": "Jonah contrasts reliance on worthless idols with receiving faithful mercy.",
+        "v": 8
+      },
+      {
+        "q": "To whom does Jonah say salvation belongs?",
+        "right": "The Lord",
+        "wrong": [
+          "The people who keep all their vows",
+          "The sailors who carry people to shore"
+        ],
+        "why": "Jonah promises thanksgiving and to keep his vow, but he calls the rescue the Lord’s work.",
+        "v": 9
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What does Jonah do when the Lord sends him to Nineveh the second time?",
+        "right": "He goes in obedience to the Lord’s word",
+        "wrong": [
+          "He asks the people of Nineveh to come to him",
+          "He agrees to go only after being promised that the city will listen"
+        ],
+        "why": "This time Jonah goes where he is sent rather than fleeing.",
+        "v": 3
+      },
+      {
+        "q": "How does Nineveh’s king respond when he hears the warning?",
+        "right": "He leaves his throne, puts on sackcloth, and sits in ashes",
+        "wrong": [
+          "He orders Jonah to take his warning outside the city",
+          "He sends messengers to ask Jonah for more time"
+        ],
+        "why": "The warning reaches the king, who humbles himself instead of standing apart from the city’s response.",
+        "v": 6
+      },
+      {
+        "q": "What does God see before relenting from the threatened disaster?",
+        "right": "The people have turned from their evil ways",
+        "wrong": [
+          "The city has moved all its people out of danger",
+          "Jonah has changed his message to give the city more time"
+        ],
+        "why": "The verse directs attention to what the people did, not to a bargain or to Jonah changing the warning.",
+        "v": 10
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "Why does Jonah say he fled when first sent to Nineveh?",
+        "right": "He knew the Lord was merciful and might spare the city",
+        "wrong": [
+          "He thought Nineveh was too far away to reach",
+          "He believed the city would be punished before he arrived"
+        ],
+        "why": "Jonah names the Lord’s compassion, the very thing that now makes him angry about Nineveh.",
+        "v": 2
+      },
+      {
+        "q": "What makes Jonah especially glad while he is watching the city?",
+        "right": "The Lord provides a plant that shades him",
+        "wrong": [
+          "The people of Nineveh bring him food",
+          "The Lord tells him that the city will still be destroyed"
+        ],
+        "why": "Jonah enjoys the shade of a plant he did not provide for himself.",
+        "v": 6
+      },
+      {
+        "q": "What contrast does the Lord leave Jonah to consider?",
+        "right": "Jonah pities one plant; the Lord has compassion for a whole city",
+        "wrong": [
+          "Jonah cares for the city; the Lord cares only for the plant",
+          "Jonah raised the plant; Nineveh raised the animals in the city"
+        ],
+        "why": "The final question contrasts Jonah’s concern for his brief comfort with the Lord’s concern for Nineveh.",
+        "v": 11
+      }
+    ]
+  }
+]

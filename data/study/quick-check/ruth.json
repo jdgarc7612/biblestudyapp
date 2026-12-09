@@ -1,0 +1,142 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What news prompts Naomi to set out from Moab for Judah?",
+        "right": "The Lord has provided food for His people again",
+        "wrong": [
+          "Her relatives have found work for her daughters-in-law",
+          "The rulers of Moab are forcing her family to leave"
+        ],
+        "why": "Famine had driven the family away, and news of food draws Naomi home.",
+        "v": 6
+      },
+      {
+        "q": "What does Ruth commit to when she refuses to turn back with Orpah?",
+        "right": "Naomi’s people and God will become hers",
+        "wrong": [
+          "She will escort Naomi home and then return to Moab",
+          "She will stay only if Naomi can find her a husband"
+        ],
+        "why": "Ruth promises not just to travel with Naomi but to share her people and faith.",
+        "v": 16
+      },
+      {
+        "q": "Why does Naomi ask the women of Bethlehem to call her Mara?",
+        "right": "Her losses have made her life bitter",
+        "wrong": [
+          "She wants to be known by the name of Ruth’s family",
+          "She has been away too long to claim her old name"
+        ],
+        "why": "Naomi contrasts her former fullness with the emptiness she feels on returning; Mara means bitter.",
+        "v": 20
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "How does Boaz explain that he’s taken notice of Ruth?",
+        "right": "He has heard what she did for Naomi and what she left behind",
+        "wrong": [
+          "He knows her family from his own travels in Moab",
+          "He has heard how much grain she gathered that morning"
+        ],
+        "why": "Boaz names Ruth’s care for Naomi and her decision to leave her parents and homeland for people she did not know.",
+        "v": 11
+      },
+      {
+        "q": "How does Boaz tell his workers to help Ruth gather grain?",
+        "right": "Pull out some stalks for her and leave them without rebuking her",
+        "wrong": [
+          "Send her to a finished field so she won’t distract the workers",
+          "Put aside grain only if she brings permission from Naomi"
+        ],
+        "why": "Boaz goes beyond tolerating Ruth’s gleaning; he makes sure she has extra grain to collect.",
+        "v": 16
+      },
+      {
+        "q": "What does Naomi recognize when Ruth tells her whose field she worked in?",
+        "right": "Boaz is a close relative and one of their family redeemers",
+        "wrong": [
+          "Boaz is the man who bought their family land in Moab",
+          "Boaz has already agreed to marry Ruth"
+        ],
+        "why": "Naomi sees a possible way forward because Boaz is a relative with a role in caring for the family.",
+        "v": 20
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What does Ruth ask Boaz to do when she identifies herself at the threshing floor?",
+        "right": "Spread his garment over her because he is a family redeemer",
+        "wrong": [
+          "Let her buy his grain so Naomi won’t need to work",
+          "Ask his workers to let her finish the harvest by herself"
+        ],
+        "why": "Ruth asks for his protection as a redeemer, not just for another day of gleaning.",
+        "v": 9
+      },
+      {
+        "q": "Why doesn’t Boaz settle Ruth’s request that night?",
+        "right": "Another relative has a prior claim to act as redeemer",
+        "wrong": [
+          "The elders first need evidence that Ruth came from Moab",
+          "Naomi must be brought to the threshing floor to give permission"
+        ],
+        "why": "Boaz is willing to act if the nearer relative declines, but will not bypass him.",
+        "v": 12
+      },
+      {
+        "q": "Why does Naomi tell Ruth to wait rather than pursue the matter herself?",
+        "right": "She expects Boaz to settle it that very day",
+        "wrong": [
+          "She knows the other relative has already closed the matter",
+          "She believes the custom requires Ruth to wait until the next harvest"
+        ],
+        "why": "Naomi trusts that Boaz will not rest until the question is settled.",
+        "v": 18
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "Why does the nearer relative give up his right to redeem the land?",
+        "right": "He fears putting his own inheritance at risk",
+        "wrong": [
+          "He learns Naomi has already sold it to someone else",
+          "He has been told that only Boaz may marry Ruth"
+        ],
+        "why": "He had been willing to redeem the land until he learned that the transaction also involved Ruth.",
+        "v": 6
+      },
+      {
+        "q": "What does Boaz say his marriage to Ruth will preserve?",
+        "right": "The dead man’s name among his relatives and in his community",
+        "wrong": [
+          "His ability to expand the land he already owns",
+          "Naomi’s claim to return to her former home in Moab"
+        ],
+        "why": "Before witnesses, Boaz connects marrying Ruth with keeping Mahlon’s name tied to his inheritance.",
+        "v": 10
+      },
+      {
+        "q": "Why does the book close by connecting Obed to Jesse and David?",
+        "right": "It shows how Ruth’s family became part of David’s family line",
+        "wrong": [
+          "It shows that Obed was born after David became king",
+          "It shows how Naomi regained property from King David"
+        ],
+        "why": "The story ends by widening its view from Naomi’s household to David’s ancestry.",
+        "v": 17
+      }
+    ]
+  }
+]

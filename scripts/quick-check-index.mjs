@@ -6,6 +6,22 @@ const dir = "data/study/quick-check";
 const books = JSON.parse(readFileSync("data/bible/books.json", "utf8"));
 const have = new Set(readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5)));
 const ids = books.map((b) => b.id).filter((id) => have.has(id));
+const chapterCount = books.filter((b) => have.has(b.id)).reduce((count, book) => count + book.chapters, 0);
+const totalChapters = books.reduce((count, book) => count + book.chapters, 0);
+const coverage = `${ids.length}/${books.length} books (${chapterCount}/${totalChapters} chapters; see tests for per-book integrity)`;
+
+if (process.argv.includes("--require-all")) {
+  const missing = books.map((b) => b.id).filter((id) => !have.has(id));
+  const unknown = [...have].filter((id) => !ids.includes(id));
+  console.log(coverage);
+  if (missing.length || unknown.length) {
+    if (missing.length) console.error(`Missing books: ${missing.join(", ")}`);
+    if (unknown.length) console.error(`Unknown books: ${unknown.join(", ")}`);
+    process.exit(1);
+  }
+  process.exit(0);
+}
+
 const key = (id) => (/^[a-z]+$/.test(id) ? id : JSON.stringify(id));
 const lines = ids.map((id) => `  ${key(id)}: () => import("./${id}.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,`);
 
@@ -39,4 +55,4 @@ export async function loadQuickCheck(bookId: string, chapter: number): Promise<Q
 }
 `
 );
-console.log(`${ids.length} books with Quick Check questions`);
+console.log(coverage);
