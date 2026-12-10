@@ -12,7 +12,7 @@ import { canUseRecording, type CardAudio } from "./listen-recall";
 
 /**
  * Say the passage aloud from memory, start to finish (nothing is recorded or transcribed),
- * then reveal it and grade yourself. After revealing, it can be read aloud to check.
+ * then reveal it to check yourself. After revealing, it can be read aloud.
  */
 export function ReciteRecall({
   reference,

@@ -7,6 +7,8 @@ export interface DiffToken {
 export interface DiffResult {
   tokens: DiffToken[];
   accuracy: number;
+  /** A missing or added negative word, even when raw word overlap is high. */
+  negationChanged: boolean;
 }
 
 /**
@@ -53,6 +55,12 @@ function joinHyphenated(typed: string[], expected: string[]): string[] {
     if (!joined) out.push(typed[i]);
   }
   return out;
+}
+
+const NEGATORS = new Set(["not", "no", "never", "neither", "nor", "none", "nothing", "nobody", "nowhere", "cannot", "without"]);
+
+function isNegator(word: string): boolean {
+  return NEGATORS.has(normalize(word)) || /n['’‘ʼ]t[^\p{L}\p{N}]*$/iu.test(word);
 }
 
 export function diffVerse(expectedText: string, typedText: string): DiffResult {
@@ -103,7 +111,11 @@ export function diffVerse(expectedText: string, typedText: string): DiffResult {
 
   return {
     tokens,
-    accuracy: n === 0 ? 1 : matched / n,
+    negationChanged: tokens.some((token) =>
+      token.type !== "match" && isNegator(token.expected ?? token.typed ?? "")
+    ),
+    // Count missing AND extra words. Ignore case and punctuation, not extra content.
+    accuracy: n + m === 0 ? 1 : (2 * matched) / (n + m),
   };
 }
 

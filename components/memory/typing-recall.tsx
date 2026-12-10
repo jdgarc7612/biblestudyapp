@@ -1,48 +1,58 @@
 import { useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Keyboard, Pressable, Text, TextInput, View } from "react-native";
 
 import { serifFont } from "../../constants/fonts";
 import { errorHaptic } from "../../lib/haptics";
 import { diffVerse } from "../../lib/verse-diff";
 import { ResultLine } from "./word-bank-recall";
 
-// What someone has typed so far, by card, so switching exercises or stepping away for a moment
-// doesn't wipe it. Cleared once the card is graded (clearTypingDraft).
-const drafts = new Map<string, string>();
-
-export function clearTypingDraft(key: string) {
-  drafts.delete(key);
-}
-
-/** Type the whole passage, then see a word-by-word check. No timer. */
+/** Type the whole passage, then see a word-by-word check. Peeking is deliberate, never timed. */
 export function TypingRecall({
   text,
   onComplete,
-  draftKey,
+  onPeek,
   onInputFocus,
 }: {
   text: string;
-  onComplete: (accuracy: number) => void;
-  /** Keeps the draft under this key until clearTypingDraft. */
-  draftKey?: string;
-  /** Lets the screen scroll the Check button above the keyboard. */
+  onComplete: (accuracy: number, negationChanged: boolean) => void;
+  /** Present only where Peek & restart should be offered. */
+  onPeek?: () => void;
   onInputFocus?: () => void;
 }) {
-  const [typed, setTypedState] = useState(() => (draftKey ? (drafts.get(draftKey) ?? "") : ""));
-  const setTyped = (value: string) => {
-    setTypedState(value);
-    if (!draftKey) return;
-    if (value) drafts.set(draftKey, value);
-    else drafts.delete(draftKey);
-  };
+  const [typed, setTyped] = useState("");
+  const [showAnswer, setShowAnswer] = useState(false);
   const [result, setResult] = useState<ReturnType<typeof diffVerse> | null>(null);
 
   const check = () => {
+    Keyboard.dismiss();
     const r = diffVerse(text, typed);
     setResult(r);
     if (r.tokens.some((t) => t.type !== "match")) errorHaptic();
-    onComplete(r.accuracy);
+    onComplete(r.accuracy, r.negationChanged);
   };
+
+  if (showAnswer) {
+    return (
+      <View>
+        <View className="rounded-2xl border border-brand-earth/30 bg-brand-earth/10 px-5 py-4">
+          <Text className="text-xs font-semibold uppercase tracking-wide text-brand-earth">A look at the verse</Text>
+          <Text accessibilityLiveRegion="polite" style={{ fontFamily: serifFont }} className="mt-2 text-lg leading-8 text-gray-900 dark:text-gray-100">
+            {text}
+          </Text>
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => setShowAnswer(false)}
+          className="mt-5 min-h-12 items-center justify-center rounded-2xl bg-brand-blue px-4 py-3 active:opacity-80"
+        >
+          <Text className="text-base font-semibold text-white">Hide verse and restart</Text>
+        </Pressable>
+        <Text className="mt-2 text-center text-sm leading-5 text-gray-600 dark:text-gray-300">
+          This try is practice. It won’t move your next review.
+        </Text>
+      </View>
+    );
+  }
 
   if (!result) {
     const empty = typed.trim().length === 0;
@@ -52,16 +62,16 @@ export function TypingRecall({
           value={typed}
           onChangeText={setTyped}
           onFocus={onInputFocus}
-          onContentSizeChange={onInputFocus}
           multiline
-          autoFocus
-          autoCorrect
-          spellCheck
+          autoCorrect={false}
+          spellCheck={false}
+          maxLength={Math.max(256, text.length * 2 + 64)}
           autoCapitalize="sentences"
           autoComplete="off"
           placeholder="Type it from memory…"
           placeholderTextColor="#9CA3AF"
           accessibilityLabel="Type the passage from memory"
+          accessibilityHint="Type as much as you remember, then tap Check. Punctuation and capitalization do not count."
           style={{ fontFamily: serifFont, minHeight: 150, textAlignVertical: "top" }}
           className="text-lg leading-8 text-gray-900 dark:text-gray-100 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl px-4 py-3"
         />
@@ -76,6 +86,21 @@ export function TypingRecall({
         >
           <Text className="text-base font-semibold text-white">Check</Text>
         </Pressable>
+        {onPeek && (
+          <Pressable
+            onPress={() => {
+              Keyboard.dismiss();
+              onPeek();
+              setTyped("");
+              setShowAnswer(true);
+            }}
+            accessibilityRole="button"
+            accessibilityHint="Shows the answer and clears what you typed. This attempt will only count as practice."
+            className="mt-2 min-h-12 items-center justify-center self-center px-4 active:opacity-60"
+          >
+            <Text className="text-sm font-semibold text-brand-blue">Peek &amp; restart</Text>
+          </Pressable>
+        )}
       </View>
     );
   }
@@ -102,10 +127,10 @@ export function TypingRecall({
         })}
       </Text>
       <ResultLine
-        ok={result.accuracy >= 0.98}
-        text={`${Math.round(result.accuracy * 100)}% accurate${
-          missed || extra ? ` · [bracketed] words were missed${extra ? ", struck words were extra" : ""}` : ""
-        }`}
+        ok={result.accuracy === 1}
+        text={[`${result.accuracy === 1 ? 100 : Math.min(99, Math.round(result.accuracy * 100))}% accurate`,
+          missed ? "[Bracketed] words were missed" : "", extra ? "Struck words were extra" : "",
+          result.negationChanged ? "A negative word was added or missed" : ""].filter(Boolean).join(" · ")}
       />
     </View>
   );

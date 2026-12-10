@@ -4,12 +4,14 @@
  */
 import { localDateString } from "./date";
 import {
+  capSrsGap,
   dueDateOf,
   isDueSrs,
   isNewSrs,
   isSecureSrs,
   localMidnight,
   newSrs,
+  retrievability,
   scheduleAll,
   SrsStateId,
   type Grade,
@@ -39,7 +41,7 @@ export interface MemoryLogEntry {
   grade: Grade;
   method: RecallMethod;
   kind: SessionKind | "learn";
-  /** 0..1 when the exercise measured it (self-graded flashcards don't). */
+  /** 0..1 when the recall measured accuracy. In the current flow this is unassisted typing only. */
   accuracy?: number;
   /** Whether this grade changed the schedule (practice Good/Easy doesn't). */
   scheduled: boolean;
@@ -61,12 +63,14 @@ export interface MemoryCard {
   srs: MemorySrs;
   /** Built-in pack ids ("pack-peace") and the person's own lists ("list-..."). */
   collections: string[];
-  /** Recent grades, newest last, capped at MEMORY_LOG_CAP. */
+  /** Recent grades in time order, newest last, capped at MEMORY_LOG_CAP. */
   log: MemoryLogEntry[];
   /** Local date the card was first learned. */
   learnedOn?: string;
-  /** Last change to this card on any device (ms); sync keeps the newer copy. */
+  /** Last change to this card on any device (ms). */
   updatedAt: number;
+  /** Last actual schedule change, including Undo; practice-only logs do not touch it. */
+  scheduleUpdatedAt?: number;
 
   // Kept in step with `srs` so an older copy of the app reading a synced deck still works.
   /** Local date the card is due. */
@@ -162,13 +166,14 @@ export function migrateCard(raw: LegacyCard, now: Date = new Date()): MemoryCard
     collections: Array.isArray(raw.collections) ? raw.collections : [],
     log: Array.isArray(raw.log) ? raw.log : [],
     learnedOn: raw.learnedOn,
+    ...(typeof raw.scheduleUpdatedAt === "number" ? { scheduleUpdatedAt: raw.scheduleUpdatedAt } : {}),
     easeFactor: raw.easeFactor ?? 2.5,
   };
 
   if (raw.srs && typeof raw.srs.due === "string") {
     return withMirrors({
       ...base,
-      srs: raw.srs,
+      srs: capSrsGap(raw.srs),
       updatedAt: raw.updatedAt ?? 0,
       dueDate: "",
       lastReviewed: null,
@@ -207,7 +212,7 @@ export function migrateCard(raw: LegacyCard, now: Date = new Date()): MemoryCard
   }
   return withMirrors({
     ...base,
-    srs,
+    srs: capSrsGap(srs),
     updatedAt: raw.updatedAt ?? (lastReviewed ? parseLooseDate(lastReviewed).getTime() : 0),
     dueDate: "",
     lastReviewed: null,
@@ -318,6 +323,7 @@ export function previewOutcomes(
       card: withMirrors({
         ...card,
         srs,
+        ...(scheduled ? { scheduleUpdatedAt: now.getTime() } : {}),
         log: [...card.log, entry].slice(-MEMORY_LOG_CAP),
         learnedOn: card.learnedOn ?? (learning ? localDateString(now) : undefined),
         updatedAt: now.getTime(),
@@ -325,6 +331,52 @@ export function previewOutcomes(
     };
   }
   return out;
+}
+
+export interface RecallAttempt {
+  method: RecallMethod;
+  accuracy?: number;
+  negationChanged?: boolean;
+  /** True once the person used a cue, peeked, or opened the verse during this attempt. */
+  usedHelp: boolean;
+}
+
+export interface RecallResult extends GradeOutcome {
+  grade: Grade;
+  /** Unassisted first-attempt evidence. Other exercises count as practice, not a wording pass. */
+  accuracy?: number;
+}
+
+/** Decide from evidence, not a favorable rating tapped after seeing the answer. */
+export function scoreRecallAttempt(card: MemoryCard, kind: SessionKind, attempt: RecallAttempt, now: Date): RecallResult {
+  const measured = attempt.accuracy;
+  const accuracy =
+    attempt.method === "flashcard" && !attempt.usedHelp
+      && measured !== undefined && Number.isFinite(measured) && measured >= 0 && measured <= 1
+      ? measured
+      : undefined;
+  const fresh = isNewSrs(card.srs);
+  // A guided first sitting sets up a short follow-up, not a passing grade. A weak unaided
+  // attempt goes back into learning instead of using Hard to postpone recall by weeks.
+  const grade: Grade =
+    fresh ? "again"
+      : accuracy === undefined ? "good"
+      : attempt.negationChanged ? "again"
+      : accuracy === 1 ? "easy"
+      : accuracy >= 0.9 ? "good" : "again";
+  const session = accuracy !== undefined && kind === "review" && isDueSrs(card.srs, now) ? "review" : "practice";
+  const outcome = previewOutcomes(card, session, attempt.method, now, accuracy)[grade];
+  return { ...outcome, grade, accuracy };
+}
+
+/** Explicit Undo is a schedule edit, even when it restores an older review date. */
+export function undoMemoryRecall(card: MemoryCard, now: Date): MemoryCard {
+  return { ...card, updatedAt: now.getTime(), scheduleUpdatedAt: now.getTime() };
+}
+
+/** Keep older synced defaults, but present only one typed Flashcard method. */
+export function displayMemoryMethod(method: MemoryMethod): Exclude<MemoryMethod, "type"> {
+  return method === "type" ? "flashcard" : method;
 }
 
 // ---------------------------------------------------------------------------
@@ -387,6 +439,43 @@ export function buildReviewQueue(deck: MemoryCard[], now: Date = new Date()): st
   });
   while (f < fresh.length) out.push(fresh[f++].id);
   return out;
+}
+
+/**
+ * The verse you're closest to forgetting right now: the lowest FSRS retrievability among verses
+ * you've started learning. For this extra practice, avoid yesterday's verse if another is
+ * available. Actual due reviews use their own queue and never skip a verse for variety.
+ */
+export function closestToForgetting(deck: MemoryCard[], now: Date = new Date()): MemoryCard | null {
+  const eligible = deck.filter((card) => !isNewSrs(card.srs));
+  const yesterday = new Date(now);
+  yesterday.setDate(yesterday.getDate() - 1);
+  const cutoff = localDateString(yesterday);
+  const fresh = eligible.filter((card) => {
+    const last = card.log.at(-1)?.at ?? card.srs.last_review;
+    return !last || localDateString(new Date(last)) < cutoff;
+  });
+  const pool = fresh.length ? fresh : eligible;
+  let best: MemoryCard | null = null;
+  let bestR = Infinity;
+  for (const card of pool) {
+    const r = retrievability(card.srs, now);
+    if (!best || r < bestR || (r === bestR && (card.srs.due.localeCompare(best.srs.due) || card.id.localeCompare(best.id)) < 0)) {
+      best = card;
+      bestR = r;
+    }
+  }
+  return best;
+}
+
+/** An already familiar verse not shown in the just-finished review, for optional address recall. */
+export function optionalReferenceCard(deck: MemoryCard[], seen: readonly string[], now = new Date()): MemoryCard | null {
+  const today = localDateString(now);
+  const used = new Set(seen);
+  if (deck.some((card) => card.log.some((e) => e.method === "reference" && localDateString(new Date(e.at)) === today))) return null;
+  return deck.find((card) =>
+    !used.has(card.id) && !isDueSrs(card.srs, now) && !isNewSrs(card.srs) && card.srs.scheduled_days >= 14
+  ) ?? null;
 }
 
 /** How many verses a card spans. */
@@ -536,13 +625,13 @@ export function reviewNudgeCount(
 }
 
 /**
- * A Review session earns the perfect-recall bonus when every graded recall was Good or Easy
- * and, where accuracy was measured, at least 98%.
+ * A Review session earns the perfect-recall bonus only with measured, unaided accuracy
+ * on every card. A completed practice or guided first sitting is not a wording pass.
  */
 export function isPerfectSession(entries: { grade: Grade; accuracy?: number }[]): boolean {
   return (
     entries.length > 0 &&
-    entries.every((e) => (e.grade === "good" || e.grade === "easy") && (e.accuracy === undefined || e.accuracy >= 0.98))
+    entries.every((e) => (e.grade === "good" || e.grade === "easy") && (e.accuracy === 1))
   );
 }
 
@@ -550,14 +639,33 @@ export function isPerfectSession(entries: { grade: Grade; accuracy?: number }[])
 // Sync
 
 /**
- * The more recently changed copy of a card (both normalized first). Its schedule and log win;
- * list and pack tags from both copies are kept, so a tag added on the other device stays.
+ * Keep the most recent schedule edit independent of later practice-only logging.
+ * List and pack tags from both copies are kept.
  */
 export function pickNewerCard(a: MemoryCard, b: MemoryCard): MemoryCard {
   const newer = newerCopy(a, b);
   const older = newer === a ? b : a;
   const extra = older.collections.filter((c) => !newer.collections.includes(c));
-  return extra.length ? { ...newer, collections: [...newer.collections, ...extra] } : newer;
+  const collections = extra.length ? [...newer.collections, ...extra] : newer.collections;
+  if (scheduleRevision(older) <= scheduleRevision(newer)) {
+    return extra.length ? { ...newer, collections } : newer;
+  }
+  // Merge practice entries with the authoritative review history, not stale graded attempts
+  // from a device that hasn't seen the review (or Undo) yet.
+  const practice = newer.log.filter((e) => !e.scheduled && !older.log.some((entry) => entry.at === e.at && entry.method === e.method));
+  const log = [...older.log, ...practice].sort((x, y) => x.at.localeCompare(y.at)).slice(-MEMORY_LOG_CAP);
+  return withMirrors({
+    ...newer,
+    collections,
+    log,
+    srs: older.srs,
+    learnedOn: older.learnedOn,
+    scheduleUpdatedAt: older.scheduleUpdatedAt,
+  });
+}
+
+function scheduleRevision(card: MemoryCard): number {
+  return Math.max(card.scheduleUpdatedAt ?? 0, Date.parse(card.srs.last_review ?? "") || 0);
 }
 
 function newerCopy(a: MemoryCard, b: MemoryCard): MemoryCard {

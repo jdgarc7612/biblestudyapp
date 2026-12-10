@@ -6,7 +6,7 @@ import { serifFont } from "../../constants/fonts";
 import { useContextNote } from "../../hooks/use-context-note";
 import type { MemoryCard } from "../../lib/memory";
 import { FirstLetterRecall } from "./first-letter-recall";
-import { FlashcardRecall } from "./flashcard-recall";
+import { SayAndCheck } from "./say-and-check";
 import { TypingRecall } from "./typing-recall";
 import { WordBankRecall } from "./word-bank-recall";
 import { AI_PURPLE } from "../../constants/ai";
@@ -133,7 +133,7 @@ export function LearnFlow({
         />
       )}
       {step === 3 && recite === "say" && (
-        <FlashcardRecall
+        <SayAndCheck
           reference={card.verseReference}
           text={card.verseText}
           onComplete={() => {

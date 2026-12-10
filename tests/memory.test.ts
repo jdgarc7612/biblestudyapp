@@ -130,7 +130,7 @@ test("review Good does lengthen the interval", () => {
   const card = migrateCard(legacy({ repetitions: 3, interval: 12, dueDate: "2026-11-20", lastReviewed: "2026-11-08" }), NOW);
   const out = previewOutcomes(card, "review", "type", NOW, 1);
   assert.ok(out.good.card.srs.scheduled_days >= 12);
-  assert.ok(out.good.card.srs.scheduled_days <= 365);
+  assert.ok(out.good.card.srs.scheduled_days <= 30);
   assert.equal(out.good.scheduled, true);
 });
 
@@ -188,9 +188,10 @@ test("review queue: due cards plus today's new allowance, interleaved", () => {
   assert.ok(!queue[0].startsWith("john"), "new cards are spread out, not all first");
 });
 
-test("perfect session: Good or Easy at 98%+, self-graded counts by grade", () => {
-  assert.equal(isPerfectSession([{ grade: "good", accuracy: 1 }, { grade: "easy" }]), true);
+test("perfect session: only exact, measured recall", () => {
+  assert.equal(isPerfectSession([{ grade: "good", accuracy: 1 }, { grade: "easy", accuracy: 1 }]), true);
   assert.equal(isPerfectSession([{ grade: "good", accuracy: 0.95 }]), false);
   assert.equal(isPerfectSession([{ grade: "hard", accuracy: 1 }]), false);
+  assert.equal(isPerfectSession([{ grade: "easy" }]), false);
   assert.equal(isPerfectSession([]), false);
 });

@@ -2,10 +2,10 @@
  * Memory scheduling: FSRS through the MIT-licensed ts-fsrs package.
  *
  * ts-fsrs 5.4.2 (pinned in package.json) runs FSRS-6 with its default weights. Settings:
- * 90% desired retention, fuzz on so intervals spread a little, and at most 365 days between
- * reviews so Bible wording is refreshed at least yearly.
+ * 90% desired retention, fuzz on so intervals spread a little, and at most 30 days between
+ * reviews: Scripture is word-for-word recall, so no verse goes more than a month without coming up.
  *
- * The person still grades with Again / Hard / Good / Easy. Calendar days ("due today") always
+ * These ratings come from recall evidence (lib/memory.ts). Calendar days ("due today") always
  * use the device's local date (lib/date.ts), never the UTC date.
  */
 import {
@@ -49,7 +49,7 @@ const RATING: Record<Grade, FsrsGrade> = {
 };
 
 export const DESIRED_RETENTION = 0.9;
-export const MAXIMUM_INTERVAL_DAYS = 365;
+export const MAXIMUM_INTERVAL_DAYS = 30;
 
 const scheduler = fsrs(
   generatorParameters({
@@ -89,6 +89,25 @@ function fromFsrs(card: Card): MemorySrs {
   };
 }
 
+/**
+ * A card scheduled further out than the longest gap allowed (from before the gap was shortened)
+ * comes due at most MAXIMUM_INTERVAL_DAYS after its last review. If that day has passed, it's due
+ * now. Nothing else changes, so it's safe to run on every load and sync.
+ */
+export function capSrsGap(srs: MemorySrs): MemorySrs {
+  if (!srs.last_review || srs.state === State.New) return srs;
+  const cap = new Date(srs.last_review).getTime() + MAXIMUM_INTERVAL_DAYS * 86400000;
+  const due = new Date(srs.due).getTime();
+  if (!(due > cap)) return srs;
+  return { ...srs, due: new Date(cap).toISOString(), scheduled_days: Math.min(srs.scheduled_days, MAXIMUM_INTERVAL_DAYS) };
+}
+
+/** How likely the verse is still remembered right now (0 to 1), by FSRS. New cards count as 0. */
+export function retrievability(srs: MemorySrs, now: Date = new Date()): number {
+  if (srs.state === State.New) return 0;
+  return scheduler.get_retrievability(toFsrs(srs), now, false);
+}
+
 export function newSrs(now: Date = new Date()): MemorySrs {
   return fromFsrs(createEmptyCard(now));
 }
@@ -97,7 +116,8 @@ export function newSrs(now: Date = new Date()): MemorySrs {
 export function scheduleAll(srs: MemorySrs, now: Date): Record<Grade, MemorySrs> {
   const preview = scheduler.repeat(toFsrs(srs), now);
   const out = {} as Record<Grade, MemorySrs>;
-  for (const grade of GRADES) out[grade] = fromFsrs(preview[RATING[grade]].card);
+  // ts-fsrs keeps Hard < Good < Easy even past the maximum, so long gaps can run a day or two over.
+  for (const grade of GRADES) out[grade] = capSrsGap(fromFsrs(preview[RATING[grade]].card));
   return out;
 }
 

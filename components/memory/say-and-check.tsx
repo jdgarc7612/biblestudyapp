@@ -4,8 +4,8 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
 
-/** Classic retrieval practice: say the passage from memory, then reveal it and grade yourself. */
-export function FlashcardRecall({
+/** Unscored rehearsal in the guided first sitting. Nothing is recorded. */
+export function SayAndCheck({
   reference,
   text,
   onComplete,
