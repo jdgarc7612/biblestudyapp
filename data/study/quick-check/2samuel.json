@@ -1,0 +1,842 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "How do David and his men first respond to the report that Saul and Jonathan are dead?",
+        "right": "They mourn, weep, and fast for them and for Israel",
+        "wrong": [
+          "They celebrate Saul’s death and leave at once for his throne",
+          "They grieve for Jonathan but refuse to mourn the losses of Israel"
+        ],
+        "why": "David and his men grieve both for the men named in the report and for Israel’s wider loss.",
+        "v": 12
+      },
+      {
+        "q": "What does David want the people of Judah to do with his lament?",
+        "right": "Learn the lament known as the Song of the Bow",
+        "wrong": [
+          "Keep the words private among those who brought the news",
+          "Delay hearing the lament until Saul’s family has a new king"
+        ],
+        "why": "David orders that the lament be taught to Judah rather than left as an expression of his own grief.",
+        "v": 18
+      },
+      {
+        "q": "How does the lament ask the women of Israel to remember Saul?",
+        "right": "As someone who provided them with fine clothes and ornaments",
+        "wrong": [
+          "As someone who kept Judah’s share of the harvest for himself",
+          "As someone who could not provide for people outside his own house"
+        ],
+        "why": "David gives them a reason to mourn by recalling what Saul provided during his reign.",
+        "v": 24
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "How does David decide where to go when he asks whether to return to Judah?",
+        "right": "The Lord tells him to go to Hebron",
+        "wrong": [
+          "The elders of Judah tell him to return to Jerusalem first",
+          "Abner invites him to join Saul’s household at Mahanaim"
+        ],
+        "why": "David asks both whether he should go and which city he should go to; the Lord names Hebron.",
+        "v": 1
+      },
+      {
+        "q": "How is the kingdom divided after Saul’s death?",
+        "right": "Ish-bosheth rules Israel while Judah follows David",
+        "wrong": [
+          "David rules all Israel while Ish-bosheth has no kingdom",
+          "Ish-bosheth rules Judah while David leads the other tribes"
+        ],
+        "why": "Judah anoints David at Hebron, while Abner installs Saul’s son Ish-bosheth as king over Israel.",
+        "v": 10
+      },
+      {
+        "q": "What does Abner urge Joab to recognize about the continued fighting?",
+        "right": "It will end bitterly if the people keep pursuing their own brothers",
+        "wrong": [
+          "It will bring the two households together if it lasts a little longer",
+          "It should continue until the two kings can come to watch it"
+        ],
+        "why": "Abner appeals to the cost of continued fighting between people he describes as brothers.",
+        "v": 26
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What does Abner swear to bring about after his dispute with Ish-bosheth?",
+        "right": "Transfer the kingship from Saul’s house to David",
+        "wrong": [
+          "Give each of Saul’s sons a separate part of the kingdom",
+          "Bring David to serve as an adviser to Saul’s house"
+        ],
+        "why": "Abner’s vow is to help bring both Israel and Judah under David’s rule.",
+        "v": 10
+      },
+      {
+        "q": "What does David require before he will meet Abner to make an agreement?",
+        "right": "Abner must bring Michal, Saul’s daughter, back to him",
+        "wrong": [
+          "Abner must bring Ish-bosheth to Hebron with him",
+          "Abner must gather all the elders of Israel before the meeting"
+        ],
+        "why": "David makes Michal’s return a condition for seeing Abner.",
+        "v": 13
+      },
+      {
+        "q": "How does David respond publicly when Abner is killed?",
+        "right": "He calls for mourning and walks behind Abner’s funeral procession",
+        "wrong": [
+          "He forbids Judah to attend the funeral and sends Abner home",
+          "He asks Abner’s household to mourn but does not take part himself"
+        ],
+        "why": "David joins in mourning Abner, and his conduct shows the people he did not order Abner’s death.",
+        "v": 31
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "How does the news of Abner’s death affect Ish-bosheth and Israel?",
+        "right": "Ish-bosheth loses courage, and Israel is alarmed",
+        "wrong": [
+          "Ish-bosheth welcomes the news, and Israel rallies around him",
+          "Ish-bosheth chooses a new commander, and Israel takes courage"
+        ],
+        "why": "Abner’s death does not strengthen Saul’s house; it discourages Ish-bosheth and unsettles Israel.",
+        "v": 1
+      },
+      {
+        "q": "How is Mephibosheth related to Saul and Jonathan?",
+        "right": "He is Jonathan’s son and Saul’s grandson",
+        "wrong": [
+          "He is Saul’s son and Jonathan’s younger brother",
+          "He is Saul’s nephew and Jonathan’s cousin"
+        ],
+        "why": "The chapter introduces Mephibosheth as a young son of Jonathan when news of Saul and Jonathan arrives.",
+        "v": 4
+      },
+      {
+        "q": "How does David judge the deed that Rechab and Baanah present to him as good news?",
+        "right": "He calls it the killing of an innocent man, not a service to reward",
+        "wrong": [
+          "He accepts it as loyalty but keeps it hidden from the people",
+          "He says he cannot judge it without the elders of Saul’s house"
+        ],
+        "why": "The men expect to be welcomed, but David holds them accountable for what they did to Ish-bosheth.",
+        "v": 11
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "What do the tribes recall about David as they come to make him king?",
+        "right": "He led Israel even while Saul was king, and God called him to shepherd them",
+        "wrong": [
+          "He had ruled every tribe since Saul first chose him as successor",
+          "He had lived apart from Israel until the tribes invited him to rule"
+        ],
+        "why": "The tribes point both to David’s past leadership and to the Lord’s word about him.",
+        "v": 2
+      },
+      {
+        "q": "What does David do with the stronghold he takes at Jerusalem?",
+        "right": "He settles there and calls it the City of David",
+        "wrong": [
+          "He hands it to Saul’s household and returns to Hebron",
+          "He leaves it empty as a boundary between Israel and Judah"
+        ],
+        "why": "Jerusalem becomes David’s home and the place from which he builds up the city.",
+        "v": 9
+      },
+      {
+        "q": "For whose sake does David recognize that the Lord has exalted his kingdom?",
+        "right": "For the sake of His people Israel",
+        "wrong": [
+          "For the sake of Hiram’s house in Tyre",
+          "For the sake of David’s name alone"
+        ],
+        "why": "David sees that the Lord has established him as king for Israel’s benefit.",
+        "v": 12
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "questions": [
+      {
+        "q": "What question does David ask after becoming afraid to bring the ark farther?",
+        "right": "How can the ark of the Lord come to him?",
+        "wrong": [
+          "Who should be chosen to replace him as king?",
+          "How soon will the ark be sent back to the Philistines?"
+        ],
+        "why": "David’s fear makes him question bringing the ark to his city, and he leaves it elsewhere for a time.",
+        "v": 9
+      },
+      {
+        "q": "What happens while the ark stays with Obed-edom’s household?",
+        "right": "The Lord blesses Obed-edom and his household",
+        "wrong": [
+          "The household asks David to remove the ark before it blesses anyone",
+          "The household sends the ark away without telling David"
+        ],
+        "why": "The Lord’s blessing on the household leads David to bring the ark to his city with joy.",
+        "v": 11
+      },
+      {
+        "q": "What does David say about the celebration that Michal criticizes?",
+        "right": "He was celebrating before the Lord who appointed him over Israel",
+        "wrong": [
+          "He was celebrating so the people would honor him above the Lord",
+          "He agrees that he should have hidden his joy from the people"
+        ],
+        "why": "David tells Michal that his public celebration was directed to the Lord, not to impress her.",
+        "v": 21
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "questions": [
+      {
+        "q": "How does the Lord contrast His dwelling with the house David wants to build?",
+        "right": "He has moved with Israel in a tent rather than living in a house",
+        "wrong": [
+          "He has lived in a permanent house since Israel first left Egypt",
+          "He has asked each ruler to build a new house in a different city"
+        ],
+        "why": "The Lord recalls moving with Israel without requiring a permanent building.",
+        "v": 6
+      },
+      {
+        "q": "What promise turns David’s wish to build the Lord a house in the other direction?",
+        "right": "The Lord will establish a house for David",
+        "wrong": [
+          "The Lord will require David to finish His house before naming a successor",
+          "David will build a separate house for every tribe"
+        ],
+        "why": "Here the Lord promises to establish David’s household and line; David is not the only one speaking of building a house.",
+        "v": 11
+      },
+      {
+        "q": "How does David begin his prayer after Nathan tells him the Lord’s promises?",
+        "right": "He asks who he and his family are that God has brought him this far",
+        "wrong": [
+          "He claims that his family deserves the promises because of its standing",
+          "He asks the Lord to repeat the promises only after he builds a house"
+        ],
+        "why": "David begins with humility about himself and his family in light of what the Lord has already done.",
+        "v": 18
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "questions": [
+      {
+        "q": "Whom does the narrator credit for David’s success as he extends his rule?",
+        "right": "The Lord, who gives David victory wherever he goes",
+        "wrong": [
+          "The tribute of Moab, which David says makes him self-sufficient",
+          "Saul’s sons, whose support allows David to become king"
+        ],
+        "why": "The account says that the Lord gives David victory, a point it repeats later in the chapter.",
+        "v": 6
+      },
+      {
+        "q": "What does David do with the silver and gold he receives from the nations?",
+        "right": "He dedicates them to the Lord",
+        "wrong": [
+          "He sends them all back to their former owners",
+          "He divides them among his officials for private use"
+        ],
+        "why": "David sets apart the metals he receives together with what he had dedicated from other nations.",
+        "v": 11
+      },
+      {
+        "q": "What standard does the chapter use to describe how David rules Israel?",
+        "right": "He administers justice and righteousness for all his people",
+        "wrong": [
+          "He reserves his judgments for the people of Judah alone",
+          "He lets each commander decide what is right for the whole nation"
+        ],
+        "why": "After describing David’s victories, the account also describes his responsibility to govern justly.",
+        "v": 15
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "questions": [
+      {
+        "q": "Why does David look for a surviving member of Saul’s household?",
+        "right": "To show kindness for Jonathan’s sake",
+        "wrong": [
+          "To ask Saul’s household for more land near Jerusalem",
+          "To make Saul’s heirs renounce their claim to Israel in public"
+        ],
+        "why": "David’s search is for someone to whom he can show kindness because of Jonathan.",
+        "v": 1
+      },
+      {
+        "q": "What happens to the land that had belonged to Saul?",
+        "right": "David restores it to Mephibosheth",
+        "wrong": [
+          "David keeps it and gives Mephibosheth different land in Judah",
+          "David divides it among his court and returns only the animals"
+        ],
+        "why": "David promises Mephibosheth the property that had belonged to Saul.",
+        "v": 7
+      },
+      {
+        "q": "How is Mephibosheth treated at David’s table?",
+        "right": "He eats there like one of the king’s sons",
+        "wrong": [
+          "He eats there only when a visitor from Saul’s family is present",
+          "He is given a table of his own away from the king’s family"
+        ],
+        "why": "In addition to restoring the land, David gives Mephibosheth a continuing place at his own table.",
+        "v": 11
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "questions": [
+      {
+        "q": "Why does David send representatives to Hanun after Hanun’s father dies?",
+        "right": "He wants to show kindness because Hanun’s father had been kind to him",
+        "wrong": [
+          "He wants Hanun to pay a debt his father left behind",
+          "He wants Hanun to move his household to Jerusalem"
+        ],
+        "why": "David intends the visit as a response to Nahash’s past kindness and as comfort to the son.",
+        "v": 2
+      },
+      {
+        "q": "How do Hanun’s officials interpret David’s visit differently?",
+        "right": "They suspect the representatives have come to spy on the city",
+        "wrong": [
+          "They think David has come to ask Hanun for comfort",
+          "They assume David plans to replace the representatives with messengers from Tyre"
+        ],
+        "why": "The officials question David’s stated motive and persuade Hanun to treat the representatives with suspicion.",
+        "v": 3
+      },
+      {
+        "q": "How does Joab speak about the outcome when he urges courage?",
+        "right": "They should be courageous, and the Lord will do what seems good to Him",
+        "wrong": [
+          "They should wait because the Lord has guaranteed there will be no losses",
+          "They should claim the outcome for themselves before the conflict is over"
+        ],
+        "why": "Joab calls for courage for the people and their cities while leaving the outcome to the Lord.",
+        "v": 12
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "questions": [
+      {
+        "q": "What contrast does the opening make between David and the army?",
+        "right": "The army goes out, but David remains in Jerusalem",
+        "wrong": [
+          "David goes out first, while the army remains in Jerusalem",
+          "David and the army leave Jerusalem together at the start"
+        ],
+        "why": "While Joab and David’s forces go to war, the account places David in Jerusalem.",
+        "v": 1
+      },
+      {
+        "q": "Why does Uriah say he will not go home to eat, drink, and be with his wife?",
+        "right": "The ark and his fellow soldiers are staying out in temporary shelters",
+        "wrong": [
+          "He has been ordered to return to Jerusalem only to see his family later",
+          "His home belongs to someone else while he is serving in the army"
+        ],
+        "why": "Uriah contrasts the others’ conditions in the field with the comforts he would have at home.",
+        "v": 11
+      },
+      {
+        "q": "How does the narrator judge David’s actions after he brings Bathsheba into his house?",
+        "right": "What David has done displeases the Lord",
+        "wrong": [
+          "The Lord approves because David marries Bathsheba after mourning",
+          "The Lord leaves David’s actions without any judgment in the account"
+        ],
+        "why": "Whatever appears settled in David’s household, the chapter ends by saying what he has done displeases the Lord.",
+        "v": 27
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "questions": [
+      {
+        "q": "What wrong in Nathan’s story prompts David’s anger?",
+        "right": "A rich man takes a poor man’s only lamb instead of using his own flock",
+        "wrong": [
+          "A poor man refuses to share his lamb after taking from a rich flock",
+          "A traveler refuses the meal that two neighbors have agreed to provide"
+        ],
+        "why": "The rich man’s abundance makes his taking the one lamb from his poor neighbor especially unjust.",
+        "v": 4
+      },
+      {
+        "q": "How does David respond when Nathan confronts him with what he has done?",
+        "right": "He acknowledges that he has sinned against the Lord",
+        "wrong": [
+          "He denies being responsible for Uriah’s death",
+          "He demands that Nathan take the accusation to the elders first"
+        ],
+        "why": "After Nathan identifies David as the man in the story, David acknowledges his sin instead of defending himself.",
+        "v": 13
+      },
+      {
+        "q": "Why does David explain that he fasted while his child was still alive?",
+        "right": "He hoped the Lord might be gracious and let the child live",
+        "wrong": [
+          "He was trying to hide the child’s illness from his servants",
+          "He believed the servants would not tell him what had happened unless he fasted"
+        ],
+        "why": "David tells the servants that while the child lived, he still hoped the Lord might spare him.",
+        "v": 22
+      }
+    ]
+  },
+  {
+    "chapter": 13,
+    "questions": [
+      {
+        "q": "Where does Tamar live in the aftermath of Amnon’s abuse?",
+        "right": "In the home of her brother Absalom",
+        "wrong": [
+          "In a new household arranged for her by David",
+          "In the same house as Amnon but apart from his servants"
+        ],
+        "why": "The account says Tamar lives in Absalom’s house and describes the desolation she experiences.",
+        "v": 20
+      },
+      {
+        "q": "How does Jonadab correct the first report David hears from the feast?",
+        "right": "Only Amnon, not all the king’s sons, has died",
+        "wrong": [
+          "Absalom, not Amnon, is the only son who has died",
+          "Amnon is still alive, and the rest of David’s sons are with him"
+        ],
+        "why": "David initially hears that none of his sons survived; Jonadab says the loss is Amnon alone.",
+        "v": 32
+      },
+      {
+        "q": "Where does Absalom live after fleeing from David’s household?",
+        "right": "In Geshur, away from Jerusalem",
+        "wrong": [
+          "In Hebron among the elders of Judah",
+          "In Jerusalem with his brothers again"
+        ],
+        "why": "Absalom goes to Geshur and remains there for three years rather than returning immediately to David.",
+        "v": 38
+      }
+    ]
+  },
+  {
+    "chapter": 14,
+    "questions": [
+      {
+        "q": "What does the woman’s story say she stands to lose if her remaining son is taken?",
+        "right": "Her husband’s name and family line would not continue",
+        "wrong": [
+          "Her family would have to live in Geshur instead of Jerusalem",
+          "Her son would have to hand the household’s flock over to his brother"
+        ],
+        "why": "She describes her surviving son as the last ember that would otherwise be extinguished.",
+        "v": 7
+      },
+      {
+        "q": "What does the woman admit when David asks if Joab is behind her visit?",
+        "right": "Joab told her what to say",
+        "wrong": [
+          "Joab warned her not to bring the story to David",
+          "Joab heard the story only after she had finished telling it"
+        ],
+        "why": "David sees that someone has arranged the appeal, and the woman names Joab.",
+        "v": 19
+      },
+      {
+        "q": "What limit does David place on Absalom’s return to Jerusalem?",
+        "right": "Absalom may return home but may not come into David’s presence",
+        "wrong": [
+          "Absalom may see David but must live permanently outside the city",
+          "Absalom must live in the palace and stay away from his own house"
+        ],
+        "why": "Returning to Jerusalem does not immediately restore Absalom’s relationship with David.",
+        "v": 24
+      }
+    ]
+  },
+  {
+    "chapter": 15,
+    "questions": [
+      {
+        "q": "What result follows from Absalom’s conversations with people coming to the king for justice?",
+        "right": "He wins the hearts of the men of Israel",
+        "wrong": [
+          "He persuades them to stay away from every member of David’s family",
+          "He convinces David to close the gate where they have been coming"
+        ],
+        "why": "The narrator describes the effect of the appeals he hears as stealing the hearts of Israel’s men.",
+        "v": 6
+      },
+      {
+        "q": "Why does David excuse Ittai from having to go with him when he leaves Jerusalem?",
+        "right": "Ittai is a recent arrival, and David does not know where he will go",
+        "wrong": [
+          "Ittai has long stood against David and cannot be trusted",
+          "Ittai has already moved his household to David’s destination"
+        ],
+        "why": "David points out that Ittai has only just arrived and need not join him in an uncertain exile.",
+        "v": 20
+      },
+      {
+        "q": "Why does David ask Zadok to take the ark back into Jerusalem?",
+        "right": "If the Lord favors David, the Lord will bring him back to see it",
+        "wrong": [
+          "David plans to leave the ark behind because it no longer belongs to Israel",
+          "David wants Zadok to hide it until both men have left the country"
+        ],
+        "why": "David does not take the ark as a guarantee of his own return; he leaves that decision with the Lord.",
+        "v": 25
+      }
+    ]
+  },
+  {
+    "chapter": 16,
+    "questions": [
+      {
+        "q": "What use does Ziba give for the food he brings to David’s company?",
+        "right": "To feed David’s household and the people who grow weary",
+        "wrong": [
+          "To pay the soldiers for bringing David back to Jerusalem",
+          "To replace the offerings that were left beside the ark"
+        ],
+        "why": "Ziba describes the food and drink as provisions for people on the journey.",
+        "v": 2
+      },
+      {
+        "q": "Why does David let Shimei go on cursing rather than retaliate?",
+        "right": "He hopes the Lord may see his distress and repay him with good",
+        "wrong": [
+          "He believes Shimei is announcing a royal decree David must obey",
+          "He expects Shimei’s relatives to reward him for ignoring the insults"
+        ],
+        "why": "David leaves the outcome with the Lord, who may see his affliction and answer the curse with good.",
+        "v": 12
+      },
+      {
+        "q": "How does Hushai explain his presence when Absalom questions his loyalty?",
+        "right": "He says he serves the one chosen by the Lord and the people",
+        "wrong": [
+          "He says he has come to take David’s throne for himself",
+          "He says he has left David’s service to join Ahithophel’s household"
+        ],
+        "why": "Hushai answers Absalom with a statement about serving the leader chosen by the Lord and Israel.",
+        "v": 18
+      }
+    ]
+  },
+  {
+    "chapter": 17,
+    "questions": [
+      {
+        "q": "How does the narrator explain why Ahithophel’s advice is rejected?",
+        "right": "The Lord determines to overturn it and bring disaster on Absalom",
+        "wrong": [
+          "Ahithophel withdraws it when he hears Hushai’s advice",
+          "David sends a command that prevents the elders from hearing it"
+        ],
+        "why": "The account does not say the advice lacked merit; it says the Lord determined to frustrate it.",
+        "v": 14
+      },
+      {
+        "q": "How far does David’s group get after receiving the warning?",
+        "right": "By daybreak, everyone in the group has crossed the Jordan",
+        "wrong": [
+          "By daybreak, only David has crossed, and the others are still in Jerusalem",
+          "They return to Jerusalem and do not cross the Jordan at all"
+        ],
+        "why": "The chapter reports that everyone with David crosses the Jordan before morning.",
+        "v": 22
+      },
+      {
+        "q": "Why do Shobi, Machir, and Barzillai bring food to David and his people?",
+        "right": "They think the people are hungry, weary, and thirsty",
+        "wrong": [
+          "They expect David to repay them with grain from Jerusalem at once",
+          "They plan to collect food for the people David left in the city"
+        ],
+        "why": "The gifts answer the needs of people who have been traveling in the wilderness.",
+        "v": 29
+      }
+    ]
+  },
+  {
+    "chapter": 18,
+    "questions": [
+      {
+        "q": "What instruction does David give his commanders concerning Absalom?",
+        "right": "Deal gently with Absalom for David’s sake",
+        "wrong": [
+          "Leave Absalom in charge of David’s household until the king arrives",
+          "Let Absalom decide how to treat everyone coming against him"
+        ],
+        "why": "Whatever the conflict between David and his son, the army hears David ask the commanders to be gentle with him.",
+        "v": 5
+      },
+      {
+        "q": "What does David ask about when Ahimaaz brings news of victory?",
+        "right": "Whether Absalom is safe",
+        "wrong": [
+          "Whether Joab plans to remain outside the city",
+          "Whether the people will bring the ark back to David"
+        ],
+        "why": "For David, news of victory does not answer his main question about the safety of his son.",
+        "v": 29
+      },
+      {
+        "q": "How does David respond when he learns Absalom is dead?",
+        "right": "He weeps and wishes he had died instead of Absalom",
+        "wrong": [
+          "He leaves the city to celebrate with the returning men",
+          "He asks that the death not be announced until he reaches Jerusalem"
+        ],
+        "why": "David’s grief is so deep that he says he wishes he had died in his son’s place.",
+        "v": 33
+      }
+    ]
+  },
+  {
+    "chapter": 19,
+    "questions": [
+      {
+        "q": "What does Joab say David’s mourning has done to the people who defended him?",
+        "right": "It has humiliated the people who saved David and his household",
+        "wrong": [
+          "It has made the people confident that David values what they did",
+          "It has brought Absalom’s supporters into David’s service"
+        ],
+        "why": "Joab warns David that the returning men are being treated as if their service counted for nothing.",
+        "v": 5
+      },
+      {
+        "q": "How does Mephibosheth explain his earlier absence when David fled?",
+        "right": "He says his servant deceived him",
+        "wrong": [
+          "He says David had ordered him to remain behind",
+          "He says he intended to wait for Saul’s household to rule again"
+        ],
+        "why": "Mephibosheth gives a different account from Ziba’s, saying his servant deceived him while he meant to go with David.",
+        "v": 26
+      },
+      {
+        "q": "What does Barzillai ask for instead of going on to Jerusalem with David?",
+        "right": "To return home and die near his parents’ grave",
+        "wrong": [
+          "To be given Saul’s land but stay outside Jerusalem",
+          "To replace David’s servants with people from his own city"
+        ],
+        "why": "Barzillai chooses to return to his own city and asks David to show kindness to Chimham instead.",
+        "v": 37
+      }
+    ]
+  },
+  {
+    "chapter": 20,
+    "questions": [
+      {
+        "q": "How does Judah respond when other Israelites follow Sheba away from David?",
+        "right": "The men of Judah stay with David to Jerusalem",
+        "wrong": [
+          "The men of Judah are the first to go after Sheba",
+          "The men of Judah urge David to wait for Sheba before traveling"
+        ],
+        "why": "The chapter contrasts Israel’s departure with Judah’s continued loyalty during David’s return.",
+        "v": 2
+      },
+      {
+        "q": "How does the woman from Abel describe the people Joab is threatening?",
+        "right": "As peaceable and faithful in Israel",
+        "wrong": [
+          "As members of an independent nation outside Israel",
+          "As a city that has always opposed David and Judah"
+        ],
+        "why": "She appeals to Joab on behalf of a peaceful, faithful part of Israel rather than an enemy people.",
+        "v": 19
+      },
+      {
+        "q": "What happens to Joab’s army once the dispute with the city is resolved?",
+        "right": "They withdraw from the city, and Joab returns to Jerusalem",
+        "wrong": [
+          "They stay outside the city while Joab replaces its leaders",
+          "They move into the city, and Joab makes it his permanent home"
+        ],
+        "why": "The siege ends: the men disperse, and Joab returns to David in Jerusalem.",
+        "v": 22
+      }
+    ]
+  },
+  {
+    "chapter": 21,
+    "questions": [
+      {
+        "q": "What reason does the Lord give when David asks about the famine?",
+        "right": "Saul’s house bears bloodguilt for what Saul did to the Gibeonites",
+        "wrong": [
+          "The Gibeonites have refused to share their harvest with Israel",
+          "David has not brought the ark back to Jerusalem after a journey"
+        ],
+        "why": "When David seeks the Lord about the famine, the answer points to Saul’s guilt over the killing of the Gibeonites.",
+        "v": 1
+      },
+      {
+        "q": "Why does David spare Mephibosheth, the son of Jonathan?",
+        "right": "Because of the oath David and Jonathan had sworn before the Lord",
+        "wrong": [
+          "Because Mephibosheth was the last person still serving the Gibeonites",
+          "Because Saul had made David swear never to help Jonathan’s family"
+        ],
+        "why": "David honors the oath with Jonathan when he spares Jonathan’s son.",
+        "v": 7
+      },
+      {
+        "q": "Why do David’s men ask him not to go out with them into battle again?",
+        "right": "They want to protect him as the lamp of Israel",
+        "wrong": [
+          "They no longer want any king to lead Israel",
+          "They are waiting for David to choose a new king from their own ranks"
+        ],
+        "why": "The men fear losing David and describe him as Israel’s lamp, giving their request a reason beyond his fatigue.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 22,
+    "questions": [
+      {
+        "q": "Where does David say his cry for help reaches when he is in distress?",
+        "right": "The Lord hears his cry from His temple",
+        "wrong": [
+          "It reaches the ears of the king of a neighboring nation",
+          "Only David’s closest friends hear him cry"
+        ],
+        "why": "The song depicts David calling to the Lord and being heard before the account of God’s response.",
+        "v": 7
+      },
+      {
+        "q": "How does David describe what the Lord does with his darkness?",
+        "right": "The Lord is his lamp and lights his darkness",
+        "wrong": [
+          "The Lord gives him a shelter where the darkness no longer matters",
+          "The Lord tells him to wait in darkness until someone else brings a light"
+        ],
+        "why": "The image of the lamp expresses the Lord making light where David faces darkness.",
+        "v": 29
+      },
+      {
+        "q": "Where does David say he will praise the Lord for what He has done?",
+        "right": "Among the nations",
+        "wrong": [
+          "Only where his own household can hear him",
+          "Only in the places he visited before becoming king"
+        ],
+        "why": "David’s thanksgiving and singing extend beyond his household to the nations.",
+        "v": 50
+      }
+    ]
+  },
+  {
+    "chapter": 23,
+    "questions": [
+      {
+        "q": "Who does David say speaks through him in his last words?",
+        "right": "The Spirit of the Lord",
+        "wrong": [
+          "The elders who anointed him at Hebron",
+          "The commanders named later in the chapter"
+        ],
+        "why": "David describes his words as coming from the Lord’s Spirit, not merely from his own reflection.",
+        "v": 2
+      },
+      {
+        "q": "What picture does David use for someone who rules justly in the fear of God?",
+        "right": "Morning light and new grass after rain",
+        "wrong": [
+          "An evening shadow covering a field that cannot grow",
+          "A closed gate that keeps all the people in one city"
+        ],
+        "why": "The poem brings together dawn, brightness, rain, and new growth to picture just rule.",
+        "v": 4
+      },
+      {
+        "q": "Why does David refuse to drink the water his men bring from Bethlehem?",
+        "right": "They risked their lives to bring it, so he pours it out to the Lord",
+        "wrong": [
+          "He believes their account of where the water came from is false",
+          "He plans to save it for a later journey rather than drink it then"
+        ],
+        "why": "David treats the water as too costly to drink because of the lives his men put at risk.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 24,
+    "questions": [
+      {
+        "q": "What concern does Joab raise before carrying out David’s census?",
+        "right": "Why the king wants a count when the Lord can multiply his troops",
+        "wrong": [
+          "Whether the people will ask him to count only Judah",
+          "Whether David wants the census kept secret from the commanders"
+        ],
+        "why": "Joab wishes for the Lord to increase the troops and asks why the king wants to count them.",
+        "v": 3
+      },
+      {
+        "q": "How does David respond after the counting is complete?",
+        "right": "His conscience troubles him, and he asks the Lord to forgive his sin",
+        "wrong": [
+          "He says the result proves there was no need to consult the Lord",
+          "He blames Joab alone for a decision he himself did not make"
+        ],
+        "why": "David recognizes the wrongdoing as his own and asks the Lord to take away his guilt.",
+        "v": 10
+      },
+      {
+        "q": "Why does David insist on paying for what Araunah offers him?",
+        "right": "He will not give the Lord an offering that costs him nothing",
+        "wrong": [
+          "He plans to sell the property to another family later",
+          "He will accept the site only if Araunah gives him the whole city"
+        ],
+        "why": "David refuses the free gift because he does not want to offer the Lord what has cost him nothing.",
+        "v": 24
+      }
+    ]
+  }
+]
