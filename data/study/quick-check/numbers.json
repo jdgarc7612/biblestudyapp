@@ -1,0 +1,1262 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "Who was included in the main census at Sinai?",
+        "right": "Men at least twenty years old who could serve in Israel’s army",
+        "wrong": [
+          "All the firstborn sons, from one month old",
+          "Only the heads of Israel’s clans"
+        ],
+        "why": "This count was for those old enough and able to serve in the army.",
+        "v": 3
+      },
+      {
+        "q": "How were Moses and Aaron helped with the count?",
+        "right": "A leader from each of twelve tribes helped represent his people",
+        "wrong": [
+          "Each tribe counted itself without involving Moses or Aaron",
+          "The Levites counted the entire assembly on their own"
+        ],
+        "why": "The count was led by Moses and Aaron with help from the twelve representatives.",
+        "v": 44
+      },
+      {
+        "q": "What work was given to the Levites instead of counting them with the army?",
+        "right": "Caring for the tabernacle and carrying it when Israel moved",
+        "wrong": [
+          "Keeping the count and training the other tribes for battle",
+          "Choosing the camp’s location and leading the march"
+        ],
+        "why": "Rather than being listed with the army, the Levites were assigned the tabernacle.",
+        "v": 50
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "What stood at the center of the camp while families gathered under their banners?",
+        "right": "The Tent of Meeting",
+        "wrong": [
+          "The camp of Judah",
+          "The tribal leaders’ meeting place"
+        ],
+        "why": "The tribes camped around the Tent of Meeting, leaving space between them and the tent.",
+        "v": 2
+      },
+      {
+        "q": "Which group led the way when the camp moved?",
+        "right": "The divisions under Judah’s standard",
+        "wrong": [
+          "The divisions under Reuben’s standard",
+          "The divisions under Ephraim’s standard"
+        ],
+        "why": "Judah’s group set out first, before the groups under Reuben and Ephraim.",
+        "v": 9
+      },
+      {
+        "q": "How did the arrangement of the camp carry over into travel?",
+        "right": "The groups kept their order, with the Tent of Meeting in the middle",
+        "wrong": [
+          "The group farthest from the tent was moved to the center",
+          "All the tribes moved ahead while the tent followed behind"
+        ],
+        "why": "The Levites and tent traveled in the middle, and each group kept its assigned place.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "How did the Levites’ work relate to Aaron and the people?",
+        "right": "They helped Aaron by serving at the tent on behalf of the people",
+        "wrong": [
+          "They replaced Aaron’s family as Israel’s priests",
+          "They represented the people in the census for military service"
+        ],
+        "why": "The Levites served at the tent for Aaron and the congregation, but the priesthood stayed with Aaron’s sons.",
+        "v": 7
+      },
+      {
+        "q": "Why does the LORD say Israel’s firstborn belong to Him?",
+        "right": "He set them apart for Himself when He struck Egypt’s firstborn",
+        "wrong": [
+          "They had already been serving at the Tent of Meeting",
+          "Each tribe had promised them when it camped at Sinai"
+        ],
+        "why": "The LORD links His claim on Israel’s firstborn to what happened in Egypt.",
+        "v": 13
+      },
+      {
+        "q": "Why was a redemption payment needed even after the Levites were set apart?",
+        "right": "There were more Israelite firstborn males than Levites",
+        "wrong": [
+          "Some tribes did not bring their livestock to be counted",
+          "Aaron and his sons could not be counted as priests"
+        ],
+        "why": "The Levites stood in for the firstborn, and the payment covered the difference in the counts.",
+        "v": 46
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "What had to happen before the Kohathites carried the sacred objects?",
+        "right": "Aaron and his sons had to finish covering them",
+        "wrong": [
+          "The Gershonites had to deliver them to the edge of camp",
+          "Eleazar had to have all the objects counted again"
+        ],
+        "why": "Aaron’s household prepared the sacred objects before the Kohathites carried them.",
+        "v": 15
+      },
+      {
+        "q": "Which parts of the tent were assigned to the Gershonites?",
+        "right": "The curtains and coverings",
+        "wrong": [
+          "The frames and posts",
+          "The covered holy furnishings"
+        ],
+        "why": "The Gershonites carried the fabric and coverings; the chapter gives the frames and holy objects to other groups.",
+        "v": 25
+      },
+      {
+        "q": "What was the shared purpose of the count across the three Levite clans?",
+        "right": "To identify people able to serve and transport the Tent of Meeting",
+        "wrong": [
+          "To include every firstborn in the tabernacle service",
+          "To select which families would become priests"
+        ],
+        "why": "The men counted were in the service age range and received particular tasks and loads.",
+        "v": 47
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "What reason does this chapter give for keeping the camp ceremonially clean?",
+        "right": "The LORD dwells among the people in the camp",
+        "wrong": [
+          "The families are about to change where they camp",
+          "The priests are preparing for a new census"
+        ],
+        "why": "The instruction is tied to God’s presence among Israel, not to travel or registration.",
+        "v": 3
+      },
+      {
+        "q": "Along with confessing a wrong against someone, what was the guilty person to do?",
+        "right": "Repay the person in full and add a fifth",
+        "wrong": [
+          "Repay the loss but only after a priest demanded it",
+          "Give a fifth of the value in place of repayment"
+        ],
+        "why": "Confession does not replace repair: the person wronged receives the full value plus a fifth.",
+        "v": 7
+      },
+      {
+        "q": "Does a husband’s suspicion by itself settle whether his wife was unfaithful in this law?",
+        "right": "No, the law also describes suspicion when she has done no wrong",
+        "wrong": [
+          "Yes, suspicion is treated the same as witnessed wrongdoing",
+          "No, but the law only deals with cases where there is a witness"
+        ],
+        "why": "The text distinguishes a suspicion from proven wrongdoing and expressly includes a possible false suspicion.",
+        "v": 14
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "questions": [
+      {
+        "q": "What was the purpose of making a Nazirite vow?",
+        "right": "To set oneself apart to the LORD for a time",
+        "wrong": [
+          "To enter the priesthood in Aaron’s place",
+          "To be counted among the Levites"
+        ],
+        "why": "The vow was a special commitment to the LORD that a man or woman could make.",
+        "v": 2
+      },
+      {
+        "q": "How did the vow affect a person’s hair during the period of separation?",
+        "right": "They let it grow until the period ended",
+        "wrong": [
+          "They kept it shaved throughout the vow",
+          "They cut it when the congregation gathered each month"
+        ],
+        "why": "The uncut hair marked the period of separation to the LORD.",
+        "v": 5
+      },
+      {
+        "q": "Who does the chapter say actually blesses Israel when the priests speak the blessing?",
+        "right": "The LORD blesses the people",
+        "wrong": [
+          "Moses blesses the people through the priests",
+          "Each person blesses the rest of their own family"
+        ],
+        "why": "Aaron and his sons speak the blessing, but the LORD says that He will bless Israel.",
+        "v": 27
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "questions": [
+      {
+        "q": "Why were the Kohathites not given any of the carts brought by the leaders?",
+        "right": "Their sacred loads were to be carried on their shoulders",
+        "wrong": [
+          "They had already received carts at the census",
+          "They stayed at the altar while the others traveled"
+        ],
+        "why": "Their duties called for carrying the holy objects in a different way.",
+        "v": 9
+      },
+      {
+        "q": "How were the tribal leaders’ dedication offerings presented?",
+        "right": "One leader brought his offering each day",
+        "wrong": [
+          "All leaders combined their gifts into one offering on the first day",
+          "The leaders presented gifts in groups by camp division"
+        ],
+        "why": "The offerings were presented on successive days, one tribal leader at a time.",
+        "v": 11
+      },
+      {
+        "q": "Where did Moses hear the LORD’s voice when he entered the tent?",
+        "right": "From between the cherubim above the ark’s mercy seat",
+        "wrong": [
+          "From the doorway where the leaders had offered their gifts",
+          "From the altar that had just been dedicated"
+        ],
+        "why": "The chapter closes with Moses hearing the LORD from over the ark inside the tent.",
+        "v": 89
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "questions": [
+      {
+        "q": "Which area was Aaron told to light with the lamps?",
+        "right": "The area in front of the lampstand",
+        "wrong": [
+          "The area behind the lampstand",
+          "The courtyard outside the tent"
+        ],
+        "why": "The placement of the lamps was meant to illuminate the area directly in front of the stand.",
+        "v": 2
+      },
+      {
+        "q": "What prepared the Levites to begin serving at the tent?",
+        "right": "They were cleansed and presented as an offering to the LORD",
+        "wrong": [
+          "They each brought a gift from a tribal leader",
+          "They took over the altar from Aaron’s sons"
+        ],
+        "why": "The Levites did not begin service until after their cleansing and presentation.",
+        "v": 15
+      },
+      {
+        "q": "What could Levites do after retiring from regular tent work?",
+        "right": "Assist the Levites who still performed the work",
+        "wrong": [
+          "Continue the same regular duties until a successor arrived",
+          "Serve only in Aaron’s priestly duties"
+        ],
+        "why": "Retirement ended their regular work, not their ability to help their brothers.",
+        "v": 26
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "questions": [
+      {
+        "q": "What provision was made for people kept from Passover by uncleanness or travel?",
+        "right": "They could observe it at a later appointed time",
+        "wrong": [
+          "They could observe it whenever they returned to camp",
+          "They were to wait for the following year"
+        ],
+        "why": "The answer gives people in these situations another appointed date in the second month.",
+        "v": 10
+      },
+      {
+        "q": "What rule applied if a foreign resident wanted to keep Passover?",
+        "right": "The same Passover statute applied to residents and native Israelites",
+        "wrong": [
+          "Foreign residents kept Passover only in the second month",
+          "Foreign residents could attend but not fully observe it"
+        ],
+        "why": "The LORD provides one set of Passover rules for both groups.",
+        "v": 14
+      },
+      {
+        "q": "What did Israel do if the cloud stayed over the tent longer than expected?",
+        "right": "They stayed camped until the cloud lifted",
+        "wrong": [
+          "They moved when their supplies began to run low",
+          "They sent the tribes ahead but left the tent behind"
+        ],
+        "why": "Their schedule depended on the cloud, even if it stayed in place for a long time.",
+        "v": 22
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "questions": [
+      {
+        "q": "How did the people know whether the whole assembly or only its leaders should gather?",
+        "right": "Both trumpets called everyone; one called only the leaders",
+        "wrong": [
+          "One trumpet called everyone; both called only the leaders",
+          "The same signal called both groups, but they met in different places"
+        ],
+        "why": "The number of trumpets sounded distinguished the leaders’ summons from everyone’s.",
+        "v": 4
+      },
+      {
+        "q": "Why does the chapter mention the Kohathites’ arrival separately from the tent’s arrival?",
+        "right": "The tent was to be set up before they arrived with the sacred objects",
+        "wrong": [
+          "They had to arrive first to show the other clans where to camp",
+          "The holy objects had to be set out before anyone carried the tent"
+        ],
+        "why": "The groups’ order made it possible to set up the tabernacle before its holy objects arrived.",
+        "v": 21
+      },
+      {
+        "q": "What practical help did Moses ask of Hobab on the journey?",
+        "right": "Help the people know where to camp in the wilderness",
+        "wrong": [
+          "Make the trumpets used to call the people together",
+          "Carry the ark as the camp moved"
+        ],
+        "why": "Moses asks Hobab to stay because he knows the wilderness and can guide them to camping places.",
+        "v": 31
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "questions": [
+      {
+        "q": "What contrast drives the people’s complaint about food?",
+        "right": "They remember a variety of food in Egypt but see only manna now",
+        "wrong": [
+          "They had abundant meat in the wilderness but none in Egypt",
+          "They have grain in the camp but no way to grind it"
+        ],
+        "why": "They look back to Egypt’s food and resent the manna they have now.",
+        "v": 6
+      },
+      {
+        "q": "How did the LORD respond when Moses said the burden was too much to carry alone?",
+        "right": "He shared the Spirit with elders who would help Moses lead",
+        "wrong": [
+          "He told Moses to place the whole burden on Aaron’s sons",
+          "He sent Moses away and gave Joshua sole responsibility"
+        ],
+        "why": "The elders receive the Spirit so Moses no longer bears responsibility for the people by himself.",
+        "v": 17
+      },
+      {
+        "q": "How does Moses answer Joshua’s request to stop Eldad and Medad?",
+        "right": "He wishes all the LORD’s people would receive the Spirit and prophesy",
+        "wrong": [
+          "He tells Joshua to make them stop until they come to the tent",
+          "He agrees that prophecy should be kept to Moses and his attendants"
+        ],
+        "why": "Moses does not treat their prophesying in the camp as a threat to his role.",
+        "v": 29
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "questions": [
+      {
+        "q": "What claim do Miriam and Aaron make as they criticize Moses?",
+        "right": "The LORD speaks through them as well as through Moses",
+        "wrong": [
+          "The LORD once spoke through Moses but no longer does",
+          "The LORD gives dreams only to people outside Moses’ family"
+        ],
+        "why": "They question Moses’ distinctive place by pointing to the LORD speaking through them as well.",
+        "v": 2
+      },
+      {
+        "q": "How does the LORD distinguish His speech to Moses from speech through visions and dreams?",
+        "right": "He speaks with Moses directly and clearly",
+        "wrong": [
+          "He speaks with Moses only through Aaron",
+          "He gives Moses riddles to explain to the people"
+        ],
+        "why": "The LORD contrasts His direct speech to Moses with the dreams and visions described earlier.",
+        "v": 8
+      },
+      {
+        "q": "How does Miriam’s time outside the camp affect Israel’s travel?",
+        "right": "The camp stays put until she returns",
+        "wrong": [
+          "The camp goes on while Aaron stays behind with her",
+          "The camp moves to the next stop to wait for her"
+        ],
+        "why": "The entire camp waits for Miriam to be brought back before setting out.",
+        "v": 15
+      }
+    ]
+  },
+  {
+    "chapter": 13,
+    "questions": [
+      {
+        "q": "Besides finding out about the people and cities, what did Moses want the scouts to bring back?",
+        "right": "Some of the fruit of the land",
+        "wrong": [
+          "A message from one of the city leaders",
+          "A record of the land the cities owned"
+        ],
+        "why": "Moses asks the scouts to assess the soil and bring back fruit, not just a report on defenses.",
+        "v": 20
+      },
+      {
+        "q": "What makes the scouts’ initial report both encouraging and alarming?",
+        "right": "The land is fruitful, but its people are strong and its cities fortified",
+        "wrong": [
+          "The land is dry, but its cities are small and easy to enter",
+          "The land is fertile, but the scouts cannot find any settled cities"
+        ],
+        "why": "They bring back fruit, yet report strong inhabitants and fortified cities.",
+        "v": 28
+      },
+      {
+        "q": "How does Caleb respond to the report about the land?",
+        "right": "He urges Israel to go up and take possession of it",
+        "wrong": [
+          "He wants the scouts to go back for stronger proof first",
+          "He advises the people to look for land somewhere else"
+        ],
+        "why": "Caleb urges the people to advance, unlike the scouts who say the inhabitants are too strong.",
+        "v": 30
+      }
+    ]
+  },
+  {
+    "chapter": 14,
+    "questions": [
+      {
+        "q": "What do the frightened Israelites propose after hearing the report?",
+        "right": "Choose a leader and return to Egypt",
+        "wrong": [
+          "Have Moses negotiate a different route into Canaan",
+          "Send Joshua and Caleb back with a second team"
+        ],
+        "why": "They propose turning back under a new leader rather than entering the land.",
+        "v": 4
+      },
+      {
+        "q": "What is the LORD’s answer to Moses’ plea, without cancelling the judgment on that generation?",
+        "right": "He pardons them, but that generation will not take possession of the land",
+        "wrong": [
+          "He promises that everyone will enter as soon as they leave camp",
+          "He refuses to pardon anyone, including Caleb and Joshua"
+        ],
+        "why": "The LORD grants Moses’ plea for pardon, but the people who rejected entry still face its consequences.",
+        "v": 20
+      },
+      {
+        "q": "Why does Moses tell the people not to go up after they admit their sin?",
+        "right": "The LORD is not with them in this attempt",
+        "wrong": [
+          "They must wait until the scouts return again",
+          "Caleb and Joshua have decided against entering the land"
+        ],
+        "why": "Going up against the LORD’s command is not the same as trusting Him, even after they admit their sin.",
+        "v": 42
+      }
+    ]
+  },
+  {
+    "chapter": 15,
+    "questions": [
+      {
+        "q": "How were resident foreigners treated under the offering statutes in this passage?",
+        "right": "The same statute applied to them and to native Israelites",
+        "wrong": [
+          "They could join in only if a tribe offered on their behalf",
+          "They followed a separate offering statute with different gifts"
+        ],
+        "why": "The law gives Israel and the foreign residents the same rule for these offerings.",
+        "v": 16
+      },
+      {
+        "q": "What distinction is made between unintentional wrongdoing and doing wrong defiantly?",
+        "right": "The laws provide for forgiveness of errors but treat defiance as contempt",
+        "wrong": [
+          "Defiance and error are both treated as mistakes once admitted",
+          "Only wrongdoing by the whole congregation can ever be forgiven"
+        ],
+        "why": "The passage provides for unintentional errors, but calls defiance a rejection of the LORD’s word.",
+        "v": 30
+      },
+      {
+        "q": "What were the tassels on Israel’s garments meant to help the people do?",
+        "right": "Remember and obey the LORD’s commands",
+        "wrong": [
+          "Identify the leaders responsible for each tribe",
+          "Remember the place where their clan should camp"
+        ],
+        "why": "Seeing the tassels was meant to remind the wearer to obey instead of following their own inclinations.",
+        "v": 39
+      }
+    ]
+  },
+  {
+    "chapter": 16,
+    "questions": [
+      {
+        "q": "What does Moses say Korah’s fellow Levites are seeking beyond the service they already have?",
+        "right": "The priesthood",
+        "wrong": [
+          "Leadership over all the tribal camps",
+          "An inheritance of fields and vineyards"
+        ],
+        "why": "The Levites already serve at the tabernacle, but Moses says they want the priesthood as well.",
+        "v": 10
+      },
+      {
+        "q": "Why was the altar overlaid with metal from the censers?",
+        "right": "To remind Israel that offering incense was not open to outsiders",
+        "wrong": [
+          "To honor the leaders who brought the censers",
+          "To show which clans would carry the altar"
+        ],
+        "why": "The overlay serves as a reminder that this priestly duty belonged to Aaron’s descendants.",
+        "v": 40
+      },
+      {
+        "q": "How does Aaron respond when the congregation is struck by a plague?",
+        "right": "He goes among the people and makes atonement for them",
+        "wrong": [
+          "He withdraws from the people and waits with Moses",
+          "He asks the people to present their case to the camp leaders"
+        ],
+        "why": "Aaron goes into the assembly rather than staying apart, and the plague stops.",
+        "v": 48
+      }
+    ]
+  },
+  {
+    "chapter": 17,
+    "questions": [
+      {
+        "q": "Whose name was put on the staff representing Levi?",
+        "right": "Aaron’s",
+        "wrong": [
+          "Moses’",
+          "Eleazar’s"
+        ],
+        "why": "Levi was represented by Aaron’s staff among the staffs of the tribal leaders.",
+        "v": 3
+      },
+      {
+        "q": "What did Moses find when he returned to the tent the next day?",
+        "right": "Aaron’s staff had sprouted, blossomed, and produced almonds",
+        "wrong": [
+          "The staff of every tribal leader had sprouted",
+          "The other staffs were missing, and Aaron’s was unchanged"
+        ],
+        "why": "The LORD’s choice was made visible by what happened to Aaron’s staff.",
+        "v": 8
+      },
+      {
+        "q": "Why was Aaron’s staff returned to the tent instead of being taken home?",
+        "right": "It was to remain a sign to put an end to the grumbling",
+        "wrong": [
+          "It was to become the model for each leader’s new staff",
+          "It was to be taken out again for every new census"
+        ],
+        "why": "The staff was kept as a lasting sign aimed at ending the people’s rebellion.",
+        "v": 10
+      }
+    ]
+  },
+  {
+    "chapter": 18,
+    "questions": [
+      {
+        "q": "What work remained the responsibility of Aaron and his sons rather than the other Levites?",
+        "right": "Serving as priests at the altar and inside the veil",
+        "wrong": [
+          "Giving every tribe its portion of the inheritance",
+          "Providing all the offerings from their own households"
+        ],
+        "why": "The Levites assist at the tent, but altar duties and service inside the veil are priestly responsibilities.",
+        "v": 7
+      },
+      {
+        "q": "What did the Levites receive for their work at the Tent of Meeting?",
+        "right": "Israel’s tithes as their inheritance",
+        "wrong": [
+          "An extra portion of the land assigned by lot",
+          "The whole share of offerings reserved for Aaron’s household"
+        ],
+        "why": "The LORD gives the Levites tithes in return for their service instead of a tribal land inheritance.",
+        "v": 21
+      },
+      {
+        "q": "What were the Levites to do with the tithes they received?",
+        "right": "Present the best portion as an offering to the LORD",
+        "wrong": [
+          "Keep the entire tithe because it paid for their work",
+          "Pass along only what their households could not use"
+        ],
+        "why": "The Levites themselves give from what they receive, and the portion they present is to be the best.",
+        "v": 29
+      }
+    ]
+  },
+  {
+    "chapter": 19,
+    "questions": [
+      {
+        "q": "Why were the ashes kept rather than discarded?",
+        "right": "They were for preparing the water of purification",
+        "wrong": [
+          "They were for marking the borders of the camp",
+          "They were for relighting the lamps at the tent"
+        ],
+        "why": "The ashes had a continuing purpose in Israel’s ceremonial purification.",
+        "v": 9
+      },
+      {
+        "q": "Who was affected when a person died in a tent?",
+        "right": "People already inside and people who entered afterward",
+        "wrong": [
+          "Only the people present when the person died",
+          "Only the nearest relatives who entered the tent"
+        ],
+        "why": "The law applies to both those already inside and those who come into the tent.",
+        "v": 14
+      },
+      {
+        "q": "Why does the chapter treat refusing purification as more than a private matter?",
+        "right": "It says unresolved uncleanness defiles the LORD’s sanctuary",
+        "wrong": [
+          "It delays selecting the next leader for the camp",
+          "It makes the family responsible for the death"
+        ],
+        "why": "The chapter links a person’s uncleanness to the sanctuary among the people.",
+        "v": 20
+      }
+    ]
+  },
+  {
+    "chapter": 20,
+    "questions": [
+      {
+        "q": "Why does the LORD say Moses and Aaron will not lead Israel into the land?",
+        "right": "They did not trust Him to show His holiness before the people",
+        "wrong": [
+          "They brought the congregation to the rock too soon",
+          "They let the people drink before serving the livestock"
+        ],
+        "why": "Even though water comes from the rock, the LORD says Moses and Aaron failed to honor Him before Israel.",
+        "v": 12
+      },
+      {
+        "q": "How does Israel respond when Edom refuses passage through its land?",
+        "right": "They turn away from Edom’s territory",
+        "wrong": [
+          "They remain on the King’s Highway and pass through anyway",
+          "They settle in Edom after promising to pay for water"
+        ],
+        "why": "Edom’s refusal stands, and Israel turns away rather than taking the proposed route.",
+        "v": 21
+      },
+      {
+        "q": "How does the chapter show that Aaron’s priestly role passes to Eleazar?",
+        "right": "Moses puts Aaron’s priestly garments on Eleazar",
+        "wrong": [
+          "The congregation selects Eleazar after the mourning period",
+          "Aaron gives Eleazar the staff used at the rock"
+        ],
+        "why": "Eleazar receives Aaron’s priestly garments on Mount Hor before Aaron dies.",
+        "v": 28
+      }
+    ]
+  },
+  {
+    "chapter": 21,
+    "questions": [
+      {
+        "q": "How does the journey around Edom affect the people’s attitude?",
+        "right": "They grow impatient and speak against God and Moses",
+        "wrong": [
+          "They welcome the longer journey because it leads to better food",
+          "They ask the king of Edom to lead them into Canaan"
+        ],
+        "why": "The detour tests the people’s patience, and their complaints turn against God and Moses.",
+        "v": 4
+      },
+      {
+        "q": "What happens in the account to someone bitten who looks at the bronze serpent?",
+        "right": "The person lives",
+        "wrong": [
+          "The person must still stay outside the camp for seven days",
+          "The person lives only if Moses is present when they look"
+        ],
+        "why": "In this episode, looking at the bronze serpent is the response the LORD gives to those bitten.",
+        "v": 9
+      },
+      {
+        "q": "What unexpected response does the chapter record when Israel reaches the well at Beer?",
+        "right": "Israel sings about the well",
+        "wrong": [
+          "Israel argues over which tribe owns the well",
+          "Israel leaves the well without stopping"
+        ],
+        "why": "The LORD says He will give the people water, and the next verse records their song.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 22,
+    "questions": [
+      {
+        "q": "Why does Balak want Balaam to curse Israel?",
+        "right": "He hopes to overcome a people he regards as too strong for him",
+        "wrong": [
+          "He hopes to convince the Israelites to help him against Midian",
+          "He wants Balaam to settle a dispute about grazing land"
+        ],
+        "why": "Balak sees Israel’s strength and hopes a curse will give him the advantage.",
+        "v": 6
+      },
+      {
+        "q": "What explains the donkey’s behavior once Balaam’s eyes are opened?",
+        "right": "She had been seeing the angel in the road before Balaam could see him",
+        "wrong": [
+          "She was trying to return to Balak’s messengers behind her",
+          "She had sensed that the other travelers were about to change direction"
+        ],
+        "why": "Balaam finally sees the angel whom the donkey had been trying to avoid.",
+        "v": 31
+      },
+      {
+        "q": "What limit does the angel place on Balaam when he lets him continue?",
+        "right": "He must speak only what the angel tells him",
+        "wrong": [
+          "He must let Balak decide whether to bless or curse Israel",
+          "He may speak freely as long as he refuses payment"
+        ],
+        "why": "Balaam can continue with the men, but he does not have freedom to choose his message.",
+        "v": 35
+      }
+    ]
+  },
+  {
+    "chapter": 23,
+    "questions": [
+      {
+        "q": "Why does Balaam say he cannot do what Balak first asked?",
+        "right": "God has not cursed Israel, so Balaam cannot curse them",
+        "wrong": [
+          "Balak has not shown him anyone from the camp",
+          "Israel has already agreed to leave Moab"
+        ],
+        "why": "Balaam’s words are constrained by what God has said about Israel.",
+        "v": 8
+      },
+      {
+        "q": "What does Balak change after the first blessing, hoping to get a different result?",
+        "right": "He takes Balaam where only the edge of Israel’s camp is visible",
+        "wrong": [
+          "He sends Balaam to deliver the message to Israel in person",
+          "He has Balaam wait at the same spot until Israel leaves"
+        ],
+        "why": "Balak hopes a different vantage point and a partial view of Israel will change the outcome.",
+        "v": 13
+      },
+      {
+        "q": "How does the second oracle answer Balak’s hope for a reversal?",
+        "right": "God’s promise stands, and Balaam cannot undo His blessing",
+        "wrong": [
+          "God’s blessing will stand only if Israel remains in sight",
+          "God has left it up to Balaam to decide how to speak"
+        ],
+        "why": "The second oracle ties the unchangeable blessing to God’s keeping His word.",
+        "v": 20
+      }
+    ]
+  },
+  {
+    "chapter": 24,
+    "questions": [
+      {
+        "q": "What happens as Balaam looks out at Israel camped by tribes?",
+        "right": "The Spirit of God comes upon him",
+        "wrong": [
+          "Israel sends tribal leaders out to meet him",
+          "Balak speaks a blessing over the camp first"
+        ],
+        "why": "The Spirit comes upon Balaam as he sees the tribes, and he delivers his next oracle.",
+        "v": 2
+      },
+      {
+        "q": "How does Balak respond after Balaam blesses Israel for the third time?",
+        "right": "He sends Balaam home without the reward he had promised",
+        "wrong": [
+          "He pays Balaam but asks him not to speak publicly again",
+          "He changes his mind and asks Balaam to bless Moab instead"
+        ],
+        "why": "Balak calls off the promised reward because Balaam has again blessed his enemies.",
+        "v": 11
+      },
+      {
+        "q": "How does Balaam frame the star and scepter in his final prophecy about Israel?",
+        "right": "They point ahead to a ruler, not someone presently in view",
+        "wrong": [
+          "They describe the gifts Balak had planned to give him",
+          "They explain why Israel’s tribes pitched their tents in that order"
+        ],
+        "why": "The star and scepter are described as still to come, and the oracle speaks of a ruler from Jacob.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 25,
+    "questions": [
+      {
+        "q": "How does Israel’s involvement with the Moabites turn into a matter of worship?",
+        "right": "Israelites go to the sacrifices and bow to the Moabites’ gods",
+        "wrong": [
+          "Israelites bring their own offerings to the Tent of Meeting",
+          "Israelites ask the Moabites to honor the LORD in their camp"
+        ],
+        "why": "The invitation to share the sacrifices leads the Israelites to join in worshiping other gods.",
+        "v": 2
+      },
+      {
+        "q": "Where is the congregation when the man brings the woman before them?",
+        "right": "Weeping at the entrance to the Tent of Meeting",
+        "wrong": [
+          "Meeting to divide the land among the tribes",
+          "Preparing to set out from Shittim under their banners"
+        ],
+        "why": "The chapter contrasts the man’s public action with the people gathered in grief at the tent.",
+        "v": 6
+      },
+      {
+        "q": "What does the LORD say His covenant of peace with Phinehas will mean for his descendants?",
+        "right": "They will have a lasting priesthood",
+        "wrong": [
+          "They will receive a separate territory among the tribes",
+          "They will lead Israel’s assembly in place of Moses"
+        ],
+        "why": "The covenant is described as a permanent priesthood for Phinehas and his descendants.",
+        "v": 13
+      }
+    ]
+  },
+  {
+    "chapter": 26,
+    "questions": [
+      {
+        "q": "How does this census affect the size of a tribe’s land inheritance?",
+        "right": "Larger tribes receive more land and smaller tribes receive less",
+        "wrong": [
+          "Every tribe receives an equal-sized territory",
+          "The smallest tribes receive the largest territories"
+        ],
+        "why": "The allotment is by lot, but the amount of land reflects the number registered for a tribe.",
+        "v": 54
+      },
+      {
+        "q": "Why is the count of the Levites kept separate from the count of the other tribes?",
+        "right": "They are not given a land inheritance among the other tribes",
+        "wrong": [
+          "They are grouped only by the land military leaders choose for them",
+          "They are not listed in family groups in this chapter"
+        ],
+        "why": "The Levites are registered separately because they do not share the same type of inheritance.",
+        "v": 62
+      },
+      {
+        "q": "What does comparing this census with the one at Sinai reveal?",
+        "right": "Caleb and Joshua are the only survivors from the earlier count",
+        "wrong": [
+          "Most of the people counted at Sinai appear again in this count",
+          "The only leaders still counted from Sinai are Moses and Aaron"
+        ],
+        "why": "The two counts show the change of generation that the LORD had announced in the wilderness.",
+        "v": 65
+      }
+    ]
+  },
+  {
+    "chapter": 27,
+    "questions": [
+      {
+        "q": "Why do Zelophehad’s daughters ask for property among their father’s brothers?",
+        "right": "They do not want their father’s name to disappear because he has no son",
+        "wrong": [
+          "They want to start a new clan apart from their father’s brothers",
+          "They want their brothers to receive property outside the tribe"
+        ],
+        "why": "Their request is for their father’s share to remain connected to his name in the clan.",
+        "v": 4
+      },
+      {
+        "q": "What rule for Israel follows from the LORD’s answer to the daughters?",
+        "right": "If a man dies with no son, his inheritance passes to his daughter",
+        "wrong": [
+          "If a man dies with no son, his inheritance passes first to his brothers",
+          "If a man dies with no son, his share returns to the whole tribe"
+        ],
+        "why": "The LORD grants the daughters’ request and gives a rule that applies beyond their case.",
+        "v": 8
+      },
+      {
+        "q": "Why does Moses ask the LORD to appoint someone over the congregation?",
+        "right": "So the people will not be left without a leader to guide them",
+        "wrong": [
+          "So he will be able to enter the land alongside that leader",
+          "So Eleazar can stop serving at the Tent of Meeting"
+        ],
+        "why": "Moses asks for someone to lead the people, comparing an unguided congregation to sheep without a shepherd.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 28,
+    "questions": [
+      {
+        "q": "How are the regular daily burnt offerings spread through the day?",
+        "right": "One is in the morning and the other at twilight",
+        "wrong": [
+          "Both are in the morning, before other offerings",
+          "One is at midday and the other at twilight"
+        ],
+        "why": "The two regular lamb offerings mark the morning and twilight.",
+        "v": 4
+      },
+      {
+        "q": "What happens to the usual daily offering on the Sabbath?",
+        "right": "It continues alongside an additional Sabbath offering",
+        "wrong": [
+          "It is replaced entirely by the Sabbath offering",
+          "It is moved to the following day"
+        ],
+        "why": "The Sabbath offering adds to the daily offering instead of replacing it.",
+        "v": 10
+      },
+      {
+        "q": "What accompanies the new-grain offering at the Feast of Weeks?",
+        "right": "A sacred assembly and a pause from regular work",
+        "wrong": [
+          "A seven-day feast of unleavened bread",
+          "A change to the usual daily offering"
+        ],
+        "why": "Firstfruits at the Feast of Weeks has its own sacred assembly, with no regular work.",
+        "v": 26
+      }
+    ]
+  },
+  {
+    "chapter": 29,
+    "questions": [
+      {
+        "q": "What does the chapter especially call for on the tenth day of the seventh month?",
+        "right": "The people are to humble themselves at a sacred assembly",
+        "wrong": [
+          "The people are to sound trumpets for the first day of the month",
+          "The people are to begin the seven-day feast"
+        ],
+        "why": "The tenth day has a distinct emphasis on humbling themselves, between the trumpet day and the later feast.",
+        "v": 7
+      },
+      {
+        "q": "What pattern do the bull offerings follow over the seven days of the feast?",
+        "right": "The number of bulls falls by one each day",
+        "wrong": [
+          "The number of bulls stays the same each day",
+          "The number of bulls rises as the feast goes on"
+        ],
+        "why": "The count begins at thirteen and reaches seven by the seventh day, while the other animals mentioned stay the same.",
+        "v": 32
+      },
+      {
+        "q": "How do appointed festival offerings relate to voluntary or vowed offerings?",
+        "right": "They are presented in addition to those offerings",
+        "wrong": [
+          "They take the place of those offerings for the month",
+          "They are presented only if no one has made a vow"
+        ],
+        "why": "The closing instruction keeps the appointed offerings distinct from vows and freewill gifts.",
+        "v": 39
+      }
+    ]
+  },
+  {
+    "chapter": 30,
+    "questions": [
+      {
+        "q": "What responsibility does a man take on when he pledges something to the LORD?",
+        "right": "He must keep his word and do what he promised",
+        "wrong": [
+          "He must have a priest approve it before it can bind him",
+          "He may replace it with another pledge whenever he wants"
+        ],
+        "why": "The law opens by saying that a man who makes a vow must carry it out.",
+        "v": 2
+      },
+      {
+        "q": "How does the chapter treat a vow made by a widow or divorced woman?",
+        "right": "It is binding on her",
+        "wrong": [
+          "It must be approved by her former husband’s family",
+          "It is binding only if her father first hears it and stays silent"
+        ],
+        "why": "The chapter states directly that these vows are binding without giving the family exceptions described in other cases.",
+        "v": 9
+      },
+      {
+        "q": "In the case of a married woman’s vow, what does the text say her husband’s silence does?",
+        "right": "It confirms the vow",
+        "wrong": [
+          "It leaves the vow suspended until he speaks",
+          "It automatically cancels the vow"
+        ],
+        "why": "Under this law, not objecting when he hears the vow is treated as confirmation.",
+        "v": 14
+      }
+    ]
+  },
+  {
+    "chapter": 31,
+    "questions": [
+      {
+        "q": "What had to happen before the soldiers could return to the camp?",
+        "right": "They had to become ceremonially clean",
+        "wrong": [
+          "Their return had to wait until a new leader was appointed",
+          "They had to distribute what they brought back before entering"
+        ],
+        "why": "The chapter separates returning from battle from being ready to reenter the camp.",
+        "v": 24
+      },
+      {
+        "q": "Who shared in what was taken from Midian?",
+        "right": "The troops and the rest of the congregation",
+        "wrong": [
+          "Only the troops who fought and their commanders",
+          "Only the Levites and the heads of the tribes"
+        ],
+        "why": "The division includes the community as well as the troops that went out.",
+        "v": 27
+      },
+      {
+        "q": "What became of the gold the commanders offered at the end?",
+        "right": "It was placed in the Tent of Meeting as a memorial before the LORD",
+        "wrong": [
+          "It was added to the soldiers’ shares as a reward",
+          "It was set aside to help mark the borders of the land"
+        ],
+        "why": "Moses and Eleazar receive the gold and take it into the tent as a remembrance for Israel.",
+        "v": 54
+      }
+    ]
+  },
+  {
+    "chapter": 32,
+    "questions": [
+      {
+        "q": "Why do the Gadites and Reubenites want to stay on this side of the Jordan?",
+        "right": "The land is suitable for the livestock they own",
+        "wrong": [
+          "Its cities have already been assigned to them by lot",
+          "They have been told to serve at the Tent of Meeting there"
+        ],
+        "why": "They ask for an inheritance there because it suits their herds and flocks.",
+        "v": 4
+      },
+      {
+        "q": "What worries Moses about their first request?",
+        "right": "It could discourage the rest of Israel from entering the land",
+        "wrong": [
+          "It would stop Eleazar from making offerings",
+          "It would put their own livestock too far from water"
+        ],
+        "why": "Moses hears a risk of discouraging the other tribes, as the scouts’ report did earlier.",
+        "v": 7
+      },
+      {
+        "q": "What agreement allows them to receive a territory east of the Jordan?",
+        "right": "They will cross and help the other tribes take possession first",
+        "wrong": [
+          "They will trade away their livestock for land west of the river",
+          "They will remain with their families while the other tribes cross"
+        ],
+        "why": "Moses makes the east-side inheritance conditional on the men first helping the rest of Israel.",
+        "v": 29
+      }
+    ]
+  },
+  {
+    "chapter": 33,
+    "questions": [
+      {
+        "q": "How does Moses organize the record of Israel’s journey?",
+        "right": "By stages, each listed from its starting point",
+        "wrong": [
+          "By the tribe that led each year’s travel",
+          "By the length of each stay, from longest to shortest"
+        ],
+        "why": "The chapter follows the successive places Israel set out from at the LORD’s command.",
+        "v": 2
+      },
+      {
+        "q": "Where does the journey list bring Israel just before the instructions about Canaan?",
+        "right": "The plains of Moab by the Jordan, across from Jericho",
+        "wrong": [
+          "The land of Edom just outside its capital",
+          "The camp at Sinai by the mountain of the LORD"
+        ],
+        "why": "The itinerary ends with Israel camped across the Jordan from Jericho, where Moses receives the instructions.",
+        "v": 48
+      },
+      {
+        "q": "What was to determine the size of each clan’s inheritance alongside the drawing of lots?",
+        "right": "Larger clans were to receive more land and smaller clans less",
+        "wrong": [
+          "Each clan was to receive the same area regardless of its size",
+          "Older clans were to receive more land than newer ones"
+        ],
+        "why": "The lot assigned an inheritance, but the amount of land was tied to the size of the clan.",
+        "v": 54
+      }
+    ]
+  },
+  {
+    "chapter": 34,
+    "questions": [
+      {
+        "q": "Which natural feature forms the western boundary of the land described?",
+        "right": "The coast of the Great Sea",
+        "wrong": [
+          "The course of the Jordan River",
+          "The shore of the Salt Sea"
+        ],
+        "why": "The coastline defines the western edge, while the Jordan is part of the eastern border.",
+        "v": 6
+      },
+      {
+        "q": "Why does the land within these boundaries go to nine and a half tribes?",
+        "right": "The other two and a half tribes already received land east of the Jordan",
+        "wrong": [
+          "The other two and a half tribes chose not to receive an inheritance",
+          "The other two and a half tribes are being asked to divide the land first"
+        ],
+        "why": "The allotment inside Canaan does not include the tribes whose land was already given across the Jordan.",
+        "v": 15
+      },
+      {
+        "q": "Besides Eleazar and Joshua, who is appointed to help divide the land?",
+        "right": "One leader from each tribe",
+        "wrong": [
+          "One priest from each family of Levi",
+          "One representative from each city of refuge"
+        ],
+        "why": "The LORD names tribal leaders to take part in distributing the land.",
+        "v": 18
+      }
+    ]
+  },
+  {
+    "chapter": 35,
+    "questions": [
+      {
+        "q": "How were Israel’s tribes to share the duty of providing towns for the Levites?",
+        "right": "Tribes with larger inheritances were to give more towns",
+        "wrong": [
+          "Every tribe was to give the same number of towns",
+          "Only the tribes east of the Jordan were to give towns"
+        ],
+        "why": "The number of towns a tribe gave was proportional to the size of its inheritance.",
+        "v": 8
+      },
+      {
+        "q": "Why could someone who killed unintentionally flee to a city of refuge?",
+        "right": "To be protected from the avenger until the assembly heard the case",
+        "wrong": [
+          "To avoid having the assembly consider what happened",
+          "To transfer the case to the nearest tribe automatically"
+        ],
+        "why": "The city provided protection before trial; it did not substitute for a hearing.",
+        "v": 12
+      },
+      {
+        "q": "What limit does the law put on a verdict that would put someone to death?",
+        "right": "It cannot rest on the testimony of a single witness",
+        "wrong": [
+          "It cannot be made if a witness belongs to the accused person’s tribe",
+          "It can be made without witnesses if a relative demands it"
+        ],
+        "why": "The law explicitly rules out a death sentence based on one witness alone.",
+        "v": 30
+      }
+    ]
+  },
+  {
+    "chapter": 36,
+    "questions": [
+      {
+        "q": "What concern do the clan leaders raise about the daughters’ inheritance?",
+        "right": "It could pass to another tribe if they married into that tribe",
+        "wrong": [
+          "It could be taken away if they remained unmarried",
+          "It could revert to the Levites at the next census"
+        ],
+        "why": "They worry that land allotted to their tribe will become part of a different tribe’s inheritance.",
+        "v": 3
+      },
+      {
+        "q": "What choice does the decision leave to Zelophehad’s daughters?",
+        "right": "They may choose whom to marry from within their father’s tribe",
+        "wrong": [
+          "They must marry the men the clan leaders name",
+          "They may marry into any tribe if they give up the inheritance"
+        ],
+        "why": "The decision leaves the choice of husband to each daughter within one tribal boundary.",
+        "v": 6
+      },
+      {
+        "q": "What does the outcome show about the daughters’ land?",
+        "right": "It remains with their father’s tribe after their marriages",
+        "wrong": [
+          "It is divided among the neighboring tribes after their marriages",
+          "It is returned to the whole assembly for a new drawing of lots"
+        ],
+        "why": "By marrying within clans descended from Manasseh, the daughters retain the inheritance within their tribe.",
+        "v": 12
+      }
+    ]
+  }
+]
