@@ -25,6 +25,11 @@ import {
 import {
   addCard,
   migrateCard,
+  scoreRecallAttempt,
+  undoMemoryRecall,
+  type RecallAttempt,
+  type RecallResult,
+  type SessionKind,
   type MemoryCard,
   type MemoryList,
   type MemoryMethod,
@@ -312,8 +317,9 @@ interface AppState {
   /** Adds several (a pack); returns how many were new. */
   addManyToMemoryDeck: (cards: NewMemoryCard[]) => number;
   removeFromMemoryDeck: (id: string) => void;
-  /** Saves a graded card (the session works out the new state with lib/memory.ts). */
-  saveGradedCard: (card: MemoryCard) => void;
+  /** Score and save one completed attempt against the current copy of the card. */
+  saveMemoryAttempt: (id: string, kind: SessionKind, attempt: RecallAttempt, now: Date) =>
+    { before: MemoryCard; result: RecallResult } | undefined;
   /** Puts a card back exactly as it was (undo in a session). */
   restoreMemoryCard: (card: MemoryCard) => void;
   setCardCollections: (id: string, collections: string[]) => void;
@@ -619,15 +625,19 @@ export const useAppStore = create<AppState>()(
           deletedCardIds: [...state.deletedCardIds.filter((d) => d !== id), id].slice(-500),
         })),
 
-      saveGradedCard: (card) => {
-        set((state) => ({ memoryDeck: state.memoryDeck.map((c) => (c.id === card.id ? card : c)) }));
+      saveMemoryAttempt: (id, kind, attempt, now) => {
+        const before = get().memoryDeck.find((c) => c.id === id);
+        if (!before) return undefined;
+        const result = scoreRecallAttempt(before, kind, attempt, now);
+        set((state) => ({ memoryDeck: state.memoryDeck.map((c) => (c.id === id ? result.card : c)) }));
         get().logMemoryEngagement();
-        track("memory_card", card.id);
+        track("memory_card", id);
+        return { before, result };
       },
 
       restoreMemoryCard: (card) =>
         set((state) => ({
-          memoryDeck: state.memoryDeck.map((c) => (c.id === card.id ? { ...card, updatedAt: Date.now() } : c)),
+          memoryDeck: state.memoryDeck.map((c) => (c.id === card.id ? undoMemoryRecall(card, new Date()) : c)),
         })),
 
       setCardCollections: (id, collections) =>

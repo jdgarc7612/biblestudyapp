@@ -261,14 +261,14 @@ export function MemoryPanel() {
       <Sheet
         visible={methodOpen}
         title="Default method"
-        subtitle="Sessions start with this. You can switch on any verse before you answer."
+        subtitle="Extra practice starts here. Reviews start with Flashcard, and you can switch to a cue if you need one."
         onClose={() => setMethodOpen(false)}
         options={METHODS.map((m) => ({
           key: m.id,
           label: m.label,
           sub: m.sub,
           icon: m.icon,
-          selected: memoryMethod === m.id,
+          selected: (memoryMethod === "type" ? "flashcard" : memoryMethod) === m.id,
           onPress: () => {
             setMemoryMethod(m.id);
             setMethodOpen(false);

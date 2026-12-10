@@ -1,50 +1,49 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "../../components/safe-area-view";
 
 import { FirstLetterRecall, TIERS, type LetterTier } from "../../components/memory/first-letter-recall";
-import { FlashcardRecall } from "../../components/memory/flashcard-recall";
-import { GradeButtons } from "../../components/memory/grade-buttons";
 import { LearnFlow } from "../../components/memory/learn-flow";
 import { ListenRecall } from "../../components/memory/listen-recall";
 import { METHODS, STITCH_METHOD } from "../../components/memory/methods";
 import { ReciteRecall } from "../../components/memory/recite-recall";
 import { ReferenceQuiz } from "../../components/memory/reference-quiz";
 import { StitchRecall } from "../../components/memory/stitch-recall";
-import { clearTypingDraft, TypingRecall } from "../../components/memory/typing-recall";
+import { TypingRecall } from "../../components/memory/typing-recall";
 import { WordBankRecall, type BlankLevel } from "../../components/memory/word-bank-recall";
 import { WordOrderRecall } from "../../components/memory/word-order-recall";
 import { getPack } from "../../data/study/memory-packs";
 import {
   buildReviewQueue,
   canStitch,
+  displayMemoryMethod,
   isDue,
   isNew,
   isPerfectSession,
+  optionalReferenceCard,
   passageMembers,
   passageOrder,
-  previewOutcomes,
   smartMethod,
   sortDeck,
   stitchOrder,
   type MemoryCard,
   type MemoryMethod,
   type RecallMethod,
+  type RecallResult,
   type SessionKind,
 } from "../../lib/memory";
 import type { Grade } from "../../lib/srs";
-import { gradeHaptic } from "../../lib/haptics";
 import { sessionRecap, type SessionRecap } from "../../lib/session-recap";
 import { formatWait, formatWaitSpoken } from "../../lib/srs";
-import { suggestGradeFromAccuracy } from "../../lib/verse-diff";
 import { useAppStore } from "../../store/useAppStore";
 import { AI_PURPLE } from "../../constants/ai";
 
 const BLUE = "#4A6FA5";
 
-type Exercise = Exclude<MemoryMethod, "smart">;
+type Exercise = Exclude<MemoryMethod, "smart" | "type">;
+type CheckedAttempt = { at: Date; method: RecallMethod; result: RecallResult };
 
 const LEVELS: { id: BlankLevel; label: string }[] = [
   { id: "light", label: "A few" },
@@ -60,22 +59,43 @@ const LEVELS: { id: BlankLevel; label: string }[] = [
  *   further out.
  * A long passage and its verses are kept together in order wherever they come up.
  */
+type SessionParams = { mode?: string; ids?: string; collection?: string; passage?: string; fresh?: string; exercise?: string };
+
 export default function MemorySessionScreen() {
+  const params = useLocalSearchParams<SessionParams>();
+  // Snapshot only after the saved deck is loaded. A cold web link must not freeze an empty queue.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const off = useAppStore.persist.onFinishHydration(() => setReady(true));
+    if (useAppStore.persist.hasHydrated()) setReady(true);
+    return off;
+  }, []);
+  if (!ready) {
+    return (
+      <SafeAreaView className="flex-1 items-center justify-center bg-white dark:bg-gray-900">
+        <ActivityIndicator accessibilityLabel="Opening Memory" color={BLUE} />
+      </SafeAreaView>
+    );
+  }
+  const sessionKey = JSON.stringify([params.mode, params.ids, params.collection, params.passage, params.fresh, params.exercise]);
+  return <MemorySession key={sessionKey} params={params} />;
+}
+
+function MemorySession({ params }: { params: SessionParams }) {
   const router = useRouter();
-  const params = useLocalSearchParams<{ mode?: string; ids?: string; collection?: string; passage?: string }>();
   const kind: SessionKind = params.mode === "practice" ? "practice" : "review";
 
   const memoryDeck = useAppStore((s) => s.memoryDeck);
   const defaultMethod = useAppStore((s) => s.memoryMethod);
   const memoryLists = useAppStore((s) => s.memoryLists);
   const currentStreak = useAppStore((s) => s.currentMemoryStreak);
-  const saveGradedCard = useAppStore((s) => s.saveGradedCard);
+  const saveMemoryAttempt = useAppStore((s) => s.saveMemoryAttempt);
   const markMemoryReviewDone = useAppStore((s) => s.markMemoryReviewDone);
   const restoreMemoryCard = useAppStore((s) => s.restoreMemoryCard);
   const awardPerfectRecallBonus = useAppStore((s) => s.awardPerfectRecallBonus);
 
   // The queue is fixed when the session opens, so grading never reshuffles it.
-  const queue = useMemo(() => {
+  const [queue] = useState(() => {
     const deck = useAppStore.getState().memoryDeck;
     if (kind === "review") return stitchOrder(buildReviewQueue(deck), deck);
     if (params.passage) return passageOrder(params.passage, deck);
@@ -85,7 +105,7 @@ export default function MemorySessionScreen() {
     }
     const pool = params.collection ? deck.filter((c) => c.collections.includes(params.collection!)) : deck;
     return stitchOrder(sortDeck(pool).map((c) => c.id), deck);
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  });
 
   const [index, setIndex] = useState(0);
   const [history, setHistory] = useState<{ before: MemoryCard; grade: Grade; accuracy?: number }[]>([]);
@@ -96,11 +116,23 @@ export default function MemorySessionScreen() {
   const [chosen, setChosen] = useState<Exercise | null>(null);
   const [level, setLevel] = useState<BlankLevel>("more");
   const [tier, setTier] = useState<LetterTier>(1);
-  const [result, setResult] = useState<{ accuracy?: number; at: Date } | null>(null);
+  const [checked, setChecked] = useState<CheckedAttempt | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const resetCard = () => {
+  const [retry, setRetry] = useState<"off" | "typing" | "done">("off");
+  const usedHelp = useRef(false);
+  const [helpTaken, setHelpTaken] = useState(false);
+  const markHelp = () => {
+    usedHelp.current = true;
+    setHelpTaken(true);
+  };
+  const savedAttempt = useRef(false);
+  const resetCard = (alreadySawAnswer = false) => {
+    usedHelp.current = alreadySawAnswer;
+    setHelpTaken(alreadySawAnswer);
+    savedAttempt.current = false;
     setChosen(null);
-    setResult(null);
+    setChecked(null);
+    setRetry("off");
     setAttempt((a) => a + 1);
   };
 
@@ -109,11 +141,26 @@ export default function MemorySessionScreen() {
   const passageWarm =
     !!card && canStitch(card) && (params.passage === card.id || passageMembers(card, memoryDeck).some((m) => history.some((h) => h.before.id === m.id)));
   const pickFor = (c: MemoryCard): Exercise => {
+    // Real reviews always have a way to graduate from clues to unaided recall.
+    if (kind === "review") return "flashcard";
+    if (params.exercise === "reference") return "reference";
     if (passageWarm) return "stitch";
-    if (defaultMethod === "smart" || defaultMethod === "stitch") return smartMethod(c);
-    return defaultMethod;
+    if (defaultMethod === "smart" || defaultMethod === "stitch") {
+      const pick = displayMemoryMethod(smartMethod(c));
+      // Remembering the address is an optional exercise, never an automatic detour.
+      return pick === "reference" || pick === "smart" ? "flashcard" : pick;
+    }
+    return defaultMethod === "type" ? "flashcard" : defaultMethod;
   };
-  const method: Exercise | "learn" = !card ? "flashcard" : learning ? "learn" : (chosen ?? pickFor(card));
+  const method: Exercise | "learn" =
+    checked ? (checked.method === "type" ? "flashcard" : checked.method)
+      : !card ? "flashcard" : learning ? "learn" : (chosen ?? pickFor(card));
+  const chooseMethod = (next: Exercise) => {
+    if (method === next) return;
+    if (method !== "flashcard" || next !== "flashcard") markHelp();
+    setChosen(next);
+    setAttempt((a) => a + 1);
+  };
 
   // Smart sets the cue level from how the verse is doing.
   useEffect(() => {
@@ -123,51 +170,63 @@ export default function MemorySessionScreen() {
     setTier(card.srs.scheduled_days >= 21 ? 2 : weak ? 0 : 1);
   }, [card?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const recallMethod: RecallMethod = method;
-  const outcomes = useMemo(
-    () => (card && result ? previewOutcomes(card, kind, recallMethod, result.at, result.accuracy) : null),
-    [card, result, kind, recallMethod]
-  );
-  const suggested = result?.accuracy !== undefined ? suggestGradeFromAccuracy(result.accuracy) : undefined;
+  const finishAttempt = (accuracy?: number) => {
+    if (!card || savedAttempt.current) return;
+    savedAttempt.current = true;
+    const at = new Date();
+    const saved = saveMemoryAttempt(card.id, kind, { method, accuracy, usedHelp: usedHelp.current }, at);
+    if (!saved) return;
+    const { before, result } = saved;
+    setChecked({ at, method, result });
+    setHistory((h) => [...h, { before, grade: result.grade, accuracy: result.accuracy }]);
+  };
 
-  const grade = (g: Grade) => {
-    if (!card || !outcomes) return;
-    clearTypingDraft(card.id);
-    saveGradedCard(outcomes[g].card);
-    setHistory((h) => [...h, { before: card, grade: g, accuracy: result?.accuracy }]);
-    gradeHaptic(g === "again");
-    setIndex((i) => i + 1);
+  const nextCard = () => {
+    setIndex(index + 1);
     resetCard();
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
   };
 
   const undo = () => {
-    const last = history[history.length - 1];
+    if (isComplete) return;
+    const last = history.at(-1);
     if (!last) return;
     restoreMemoryCard(last.before);
     setHistory((h) => h.slice(0, -1));
-    setIndex((i) => Math.max(0, i - 1));
-    resetCard();
+    setIndex(checked ? index : Math.max(0, index - 1));
+    // Undo can restore scheduling, not erase having seen the answer.
+    resetCard(true);
   };
 
   const bonusChecked = useRef(false);
   useEffect(() => {
     if (!isComplete || bonusChecked.current || kind !== "review") return;
     bonusChecked.current = true;
-    // Finishing Review (or opening it with nothing due) puts Home's reminder away for today.
-    markMemoryReviewDone();
-    if (isPerfectSession(history)) awardPerfectRecallBonus();
-  }, [isComplete, kind, history, awardPerfectRecallBonus, markMemoryReviewDone]);
+    // If a due verse was only practiced with clues, don't hide that it still needs a review.
+    const onlyPracticedDue = history.some(({ before, accuracy }) =>
+      accuracy === undefined && isDue(before) && useAppStore.getState().memoryDeck.some((c) => c.id === before.id && isDue(c))
+    );
+    if (!onlyPracticedDue) markMemoryReviewDone();
+    if (history.length === queue.length && isPerfectSession(history)) awardPerfectRecallBonus();
+  }, [isComplete, kind, history, queue.length, awardPerfectRecallBonus, markMemoryReviewDone]);
 
   const close = () => (router.canGoBack() ? router.back() : router.replace({ pathname: "/study", params: { section: "memory" } }));
   const done = () => router.dismissTo({ pathname: "/study", params: { section: "memory" } });
-  const openInRead = () =>
-    card &&
+  const leavingForHelp = () => {
+    markHelp();
+    if (!checked && method === "flashcard") setAttempt((a) => a + 1);
+  };
+  const openInRead = () => {
+    if (!card) return;
+    leavingForHelp();
     router.push({
       pathname: "/read/[book]/[chapter]",
       params: { book: card.book, chapter: String(card.chapter), v: String(card.start), ...(card.end !== card.start ? { e: String(card.end) } : {}) },
     });
-  const askAbout = () =>
-    card &&
+  };
+  const askAbout = () => {
+    if (!card) return;
+    leavingForHelp();
     router.push({
       pathname: "/ai",
       params: {
@@ -177,6 +236,7 @@ export default function MemorySessionScreen() {
         question: "Help me understand this verse so I can memorize it. Suggest a memory aid that doesn't change its meaning.",
       },
     });
+  };
 
   const sessionTitle =
     kind === "review"
@@ -188,12 +248,21 @@ export default function MemorySessionScreen() {
           : "Practice";
   // Typing recall: once the keyboard is up, scroll so the Check button sits above it.
   const scrollRef = useRef<ScrollView>(null);
+  const keyboardScroll = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clearKeyboardScroll = () => {
+    if (keyboardScroll.current) clearTimeout(keyboardScroll.current);
+  };
+  useEffect(() => () => clearKeyboardScroll(), []);
   const showCheckButton = () => {
-    setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 300);
+    clearKeyboardScroll();
+    keyboardScroll.current = setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 300);
   };
 
   // The reference quiz asks for the address, so it stays hidden until answered.
-  const hideReference = method === "reference" && !result;
+  const hideReference = method === "reference" && !checked;
+  const bonus = isComplete && kind === "review" && history.length > 0 && currentStreak > 0 && currentStreak % 3 === 0
+    ? optionalReferenceCard(memoryDeck, queue)
+    : null;
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top", "bottom"]}>
@@ -212,13 +281,13 @@ export default function MemorySessionScreen() {
           </View>
           <Pressable
             onPress={undo}
-            disabled={history.length === 0}
+            disabled={history.length === 0 || isComplete}
             hitSlop={12}
             accessibilityRole="button"
-            accessibilityLabel="Undo last grade"
-            accessibilityState={{ disabled: history.length === 0 }}
+            accessibilityLabel="Undo the last recall result"
+            accessibilityState={{ disabled: history.length === 0 || isComplete }}
             className="p-1 active:opacity-60"
-            style={{ opacity: history.length === 0 ? 0 : 1 }}
+            style={{ opacity: history.length === 0 || isComplete ? 0 : 1 }}
           >
             <Ionicons name="arrow-undo" size={22} color={BLUE} />
           </Pressable>
@@ -235,21 +304,25 @@ export default function MemorySessionScreen() {
           kind={kind}
           reviewed={history.length}
           recap={sessionRecap(
-            history.map((h) => ({ id: h.before.id, grade: h.grade })),
+            history.filter((h) => h.accuracy !== undefined).map((h) => ({ id: h.before.id, grade: h.grade })),
             (id) => memoryDeck.find((c) => c.id === id)?.srs.due
           )}
           queueEmpty={queue.length === 0}
           stillDue={memoryDeck.filter((c) => isDue(c)).length}
           streak={currentStreak}
           onDone={done}
-          onPractice={() => router.replace({ pathname: "/memory/review", params: { mode: "practice" } })}
+          onPractice={() => router.replace({ pathname: "/memory/review", params: { mode: "practice", fresh: String(Date.now()) } })}
           deckSize={memoryDeck.length}
+          onReference={bonus ? () => router.replace({
+            pathname: "/memory/review",
+            params: { mode: "practice", ids: bonus.id, exercise: "reference" },
+          }) : undefined}
         />
       ) : card ? (
         <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : "height"}>
         <ScrollView
           ref={scrollRef}
-          contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 12, paddingBottom: method === "type" ? 96 : 48, maxWidth: 720, width: "100%", alignSelf: "center" }}
+          contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 12, paddingBottom: method === "flashcard" ? 96 : 48, maxWidth: 720, width: "100%", alignSelf: "center" }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
@@ -260,20 +333,13 @@ export default function MemorySessionScreen() {
             <Text className="text-xs font-semibold text-gray-400 dark:text-gray-400 ml-2">{card.translation}</Text>
           </View>
 
-          {!learning && !result && (
-            <MethodPicker
-              value={method as Exercise}
-              stitch={canStitch(card)}
-              onChange={(m) => {
-                setChosen(m);
-                setAttempt((a) => a + 1);
-              }}
-            />
+          {!learning && !checked && (
+            <MethodPicker value={method as Exercise} stitch={canStitch(card)} onChange={chooseMethod} />
           )}
-          {!learning && !result && method === "blanks" && (
+          {!learning && !checked && method === "blanks" && (
             <Segments label="Blanks" options={LEVELS} value={level} onChange={(v) => { setLevel(v); setAttempt((a) => a + 1); }} />
           )}
-          {!learning && !result && method === "firstLetter" && (
+          {!learning && !checked && method === "firstLetter" && (
             <Segments
               label="Level"
               options={TIERS.map((t, i) => ({ id: i as LetterTier, label: t.label }))}
@@ -283,31 +349,40 @@ export default function MemorySessionScreen() {
             />
           )}
 
+          {!checked && method !== "learn" && (
+            <Text className="mb-3 text-sm leading-5 text-gray-600 dark:text-gray-300">
+              {method === "flashcard"
+                ? kind === "review" && !helpTaken
+                  ? "Type the verse from memory. Your first check sets the next review."
+                  : "Type the verse from memory. This is extra practice."
+                : "This practice counts toward your streak, without moving the next review."}
+            </Text>
+          )}
           <View key={`${card.id}-${attempt}`} className="mt-2">
-            {method === "learn" && <LearnFlow card={card} onAsk={askAbout} onComplete={(a) => setResult({ accuracy: a, at: new Date() })} />}
+            {method === "learn" && <LearnFlow card={card} onAsk={askAbout} onComplete={finishAttempt} />}
             {method === "flashcard" && (
-              <FlashcardRecall reference={card.verseReference} text={card.verseText} onComplete={() => setResult({ at: new Date() })} />
+              <TypingRecall
+                text={card.verseText}
+                onInputFocus={showCheckButton}
+                onPeek={markHelp}
+                onComplete={(a) => {
+                  if (checked) setRetry("done");
+                  else finishAttempt(a);
+                }}
+              />
             )}
             {method === "blanks" && (
-              <WordBankRecall text={card.verseText} seed={card.id} level={level} onComplete={(a) => setResult({ accuracy: a, at: new Date() })} />
+              <WordBankRecall text={card.verseText} seed={card.id} level={level} onComplete={finishAttempt} />
             )}
             {method === "firstLetter" && (
-              <FirstLetterRecall text={card.verseText} tier={tier} onComplete={(a) => setResult({ accuracy: a, at: new Date() })} />
+              <FirstLetterRecall text={card.verseText} tier={tier} onComplete={finishAttempt} />
             )}
             {method === "wordOrder" && (
               <WordOrderRecall
                 reference={card.verseReference}
                 text={card.verseText}
                 seed={`${card.id}-${attempt}`}
-                onComplete={(a) => setResult({ accuracy: a, at: new Date() })}
-              />
-            )}
-            {method === "type" && (
-              <TypingRecall
-                text={card.verseText}
-                draftKey={card.id}
-                onInputFocus={showCheckButton}
-                onComplete={(a) => setResult({ accuracy: a, at: new Date() })}
+                onComplete={finishAttempt}
               />
             )}
             {method === "listen" && (
@@ -315,27 +390,40 @@ export default function MemorySessionScreen() {
                 reference={card.verseReference}
                 text={card.verseText}
                 audio={card}
-                onComplete={() => setResult({ at: new Date() })}
-                onRecite={() => {
-                  setChosen("recite");
-                  setAttempt((a) => a + 1);
-                }}
+                onComplete={() => finishAttempt()}
+                onRecite={() => chooseMethod("recite")}
               />
             )}
             {method === "recite" && (
-              <ReciteRecall reference={card.verseReference} text={card.verseText} audio={card} onComplete={() => setResult({ at: new Date() })} />
+              <ReciteRecall reference={card.verseReference} text={card.verseText} audio={card} onComplete={() => finishAttempt()} />
             )}
-            {method === "reference" && (
-              <ReferenceQuiz card={card} deck={memoryDeck} onComplete={(a) => setResult({ accuracy: a, at: new Date() })} />
-            )}
-            {method === "stitch" && (
-              <StitchRecall card={card} warm={passageWarm} onComplete={(a) => setResult({ accuracy: a, at: new Date() })} />
-            )}
+            {method === "reference" && <ReferenceQuiz card={card} deck={memoryDeck} onComplete={finishAttempt} />}
+            {method === "stitch" && <StitchRecall card={card} warm={passageWarm} onComplete={finishAttempt} />}
           </View>
 
-          {outcomes && result && (
-            <View className="mt-8">
-              <GradeButtons outcomes={outcomes} now={result.at} kind={kind} suggested={suggested} onGrade={grade} />
+          {checked && (
+            <View className="mt-6" style={{ gap: 10 }}>
+              <AttemptReceipt checked={checked} />
+              {method === "flashcard" && retry !== "typing" && (
+                <Pressable
+                  accessibilityRole="button"
+                  onPress={() => {
+                    setRetry("typing");
+                    setAttempt((a) => a + 1);
+                    scrollRef.current?.scrollTo({ y: 0, animated: true });
+                  }}
+                  className="min-h-12 items-center justify-center rounded-2xl border border-brand-blue/30 px-4 py-3 active:opacity-60"
+                >
+                  <Text className="text-sm font-semibold text-brand-blue">Try again for practice</Text>
+                </Pressable>
+              )}
+              <Pressable
+                accessibilityRole="button"
+                onPress={nextCard}
+                className="min-h-12 items-center justify-center rounded-2xl bg-brand-blue px-4 py-3 active:opacity-80"
+              >
+                <Text className="text-base font-semibold text-white">{index + 1 === queue.length ? "Finish session" : "Next verse"}</Text>
+              </Pressable>
             </View>
           )}
 
@@ -349,7 +437,7 @@ export default function MemorySessionScreen() {
         <View className="flex-1 items-center justify-center px-8">
           <Text className="text-base text-gray-500 dark:text-gray-400 text-center mb-6">This verse was removed from your deck.</Text>
           <Pressable
-            onPress={() => setIndex((i) => i + 1)}
+            onPress={nextCard}
             accessibilityRole="button"
             accessibilityLabel="Skip to the next verse"
             className="rounded-2xl bg-brand-blue px-8 py-3.5 active:opacity-80"
@@ -359,6 +447,27 @@ export default function MemorySessionScreen() {
         </View>
       )}
     </SafeAreaView>
+  );
+}
+
+function AttemptReceipt({ checked }: { checked: CheckedAttempt }) {
+  const { result, method, at } = checked;
+  const first = result.accuracy === undefined ? null : result.accuracy === 1 ? 100 : Math.min(99, Math.round(result.accuracy * 100));
+  const title = method === "learn" ? "First practice saved" : result.accuracy !== undefined ? "Recall saved" : "Practice saved";
+  const detail = result.scheduled
+    ? method === "learn"
+      ? "This verse is ready for an unaided review. Your first practice counts toward your streak."
+      : result.grade === "again"
+        ? "This verse will come back soon. Retrying here is just practice."
+        : `Next review in ${formatWaitSpoken(at, result.card.srs.due)}. Retrying here won’t change it.`
+    : "This counts toward your streak, without changing when your next review is due.";
+  return (
+    <View className="rounded-2xl bg-gray-50 px-4 py-3 dark:bg-gray-800" accessibilityLiveRegion="polite">
+      <Text className="text-sm font-semibold text-gray-900 dark:text-white">{title}</Text>
+      <Text className="mt-1 text-sm leading-5 text-gray-600 dark:text-gray-300">
+        {first === null ? "" : `First check: ${first}% accurate. `}{detail}
+      </Text>
+    </View>
   );
 }
 
@@ -457,6 +566,7 @@ function Complete({
   deckSize,
   onDone,
   onPractice,
+  onReference,
 }: {
   kind: SessionKind;
   reviewed: number;
@@ -467,6 +577,7 @@ function Complete({
   deckSize: number;
   onDone: () => void;
   onPractice: () => void;
+  onReference?: () => void;
 }) {
   const caughtUp = queueEmpty && kind === "review";
   return (
@@ -479,7 +590,7 @@ function Complete({
       </Text>
       <Text className="text-base text-gray-500 dark:text-gray-400 text-center leading-6">
         {caughtUp
-          ? "Nothing is due right now. Practicing won't push any verse further out."
+          ? "Nothing is due right now. A little extra practice won't push any verse further out."
           : `You went over ${reviewed} ${reviewed === 1 ? "verse" : "verses"}${
               recap.total ? `, and ${recap.solid} of ${recap.total} felt solid` : ""
             }.`}
@@ -518,6 +629,11 @@ function Complete({
       <Pressable onPress={onDone} accessibilityRole="button" accessibilityLabel="Done, back to Memory" className="w-full rounded-2xl bg-brand-blue py-4 items-center mt-8 active:opacity-80">
         <Text className="text-base font-semibold text-white">Done</Text>
       </Pressable>
+      {onReference && (
+        <Pressable onPress={onReference} accessibilityRole="button" hitSlop={8} className="mt-4 px-4 py-2 active:opacity-60">
+          <Text className="text-sm font-semibold text-brand-blue">Where is this from? · Optional</Text>
+        </Pressable>
+      )}
       {caughtUp && deckSize > 0 && (
         <Pressable onPress={onPractice} accessibilityRole="button" accessibilityLabel="Practice anyway" hitSlop={8} className="mt-4 active:opacity-60">
           <Text className="text-sm font-semibold text-brand-blue">Practice anyway</Text>

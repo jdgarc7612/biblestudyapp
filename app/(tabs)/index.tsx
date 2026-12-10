@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { AppState, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "../../components/safe-area-view";
 
 import { BackButton } from "../../components/back-button";
@@ -13,6 +13,7 @@ import { CARD, GrowList, GrowRow, KICKER, type IconColor } from "../../component
 import { useSettled } from "../../hooks/use-nudge-tip";
 import { chapterTitle, getBook } from "../../lib/bible";
 import { localDateString } from "../../lib/date";
+import { useLocalDay } from "../../hooks/use-local-day";
 import {
   FIRST_BOOK,
   goalHeading,
@@ -55,6 +56,18 @@ type Tile = "reading" | "study" | "memory" | "journal";
  * small doors to their other habits, and Ask AI pinned at the bottom.
  */
 export default function HomeScreen() {
+  const dateKey = useLocalDay();
+  if (!dateKey) {
+    return (
+      <SafeAreaView className="flex-1 items-center justify-center bg-white dark:bg-gray-900">
+        <ActivityIndicator accessibilityLabel="Opening Home" color={BLUE} />
+      </SafeAreaView>
+    );
+  }
+  return <HomeContent dateKey={dateKey} />;
+}
+
+function HomeContent({ dateKey }: { dateKey: string }) {
   const router = useRouter();
   const currentReadStreak = useAppStore((s) => s.currentReadStreak);
   const currentMemoryStreak = useAppStore((s) => s.currentMemoryStreak);
@@ -78,17 +91,8 @@ export default function HomeScreen() {
     if (settled && homeGoal === null) router.push("/goal");
   }, [settled, homeGoal, router]);
 
-  // Re-check the date when the app comes back to the foreground, so the verse
-  // turns over at midnight even if the app was left open.
-  const [dateKey, setDateKey] = useState(localDateString());
   // Tapping the stats pill shows what its three numbers are.
   const [statsKey, setStatsKey] = useState(false);
-  useEffect(() => {
-    const sub = AppState.addEventListener("change", (status) => {
-      if (status === "active") setDateKey(localDateString());
-    });
-    return () => sub.remove();
-  }, []);
   const daily = getVerseOfTheDay(new Date(`${dateKey}T12:00:00`));
   const today = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
 
@@ -98,7 +102,7 @@ export default function HomeScreen() {
   const readStreak = liveStreak(currentReadStreak, lastReadDate, dateKey);
   const memoryStreak = liveStreak(currentMemoryStreak, lastMemoryDate, dateKey);
   // Nothing to review today, but a memory streak is still running: one verse keeps it going,
-  // and the verse you're closest to forgetting is the one worth the few minutes.
+  // favoring a verse that could use a refresher and wasn't practiced yesterday.
   const weakest = queue.length === 0 && memoryStreak > 0 && lastMemoryDate !== dateKey ? closestToForgetting(memoryDeck) : null;
   const practiceWeakest = () =>
     weakest && router.push({ pathname: "/memory/review", params: { mode: "practice", ids: weakest.id } });
@@ -231,7 +235,7 @@ export default function HomeScreen() {
         onChange={() => router.push("/goal")}
         goalSet
         title={`Keep your ${memoryStreak}-day streak going`}
-        what={`Nothing's due today, so practice one verse. ${weakest.verseReference} is the one you're closest to forgetting.`}
+        what={`Nothing’s due today. Keep your streak going with a quick practice of ${weakest.verseReference}.`}
         progress={progress}
         bar={learned / memoryDeck.length}
         cta={`Practice ${weakest.verseReference}`}
@@ -443,11 +447,11 @@ function Stat({ icon, color, value }: { icon: keyof typeof Ionicons.glyphMap; co
 }
 
 const STREAK_WHY =
-  "Any verse you practice counts for the day. Going over the one you're closest to forgetting is what keeps it from slipping.";
+  "Any verse you practice counts for the day. This refresher won’t push your next review further out.";
 
 /**
  * On a day with nothing to review, while a memory streak is running: one verse keeps it going.
- * It opens practice on the verse you're closest to forgetting, and goes once you've practiced.
+ * It opens one suggested verse, and goes away once you've practiced.
  */
 function KeepStreakCard({ streak, reference, onPractice }: { streak: number; reference: string; onPractice: () => void }) {
   return (
@@ -464,7 +468,7 @@ function KeepStreakCard({ streak, reference, onPractice }: { streak: number; ref
         </View>
       </View>
       <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300 mt-2.5">
-        Nothing&apos;s due today, so practice one verse. {reference} is the one you&apos;re closest to forgetting.
+        Nothing&apos;s due today. Keep {reference} fresh with a quick practice.
       </Text>
       <Pressable
         onPress={onPractice}

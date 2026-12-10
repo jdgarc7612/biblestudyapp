@@ -103,7 +103,8 @@ export function diffVerse(expectedText: string, typedText: string): DiffResult {
 
   return {
     tokens,
-    accuracy: n === 0 ? 1 : matched / n,
+    // Count missing AND extra words. Ignore case and punctuation, not extra content.
+    accuracy: n + m === 0 ? 1 : (2 * matched) / (n + m),
   };
 }
 

@@ -5,7 +5,7 @@
  * 90% desired retention, fuzz on so intervals spread a little, and at most 30 days between
  * reviews: Scripture is word-for-word recall, so no verse goes more than a month without coming up.
  *
- * The person still grades with Again / Hard / Good / Easy. Calendar days ("due today") always
+ * These ratings come from recall evidence (lib/memory.ts). Calendar days ("due today") always
  * use the device's local date (lib/date.ts), never the UTC date.
  */
 import {

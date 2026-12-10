@@ -5,6 +5,12 @@ export function localDateString(date: Date = new Date()): string {
   return `${y}-${m}-${d}`;
 }
 
+/** Check promptly at local midnight, even over a DST change. Periodic checks catch clock changes. */
+export function localDayCheckDelay(now: Date): number {
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  return Math.max(1, Math.min(60_000, midnight.getTime() - now.getTime()));
+}
+
 export function localMonthString(date: Date = new Date()): string {
   return localDateString(date).slice(0, 7);
 }
