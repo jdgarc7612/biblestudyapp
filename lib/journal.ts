@@ -305,6 +305,17 @@ export function daysBetween(from: number, to: number): number {
   return Math.max(0, Math.round((end - start) / 86_400_000));
 }
 
+/** Home copy uses when the prayer was recorded, not when the check-in first fell due. */
+export function prayerCheckInContext(createdAt: number, now: number): string {
+  const days = daysBetween(createdAt, now);
+  if (days === 7) return "You prayed about this a week ago";
+  if (days > 7 && days < 14) return `You prayed about this ${days} days ago`;
+  const date = new Date(createdAt);
+  const options: Intl.DateTimeFormatOptions = { month: "short", day: "numeric" };
+  if (date.getFullYear() !== new Date(now).getFullYear()) options.year = "numeric";
+  return `First prayed on ${date.toLocaleDateString(undefined, options)}`;
+}
+
 /** "Prayed for 12 days", for an answered prayer. */
 export function prayedForLabel(prayer: Pick<PrayerRequest, "createdAt" | "answeredAt">): string {
   const days = daysBetween(prayer.createdAt, prayer.answeredAt ?? Date.now());
