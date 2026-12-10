@@ -3068,11 +3068,11 @@
         "v": 11
       },
       {
-        "q": "Does the last verse describe relief following the speaker's prayer?",
-        "right": "No; darkness is still his closest companion.",
+        "q": "What does the speaker call his closest companion in the last verse?",
+        "right": "Darkness.",
         "wrong": [
-          "Yes; the LORD has already brought his friends back.",
-          "Yes; he leaves the darkness and joins the singers."
+          "The waters surrounding him.",
+          "The grief that dims his eyes."
         ],
         "why": "The psalm remains a lament to the last line rather than reporting a reversal.",
         "v": 18
