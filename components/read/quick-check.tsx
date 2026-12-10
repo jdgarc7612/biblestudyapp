@@ -28,7 +28,8 @@ export function ChapterQuickCheck({
   dark,
   themeColors,
   onSeeVerse,
-  onGrow,
+  onMeasure,
+  onStepChange,
 }: {
   bookId: string;
   bookName: string;
@@ -36,8 +37,10 @@ export function ChapterQuickCheck({
   dark: boolean;
   themeColors: ThemeColors | null;
   onSeeVerse: (verse: number) => void;
-  /** Called after the card changes size, so the reader can keep it in view. */
-  onGrow?: () => void;
+  /** The card's position inside the reader's scroll content. */
+  onMeasure?: (top: number) => void;
+  /** Start, Next, or the results. Answer feedback does not move the reader. */
+  onStepChange?: () => void;
 }) {
   const enabled = useAppStore((s) => s.chapterQuickCheck);
   const setEnabled = useAppStore((s) => s.setChapterQuickCheck);
@@ -68,13 +71,16 @@ export function ChapterQuickCheck({
   const border = themeColors ? `${themeColors.accent}40` : dark ? "#1F2937" : "#EEF0F3";
 
   const fadeIn = () => {
-    setTimeout(() => onGrow?.(), 60);
     fade.setValue(0);
     Animated.timing(fade, { toValue: 1, duration: 180, useNativeDriver: NATIVE_DRIVER }).start();
   };
 
   const wrap = (children: ReactNode) => (
-    <View className="mt-10 rounded-2xl px-4 py-4" style={{ borderWidth: 1, borderColor: border }}>
+    <View
+      onLayout={(event) => onMeasure?.(event.nativeEvent.layout.y)}
+      className="mt-10 rounded-2xl px-4 py-4"
+      style={{ borderWidth: 1, borderColor: border }}
+    >
       {children}
     </View>
   );
@@ -97,6 +103,7 @@ export function ChapterQuickCheck({
           <Pressable
             onPress={() => {
               setStage("asking");
+              onStepChange?.();
               fadeIn();
             }}
             accessibilityRole="button"
@@ -193,7 +200,6 @@ export function ChapterQuickCheck({
     const next = [...picks];
     next[index] = choice;
     setPicks(next);
-    setTimeout(() => onGrow?.(), 60);
   };
 
   const advance = () => {
@@ -208,6 +214,7 @@ export function ChapterQuickCheck({
     } else {
       setIndex(index + 1);
     }
+    onStepChange?.();
     fadeIn();
   };
 
