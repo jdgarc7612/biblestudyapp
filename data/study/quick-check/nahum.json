@@ -1,0 +1,107 @@
+[
+ {
+  "chapter": 1,
+  "questions": [
+   {
+    "q": "Against which city is Nahum’s vision directed?",
+    "right": "Nineveh",
+    "wrong": [
+     "Babylon",
+     "Jerusalem"
+    ],
+    "why": "The book opens: “This is the burden against Nineveh, the book of the vision of Nahum the Elkoshite.”",
+    "v": 1
+   },
+   {
+    "q": "Alongside His wrath, how does Nahum describe the LORD toward those who trust Him?",
+    "right": "He is good, a stronghold in the day of distress",
+    "wrong": [
+     "He is patient and will never punish anyone",
+     "He is distant and leaves them to fend for themselves"
+    ],
+    "why": "“The LORD is good, a stronghold in the day of distress; He cares for those who trust in Him.”",
+    "v": 7
+   },
+   {
+    "q": "What good news does the chapter give Judah?",
+    "right": "God will break Nineveh’s yoke off their neck",
+    "wrong": [
+     "Nineveh will repent as it did in Jonah’s day",
+     "Judah will rule over Nineveh’s land"
+    ],
+    "why": "“Though I have afflicted you, O Judah, I will afflict you no longer. For I will now break their yoke from your neck.”",
+    "v": 13
+   }
+  ]
+ },
+ {
+  "chapter": 2,
+  "questions": [
+   {
+    "q": "What does the LORD promise to restore while Nineveh is attacked?",
+    "right": "The splendor of Jacob",
+    "wrong": [
+     "The walls of Nineveh",
+     "The throne of Assyria"
+    ],
+    "why": "“For the LORD will restore the splendor of Jacob like the splendor of Israel, though destroyers have laid them waste.”",
+    "v": 2
+   },
+   {
+    "q": "What happens to Nineveh’s wealth when the city falls?",
+    "right": "Its silver and gold are plundered",
+    "wrong": [
+     "It is hidden away and later recovered",
+     "It is offered to buy peace with the attackers"
+    ],
+    "why": "“Plunder the silver! Plunder the gold!” and the city is emptied and laid waste.",
+    "v": 9
+   },
+   {
+    "q": "What picture does Nahum use for Nineveh’s past violence?",
+    "right": "A lions’ den filled with mauled prey",
+    "wrong": [
+     "A vine stripped bare by locusts",
+     "A flock scattered by wolves"
+    ],
+    "why": "The lion “filled its dens with the kill, and its lairs with mauled prey,” and now God is against it.",
+    "v": 12
+   }
+  ]
+ },
+ {
+  "chapter": 3,
+  "questions": [
+   {
+    "q": "How does Nahum describe Nineveh at the start of the chapter?",
+    "right": "A city of blood, full of lies and plunder",
+    "wrong": [
+     "A city of trade, full of merchants and markets",
+     "A city of priests, full of temples and idols"
+    ],
+    "why": "“Woe to the city of blood, full of lies, full of plunder, never without prey.”",
+    "v": 1
+   },
+   {
+    "q": "Why does Nahum bring up the city of Thebes?",
+    "right": "It also seemed safe but still fell into captivity",
+    "wrong": [
+     "It was Nineveh’s ally that would come to help",
+     "It had already been destroyed by Nineveh"
+    ],
+    "why": "Thebes had water for a wall and strong allies, “yet she became an exile; she went into captivity.”",
+    "v": 10
+   },
+   {
+    "q": "How do people react to news of Nineveh’s downfall?",
+    "right": "They applaud, because all suffered its cruelty",
+    "wrong": [
+     "They mourn, because Nineveh protected them",
+     "They fear the same thing will happen to them"
+    ],
+    "why": "“All who hear the news of you applaud your downfall, for who has not experienced your constant cruelty?”",
+    "v": 19
+   }
+  ]
+ }
+]

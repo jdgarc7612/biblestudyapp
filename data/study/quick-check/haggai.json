@@ -1,0 +1,72 @@
+[
+ {
+  "chapter": 1,
+  "questions": [
+   {
+    "q": "What excuse were the people giving about the LORD’s house?",
+    "right": "The time had not yet come to rebuild it",
+    "wrong": [
+     "They had no stone to rebuild it with",
+     "The king had forbidden them to rebuild it"
+    ],
+    "why": "“These people say, ‘The time has not yet come to rebuild the house of the LORD.’”",
+    "v": 2
+   },
+   {
+    "q": "Why does God say their harvests and wages came to so little?",
+    "right": "His house lay in ruins while each was busy with his own",
+    "wrong": [
+     "They had worshiped the gods of the land",
+     "Their enemies had stolen their crops"
+    ],
+    "why": "“Because My house still lies in ruins, while each of you is busy with his own house.”",
+    "v": 9
+   },
+   {
+    "q": "How do Zerubbabel, Joshua and the people respond to Haggai?",
+    "right": "They obey, fear the LORD and start the work",
+    "wrong": [
+     "They argue that the time is still not right",
+     "They ask Haggai for a sign before beginning"
+    ],
+    "why": "They “obeyed the voice of the LORD,” and the LORD stirred their spirits, and they began the work.",
+    "v": 14
+   }
+  ]
+ },
+ {
+  "chapter": 2,
+  "questions": [
+   {
+    "q": "What does God tell the discouraged builders?",
+    "right": "Be strong and work, for I am with you",
+    "wrong": [
+     "Wait until the old glory can be matched",
+     "Stop work until a new king is crowned"
+    ],
+    "why": "“Be strong… Work! For I am with you, declares the LORD of Hosts.”",
+    "v": 4
+   },
+   {
+    "q": "What does God promise about this new house?",
+    "right": "Its latter glory will be greater than the former",
+    "wrong": [
+     "It will never match Solomon’s temple",
+     "It will stand only until the exile ends"
+    ],
+    "why": "“The latter glory of this house will be greater than the former… And in this place I will provide peace.”",
+    "v": 9
+   },
+   {
+    "q": "What does God promise Zerubbabel at the end?",
+    "right": "To make him like His signet ring",
+    "wrong": [
+     "To give him a long life and many sons",
+     "To make him high priest as well as governor"
+    ],
+    "why": "“I will take you, My servant, Zerubbabel… and I will make you like My signet ring, for I have chosen you.”",
+    "v": 23
+   }
+  ]
+ }
+]

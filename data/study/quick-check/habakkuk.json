@@ -1,0 +1,107 @@
+[
+ {
+  "chapter": 1,
+  "questions": [
+   {
+    "q": "What is Habakkuk’s first complaint to God?",
+    "right": "Violence and injustice go on and God seems not to act",
+    "wrong": [
+     "The nations are attacking and God has left the temple",
+     "The priests have stopped teaching God’s law"
+    ],
+    "why": "“How long, O LORD, must I call for help but You do not hear… Why do You tolerate wrongdoing?”",
+    "v": 2
+   },
+   {
+    "q": "What surprising work does God say He is doing?",
+    "right": "Raising up the Chaldeans",
+    "wrong": [
+     "Sending a king like David",
+     "Bringing the people home from exile"
+    ],
+    "why": "“For behold, I am raising up the Chaldeans, that ruthless and impetuous nation.”",
+    "v": 6
+   },
+   {
+    "q": "What troubles Habakkuk about God’s answer?",
+    "right": "Why a holy God would use people more wicked than Judah",
+    "wrong": [
+     "Why God would forgive the Chaldeans so quickly",
+     "Why God would take so long to raise up the Chaldeans"
+    ],
+    "why": "“Your eyes are too pure to look upon evil… Why are You silent while the wicked swallow up those more righteous than themselves?”",
+    "v": 13
+   }
+  ]
+ },
+ {
+  "chapter": 2,
+  "questions": [
+   {
+    "q": "What does God tell Habakkuk to do with the vision?",
+    "right": "Write it plainly and wait, for it will surely come",
+    "wrong": [
+     "Seal it up and tell no one until the end",
+     "Preach it at once at the gate of the temple"
+    ],
+    "why": "“Write down this vision… Though it lingers, wait for it, since it will surely come and will not delay.”",
+    "v": 3
+   },
+   {
+    "q": "In contrast to the proud one, how will the righteous live?",
+    "right": "By faith",
+    "wrong": [
+     "By their strength",
+     "By their wealth"
+    ],
+    "why": "“Look at the proud one; his soul is not upright, but the righteous will live by faith.”",
+    "v": 4
+   },
+   {
+    "q": "What will the earth one day be filled with?",
+    "right": "The knowledge of the glory of the LORD",
+    "wrong": [
+     "The armies of the Chaldeans",
+     "The idols of the nations"
+    ],
+    "why": "“The earth will be filled with the knowledge of the glory of the LORD as the waters cover the sea.”",
+    "v": 14
+   }
+  ]
+ },
+ {
+  "chapter": 3,
+  "questions": [
+   {
+    "q": "What does Habakkuk ask God at the start of his prayer?",
+    "right": "In Your wrath, remember mercy",
+    "wrong": [
+     "Destroy our enemies right now",
+     "Take away the vision You showed me"
+    ],
+    "why": "“Revive them in these years; make them known in these years. In Your wrath, remember mercy!”",
+    "v": 2
+   },
+   {
+    "q": "Why does God go forth in power in Habakkuk’s vision?",
+    "right": "For the salvation of His people",
+    "wrong": [
+     "To punish Judah for its idols",
+     "To show off His glory to the sun and moon"
+    ],
+    "why": "“You went forth for the salvation of Your people, to save Your anointed.”",
+    "v": 13
+   },
+   {
+    "q": "How does Habakkuk respond even if crops and herds fail?",
+    "right": "He will still rejoice in the God of his salvation",
+    "wrong": [
+     "He will ask God why He has failed him",
+     "He will move to a land that has food"
+    ],
+    "why": "Though the fig tree does not bud and the fields fail, “yet I will exult in the LORD.”",
+    "v": 18
+   }
+  ]
+ }
+]
