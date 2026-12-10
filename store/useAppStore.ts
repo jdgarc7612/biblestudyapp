@@ -7,6 +7,10 @@ import { analyticsEvent } from "../lib/analytics";
 import { AI_DAILY_QUESTION_LIMIT } from "../lib/ai-config";
 import { DEFAULT_TRANSLATION, TranslationId } from "../lib/bible-types";
 import { localDateString } from "../lib/date";
+import {
+  activeStreakCelebrations, EMPTY_STREAK_CELEBRATIONS, queueStreakCelebration,
+  scopeStreakCelebrations, type PendingStreakCelebrations, type StreakCelebrations,
+} from "../lib/streak-celebration";
 import { withBadgeEvent, type BadgeEventKind } from "../lib/badge-log";
 import {
   DAILY_ROUTINE_TOKEN_CAP,
@@ -281,6 +285,8 @@ interface AppState {
   memoryStreakFreezesAvailable: number;
   /** Streaks that ended today after a gap you can still restore (this device only). */
   streakBreaks: Partial<Record<StreakKind, StreakBreak | null>>;
+  /** Device only; sync does not create or replay Home animation events. */
+  streakCelebrations: StreakCelebrations;
 
   // Earning caps / anti-gaming
   tokensEarnedToday: number;
@@ -451,6 +457,8 @@ interface AppState {
   /** Counts one thing toward a badge, once per key. */
   noteBadgeEvent: (kind: BadgeEventKind, key: string) => void;
   logMemoryEngagement: () => void;
+  scopeStreakCelebrations: (ownerId: string | null) => void;
+  takeStreakCelebrations: (day: string, ownerId: string | null) => PendingStreakCelebrations;
   awardPerfectRecallBonus: () => void;
   /** Pays to restore a streak that ended after 1 or 2 missed days. False if it can't. */
   restoreStreak: (kind: StreakKind) => boolean;
@@ -530,6 +538,7 @@ export const useAppStore = create<AppState>()(
       lastMemoryCompletionDate: null,
       memoryStreakFreezesAvailable: 0,
       streakBreaks: {},
+      streakCelebrations: EMPTY_STREAK_CELEBRATIONS,
 
       tokensEarnedToday: 0,
       tokensEarnedTodayDate: null,
@@ -1181,6 +1190,7 @@ export const useAppStore = create<AppState>()(
           longestReadStreak: result.longest,
           lastReadDate: result.lastDate,
           streakBreaks: { ...state.streakBreaks, read: result.broke },
+          streakCelebrations: queueStreakCelebration(state.streakCelebrations, "read", { day: today, count: result.current }),
         });
         earnRoutineTokens(DAILY_SESSION_TOKENS);
         checkMilestone("read", result.current);
@@ -1217,9 +1227,27 @@ export const useAppStore = create<AppState>()(
           longestMemoryStreak: result.longest,
           lastMemoryCompletionDate: result.lastDate,
           streakBreaks: { ...state.streakBreaks, memory: result.broke },
+          streakCelebrations: queueStreakCelebration(state.streakCelebrations, "memory", { day: today, count: result.current }),
         });
         earnRoutineTokens(DAILY_SESSION_TOKENS);
         checkMilestone("memory", result.current);
+      },
+
+      scopeStreakCelebrations: (ownerId) => {
+        const current = get().streakCelebrations;
+        const next = scopeStreakCelebrations(current, ownerId);
+        if (next !== current) set({ streakCelebrations: next });
+      },
+
+      takeStreakCelebrations: (day, ownerId) => {
+        const s = get();
+        if (s.streakCelebrations.ownerId !== ownerId || !Object.keys(s.streakCelebrations.pending).length) return {};
+        const ready = activeStreakCelebrations(s.streakCelebrations, ownerId, day, {
+          read: { lastDay: s.lastReadDate, count: s.currentReadStreak },
+          memory: { lastDay: s.lastMemoryCompletionDate, count: s.currentMemoryStreak },
+        });
+        set({ streakCelebrations: { ownerId, pending: {} } });
+        return ready;
       },
 
       awardPerfectRecallBonus: () => {

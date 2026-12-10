@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "../../components/safe-area-view";
 
@@ -26,16 +26,15 @@ import { StorageNotice } from "../../components/home/storage-notice";
 import { RestoreStreakCard } from "../../components/home/restore-streak";
 import { liveStreak } from "../../lib/journey";
 import { listPrayers, nextCheckIn, type PrayerItem } from "../../lib/journal";
-import { setNudgeReminder } from "../../lib/nudge-lock-screen";
-import { snoozeAt } from "../../lib/nudge-reminders";
-import { homeNudgeCard, type WalkStepItem } from "../../lib/nudges";
-import { deviceTimeZone } from "../../lib/reminder-facts";
 import { buildReviewQueue, closestToForgetting, deckSummary } from "../../lib/memory";
 import { finishedADayOn, getPlan, nextDay, readingsLabel, type StudyPlan } from "../../lib/plans";
 import { getVerseOfTheDay } from "../../lib/verse-of-the-day";
 import { useAppStore } from "../../store/useAppStore";
 import { WhyNote } from "../../components/ui/why-note";
-import { NUDGE_FILL, NudgeButton } from "../../components/nudge-button";
+import { NudgeButton } from "../../components/nudge-button";
+import { HomeStatsPill } from "../../components/home/stats-pill";
+import { HomeNudges } from "../../components/home/home-nudges";
+import { useAccount } from "../../lib/auth/account";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -69,6 +68,7 @@ export default function HomeScreen() {
 
 function HomeContent({ dateKey }: { dateKey: string }) {
   const router = useRouter();
+  const account = useAccount((state) => state.user?.id ?? "guest");
   const currentReadStreak = useAppStore((s) => s.currentReadStreak);
   const currentMemoryStreak = useAppStore((s) => s.currentMemoryStreak);
   const tokenBalance = useAppStore((s) => s.tokenBalance);
@@ -93,6 +93,17 @@ function HomeContent({ dateKey }: { dateKey: string }) {
 
   // Tapping the stats pill shows what its three numbers are.
   const [statsKey, setStatsKey] = useState(false);
+  const [statsVisible, setStatsVisible] = useState(false);
+  const homeScroll = useRef(0);
+  const headerTop = useRef<number | null>(null);
+  const statsWereVisible = useRef(false);
+  const syncStatsVisibility = () => {
+    // A returning tab can remember its scroll position. Wait until the pill itself is in view.
+    const visible = headerTop.current !== null && homeScroll.current <= headerTop.current + 2;
+    if (visible === statsWereVisible.current) return;
+    statsWereVisible.current = visible;
+    setStatsVisible(visible);
+  };
   const daily = getVerseOfTheDay(new Date(`${dateKey}T12:00:00`));
   const today = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
 
@@ -346,9 +357,21 @@ function HomeContent({ dateKey }: { dateKey: string }) {
           contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 24 }}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
+          scrollEventThrottle={32}
+          onScroll={(event) => {
+            homeScroll.current = event.nativeEvent.contentOffset.y;
+            syncStatsVisibility();
+          }}
         >
           <BackButton onlyAfterLink className="self-start -ml-1 mb-3" />
-          <View className="flex-row items-start justify-between mb-6" style={{ zIndex: 10 }}>
+          <View
+            className="flex-row items-start justify-between mb-6"
+            style={{ zIndex: 10 }}
+            onLayout={(event) => {
+              headerTop.current = event.nativeEvent.layout.y;
+              syncStatsVisibility();
+            }}
+          >
             <View className="flex-1">
               <Text className="text-sm font-medium text-gray-500 dark:text-gray-400">{today}</Text>
               <Text style={serifTitle} className="text-[30px] leading-10 text-gray-900 dark:text-white mt-0.5">
@@ -358,19 +381,8 @@ function HomeContent({ dateKey }: { dateKey: string }) {
             <View className="items-end" style={{ zIndex: 10 }}>
               <View className="flex-row items-center mt-0.5" style={{ gap: 8 }}>
                 <NudgeButton />
-                <Pressable
-                  onPress={() => setStatsKey((v) => !v)}
-                  className="flex-row items-center rounded-full bg-[#F4F5F7] dark:bg-[#1C2433] px-3 py-2 active:opacity-70"
-                  style={{ gap: 10 }}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Reading streak ${readStreak} days, memory streak ${memoryStreak} days, ${tokenBalance} tokens`}
-                  accessibilityHint={statsKey ? "Hides what each number means" : "Shows what each number means"}
-                  accessibilityState={{ expanded: statsKey }}
-                >
-                  <Stat icon="book" color={BLUE} value={readStreak} />
-                  <Stat icon="flame" color={EARTH} value={memoryStreak} />
-                  <Stat icon="sparkles" color={BLUE} value={tokenBalance} />
-                </Pressable>
+                <HomeStatsPill key={account} day={dateKey} read={readStreak} memory={memoryStreak}
+                  tokens={tokenBalance} inView={statsVisible} expanded={statsKey} onPress={() => setStatsKey((v) => !v)} />
               </View>
               {statsKey ? (
                 <StatsDetails
@@ -392,34 +404,34 @@ function HomeContent({ dateKey }: { dateKey: string }) {
             <KeepStreakCard streak={memoryStreak} reference={weakest.verseReference} onPractice={practiceWeakest} />
           ) : null}
 
-          {/* Today's verse: the one passage of Scripture on Home. */}
-          <Pressable
-            onPress={() =>
-              router.push({
-                pathname: "/read/[book]/[chapter]",
-                params: {
-                  book: daily.book,
-                  chapter: String(daily.chapter),
-                  v: String(daily.start),
-                  ...(daily.end !== daily.start ? { e: String(daily.end) } : {}),
-                  study: "1",
-                },
-              })
-            }
-            accessibilityRole="button"
-            accessibilityLabel={`Today's verse, ${daily.reference}. Read and study it`}
-            className={`${CARD} px-4 pt-4 pb-3.5 mt-4 active:opacity-70`}
-          >
-            <Text className={KICKER} numberOfLines={1}>
-              Today&apos;s verse · {daily.reference}
-            </Text>
-            <Text style={{ fontFamily: serifFont }} className="text-[17px] leading-7 text-gray-900 dark:text-gray-100 mt-1.5">
-              {daily.text[translation]}
-            </Text>
-            <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300 mt-2.5">Read and study ›</Text>
-          </Pressable>
+          <HomeNudges verse={
+            <Pressable
+              onPress={() =>
+                router.push({
+                  pathname: "/read/[book]/[chapter]",
+                  params: {
+                    book: daily.book,
+                    chapter: String(daily.chapter),
+                    v: String(daily.start),
+                    ...(daily.end !== daily.start ? { e: String(daily.end) } : {}),
+                    study: "1",
+                  },
+                })
+              }
+              accessibilityRole="button"
+              accessibilityLabel={`Today's verse, ${daily.reference}. Read and study it`}
+              className={`${CARD} px-4 pt-4 pb-3.5 mt-4 active:opacity-70`}
+            >
+              <Text className={KICKER} numberOfLines={1}>
+                Today&apos;s verse · {daily.reference}
+              </Text>
+              <Text style={{ fontFamily: serifFont }} className="text-[17px] leading-7 text-gray-900 dark:text-gray-100 mt-1.5">
+                {daily.text[translation]}
+              </Text>
+              <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300 mt-2.5">Read and study ›</Text>
+            </Pressable>
+          } />
 
-          <HomeNudgesCard />
           <PrayerCheckIn />
 
           <View className="mt-7">
@@ -434,15 +446,6 @@ function HomeContent({ dateKey }: { dateKey: string }) {
         <AskBar onAsk={(q) => router.push({ pathname: "/ai", params: { question: q } })} />
       </KeyboardAvoidingView>
     </SafeAreaView>
-  );
-}
-
-function Stat({ icon, color, value }: { icon: keyof typeof Ionicons.glyphMap; color: string; value: number }) {
-  return (
-    <View className="flex-row items-center" style={{ gap: 3 }}>
-      <Ionicons name={icon} size={13} color={color} />
-      <Text maxFontSizeMultiplier={1.3} className="text-sm font-bold text-gray-800 dark:text-gray-100">{value}</Text>
-    </View>
   );
 }
 
@@ -659,149 +662,6 @@ interface TileProps {
  * A prayer coming back a week, a month and three months after it was added, one a day at most:
  * how has it gone? Answered opens it to write how; Still praying sends it on to its next check-in.
  */
-/**
- * Nudges on Home, under today's verse. A due nudge asks how it went. Otherwise a few of their
- * own words, or a short invitation to save one. Prayer check-in is its own card.
- */
-function HomeNudgesCard() {
-  const router = useRouter();
-  const steps = useAppStore((s) => s.walkSteps);
-  const liveItSteps = useAppStore((s) => s.liveItSteps);
-  const setStepStatus = useAppStore((s) => s.setStepStatus);
-  const [letGo, setLetGo] = useState<WalkStepItem | null>(null);
-  // The list is nudges only. A Live It step saved earlier still comes back here when its time comes.
-  const nudgeCard = homeNudgeCard(steps);
-  const savedStepCard = homeNudgeCard(liveItSteps);
-  const card = nudgeCard.kind !== "check-in" && savedStepCard.kind === "check-in" ? savedStepCard : nudgeCard;
-  const step = letGo ?? (card.kind === "check-in" ? card.step : null);
-  if (step) {
-  const open = (outcome?: "did" | "later") => router.push({ pathname: "/nudge", params: { id: step.id, ...(outcome ? { outcome } : {}) } });
-
-  return (
-    <View className={`${CARD} px-4 py-4 mt-4`}>
-      <Text className={`${KICKER} mb-1.5`}>{step.origin === "live_it" ? "A step you saved" : "A nudge you saved"}</Text>
-      <Pressable onPress={() => open()} className="active:opacity-70">
-        <Text style={{ fontFamily: serifFont }} className="text-[16px] leading-6 text-gray-900 dark:text-gray-100" numberOfLines={3}>
-          {step.text}
-        </Text>
-        {step.verse ? (
-          <Text className="text-[12px] leading-5 text-gray-500 dark:text-gray-400 mt-1" numberOfLines={1}>
-            {step.origin === "live_it" ? "Step from" : "With"} {step.verse.reference}
-          </Text>
-        ) : null}
-      </Pressable>
-      {letGo ? (
-        <View className="flex-row items-center mt-2.5">
-          <Text className="text-[13px] leading-5 text-gray-600 dark:text-gray-300 flex-1">You let this one go.</Text>
-          <Pressable
-            onPress={() => {
-              setStepStatus(letGo.id, letGo.status);
-              void setNudgeReminder(letGo.id, letGo.remindAt ?? null);
-              setLetGo(null);
-            }}
-            hitSlop={8}
-            className="active:opacity-60"
-          >
-            <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">Undo</Text>
-          </Pressable>
-        </View>
-      ) : (
-        <>
-          <Text className="text-[13px] font-semibold text-gray-700 dark:text-gray-200 mt-3 mb-2">How did it go?</Text>
-          <View className="flex-row" style={{ gap: 6 }}>
-            {[
-              { label: "Did it", onPress: () => open("did") },
-              { label: "Not yet", onPress: () => open("later") },
-              {
-                label: "Let it go",
-                onPress: () => {
-                  setStepStatus(step.id, "let_go");
-                  setLetGo(step);
-                },
-              },
-            ].map((b) => (
-              <Pressable key={b.label} onPress={b.onPress} className="flex-1 items-center rounded-full py-2 bg-white dark:bg-[#263043] active:opacity-70">
-                <Text className="text-[13px] font-semibold text-[#8A6A44] dark:text-[#D6B68E]">{b.label}</Text>
-              </Pressable>
-            ))}
-          </View>
-          <Pressable
-            onPress={() => void setNudgeReminder(step.id, snoozeAt(Date.now(), deviceTimeZone()))}
-            accessibilityRole="button"
-            className="self-start mt-2.5 active:opacity-60"
-          >
-            <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">Remind me later</Text>
-          </Pressable>
-        </>
-      )}
-    </View>
-  );
-  }
-
-  if (card.kind === "list") {
-    return (
-      <View className={`${CARD} px-4 py-4 mt-4`}>
-        <View className="flex-row items-center mb-1" style={{ gap: 6 }}>
-          <Ionicons name="footsteps" size={14} color={NUDGE_FILL} />
-          <Text className={`${KICKER} flex-1`}>Nudges</Text>
-          <Pressable
-            onPress={() => router.push("/nudge")}
-            hitSlop={8}
-            accessibilityRole="button"
-            accessibilityLabel="Save a nudge"
-            className="w-7 h-7 items-center justify-center active:opacity-70"
-          >
-            <Ionicons name="add" size={20} color={NUDGE_FILL} />
-          </Pressable>
-        </View>
-        {card.items.map((item) => (
-          <Pressable
-            key={item.id}
-            onPress={() => router.push({ pathname: "/nudge", params: { id: item.id } })}
-            accessibilityRole="button"
-            accessibilityLabel={item.text}
-            className="min-h-[44px] justify-center py-1.5 active:opacity-70"
-          >
-            <Text style={{ fontFamily: serifFont }} numberOfLines={2} className="text-[16px] leading-6 text-gray-900 dark:text-gray-100">
-              {item.text}
-            </Text>
-          </Pressable>
-        ))}
-        <Pressable
-          onPress={() => router.push("/nudge")}
-          accessibilityRole="button"
-          accessibilityLabel="Save a nudge"
-          className="self-start mt-2 active:opacity-60"
-        >
-          <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">+ Save a nudge</Text>
-        </Pressable>
-        <Pressable
-          onPress={() => router.push(growHref("pray"))}
-          accessibilityRole="link"
-          className="self-start mt-1.5 active:opacity-60"
-        >
-          <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">View all nudges</Text>
-        </Pressable>
-      </View>
-    );
-  }
-
-  return (
-    <View className={`${CARD} px-4 py-4 mt-4`}>
-      <Text className="text-[15px] leading-6 text-gray-800 dark:text-gray-100">Felt a nudge? Save it.</Text>
-      <Pressable
-        onPress={() => router.push("/nudge")}
-        accessibilityRole="button"
-        accessibilityLabel="Save a nudge"
-        className="self-start mt-3 rounded-full px-4 py-2 active:opacity-80"
-        style={{ backgroundColor: NUDGE_FILL }}
-      >
-        <Text className="text-[14px] font-semibold text-white">Save a nudge</Text>
-      </Pressable>
-    </View>
-  );
-}
-
 function PrayerCheckIn() {
   const router = useRouter();
   const prayers = useAppStore((s) => s.prayerRequests);
