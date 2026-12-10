@@ -88,16 +88,17 @@ export function initAccount() {
   supabase.auth.onAuthStateChange((event, session) => {
     const u = session?.user;
     const revision = ++authRevision;
-    const scopeSteps = () => {
+    const scopeProgress = () => {
       if (revision !== authRevision) return;
+      useAppStore.getState().scopeStreakCelebrations(u?.id ?? null);
       const reScope = scopeLiveItAccount(useAppStore.getState(), u?.id ?? null);
       if (reScope) useAppStore.setState(reScope);
     };
-    if (useAppStore.persist.hasHydrated()) scopeSteps();
+    if (useAppStore.persist.hasHydrated()) scopeProgress();
     else {
       const unsubscribe = useAppStore.persist.onFinishHydration(() => {
         unsubscribe();
-        scopeSteps();
+        scopeProgress();
       });
     }
     if (event === "SIGNED_IN" && u) reportSignIn(u);

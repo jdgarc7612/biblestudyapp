@@ -20,6 +20,7 @@ import {
   searchTimeline,
   isPrayerCategory,
   prayerCategoryLabel,
+  prayerCheckInContext,
   withAnswer,
   withCategory,
 } from "../lib/journal";
@@ -179,6 +180,14 @@ test("check-ins come at a week, a month and three months, then every three month
   assert.equal(checkInDue(three, start + 150 * DAY), null);
   assert.match(checkInDue(three, start + 181 * DAY)?.label ?? "", /months ago/);
   assert.equal(checkInDue(withAnswer(p, { at: start + 2 * DAY }, start + 2 * DAY), start + 30 * DAY), null);
+});
+
+test("Home shows the prayer’s actual date if a check-in was missed", () => {
+  const created = new Date(2026, 11, 1, 10).getTime();
+  assert.equal(prayerCheckInContext(created, new Date(2026, 11, 8, 9).getTime()), "You prayed about this a week ago");
+  assert.equal(prayerCheckInContext(created, new Date(2026, 11, 10).getTime()), "You prayed about this 9 days ago");
+  const original = new Date(created).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  assert.equal(prayerCheckInContext(created, new Date(2027, 0, 3).getTime()), `First prayed on ${original}`);
 });
 
 test("one check-in a day at most, the oldest prayer first", () => {
