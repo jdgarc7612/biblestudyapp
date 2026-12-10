@@ -4,12 +4,14 @@
  */
 import { localDateString } from "./date";
 import {
+  capSrsGap,
   dueDateOf,
   isDueSrs,
   isNewSrs,
   isSecureSrs,
   localMidnight,
   newSrs,
+  retrievability,
   scheduleAll,
   SrsStateId,
   type Grade,
@@ -168,7 +170,7 @@ export function migrateCard(raw: LegacyCard, now: Date = new Date()): MemoryCard
   if (raw.srs && typeof raw.srs.due === "string") {
     return withMirrors({
       ...base,
-      srs: raw.srs,
+      srs: capSrsGap(raw.srs),
       updatedAt: raw.updatedAt ?? 0,
       dueDate: "",
       lastReviewed: null,
@@ -207,7 +209,7 @@ export function migrateCard(raw: LegacyCard, now: Date = new Date()): MemoryCard
   }
   return withMirrors({
     ...base,
-    srs,
+    srs: capSrsGap(srs),
     updatedAt: raw.updatedAt ?? (lastReviewed ? parseLooseDate(lastReviewed).getTime() : 0),
     dueDate: "",
     lastReviewed: null,
@@ -387,6 +389,24 @@ export function buildReviewQueue(deck: MemoryCard[], now: Date = new Date()): st
   });
   while (f < fresh.length) out.push(fresh[f++].id);
   return out;
+}
+
+/**
+ * The verse you're closest to forgetting right now: the lowest FSRS retrievability among verses
+ * you've started learning. Ties go to the one due soonest. Null when none has been reviewed yet.
+ */
+export function closestToForgetting(deck: MemoryCard[], now: Date = new Date()): MemoryCard | null {
+  let best: MemoryCard | null = null;
+  let bestR = Infinity;
+  for (const card of deck) {
+    if (isNewSrs(card.srs)) continue;
+    const r = retrievability(card.srs, now);
+    if (r < bestR || (r === bestR && best && card.srs.due < best.srs.due)) {
+      best = card;
+      bestR = r;
+    }
+  }
+  return best;
 }
 
 /** How many verses a card spans. */
