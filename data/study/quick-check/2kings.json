@@ -1,0 +1,877 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What does the angel’s question to Ahaziah’s messengers expose?",
+        "right": "They seek an answer from Ekron instead of from Israel’s God",
+        "wrong": [
+          "They have consulted Elijah before telling the king about his injury",
+          "They are questioning whether Ahaziah should rule from Samaria"
+        ],
+        "why": "The angel challenges where the king has turned for an answer rather than faulting him for asking about his recovery.",
+        "v": 3
+      },
+      {
+        "q": "What changes Elijah’s response when the third captain comes to him?",
+        "right": "The angel of the LORD tells him to go without fear",
+        "wrong": [
+          "Ahaziah sends word that he has canceled the summons",
+          "The captain offers to bring the king to Elijah instead"
+        ],
+        "why": "After the captain pleads with Elijah, the angel tells Elijah that he can go down with him.",
+        "v": 15
+      },
+      {
+        "q": "Why does Jehoram succeed Ahaziah rather than a son of Ahaziah?",
+        "right": "Ahaziah has no son",
+        "wrong": [
+          "Ahaziah has already sent his son to rule Edom",
+          "Ahaziah’s son gives up his claim to rule Israel"
+        ],
+        "why": "The account closes Ahaziah’s reign by noting that he dies as Elijah said and leaves no son to succeed him.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "What response does Elisha give when Elijah asks him to stay behind?",
+        "right": "He vows not to leave Elijah and goes on with him",
+        "wrong": [
+          "He agrees to stay and wait for word from the prophets",
+          "He goes ahead of Elijah to find the next place they will stay"
+        ],
+        "why": "Elisha refuses separation at the beginning and gives the same answer as their journey continues.",
+        "v": 2
+      },
+      {
+        "q": "What does Elisha ask to receive before Elijah is taken away?",
+        "right": "A double portion of Elijah’s spirit",
+        "wrong": [
+          "A place ruling beside the king of Israel",
+          "A promise that Elijah will return every year"
+        ],
+        "why": "Elisha asks for a share in what Elijah has received, not for a post at the royal court.",
+        "v": 9
+      },
+      {
+        "q": "What does the LORD say has changed about Jericho’s water?",
+        "right": "It has been healed and will no longer bring death or unfruitfulness",
+        "wrong": [
+          "It is fit for crops, but the people must still drink from another source",
+          "It will remain harmful until the city is moved to another place"
+        ],
+        "why": "The city’s complaint about water and unfruitful land is answered by a promise that the source has been healed.",
+        "v": 21
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What limits the change Joram makes when he removes Ahab’s pillar of Baal?",
+        "right": "He still continues in the sins associated with Jeroboam",
+        "wrong": [
+          "He replaces the pillar with an altar dedicated by Jehoshaphat",
+          "He removes it only after the people of Moab turn to the LORD"
+        ],
+        "why": "Removing the pillar distinguishes him from Ahab in one respect, but the narrator notes where he does not turn back.",
+        "v": 3
+      },
+      {
+        "q": "When the three kings run out of water, whose guidance does Jehoshaphat seek?",
+        "right": "The LORD’s guidance through one of His prophets",
+        "wrong": [
+          "The king of Edom’s guidance through his priests",
+          "The advice of King Mesha through messengers"
+        ],
+        "why": "Jehoshaphat asks whether they can inquire of the LORD. A servant then identifies Elisha.",
+        "v": 11
+      },
+      {
+        "q": "What is unexpected about the water the LORD promises to provide?",
+        "right": "The valley will fill without the people seeing wind or rain",
+        "wrong": [
+          "The water will come only after the kings see a great storm",
+          "There will be enough water for the animals but not for the people"
+        ],
+        "why": "Elisha announces that the valley will be filled even though the usual signs of rain will not be seen.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "How does the oil help the widow and her sons beyond the immediate threat from her creditor?",
+        "right": "Selling it pays the debt and leaves something for them to live on",
+        "wrong": [
+          "Selling it covers part of the debt, but they must still give up their home",
+          "Giving it to the creditor buys time, but the debt remains unchanged"
+        ],
+        "why": "Elisha tells the widow to pay her debt and then use what is left to support her household.",
+        "v": 7
+      },
+      {
+        "q": "How does the woman of Shunem extend her hospitality to Elisha?",
+        "right": "She makes a room available for him whenever he comes",
+        "wrong": [
+          "She asks him to arrange for her family to move to Samaria",
+          "She pays for him to stay with the king instead"
+        ],
+        "why": "She recognizes him as a man of God and proposes a place where he can stay, not just a meal when he passes.",
+        "v": 10
+      },
+      {
+        "q": "How does the meal of barley bread resolve the servant’s concern that there is not enough?",
+        "right": "Everyone eats, and some bread is still left",
+        "wrong": [
+          "The people eat in turns, and the last group goes without",
+          "The servant takes the bread away until more can be found"
+        ],
+        "why": "The outcome matches the LORD’s word that the people would eat and have some left over.",
+        "v": 44
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "Who first points Naaman’s household toward help from the prophet in Samaria?",
+        "right": "A young Israelite girl serving Naaman’s wife",
+        "wrong": [
+          "One of the king of Aram’s advisers",
+          "A servant sent to Naaman by the king of Israel"
+        ],
+        "why": "The suggestion comes from a captive girl, before either king becomes involved.",
+        "v": 3
+      },
+      {
+        "q": "How do Naaman’s servants respond to his anger about Elisha’s unexpected instruction?",
+        "right": "They ask why he will not try a simple thing if he would do a great one",
+        "wrong": [
+          "They agree that the prophet should have come out to honor him",
+          "They suggest that the king of Israel should choose a different prophet"
+        ],
+        "why": "The servants turn Naaman’s expectations around: he should not dismiss the instruction because it seems too simple.",
+        "v": 13
+      },
+      {
+        "q": "What does Elisha do when Naaman urges him to accept a gift after being healed?",
+        "right": "He refuses it, even when Naaman insists",
+        "wrong": [
+          "He accepts it to support the king of Israel’s household",
+          "He keeps part and sends the rest back with Naaman"
+        ],
+        "why": "Elisha takes nothing from Naaman, which makes Gehazi’s later decision to seek a gift stand out.",
+        "v": 16
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "questions": [
+      {
+        "q": "Why is the man especially distressed when the iron axe head falls into the water?",
+        "right": "It was borrowed",
+        "wrong": [
+          "It was the only one Elisha had brought from Samaria",
+          "It had been set apart as a gift at the house of the LORD"
+        ],
+        "why": "The man’s immediate concern is that the lost item belongs to someone else.",
+        "v": 5
+      },
+      {
+        "q": "What changes when the LORD answers Elisha’s prayer for his frightened servant?",
+        "right": "The servant sees the help surrounding Elisha that he could not see before",
+        "wrong": [
+          "The servant learns that the army he saw has gone away",
+          "The servant sees the king of Israel coming with a second army"
+        ],
+        "why": "Elisha has said that those with them outnumber their opponents. The opened eyes let his servant see why.",
+        "v": 17
+      },
+      {
+        "q": "What does Elisha tell the king of Israel to do with the Arameans in Samaria?",
+        "right": "Give them food and water and send them back to their master",
+        "wrong": [
+          "Keep them until the Aramean king sends provisions for Samaria",
+          "Make them stay and serve in the king’s household"
+        ],
+        "why": "Elisha refuses the king’s suggestion to kill them and tells him to provide a meal and let them go.",
+        "v": 22
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "questions": [
+      {
+        "q": "What change does Elisha announce for Samaria in the midst of the famine?",
+        "right": "Flour and barley will be sold at the city gate at much lower prices",
+        "wrong": [
+          "Only the royal household will have enough grain to sell",
+          "The people will need to leave the city to buy any grain"
+        ],
+        "why": "Elisha names food prices at the city gate that stand in sharp contrast with the scarcity in the previous chapter.",
+        "v": 1
+      },
+      {
+        "q": "Why do the four men decide they should tell the king’s household about the deserted camp?",
+        "right": "They realize it is wrong to keep the good news to themselves",
+        "wrong": [
+          "They want the king to declare the goods their property",
+          "They believe the Arameans have left a message for the king"
+        ],
+        "why": "They move from taking what they find for themselves to telling others, saying that silence would be wrong.",
+        "v": 9
+      },
+      {
+        "q": "How does the king initially interpret the report that the Arameans have left their camp?",
+        "right": "He suspects they are trying to deceive the people of Samaria",
+        "wrong": [
+          "He immediately believes Elisha’s prediction has come true",
+          "He thinks those who reported the news mistook an Israelite camp for theirs"
+        ],
+        "why": "The king is not ready to trust what the gatekeepers tell him. His servants propose checking it.",
+        "v": 12
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "questions": [
+      {
+        "q": "What does the king order for the woman who appeals for her property after the famine?",
+        "right": "Restore her property and the income from her field while she was away",
+        "wrong": [
+          "Give her a different field without paying back what her old one yielded",
+          "Let her regain the house only after she buys the field back"
+        ],
+        "why": "The king goes beyond returning what she owned by restoring the proceeds from the years she was gone.",
+        "v": 6
+      },
+      {
+        "q": "What does Elisha tell Hazael that the LORD has shown him about Hazael’s future?",
+        "right": "Hazael will become king of Aram",
+        "wrong": [
+          "Hazael will leave Aram and enter the service of Judah",
+          "Hazael will take over Elisha’s work as a prophet"
+        ],
+        "why": "Hazael reacts as if he has little standing, and Elisha tells him of the royal role ahead.",
+        "v": 13
+      },
+      {
+        "q": "Why is the LORD unwilling to destroy Judah during Jehoram’s reign?",
+        "right": "He has promised to preserve David’s line",
+        "wrong": [
+          "Jehoram removes the practices of Ahab’s house",
+          "Edom has offered to return to Judah’s rule"
+        ],
+        "why": "Jehoram’s conduct is not the reason Judah is spared. The narrator points instead to the LORD’s promise to David.",
+        "v": 19
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "questions": [
+      {
+        "q": "What role is Jehu given by the prophet Elisha sends?",
+        "right": "King over Israel",
+        "wrong": [
+          "King over Judah",
+          "Successor to Elisha as prophet"
+        ],
+        "why": "The message identifies Jehu’s anointing as the LORD’s appointment over Israel.",
+        "v": 6
+      },
+      {
+        "q": "Why is Ahaziah of Judah already at Jezreel when Jehu arrives?",
+        "right": "He has gone to visit Joram, who is recovering there",
+        "wrong": [
+          "He has gone to receive the crown of Israel from Joram",
+          "He has gone to ask Elisha to appoint a new ruler"
+        ],
+        "why": "Joram is recovering at Jezreel, which explains why the two kings are in the same place.",
+        "v": 16
+      },
+      {
+        "q": "Whose earlier suffering does Jehu recall in connection with the field at Jezreel?",
+        "right": "Naboth and his sons",
+        "wrong": [
+          "Elijah and the sons of the prophets",
+          "Ahaziah and his royal household"
+        ],
+        "why": "Jehu remembers a word of the LORD about Naboth’s family and identifies this very plot as part of that earlier account.",
+        "v": 26
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "questions": [
+      {
+        "q": "Whose words does Jehu recall when explaining what has happened to Ahab’s house?",
+        "right": "The LORD’s words spoken through Elijah",
+        "wrong": [
+          "Jehu’s own words spoken before he was king",
+          "Jehonadab’s promise spoken when he joined Jehu"
+        ],
+        "why": "Jehu presents the outcome as fulfilling what the LORD said through Elijah, rather than as Jehu’s achievement alone.",
+        "v": 10
+      },
+      {
+        "q": "What practice persists in Jehu’s reign even after he removes the worship of Baal?",
+        "right": "Worshiping the golden calves at Bethel and Dan",
+        "wrong": [
+          "Holding the Passover outside Jerusalem",
+          "Offering gifts at Elisha’s home instead of at the temple"
+        ],
+        "why": "The narrator distinguishes discontinuing Baal worship from undoing the practices Jeroboam introduced.",
+        "v": 29
+      },
+      {
+        "q": "What promise does the LORD make to Jehu about his descendants?",
+        "right": "Four generations of his sons will sit on Israel’s throne",
+        "wrong": [
+          "His line will rule Judah as well as Israel",
+          "His descendants will all become prophets instead of kings"
+        ],
+        "why": "The promise concerns a stated number of generations in Israel, not unending rule or a change of kingdom.",
+        "v": 30
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "questions": [
+      {
+        "q": "Who preserves Joash’s life when Athaliah moves against the royal heirs?",
+        "right": "Jehosheba, the sister of Ahaziah",
+        "wrong": [
+          "Athaliah, the mother of Ahaziah",
+          "One of Ahaziah’s officers acting on Athaliah’s orders"
+        ],
+        "why": "Jehosheba takes Joash away with his nurse, so a surviving son remains while Athaliah rules.",
+        "v": 2
+      },
+      {
+        "q": "How do the people respond when Jehoiada presents Joash as king?",
+        "right": "They clap and proclaim, “Long live the king!”",
+        "wrong": [
+          "They refuse to respond until Athaliah approves the coronation",
+          "They ask Jehoiada to keep Joash’s identity private"
+        ],
+        "why": "The coronation that brings Joash out from hiding is publicly welcomed by those gathered.",
+        "v": 12
+      },
+      {
+        "q": "What shared commitment does Jehoiada’s covenant call the king and people to make?",
+        "right": "They will be the LORD’s people",
+        "wrong": [
+          "They will worship separately under the king and the priests",
+          "They will let each ruler choose which god Judah serves"
+        ],
+        "why": "The ceremony includes a commitment before the LORD as well as a covenant between the king and the people.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "questions": [
+      {
+        "q": "What remains unchanged despite Joash doing right under Jehoiada’s instruction?",
+        "right": "The people still sacrifice and burn incense at the high places",
+        "wrong": [
+          "The worship of Baal continues in the temple as under Athaliah",
+          "The people are no longer allowed to bring gifts to the temple"
+        ],
+        "why": "The positive account of the king is qualified by what still continues at the high places.",
+        "v": 3
+      },
+      {
+        "q": "What are the collected funds used for after the temple repair arrangements are changed?",
+        "right": "Paying those who do the work of repairing the temple",
+        "wrong": [
+          "Making new silver and gold items instead of repairing the temple",
+          "Increasing the portions of the priests’ regular offerings"
+        ],
+        "why": "The narrator contrasts money paid to the workers with money spent on new furnishings.",
+        "v": 14
+      },
+      {
+        "q": "What does Joash send to Hazael before Hazael withdraws from Jerusalem?",
+        "right": "Dedicated objects and gold from the temple and royal treasuries",
+        "wrong": [
+          "The tools and timber set aside for the temple repairs",
+          "A portion of the grain kept by the priests for the people"
+        ],
+        "why": "Joash turns over valuables from the LORD’s house and the palace. The account then records Hazael’s withdrawal.",
+        "v": 18
+      }
+    ]
+  },
+  {
+    "chapter": 13,
+    "questions": [
+      {
+        "q": "Why does the LORD listen when King Jehoahaz seeks His favor?",
+        "right": "He sees how severely Aram has oppressed Israel",
+        "wrong": [
+          "Jehoahaz has already removed the worship practices of Jeroboam",
+          "The king of Aram has made a promise before the LORD"
+        ],
+        "why": "The narrator connects the LORD’s response with the people’s suffering, not with a completed reform of their worship.",
+        "v": 4
+      },
+      {
+        "q": "What unexpected event does the account describe after Elisha is buried?",
+        "right": "A man placed in Elisha’s tomb comes back to life",
+        "wrong": [
+          "Elisha returns to speak to the king from outside the tomb",
+          "The people discover that Elisha had been taken elsewhere"
+        ],
+        "why": "The narrator says the man revives and stands up in the tomb, adding one last event connected with Elisha.",
+        "v": 21
+      },
+      {
+        "q": "What does King Jehoash recover after Hazael’s death?",
+        "right": "Cities that Aram had taken from his father Jehoahaz",
+        "wrong": [
+          "The throne that Hazael’s son had taken from Jehoash himself",
+          "The parts of Judah his father had promised to return to Amaziah"
+        ],
+        "why": "The closing verse identifies recovered Israelite cities as the practical result of Jehoash’s victories.",
+        "v": 25
+      }
+    ]
+  },
+  {
+    "chapter": 14,
+    "questions": [
+      {
+        "q": "Why does Amaziah spare the children of those who murdered his father?",
+        "right": "The Law of Moses holds people responsible for their own wrongdoing",
+        "wrong": [
+          "His father had assigned those families a place in the palace",
+          "The children have already been punished by the king of Israel"
+        ],
+        "why": "Amaziah applies the law’s distinction between the people who committed the crime and their children.",
+        "v": 6
+      },
+      {
+        "q": "What danger does Jehoash of Israel see in Amaziah’s victory over Edom?",
+        "right": "It has made Amaziah proud enough to endanger Judah by seeking conflict",
+        "wrong": [
+          "It has left Edom free to choose a new king of Israel",
+          "It has made Amaziah eager to return captured territory to Israel"
+        ],
+        "why": "Jehoash warns that one success is no reason to assume a new confrontation will end well.",
+        "v": 10
+      },
+      {
+        "q": "What earlier word is fulfilled when Jeroboam son of Jehoash restores Israel’s boundary?",
+        "right": "The LORD’s word through Jonah son of Amittai",
+        "wrong": [
+          "A promise Amaziah made to Jehoash of Israel",
+          "A message spoken through the priest Jehoiada"
+        ],
+        "why": "The narrator links the restored boundary to Jonah’s prophecy, even while judging Jeroboam’s conduct negatively.",
+        "v": 25
+      }
+    ]
+  },
+  {
+    "chapter": 15,
+    "questions": [
+      {
+        "q": "What does Jotham do while his father Azariah lives apart because of his skin disease?",
+        "right": "He administers the palace and governs the people",
+        "wrong": [
+          "He leaves Judah to seek advice from Israel’s king",
+          "He divides the work of ruling among Assyria’s officials"
+        ],
+        "why": "Azariah remains king, but Jotham performs the work of governing during his father’s isolation.",
+        "v": 5
+      },
+      {
+        "q": "What promise is said to have been fulfilled by the time Zechariah’s reign ends?",
+        "right": "Four generations of Jehu’s descendants would reign over Israel",
+        "wrong": [
+          "Azariah’s descendants would govern both Judah and Israel",
+          "The next king in Samaria would come from the house of David"
+        ],
+        "why": "The account marks the end of Zechariah’s reign by referring back to the LORD’s word to Jehu.",
+        "v": 12
+      },
+      {
+        "q": "Who supplies the silver Menahem pays the king of Assyria for his support?",
+        "right": "The wealthy men of Israel",
+        "wrong": [
+          "The priests at the house of the LORD in Jerusalem",
+          "The officers who guard the Assyrian king"
+        ],
+        "why": "Menahem exacts the payment from affluent Israelites rather than drawing on Judah’s temple or Assyria’s own resources.",
+        "v": 20
+      }
+    ]
+  },
+  {
+    "chapter": 16,
+    "questions": [
+      {
+        "q": "Whose conduct does the chapter say Ahaz fails to follow?",
+        "right": "David’s",
+        "wrong": [
+          "Hezekiah’s",
+          "Joram of Israel’s"
+        ],
+        "why": "The narrator explicitly contrasts Ahaz with David before describing the ways of Israel’s kings that Ahaz follows.",
+        "v": 2
+      },
+      {
+        "q": "How does Ahaz describe himself when he asks Assyria’s king for help against Aram and Israel?",
+        "right": "As the Assyrian king’s servant and son",
+        "wrong": [
+          "As an equal king offering help in return",
+          "As a messenger sent by the king of Israel"
+        ],
+        "why": "Ahaz speaks in terms of dependence when he asks Tiglath-pileser to save him.",
+        "v": 7
+      },
+      {
+        "q": "What becomes the model for a new altar in Jerusalem under Ahaz?",
+        "right": "An altar he sees while visiting Damascus",
+        "wrong": [
+          "The bronze altar already standing before the LORD’s house",
+          "An altar Uriah finds in the palace of David"
+        ],
+        "why": "The king brings the design into Judah’s worship after seeing the altar in Damascus.",
+        "v": 10
+      }
+    ]
+  },
+  {
+    "chapter": 17,
+    "questions": [
+      {
+        "q": "What happens to the Israelites when Assyria captures Samaria?",
+        "right": "They are taken away and resettled outside their homeland",
+        "wrong": [
+          "They are all allowed to stay if they offer tribute again",
+          "They are moved to Jerusalem to join the people of Judah"
+        ],
+        "why": "The fall of Samaria brings exile: the account names several places where the Israelites are resettled.",
+        "v": 6
+      },
+      {
+        "q": "What had the LORD repeatedly called for through His prophets before the exile?",
+        "right": "Turn away from wrongdoing and keep the commands already given",
+        "wrong": [
+          "Set aside the earlier law until Israel has another king",
+          "Leave Samaria and adopt the worship of the surrounding nations"
+        ],
+        "why": "The narrator sets the warnings to Israel and Judah beside the people’s refusal to listen.",
+        "v": 13
+      },
+      {
+        "q": "How does the chapter describe the worship of the new residents of Samaria?",
+        "right": "They worship the LORD while continuing to serve their own gods",
+        "wrong": [
+          "They completely abandon their former gods after one priest arrives",
+          "They serve their own gods without adopting any worship of the LORD"
+        ],
+        "why": "The narrator describes a mixture of practices and later contrasts it with the covenant’s call to worship the LORD alone.",
+        "v": 33
+      }
+    ]
+  },
+  {
+    "chapter": 18,
+    "questions": [
+      {
+        "q": "Why does Hezekiah break up the bronze snake that Moses made?",
+        "right": "The Israelites have been burning incense to it",
+        "wrong": [
+          "It has been moved from Samaria without the king’s permission",
+          "It belongs to the king of Assyria and is no longer in use"
+        ],
+        "why": "The object’s association with Moses does not exempt it when it has become an object of worship.",
+        "v": 4
+      },
+      {
+        "q": "From what sources does Hezekiah draw silver to meet Assyria’s demand?",
+        "right": "The temple of the LORD and the royal palace",
+        "wrong": [
+          "The harvest revenues of the eastern tribes of Israel",
+          "The fortunes of the king of Egypt and his officials"
+        ],
+        "why": "Hezekiah gives silver from both sacred and royal treasuries, and the next verse describes gold from the temple as well.",
+        "v": 15
+      },
+      {
+        "q": "Why do the people stay silent when the Assyrian representative addresses them?",
+        "right": "Hezekiah has ordered them not to answer",
+        "wrong": [
+          "They have agreed to wait until the representative returns to Lachish",
+          "Their officials have told them to speak only to the king of Assyria in person"
+        ],
+        "why": "The narrator attributes the silence to a direct command from Hezekiah, not to acceptance of the representative’s claims.",
+        "v": 36
+      }
+    ]
+  },
+  {
+    "chapter": 19,
+    "questions": [
+      {
+        "q": "What does Hezekiah ask Isaiah to do for the remnant that survives?",
+        "right": "Pray for them",
+        "wrong": [
+          "Arrange for them to leave Judah before the next harvest",
+          "Collect from them a payment for Assyria’s king"
+        ],
+        "why": "Hezekiah sends word to Isaiah in distress and asks him to lift up a prayer for those who remain.",
+        "v": 4
+      },
+      {
+        "q": "What does Hezekiah hope the kingdoms of the earth will learn if Jerusalem is saved?",
+        "right": "The LORD alone is God",
+        "wrong": [
+          "Judah’s king has more allies than Assyria",
+          "The gods of other nations can all defend Jerusalem too"
+        ],
+        "why": "Hezekiah asks for rescue so others will recognize the LORD, not merely so Judah can claim a victory.",
+        "v": 19
+      },
+      {
+        "q": "For whose sake does the LORD say He will defend Jerusalem?",
+        "right": "For His own sake and for His servant David’s sake",
+        "wrong": [
+          "For Hezekiah’s sake alone and for the sake of his advisers",
+          "For the sake of the kingdoms that sent aid to Jerusalem"
+        ],
+        "why": "The promise of the city’s defense grounds it in the LORD Himself and in His commitment to David.",
+        "v": 34
+      }
+    ]
+  },
+  {
+    "chapter": 20,
+    "questions": [
+      {
+        "q": "What has the LORD noticed before promising to restore Hezekiah’s health?",
+        "right": "His prayer and his tears",
+        "wrong": [
+          "The gift he is about to receive from Babylon",
+          "The offerings his servants have taken to the king of Assyria"
+        ],
+        "why": "Isaiah’s second message answers Hezekiah’s prayer and acknowledges his distress.",
+        "v": 5
+      },
+      {
+        "q": "What sign does Hezekiah receive on the stairway of Ahaz?",
+        "right": "The shadow moves back the distance it had already descended",
+        "wrong": [
+          "The shadow lengthens as it would ordinarily do",
+          "The shadow disappears from the stairway for the rest of the day"
+        ],
+        "why": "Hezekiah asks for the harder of the two alternatives, and the LORD brings the shadow back.",
+        "v": 11
+      },
+      {
+        "q": "What future does Isaiah announce for the treasures Hezekiah shows the visitors?",
+        "right": "They will be carried off to Babylon",
+        "wrong": [
+          "They will be restored to Hezekiah in his old age",
+          "They will be distributed to the neighboring kings of Judah"
+        ],
+        "why": "The visit from Babylon is followed by a warning that what the royal house has stored will eventually be taken there.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 21,
+    "questions": [
+      {
+        "q": "How does Manasseh reverse one of his father Hezekiah’s religious reforms?",
+        "right": "He rebuilds the high places Hezekiah took down",
+        "wrong": [
+          "He closes the high places and renews worship at the temple",
+          "He brings back the Passover celebration from Hezekiah’s reign"
+        ],
+        "why": "The narrator describes the renewed high places as undoing what Manasseh’s father had removed.",
+        "v": 3
+      },
+      {
+        "q": "What image does the LORD use to describe the coming judgment on Jerusalem?",
+        "right": "A bowl wiped clean and turned upside down",
+        "wrong": [
+          "A vine planted by a river, bearing fruit",
+          "A lamp kept burning to preserve a royal household"
+        ],
+        "why": "The bowl image illustrates the thoroughness of the announced calamity rather than the city’s continued security.",
+        "v": 13
+      },
+      {
+        "q": "What do the people do about the succession after Amon is killed by his servants?",
+        "right": "Make his son Josiah king",
+        "wrong": [
+          "Accept one of the conspirators as the next king",
+          "Ask the king of Israel to rule Judah as well"
+        ],
+        "why": "The conspirators do not take the throne. The people give it to Amon’s son Josiah.",
+        "v": 24
+      }
+    ]
+  },
+  {
+    "chapter": 22,
+    "questions": [
+      {
+        "q": "What does the high priest find in the house of the LORD while repairs are underway?",
+        "right": "The Book of the Law",
+        "wrong": [
+          "A list naming the priests who should succeed him",
+          "A record of taxes owed to the king of Assyria"
+        ],
+        "why": "Hilkiah gives the discovered book to Shaphan, and it is later read aloud to the king.",
+        "v": 8
+      },
+      {
+        "q": "Why does Josiah want the LORD consulted about the words of the book?",
+        "right": "He recognizes that earlier generations have not obeyed them",
+        "wrong": [
+          "He thinks the book should be replaced by the king’s new decrees",
+          "He wants the prophet to identify who hid the book in the temple"
+        ],
+        "why": "Josiah’s concern is the people’s response to what has been written, not the history of where the book was kept.",
+        "v": 13
+      },
+      {
+        "q": "Why does the message through Huldah say the LORD has heard Josiah?",
+        "right": "He humbled himself and wept when he heard the warning",
+        "wrong": [
+          "He promised that the city could not suffer if the temple repairs were done",
+          "He declared that the warning applied to Israel but not to Judah"
+        ],
+        "why": "The LORD acknowledges Josiah’s tender response, without saying that Judah’s coming calamity has been canceled.",
+        "v": 19
+      }
+    ]
+  },
+  {
+    "chapter": 23,
+    "questions": [
+      {
+        "q": "How do the people respond after Josiah reads the covenant book aloud at the temple?",
+        "right": "They join him in a covenant to follow the LORD and keep His commands",
+        "wrong": [
+          "They leave him to make the commitment on behalf of the priests alone",
+          "They ask him to postpone the covenant until another book can be found"
+        ],
+        "why": "Josiah makes the commitment before the LORD, and the account says the people enter into it with him.",
+        "v": 3
+      },
+      {
+        "q": "What observance does Josiah call for in accordance with the book they found?",
+        "right": "The Passover of the LORD",
+        "wrong": [
+          "A festival marking the start of Manasseh’s reign",
+          "A yearly tribute ceremony for the king of Egypt"
+        ],
+        "why": "The book’s commands shape public worship as well as the changes Josiah makes throughout the land.",
+        "v": 21
+      },
+      {
+        "q": "What does the narrator say about the LORD’s anger despite Josiah’s reforms?",
+        "right": "It remains because of what Manasseh had done to provoke Him",
+        "wrong": [
+          "It is turned entirely away from Judah because of Josiah",
+          "It is first kindled against Judah because Josiah reads the book aloud"
+        ],
+        "why": "The chapter praises Josiah’s devotion without saying it erases the consequences of earlier wrongdoing.",
+        "v": 26
+      }
+    ]
+  },
+  {
+    "chapter": 24,
+    "questions": [
+      {
+        "q": "What earlier reign does the narrator connect with Judah’s removal from the LORD’s presence?",
+        "right": "Manasseh’s reign",
+        "wrong": [
+          "Hezekiah’s reign",
+          "Josiah’s reign"
+        ],
+        "why": "The narrator connects the calamity to Manasseh’s sins, including the innocent blood mentioned in the following verse.",
+        "v": 3
+      },
+      {
+        "q": "Who remains in the land after the deportation under Jehoiachin described here?",
+        "right": "The poorest people of the land",
+        "wrong": [
+          "The officials of the royal palace and their families",
+          "The craftsmen and metalsmiths of Jerusalem"
+        ],
+        "why": "The account contrasts those left behind with the leaders and skilled workers taken into exile.",
+        "v": 14
+      },
+      {
+        "q": "What does the king of Babylon do to replace Jehoiachin?",
+        "right": "Makes Jehoiachin’s uncle Mattaniah king and names him Zedekiah",
+        "wrong": [
+          "Returns Jehoiachin to Jerusalem under the new name Zedekiah",
+          "Makes Jehoiakim’s son king and names him Mattaniah"
+        ],
+        "why": "Babylon appoints another member of the royal family and changes his name as he takes the throne.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 25,
+    "questions": [
+      {
+        "q": "What happens to the temple and royal palace when Nebuzaradan enters Jerusalem?",
+        "right": "Both are burned along with other significant buildings",
+        "wrong": [
+          "The temple is spared, but the palace is turned into a prison",
+          "Both are closed but remain standing after the people leave"
+        ],
+        "why": "The destruction reaches the two buildings that have represented Judah’s worship and royal rule.",
+        "v": 9
+      },
+      {
+        "q": "What does Gedaliah urge those remaining in Judah to do under Babylonian rule?",
+        "right": "Stay in the land and serve the king of Babylon without fear",
+        "wrong": [
+          "Leave for Egypt before the Babylonian officials return",
+          "Withdraw to Jerusalem and wait for Jehoiachin to rule there again"
+        ],
+        "why": "The newly appointed governor promises that they can live in the land if they accept Babylon’s authority.",
+        "v": 24
+      },
+      {
+        "q": "How does Jehoiachin’s daily life change in the final account of the book?",
+        "right": "He is out of prison and regularly eats at the king’s table",
+        "wrong": [
+          "He returns to Judah and takes his seat in the royal palace",
+          "He remains in prison but is permitted to receive gifts from Judah"
+        ],
+        "why": "The book ends with Jehoiachin still in Babylon but no longer treated as a prisoner.",
+        "v": 29
+      }
+    ]
+  }
+]

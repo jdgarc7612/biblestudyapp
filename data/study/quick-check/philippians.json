@@ -1,0 +1,142 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What good does Paul say has come from his imprisonment?",
+        "right": "People know he is imprisoned for Christ, and others speak more boldly",
+        "wrong": [
+          "The authorities have promised to free every follower of Christ",
+          "People now preach with the same motives and without rivalry"
+        ],
+        "why": "The chains do not stop the message; they make Paul’s witness known and embolden other believers.",
+        "v": 13
+      },
+      {
+        "q": "Why does Paul expect to remain with the Philippians even though he desires to be with Christ?",
+        "right": "To help them progress and find joy in the faith",
+        "wrong": [
+          "To settle his case by overturning the rulers’ decision",
+          "To finish a collection before handing over his ministry"
+        ],
+        "why": "Paul calls being with Christ better for himself but sees staying as more necessary for their sake.",
+        "v": 25
+      },
+      {
+        "q": "What does Paul want to hear about the Philippians whether or not he visits them?",
+        "right": "They stand together and labor for the faith of the gospel",
+        "wrong": [
+          "They keep their faith private until it is safe to speak",
+          "They send representatives to speak on Paul’s behalf"
+        ],
+        "why": "Paul wants unity and shared courage whether he is present or absent.",
+        "v": 27
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "What does Jesus’ example show about how He used His position?",
+        "right": "He humbled Himself and obeyed all the way to death",
+        "wrong": [
+          "He avoided suffering until others acknowledged His position",
+          "He asked His followers to earn what He gave up"
+        ],
+        "why": "Paul presents Jesus taking the form of a servant and going as far as the cross.",
+        "v": 8
+      },
+      {
+        "q": "Why does Paul value Timothy as someone to send to the Philippians?",
+        "right": "Timothy genuinely cares about them, not just his own interests",
+        "wrong": [
+          "Timothy has already secured Paul’s release from prison",
+          "Timothy is from Philippi and wants to return to his family"
+        ],
+        "why": "Timothy stands out for his concern for the church and the interests of Christ.",
+        "v": 20
+      },
+      {
+        "q": "Why does Paul tell the church to honor people like Epaphroditus?",
+        "right": "He risked his life for Christ’s work while serving Paul",
+        "wrong": [
+          "He cured Paul’s illness when nobody else was able",
+          "He arranged for the church to meet safely again"
+        ],
+        "why": "Paul asks them to welcome him with joy because his service brought him close to death.",
+        "v": 30
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What does Paul seek in place of a righteousness earned through the law?",
+        "right": "Righteousness from God through faith in Christ",
+        "wrong": [
+          "Recognition for keeping more of the law than others",
+          "Freedom from caring what is right or wrong"
+        ],
+        "why": "Paul counts his old grounds for confidence as loss so that he can be found in Christ.",
+        "v": 9
+      },
+      {
+        "q": "How does Paul describe his posture toward the goal he hasn’t yet reached?",
+        "right": "He leaves what is behind and strains toward what is ahead",
+        "wrong": [
+          "He rests because he has already reached the goal",
+          "He looks back to his earlier status to measure his progress"
+        ],
+        "why": "Paul does not claim that he has arrived. He presses toward the goal Christ has set before him.",
+        "v": 13
+      },
+      {
+        "q": "How does Paul contrast believers’ outlook with a mind set on earthly things?",
+        "right": "Their citizenship is in heaven, and they await Jesus from there",
+        "wrong": [
+          "Their true citizenship is wherever they can live in comfort",
+          "Their earthly success shows that the Savior has already returned"
+        ],
+        "why": "He directs their hope toward the Savior, who will transform their bodies.",
+        "v": 20
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "What does Paul tell people to do with what they are anxious about?",
+        "right": "Bring their requests to God with thanksgiving",
+        "wrong": [
+          "Wait to pray until they understand what caused the anxiety",
+          "Keep their concerns to themselves while they try to stay joyful"
+        ],
+        "why": "Prayer brings the need to God and includes thanksgiving; Paul follows this with a promise of peace.",
+        "v": 6
+      },
+      {
+        "q": "What has Paul learned the secret of in both plenty and hunger?",
+        "right": "How to be content in both kinds of circumstances",
+        "wrong": [
+          "Finding the right method to make sure he never needs help",
+          "Determining who has enough faith by how much they have"
+        ],
+        "why": "The strength Paul describes lets him endure both plenty and need; it is not a promise of plenty.",
+        "v": 12
+      },
+      {
+        "q": "What is Paul seeking beyond the gift the Philippians sent him?",
+        "right": "Fruit that will count to their credit",
+        "wrong": [
+          "A commitment to send a larger gift next time",
+          "A way to repay them from another church’s gifts"
+        ],
+        "why": "He is grateful for what they supplied, but he values what their generosity means for them.",
+        "v": 17
+      }
+    ]
+  }
+]

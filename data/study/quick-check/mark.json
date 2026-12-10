@@ -1,0 +1,562 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What made the people in the synagogue recognize authority in Jesus’ teaching?",
+        "right": "Even an unclean spirit obeyed His command",
+        "wrong": [
+          "He quoted teachers whose rulings they knew",
+          "The synagogue leaders gave Him permission to teach"
+        ],
+        "why": "They saw Jesus command the spirit directly and watched it obey.",
+        "v": 27
+      },
+      {
+        "q": "Why did Jesus move on when the people of Capernaum were looking for Him?",
+        "right": "He wanted to preach in the other towns too",
+        "wrong": [
+          "He wanted to train His followers away from the crowds",
+          "He was waiting for Capernaum to accept His message"
+        ],
+        "why": "Jesus said He had come to preach in the neighboring places as well.",
+        "v": 38
+      },
+      {
+        "q": "What was the man Jesus cleansed of leprosy told to do next?",
+        "right": "Show himself to the priest and make the offering Moses prescribed",
+        "wrong": [
+          "Go back to his family and tell them what Jesus had done",
+          "Wait outside town until the synagogue leaders came to him"
+        ],
+        "why": "Jesus told him not to spread the news but to follow the prescribed process as a testimony.",
+        "v": 44
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "What did Jesus use the healing of the paralyzed man to show?",
+        "right": "That He has authority on earth to forgive sins",
+        "wrong": [
+          "That a physical healing matters more than forgiveness",
+          "That the scribes’ approval was needed before He could forgive"
+        ],
+        "why": "The man got up at Jesus’ word. It made visible the authority Jesus had just claimed.",
+        "v": 10
+      },
+      {
+        "q": "Why does Jesus compare His meal with tax collectors to a doctor’s work?",
+        "right": "The sick need a doctor, just as sinners need His call",
+        "wrong": [
+          "A doctor treats strangers, but Jesus starts with His own people",
+          "A doctor helps people get well before they come to Him"
+        ],
+        "why": "Jesus doesn’t see their need as a reason to stay away. He says it’s why He came.",
+        "v": 17
+      },
+      {
+        "q": "What does Jesus say about whom the Sabbath was made for?",
+        "right": "It was made for people, not people for it",
+        "wrong": [
+          "It was made for priests, not for ordinary people",
+          "It was made for people who could keep every tradition"
+        ],
+        "why": "Jesus puts the Sabbath in service of people rather than treating people as if they existed for the rule.",
+        "v": 27
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "Besides being sent to preach, what were the Twelve appointed to do?",
+        "right": "Be with Him",
+        "wrong": [
+          "Prove they could preach on their own",
+          "Study under the teachers in Jerusalem"
+        ],
+        "why": "Jesus appointed them to accompany Him, not just to go out and speak on His behalf.",
+        "v": 14
+      },
+      {
+        "q": "In Jesus’ reply to the scribes, what has to happen before someone can take a strong man’s possessions?",
+        "right": "The strong man must be tied up",
+        "wrong": [
+          "The strong man must be persuaded to leave",
+          "The strong man must divide his own household"
+        ],
+        "why": "Jesus’ picture is about overpowering the strong man, not joining forces with him.",
+        "v": 27
+      },
+      {
+        "q": "What makes someone part of Jesus’ family in His reply to the crowd?",
+        "right": "Doing God’s will",
+        "wrong": [
+          "Traveling with His mother and brothers",
+          "Being recognized by the religious leaders"
+        ],
+        "why": "Jesus looks beyond blood relationships to people who do what God wants.",
+        "v": 35
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "What keeps the seed among thorns from bearing fruit?",
+        "right": "Other cares and desires crowd out the word",
+        "wrong": [
+          "The hearers never have a chance to receive it",
+          "Hardship makes the hearers quickly give it up"
+        ],
+        "why": "These hearers receive the word, but worries, wealth, and other desires choke it.",
+        "v": 19
+      },
+      {
+        "q": "What does the farmer in the next parable not control or understand?",
+        "right": "How the seed sprouts and grows",
+        "wrong": [
+          "When he should scatter the seed",
+          "Whether the grain is ready to harvest"
+        ],
+        "why": "The farmer sows and eventually harvests. The intervening growth happens without him knowing how.",
+        "v": 27
+      },
+      {
+        "q": "After stilling the storm, what does Jesus ask the disciples to examine?",
+        "right": "Their fear and lack of faith",
+        "wrong": [
+          "Why they waited to bring the boat ashore",
+          "Whether they understood His parables"
+        ],
+        "why": "The danger is gone, but Jesus turns their attention to how they responded to it.",
+        "v": 40
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "Why didn’t the man freed from the legion get in the boat with Jesus?",
+        "right": "Jesus sent him home to tell his people about the Lord’s mercy",
+        "wrong": [
+          "Jesus told him to wait for the townspeople to invite Him back",
+          "Jesus wanted him to stay by the tombs to help other sufferers"
+        ],
+        "why": "Jesus gives the man a purpose where people already know him: tell them what the Lord did for him.",
+        "v": 19
+      },
+      {
+        "q": "How does Jesus respond when the woman who touched His cloak comes forward afraid?",
+        "right": "He calls her daughter and sends her in peace",
+        "wrong": [
+          "He tells her the healing must stay a secret",
+          "He sends her away to prove that she is healed"
+        ],
+        "why": "Jesus publicly affirms her faith and does not rebuke her for coming forward.",
+        "v": 34
+      },
+      {
+        "q": "What does Jesus tell Jairus when he hears that his daughter has died?",
+        "right": "Do not fear; keep believing",
+        "wrong": [
+          "Go ahead and prepare the house for the mourners",
+          "Ask your neighbors to pray before we go any farther"
+        ],
+        "why": "Jesus does not turn back when the messengers say there is no longer any point in coming.",
+        "v": 36
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "questions": [
+      {
+        "q": "How does Jesus account for the way His hometown receives Him?",
+        "right": "A prophet can be honored elsewhere but not at home",
+        "wrong": [
+          "A prophet must leave town first to be accepted by God",
+          "A prophet should do more signs among people who know Him"
+        ],
+        "why": "They know His family and take offense at Him; familiarity does not lead them to trust Him.",
+        "v": 4
+      },
+      {
+        "q": "What does Jesus tell the Twelve to do once a household welcomes them?",
+        "right": "Stay in that house until they leave the town",
+        "wrong": [
+          "Change houses each day so more people hear them",
+          "Leave once they have healed the people in that house"
+        ],
+        "why": "The Twelve are to accept the welcome they are given rather than looking for a different host.",
+        "v": 10
+      },
+      {
+        "q": "Why does Jesus begin teaching the waiting crowd instead of getting time alone?",
+        "right": "He has compassion for people like sheep without a shepherd",
+        "wrong": [
+          "He wants the crowd to make room for the disciples to teach",
+          "He has agreed to meet the leaders of the villages there"
+        ],
+        "why": "Jesus sees the crowd’s need for guidance and responds before they ask for food.",
+        "v": 34
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "questions": [
+      {
+        "q": "What does Jesus say the practice of declaring something Corban could keep a person from doing?",
+        "right": "Using their resources to help their parents",
+        "wrong": [
+          "Making the regular offering at the temple",
+          "Giving thanks before eating with their family"
+        ],
+        "why": "Calling something devoted to God could be used to get around the duty to honor father and mother.",
+        "v": 12
+      },
+      {
+        "q": "Where does Jesus locate the source of what makes a person unclean?",
+        "right": "In what comes out of the person’s heart",
+        "wrong": [
+          "In food brought into the house from outside",
+          "In contact with people whose customs are different"
+        ],
+        "why": "His examples are thoughts and actions that come from within, not food entering the body.",
+        "v": 20
+      },
+      {
+        "q": "How does the woman answer Jesus’ picture about children’s bread?",
+        "right": "Even the dogs under the table get the children’s crumbs",
+        "wrong": [
+          "The children should leave the table until everyone can eat",
+          "The dogs should be fed first because they have waited longer"
+        ],
+        "why": "She asks for mercy within the picture rather than disputing that the children are fed first.",
+        "v": 28
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "questions": [
+      {
+        "q": "Why do the disciples misunderstand the warning about leaven?",
+        "right": "They think Jesus is talking about the bread they forgot",
+        "wrong": [
+          "They assume He wants them to buy their bread elsewhere",
+          "They think He is asking how to feed another large crowd"
+        ],
+        "why": "Jesus is warning about the Pharisees and Herod, but the disciples focus on their own provisions.",
+        "v": 16
+      },
+      {
+        "q": "What part of Jesus’ teaching does Peter object to after calling Him the Christ?",
+        "right": "The Son of Man must suffer, be killed, and rise",
+        "wrong": [
+          "The Son of Man will teach beyond the borders of Israel",
+          "The Son of Man will spend time with people who are rejected"
+        ],
+        "why": "Peter can name who Jesus is, but pushes back when Jesus explains what will happen to Him.",
+        "v": 31
+      },
+      {
+        "q": "What does Jesus say following Him asks of a person?",
+        "right": "Deny yourself, take up your cross, and follow Him",
+        "wrong": [
+          "Study under Him until you can teach in His place",
+          "Wait to commit until following Him is no longer dangerous"
+        ],
+        "why": "Jesus calls the crowd and His disciples to costly allegiance, not just agreement with Him.",
+        "v": 34
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "questions": [
+      {
+        "q": "On the mountain, what does the voice tell the disciples to do?",
+        "right": "Listen to Jesus, the beloved Son",
+        "wrong": [
+          "Build a shelter for each of the three figures",
+          "Tell everyone immediately what they saw"
+        ],
+        "why": "Peter proposes shelters, but the voice draws attention to Jesus and His words.",
+        "v": 7
+      },
+      {
+        "q": "How does the boy’s father respond when Jesus challenges him to believe?",
+        "right": "He says he believes and asks for help with his unbelief",
+        "wrong": [
+          "He waits for the healing before saying he believes",
+          "He tells Jesus he has never struggled with doubt"
+        ],
+        "why": "The father asks for help honestly rather than pretending his trust is complete.",
+        "v": 24
+      },
+      {
+        "q": "What does Jesus say to the disciples after they argue about who is greatest?",
+        "right": "Whoever wants to be first must become a servant of all",
+        "wrong": [
+          "The one who has followed Him longest should be first",
+          "They should settle the question by appointing a leader"
+        ],
+        "why": "Jesus answers their ranking with a different measure of greatness: how they serve.",
+        "v": 35
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "questions": [
+      {
+        "q": "What does Jesus emphasize when people ask Him about divorce?",
+        "right": "Marriage is a union that God joins",
+        "wrong": [
+          "Marriage lasts only as long as both people agree",
+          "Marriage is mainly a matter of having the right certificate"
+        ],
+        "why": "Jesus points back to creation and the two becoming one, not just to the procedure they asked about.",
+        "v": 9
+      },
+      {
+        "q": "Why does the man go away sad after speaking to Jesus?",
+        "right": "He has many possessions and Jesus asks him to give to the poor",
+        "wrong": [
+          "He cannot remember which commandments he has kept",
+          "He wanted to follow Jesus but was told to go home instead"
+        ],
+        "why": "Jesus invites him to give what he owns to the poor and follow Him. The man’s wealth makes that hard.",
+        "v": 22
+      },
+      {
+        "q": "After James and John ask for places of honor, how does Jesus describe His own purpose?",
+        "right": "To serve and give His life as a ransom for many",
+        "wrong": [
+          "To receive honors now so His disciples will share them later",
+          "To exercise authority in the same way rulers do"
+        ],
+        "why": "Jesus contrasts the rulers who dominate others with His own service and self-giving.",
+        "v": 45
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "questions": [
+      {
+        "q": "What coming kingdom do the crowds celebrate as Jesus enters Jerusalem?",
+        "right": "The kingdom of their father David",
+        "wrong": [
+          "The kingdom established under King Solomon",
+          "The kingdom the priests will establish in the temple"
+        ],
+        "why": "Alongside their cries of Hosanna, the crowd names David as it welcomes Jesus.",
+        "v": 10
+      },
+      {
+        "q": "How does Jesus contrast the temple’s purpose with what it has become?",
+        "right": "A house of prayer for all nations has become a den of robbers",
+        "wrong": [
+          "A place of sacrifice has become a gathering place for foreigners",
+          "A home for Israel’s priests has become a seat for Roman rulers"
+        ],
+        "why": "Jesus condemns what the people have made of the temple; He does not object to outsiders coming to pray.",
+        "v": 17
+      },
+      {
+        "q": "What does Jesus tell His disciples to do when they stand praying and remember a grievance?",
+        "right": "Forgive the person they have something against",
+        "wrong": [
+          "Wait to pray until the person has asked for forgiveness",
+          "Ask God to settle the dispute before forgiving them"
+        ],
+        "why": "In the teaching that follows the fig tree, prayer and extending forgiveness belong together.",
+        "v": 25
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "questions": [
+      {
+        "q": "Why do the tenants decide to kill the vineyard owner’s son?",
+        "right": "They think the inheritance will become theirs",
+        "wrong": [
+          "They think the owner has sent him to destroy the vineyard",
+          "They believe he will cancel the vineyard lease"
+        ],
+        "why": "They recognize him as the heir and try to take what belongs to him.",
+        "v": 7
+      },
+      {
+        "q": "Which command does Jesus put alongside loving God with all your heart?",
+        "right": "Love your neighbor as yourself",
+        "wrong": [
+          "Put burnt offerings first among your duties",
+          "Keep your distance from people who reject the law"
+        ],
+        "why": "Jesus puts love of God and love of neighbor together; the scribe sees that love matters more than offerings.",
+        "v": 31
+      },
+      {
+        "q": "Why does Jesus say the widow gave more than people who put in larger amounts?",
+        "right": "She gave what she had to live on; the others gave from plenty",
+        "wrong": [
+          "Her coins were worth more than they looked",
+          "She gave to a different part of the treasury"
+        ],
+        "why": "Jesus measures what her gift cost her, not how it compared in size.",
+        "v": 44
+      }
+    ]
+  },
+  {
+    "chapter": 13,
+    "questions": [
+      {
+        "q": "How does Jesus respond to admiration for the temple’s massive stones?",
+        "right": "He says the buildings will be torn down",
+        "wrong": [
+          "He says each stone represents one of Israel’s tribes",
+          "He tells His followers the temple will be their safest refuge"
+        ],
+        "why": "The visible strength of the buildings is not a guarantee that they will stand.",
+        "v": 2
+      },
+      {
+        "q": "What does Jesus tell His followers about speaking if they are brought to trial?",
+        "right": "Speak what is given then, trusting the Holy Spirit",
+        "wrong": [
+          "Prepare a defense in advance and commit it to memory",
+          "Stay silent until another disciple comes to testify"
+        ],
+        "why": "Jesus tells them not to be anxious about having the right speech ready beforehand.",
+        "v": 11
+      },
+      {
+        "q": "Why must the servants in Jesus’ picture stay watchful?",
+        "right": "They do not know when the master will come home",
+        "wrong": [
+          "They know he will return at a fixed hour after dark",
+          "They know he will send a messenger before he returns"
+        ],
+        "why": "The master might come at several different hours. Watchfulness does not depend on a timetable.",
+        "v": 35
+      }
+    ]
+  },
+  {
+    "chapter": 14,
+    "questions": [
+      {
+        "q": "How does Jesus understand the woman’s action when she pours perfume on Him?",
+        "right": "She has anointed Him beforehand for burial",
+        "wrong": [
+          "She is thanking Him for healing someone in her household",
+          "She is setting Him apart to take the throne in Jerusalem"
+        ],
+        "why": "While some see only waste, Jesus ties her act to His coming death.",
+        "v": 8
+      },
+      {
+        "q": "What does Jesus pray in Gethsemane about the suffering ahead?",
+        "right": "He asks for the cup to pass but yields to the Father’s will",
+        "wrong": [
+          "He says He no longer wants His followers to pray with Him",
+          "He asks the Father to send the disciples to fight for Him"
+        ],
+        "why": "Jesus names what He wants without insisting on it over the Father’s will.",
+        "v": 36
+      },
+      {
+        "q": "What makes Peter break down after saying he does not know Jesus?",
+        "right": "The rooster’s second crow reminds him what Jesus said",
+        "wrong": [
+          "The servants finally recognize him and bring him inside",
+          "He sees the high priest tear his clothes and hears the verdict"
+        ],
+        "why": "Peter remembers Jesus’ prediction and sees that his denials happened just as Jesus said.",
+        "v": 72
+      }
+    ]
+  },
+  {
+    "chapter": 15,
+    "questions": [
+      {
+        "q": "Why does Pilate hand Jesus over even after asking the crowd what evil He has done?",
+        "right": "He wants to satisfy the crowd",
+        "wrong": [
+          "He has heard decisive evidence from the witnesses",
+          "He believes Jesus has planned an uprising against Rome"
+        ],
+        "why": "Mark gives Pilate’s reason as pleasing the crowd, not a new finding of guilt.",
+        "v": 15
+      },
+      {
+        "q": "What does the centurion conclude after seeing Jesus die?",
+        "right": "Truly this man was the Son of God",
+        "wrong": [
+          "Surely Elijah was about to come for Him",
+          "This man’s death proves His followers were mistaken"
+        ],
+        "why": "The officer’s response contrasts with the mockery Jesus heard while on the cross.",
+        "v": 39
+      },
+      {
+        "q": "How does Joseph of Arimathea care for Jesus’ body after Pilate releases it?",
+        "right": "He wraps it in linen and lays it in a tomb cut into rock",
+        "wrong": [
+          "He sends it to Jesus’ family to be buried in Galilee",
+          "He gives it to the soldiers to put in a common grave"
+        ],
+        "why": "Joseph takes Jesus down and lays Him in a tomb, closing the entrance with a stone.",
+        "v": 46
+      }
+    ]
+  },
+  {
+    "chapter": 16,
+    "questions": [
+      {
+        "q": "When the women bring spices to the tomb, what practical problem are they expecting?",
+        "right": "They need someone to roll the stone away",
+        "wrong": [
+          "They need someone to bring them more spices",
+          "They need someone to tell them where Jesus was buried"
+        ],
+        "why": "They know where to go, but are unsure how they will get inside.",
+        "v": 3
+      },
+      {
+        "q": "How does the messenger explain why Jesus is not in the tomb?",
+        "right": "Jesus has risen; this is where He had been laid",
+        "wrong": [
+          "Jesus’ followers moved Him and will return to explain",
+          "Joseph placed Him in a different tomb before sunrise"
+        ],
+        "why": "The messenger says the crucified Jesus has risen and points to the place where He was laid.",
+        "v": 6
+      },
+      {
+        "q": "Where are the disciples and Peter told they will see Jesus?",
+        "right": "Galilee, where He is going ahead of them",
+        "wrong": [
+          "Jerusalem, where they should wait for Him at the temple",
+          "Bethany, where they last stayed before coming to Jerusalem"
+        ],
+        "why": "The women are told to pass on a destination Jesus had already given the disciples.",
+        "v": 7
+      }
+    ]
+  }
+]

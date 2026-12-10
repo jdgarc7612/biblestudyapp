@@ -1,0 +1,37 @@
+[
+ {
+  "chapter": 1,
+  "questions": [
+   {
+    "q": "What made the elder overjoyed?",
+    "right": "Some of the lady’s children were walking in the truth",
+    "wrong": [
+     "The lady had sent him a gift for his work",
+     "Her household had welcomed traveling teachers"
+    ],
+    "why": "“I was overjoyed to find some of your children walking in the truth, just as the Father has commanded us.”",
+    "v": 4
+   },
+   {
+    "q": "How does the elder define love in this letter?",
+    "right": "Walking according to God’s commandments",
+    "wrong": [
+     "Accepting every teacher who visits",
+     "Feeling deep affection for one another"
+    ],
+    "why": "“This is love, that we walk according to His commandments,” the command heard from the beginning to walk in love.",
+    "v": 6
+   },
+   {
+    "q": "How should they treat someone who comes without the teaching of Christ?",
+    "right": "Not receive him into their home or greet him",
+    "wrong": [
+     "Welcome him and try to correct him gently",
+     "Report him to the elders in Jerusalem"
+    ],
+    "why": "The deceivers deny Christ came in the flesh. “Do not receive him into your home or even greet him.”",
+    "v": 10
+   }
+  ]
+ }
+]

@@ -1,0 +1,352 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "How does the audience for the feast in the palace garden differ from the earlier gathering?",
+        "right": "It includes everyone in the citadel, not just officials and nobles",
+        "wrong": [
+          "It is limited to the king’s military leaders",
+          "It is given for visiting officials from outside Persia"
+        ],
+        "why": "The later feast extends to the least as well as the greatest in the citadel.",
+        "v": 5
+      },
+      {
+        "q": "What happens when the king sends for Vashti to come to his feast?",
+        "right": "She refuses to come, and the king becomes furious",
+        "wrong": [
+          "She appears but asks to return to her own banquet",
+          "She asks the advisers to carry a reply before she appears"
+        ],
+        "why": "Vashti’s refusal changes the scene from a celebration to a dispute the king takes to his advisers.",
+        "v": 12
+      },
+      {
+        "q": "Why does Memucan claim Vashti’s refusal concerns more than the king?",
+        "right": "He thinks wives around the empire will hear of it and imitate her",
+        "wrong": [
+          "He thinks the provinces will stop sending people to the king’s feasts",
+          "He thinks the royal letters have already been disobeyed throughout Persia"
+        ],
+        "why": "Memucan presents one incident in the palace as something he fears will affect households across the kingdom.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "Why did Mordecai bring Esther up as his own daughter?",
+        "right": "Her father and mother had died",
+        "wrong": [
+          "Her parents had moved to a different province",
+          "The king had chosen Mordecai to teach her palace customs"
+        ],
+        "why": "Mordecai takes in a younger relative after she loses both parents.",
+        "v": 7
+      },
+      {
+        "q": "How does Esther decide what to take with her when she is called to the king?",
+        "right": "She asks only for what Hegai advises her to take",
+        "wrong": [
+          "She asks to take all the gifts she has received from her family",
+          "She follows what the other women who went before her took"
+        ],
+        "why": "The chapter sets Esther’s limited request alongside the freedom each woman had to ask for things.",
+        "v": 15
+      },
+      {
+        "q": "How does the king learn that Mordecai has uncovered a plot against him?",
+        "right": "Esther passes on Mordecai’s report and gives him credit",
+        "wrong": [
+          "Mordecai takes the report straight to the royal scribes",
+          "Hegai asks the king to question Mordecai in the palace"
+        ],
+        "why": "Mordecai tells Esther, and she reports what he learned on his behalf.",
+        "v": 22
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What does Mordecai do differently from the other royal servants when Haman comes by?",
+        "right": "He refuses to bow or pay homage",
+        "wrong": [
+          "He bows only after the other servants have left",
+          "He greets Haman as if both are members of the royal family"
+        ],
+        "why": "While the other servants follow the royal command, Mordecai refuses to join in.",
+        "v": 2
+      },
+      {
+        "q": "How does Haman broaden his response after finding out Mordecai is Jewish?",
+        "right": "He goes after the whole Jewish people rather than Mordecai alone",
+        "wrong": [
+          "He asks the king to replace only the servants at the gate",
+          "He starts an inquiry into whether anyone else refused to bow"
+        ],
+        "why": "The conflict with one man becomes a threat to the people he belongs to.",
+        "v": 6
+      },
+      {
+        "q": "What contrast closes the chapter after the edict is issued?",
+        "right": "The king and Haman drink while the city of Susa is bewildered",
+        "wrong": [
+          "The whole city celebrates while Haman and the king argue",
+          "The king becomes alarmed while the people of Susa are at ease"
+        ],
+        "why": "The calm of the men who authorized the edict contrasts with the confusion of the city.",
+        "v": 15
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "What danger does Esther explain when Mordecai asks her to plead with the king?",
+        "right": "Entering without a summons could cost her life if the king did not receive her",
+        "wrong": [
+          "She would be required by law to name her family before hearing the decree",
+          "She could speak to the king only after someone else had made the same request"
+        ],
+        "why": "Esther has not been summoned and knows her royal position does not remove the danger of approaching.",
+        "v": 11
+      },
+      {
+        "q": "How does Mordecai ask Esther to think about her position as queen?",
+        "right": "She may have reached that position for just this moment",
+        "wrong": [
+          "Her place in the palace guarantees her safety even if she does nothing",
+          "She must give up being queen before she can help her people"
+        ],
+        "why": "Mordecai presents her position as a possible responsibility, not a reason to stay silent.",
+        "v": 14
+      },
+      {
+        "q": "What does Esther ask the Jews in Susa to do before she goes to the king?",
+        "right": "Fast with her and her attendants",
+        "wrong": [
+          "Go to the palace and present the request first",
+          "Ask Mordecai to receive a summons in her place"
+        ],
+        "why": "Esther chooses to approach the king and asks her community to fast with her first.",
+        "v": 16
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "What shows Esther that the king receives her when she appears without a summons?",
+        "right": "He extends the golden scepter toward her",
+        "wrong": [
+          "He leaves the court before she reaches him",
+          "He asks Haman to enter the court before her"
+        ],
+        "why": "The extended scepter is the sign that lets her approach rather than face the penalty she feared.",
+        "v": 2
+      },
+      {
+        "q": "How does Esther respond when the king asks for her petition at the first banquet?",
+        "right": "She invites the two men back and says she will answer then",
+        "wrong": [
+          "She reveals the whole threat and identifies Haman immediately",
+          "She tells the king she has withdrawn her request"
+        ],
+        "why": "Esther does not give the full petition yet and asks them to attend another banquet.",
+        "v": 8
+      },
+      {
+        "q": "Why does Haman say that all his honors still leave him unsatisfied?",
+        "right": "He continues to see Mordecai at the royal gate",
+        "wrong": [
+          "He believes Esther has stopped inviting him to her banquets",
+          "He has heard that the king will strip him of his wealth"
+        ],
+        "why": "Haman’s resentment of Mordecai spoils the wealth and recognition he has just recounted.",
+        "v": 13
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "questions": [
+      {
+        "q": "What does the king learn after the records remind him that Mordecai exposed the plot?",
+        "right": "Mordecai has not been honored for saving him",
+        "wrong": [
+          "Mordecai has already been honored in another province",
+          "Mordecai had asked that the king keep the report secret"
+        ],
+        "why": "The court had recorded what Mordecai did, but the attendants say he had never been rewarded for it.",
+        "v": 3
+      },
+      {
+        "q": "What reversal follows Haman’s advice for honoring someone the king favors?",
+        "right": "The king tells Haman to give Mordecai the honors he proposed",
+        "wrong": [
+          "The king tells Mordecai to carry out Haman’s proposal for him",
+          "The king decides that no public honor should be given"
+        ],
+        "why": "Haman expects the honor for himself, only to be sent to bestow it on Mordecai.",
+        "v": 10
+      },
+      {
+        "q": "How does Haman’s family and circle interpret his public humiliation?",
+        "right": "They see it as the beginning of a downfall he cannot stop",
+        "wrong": [
+          "They expect the king to honor Haman the same way afterward",
+          "They think Mordecai will soon lose his place at the gate"
+        ],
+        "why": "His advisers and wife see a change in his fortunes, not a passing indignity.",
+        "v": 13
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "questions": [
+      {
+        "q": "What does Esther ask for when she finally makes her petition?",
+        "right": "Her own life and the lives of her people",
+        "wrong": [
+          "Responsibility for administering Haman’s estate",
+          "Permission to leave Susa without telling the king why"
+        ],
+        "why": "Esther’s request connects her own danger to the threat faced by the rest of her people.",
+        "v": 3
+      },
+      {
+        "q": "What changes when the king asks who is behind the threat to Esther’s people?",
+        "right": "Esther identifies Haman, who is there with them",
+        "wrong": [
+          "Esther says she cannot identify the person responsible",
+          "Esther asks the king to let Mordecai identify the man later"
+        ],
+        "why": "The queen names the enemy in the room, and Haman is suddenly afraid before both the king and queen.",
+        "v": 6
+      },
+      {
+        "q": "Who does Haman turn to for mercy while the king leaves the room?",
+        "right": "Esther, whose people were threatened by his decree",
+        "wrong": [
+          "Mordecai, who has just been honored by the king",
+          "Harbonah, who serves among the king’s attendants"
+        ],
+        "why": "The man exposed as Esther’s enemy now pleads with her to save his own life.",
+        "v": 7
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "questions": [
+      {
+        "q": "How does Mordecai’s position change after Esther reveals their relationship?",
+        "right": "The king gives him the signet ring and Esther puts him over Haman’s estate",
+        "wrong": [
+          "He is sent to his own province and placed outside the affairs of the palace",
+          "He receives gifts from the king but no responsibility for Haman’s property"
+        ],
+        "why": "Both the royal ring and responsibility for the estate mark Mordecai’s changed position.",
+        "v": 2
+      },
+      {
+        "q": "Why is a new decree needed rather than simply cancelling Haman’s decree?",
+        "right": "An order issued and sealed in the king’s name cannot be revoked",
+        "wrong": [
+          "The earlier order was never put in writing",
+          "The king does not know which provinces received the earlier order"
+        ],
+        "why": "The king authorizes new writing because the earlier sealed decree cannot simply be undone.",
+        "v": 8
+      },
+      {
+        "q": "How do the Jews respond when the new decree reaches their towns?",
+        "right": "They rejoice and celebrate with feasting",
+        "wrong": [
+          "They continue to mourn without a change in their plans",
+          "They send the news back because it applies only in Susa"
+        ],
+        "why": "The joy that begins in Susa reaches the Jews in the provinces as word of the new decree spreads.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "questions": [
+      {
+        "q": "What does Mordecai say the days of celebration should remember?",
+        "right": "A time when mourning turned to joy and the people gained rest",
+        "wrong": [
+          "The day Esther was first crowned queen of Persia",
+          "The wealth that the king displayed during his first banquet"
+        ],
+        "why": "The celebration remembers the reversal of the people’s sorrow and includes feasting and sending gifts, including to the poor.",
+        "v": 22
+      },
+      {
+        "q": "Why is the celebration called Purim?",
+        "right": "Its name comes from the lot, called Pur, in Haman’s scheme",
+        "wrong": [
+          "Its name comes from the city where Esther was raised",
+          "Its name comes from the book where Mordecai’s service was recorded"
+        ],
+        "why": "The name takes a detail from Haman’s plan and makes it part of remembering its reversal.",
+        "v": 26
+      },
+      {
+        "q": "What is meant to keep the memory of these events from fading?",
+        "right": "Every generation and community is to observe the celebration",
+        "wrong": [
+          "The royal court alone is to read the account each year",
+          "The celebration is to stop after the first generation remembers it"
+        ],
+        "why": "The chapter makes remembering a practice for families and communities over generations.",
+        "v": 28
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "questions": [
+      {
+        "q": "How far does the book say Xerxes’ tribute reaches at the close?",
+        "right": "Through the land to its farthest shores",
+        "wrong": [
+          "Only within the citadel of Susa",
+          "Only to the provinces nearest the royal palace"
+        ],
+        "why": "The last chapter opens with a reminder of the far-reaching rule of Xerxes.",
+        "v": 1
+      },
+      {
+        "q": "Where does the narrator point readers for more on Mordecai’s achievements?",
+        "right": "The chronicles of the kings of Media and Persia",
+        "wrong": [
+          "The list of guests at Esther’s banquets",
+          "The letters inviting Jewish families to fast in Susa"
+        ],
+        "why": "The narrator refers readers to the royal record for a fuller account of Mordecai’s rise.",
+        "v": 2
+      },
+      {
+        "q": "What does the last verse emphasize about how Mordecai uses his standing?",
+        "right": "He seeks his people’s good and speaks peace to them",
+        "wrong": [
+          "He avoids involvement in the affairs of his people",
+          "He makes his chief aim the expansion of his own household"
+        ],
+        "why": "The book closes by describing what Mordecai’s prominence means for his people, not just how high he ranks.",
+        "v": 3
+      }
+    ]
+  }
+]

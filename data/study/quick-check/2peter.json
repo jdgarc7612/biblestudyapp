@@ -1,0 +1,107 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What does Peter say God’s divine power has already provided?",
+        "right": "Everything needed for life and godliness through knowing Him",
+        "wrong": [
+          "A means of reaching maturity without learning to persevere",
+          "A way to know in advance what each trial will bring"
+        ],
+        "why": "Peter connects what believers need for godliness to the knowledge of the One who called them.",
+        "v": 3
+      },
+      {
+        "q": "Why does Peter tell believers to grow in qualities such as perseverance and love?",
+        "right": "So their knowledge of Jesus doesn’t remain ineffective or unfruitful",
+        "wrong": [
+          "So they can move beyond the need to know Jesus",
+          "So others will recognize them as better than newer believers"
+        ],
+        "why": "Peter wants knowledge to bear fruit in character, not remain something they merely possess.",
+        "v": 8
+      },
+      {
+        "q": "What does Peter appeal to when he says the message was not invented from clever stories?",
+        "right": "The witnesses saw Jesus’ majesty themselves",
+        "wrong": [
+          "The story was accepted by all the teachers of his day",
+          "The disciples decided together what image would be most persuasive"
+        ],
+        "why": "Peter presents what he saw, including the honor Jesus received on the mountain, as testimony.",
+        "v": 16
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "What drives the false teachers to use made-up stories with the community?",
+        "right": "Greed makes them want to exploit the people",
+        "wrong": [
+          "They believe only a few people can understand stories",
+          "They are afraid to talk about judgments described in Scripture"
+        ],
+        "why": "Peter says their words are a tool for using others, not simply a different way of teaching.",
+        "v": 3
+      },
+      {
+        "q": "What two things does Peter say God knows how to do after the examples of Noah and Lot?",
+        "right": "Rescue the godly from trials and hold the unrighteous for judgment",
+        "wrong": [
+          "Keep the godly from ever facing trials and ignore the others’ choices",
+          "Give everyone the same outcome regardless of how they respond"
+        ],
+        "why": "Peter draws a contrast between God’s ability to rescue and His ability to deal with wrongdoing.",
+        "v": 9
+      },
+      {
+        "q": "Why is the false teachers’ promise of freedom empty?",
+        "right": "They are themselves enslaved to corruption",
+        "wrong": [
+          "They give freedom only to those from certain families",
+          "They refuse to explain how freedom relates to knowing the law"
+        ],
+        "why": "Peter exposes the contrast between what they promise and what has mastered them.",
+        "v": 19
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What argument do the scoffers use to question the promised coming?",
+        "right": "Things seem to have carried on unchanged since creation",
+        "wrong": [
+          "The Lord already returned without anyone being able to notice",
+          "The earlier generations never heard a promise of His coming"
+        ],
+        "why": "They appeal to the apparent continuity of the world, overlooking the changes Peter goes on to recall.",
+        "v": 4
+      },
+      {
+        "q": "How does Peter explain what some people see as a delay?",
+        "right": "The Lord is patient and wants people to come to repentance",
+        "wrong": [
+          "The Lord is uncertain about how to keep the promise",
+          "The Lord is waiting for the scoffers to approve His judgment"
+        ],
+        "why": "Peter says the appearance of slowness should be understood as patience, not neglect.",
+        "v": 9
+      },
+      {
+        "q": "What are believers looking forward to according to the promise?",
+        "right": "A new heaven and a new earth where righteousness dwells",
+        "wrong": [
+          "A return to the same world with its wrongs left untouched",
+          "A place where conduct no longer matters"
+        ],
+        "why": "Peter’s picture of the future is defined by righteousness and shapes how he asks them to live now.",
+        "v": 13
+      }
+    ]
+  }
+]

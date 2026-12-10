@@ -1,0 +1,212 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What does Paul say the instruction entrusted to Timothy is meant to produce?",
+        "right": "Love from a pure heart, a good conscience, and sincere faith",
+        "wrong": [
+          "Agreement on every detail of the genealogies",
+          "A reputation for knowing the law better than others"
+        ],
+        "why": "Paul measures the instruction by the love it produces, not by how much talk it generates.",
+        "v": 5
+      },
+      {
+        "q": "Why does Paul say he received mercy despite how he formerly acted?",
+        "right": "He had acted in ignorance and unbelief",
+        "wrong": [
+          "He had persecuted people unknowingly on orders he could not question",
+          "His former zeal canceled the wrong he had done"
+        ],
+        "why": "Paul names his own wrongdoing and describes mercy rather than claiming his past conduct was acceptable.",
+        "v": 13
+      },
+      {
+        "q": "What does Paul tell Timothy to hold on to as he continues the work?",
+        "right": "Faith and a good conscience",
+        "wrong": [
+          "His standing with the people who appointed him",
+          "The arguments that give him the most influence"
+        ],
+        "why": "Paul says some have rejected a good conscience and suffered shipwreck in their faith.",
+        "v": 19
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "Why does Paul include kings and other authorities in the people to pray for?",
+        "right": "So people may live quiet, peaceful lives in godliness and dignity",
+        "wrong": [
+          "So rulers will decide which people are allowed to become believers",
+          "So the church will have a reason to pray only for leaders"
+        ],
+        "why": "The first call is to pray for all kinds of people. Prayer for those in power serves a peaceful common life.",
+        "v": 2
+      },
+      {
+        "q": "Who does Paul describe as the one mediator between God and people?",
+        "right": "Christ Jesus",
+        "wrong": [
+          "Whichever person is chosen to lead prayers",
+          "The rulers whom the church prays for"
+        ],
+        "why": "Paul speaks of one God and one mediator, who gave Himself as a ransom.",
+        "v": 5
+      },
+      {
+        "q": "What does Paul ask the men to leave behind when they pray?",
+        "right": "Anger and arguments",
+        "wrong": [
+          "Requests concerning the people around them",
+          "Expressions of gratitude"
+        ],
+        "why": "Paul links prayer with holy conduct and calls them to put away disputes, not to pray through them as if nothing is wrong.",
+        "v": 8
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What kind of conduct does Paul expect of someone who oversees the church?",
+        "right": "Gentle conduct rather than violence or quarrels",
+        "wrong": [
+          "Readiness to use conflict to establish authority",
+          "A willingness to overlook conduct as long as teaching is sound"
+        ],
+        "why": "Paul includes gentleness and freedom from quarrels and greed among the qualifications.",
+        "v": 3
+      },
+      {
+        "q": "What does Paul say should happen before people serve as deacons?",
+        "right": "They should be tested first and then serve if found above reproach",
+        "wrong": [
+          "They should begin serving and be tested only if someone complains",
+          "They should serve if they want to, without regard for their conduct"
+        ],
+        "why": "The order matters: Paul says to test them first, not to learn about their conduct only after appointment.",
+        "v": 10
+      },
+      {
+        "q": "Why is Paul writing about conduct if he expects to visit soon?",
+        "right": "So people know how to conduct themselves in God’s household if he is delayed",
+        "wrong": [
+          "So they can cancel their gatherings if he is unable to come",
+          "So Timothy will know which people are allowed to write letters"
+        ],
+        "why": "Paul describes the church as God’s household and a pillar of the truth, and wants them to know how to live in it.",
+        "v": 15
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "How does Paul answer people who forbid foods that God created?",
+        "right": "What God created is good and is to be received with thanksgiving",
+        "wrong": [
+          "All foods are to be refused unless they are needed for a fast",
+          "Those who disagree have to follow the strictest rule in the group"
+        ],
+        "why": "Paul points to God’s creation and a thankful reception rather than condemning what God has made.",
+        "v": 4
+      },
+      {
+        "q": "What value does Paul say training in godliness has?",
+        "right": "It has value for this life and the one to come",
+        "wrong": [
+          "It has value only for people unable to train physically",
+          "It has value for the life to come but no bearing on the present"
+        ],
+        "why": "Paul recognizes some benefit in physical training while giving godliness a wider scope.",
+        "v": 8
+      },
+      {
+        "q": "How should Timothy respond if people look down on him for being young?",
+        "right": "Set an example in speech, conduct, love, faith, and purity",
+        "wrong": [
+          "Wait until he is older before offering any instruction",
+          "Make sure he is never corrected in front of others"
+        ],
+        "why": "Paul directs Timothy to what he can model, not to demanding that others respect his age.",
+        "v": 12
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "What responsibility does Paul give the family of a widow?",
+        "right": "Her children or grandchildren should care for their own family",
+        "wrong": [
+          "They should ask the wider church to care for her before they help",
+          "They should help only after deciding who will inherit from her"
+        ],
+        "why": "Paul calls caring for parents or grandparents a way to put faith into practice at home.",
+        "v": 4
+      },
+      {
+        "q": "What do the two sayings about the ox and the worker support?",
+        "right": "Those who work deserve support for their work",
+        "wrong": [
+          "The people doing the work should supply everything for themselves",
+          "A worker is owed support only when everyone approves of the work"
+        ],
+        "why": "Paul uses both sayings when discussing honor for elders who labor in preaching and teaching.",
+        "v": 18
+      },
+      {
+        "q": "How does Paul tell Timothy to apply the instructions he has just given?",
+        "right": "Without prejudging anyone or showing favoritism",
+        "wrong": [
+          "By trusting elders in every matter without hearing others",
+          "By applying a different rule to those with more influence"
+        ],
+        "why": "Paul asks Timothy to put aside both prejudgment and partiality.",
+        "v": 21
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "questions": [
+      {
+        "q": "What observation does Paul make in his teaching about contentment?",
+        "right": "We brought nothing into the world and can take nothing out",
+        "wrong": [
+          "The possessions we gain are the clearest sign of lasting contentment",
+          "Contentment is possible only after all material needs stop changing"
+        ],
+        "why": "Paul contrasts the limits of possessions with the sufficiency of food and clothing.",
+        "v": 7
+      },
+      {
+        "q": "What does Paul tell Timothy to take hold of as he fights the good fight of faith?",
+        "right": "The eternal life to which he was called",
+        "wrong": [
+          "The wealth that will establish his place in the church",
+          "The recognition he received from making a good confession"
+        ],
+        "why": "Timothy’s good confession points toward a calling that matters more than possessions.",
+        "v": 12
+      },
+      {
+        "q": "Where should those who are rich set their hope?",
+        "right": "On God rather than on the uncertainty of wealth",
+        "wrong": [
+          "On what they can store up for every possible situation",
+          "On remaining richer than the people around them"
+        ],
+        "why": "Paul tells Timothy to warn against arrogance and false security, and goes on to encourage generosity.",
+        "v": 17
+      }
+    ]
+  }
+]

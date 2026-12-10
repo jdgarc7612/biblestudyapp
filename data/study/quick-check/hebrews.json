@@ -1,0 +1,457 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What change does the opening describe in the way God speaks to His people?",
+        "right": "He spoke through the prophets before; now He has spoken through His Son",
+        "wrong": [
+          "The prophets spoke to the Son, who then passed their words on to God",
+          "He used to speak through people but now speaks only through angels"
+        ],
+        "why": "The contrast is between the many ways God spoke through the prophets and how He has spoken in the Son.",
+        "v": 2
+      },
+      {
+        "q": "What kind of rule does Hebrews say belongs to the Son?",
+        "right": "His throne endures and His rule is marked by justice",
+        "wrong": [
+          "His reign depends on the approval of God’s other messengers",
+          "His throne lasts only until the angels receive their own kingdom"
+        ],
+        "why": "The passage describes the Son’s throne as lasting forever and His scepter as a picture of justice.",
+        "v": 8
+      },
+      {
+        "q": "What role do angels have in relation to those who will inherit salvation?",
+        "right": "They are sent to serve them",
+        "wrong": [
+          "They decide who is entitled to inherit",
+          "They are to be sought instead of approaching the Son"
+        ],
+        "why": "Hebrews describes angels as serving at God’s direction, not as rivals to the Son.",
+        "v": 14
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "Why does Hebrews say to pay careful attention to what has been heard?",
+        "right": "So that we do not drift away from it",
+        "wrong": [
+          "So that we will never hear a different point of view",
+          "So that we can find a new message as soon as the first becomes familiar"
+        ],
+        "why": "The warning concerns drifting through neglect, not just openly rejecting what we have heard.",
+        "v": 1
+      },
+      {
+        "q": "What relationship is Jesus unashamed to acknowledge with those He makes holy?",
+        "right": "He calls them His brothers and sisters",
+        "wrong": [
+          "He recognizes them only as distant followers",
+          "He treats them as former strangers who cannot belong to His family"
+        ],
+        "why": "Hebrews places the One who makes holy and the people He makes holy in the same family.",
+        "v": 11
+      },
+      {
+        "q": "Why does Hebrews say Jesus is able to help those being tempted?",
+        "right": "He Himself suffered when He was tempted",
+        "wrong": [
+          "He observed other people being tempted without sharing their sufferings",
+          "He helps only after people have overcome temptation on their own"
+        ],
+        "why": "Jesus’ help is connected to His experience of suffering under temptation.",
+        "v": 18
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "How does Hebrews distinguish Moses’ role from Christ’s in God’s house?",
+        "right": "Moses served faithfully in it; Christ is faithful as Son over it",
+        "wrong": [
+          "Moses was given authority over the Son in the house",
+          "Moses and Christ served in exactly the same role"
+        ],
+        "why": "Hebrews does not deny Moses’ faithfulness. It distinguishes the place of a servant from that of the Son.",
+        "v": 6
+      },
+      {
+        "q": "What does Hebrews tell believers to do so sin does not harden them?",
+        "right": "Encourage one another daily while it is called Today",
+        "wrong": [
+          "Wait until someone turns away before offering any help",
+          "Avoid speaking about faith unless they face the same struggle"
+        ],
+        "why": "Sin can deceive people, so Hebrews describes encouragement as an everyday protection.",
+        "v": 13
+      },
+      {
+        "q": "What kept the people in the wilderness from entering God’s rest?",
+        "right": "Unbelief",
+        "wrong": [
+          "Being unable to find the land where God would give them rest",
+          "Being unable to remember any of the signs they had seen"
+        ],
+        "why": "Hebrews uses the wilderness generation to show that seeing God’s works did not take the place of trusting Him.",
+        "v": 19
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "What is the point of setting another day called “Today” after the wilderness generation?",
+        "right": "The invitation to hear God without hardening their hearts is still open",
+        "wrong": [
+          "The promise of rest ended with the first people who heard it",
+          "The readers must work out exactly which date their invitation expires"
+        ],
+        "why": "Hebrews brings the old warning into the present rather than leaving it in the wilderness story.",
+        "v": 7
+      },
+      {
+        "q": "How does Hebrews describe what the living word of God can discern?",
+        "right": "The thoughts and intentions of the heart",
+        "wrong": [
+          "Only actions other people observed",
+          "Only the meaning of words spoken aloud"
+        ],
+        "why": "The sword image shows the word reaching inward, where people’s motives are not visible to others.",
+        "v": 12
+      },
+      {
+        "q": "Why should believers approach the throne of grace with confidence?",
+        "right": "To receive mercy and find grace for their need",
+        "wrong": [
+          "To prove they no longer require a high priest",
+          "To demonstrate that they resisted temptation without any help"
+        ],
+        "why": "Jesus’ sympathy with weakness is a reason to ask for help, not a reason to hide it.",
+        "v": 16
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "How does someone receive the honor of being a high priest?",
+        "right": "By being called by God, as Aaron was",
+        "wrong": [
+          "By choosing the role once others see their maturity",
+          "By collecting greater honor than other priests"
+        ],
+        "why": "Hebrews says the role cannot simply be taken for oneself and then applies that point to Christ.",
+        "v": 4
+      },
+      {
+        "q": "What does Hebrews say the Son learned through what He suffered?",
+        "right": "Obedience",
+        "wrong": [
+          "How to avoid dependence on the Father",
+          "Which kinds of people were most worthy of mercy"
+        ],
+        "why": "The passage does not say the Son was spared suffering. It connects what He endured with obedience.",
+        "v": 8
+      },
+      {
+        "q": "What makes someone ready for the “solid food” of mature teaching?",
+        "right": "Through practice they have learned to distinguish good from evil",
+        "wrong": [
+          "They have heard difficult teaching but never had to practice it",
+          "They can repeat basic instruction more quickly than other people"
+        ],
+        "why": "Maturity here means trained discernment, not just having spent longer listening.",
+        "v": 14
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "questions": [
+      {
+        "q": "What does Hebrews say God will not forget about the readers?",
+        "right": "Their work and love shown through serving His people",
+        "wrong": [
+          "Every detail of what their neighbors believe about them",
+          "The times they recognized a good action without doing it"
+        ],
+        "why": "The writer points to the love they have shown in past service and continue to show now.",
+        "v": 10
+      },
+      {
+        "q": "Why do the promise and oath give strong encouragement to those seeking refuge?",
+        "right": "It is impossible for God to lie",
+        "wrong": [
+          "The readers can change the oath if the promise seems uncertain",
+          "The oath lets them know when all suffering will end"
+        ],
+        "why": "Hebrews grounds the reliability of hope in God’s character, not in predictions the readers can verify today.",
+        "v": 18
+      },
+      {
+        "q": "What does calling hope an anchor tell us about it?",
+        "right": "It is firm and secure and reaches beyond what is visible",
+        "wrong": [
+          "It holds people only while their circumstances remain steady",
+          "It works by returning people to what they trusted before"
+        ],
+        "why": "Hebrews pictures hope reaching behind the curtain, where Jesus has gone ahead.",
+        "v": 19
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "questions": [
+      {
+        "q": "What does Melchizedek do in relation to Abraham and God’s promise?",
+        "right": "He receives a tenth from Abraham and blesses him",
+        "wrong": [
+          "He asks Abraham for a blessing before accepting anything from him",
+          "He inherits Abraham’s family place through the line of Levi"
+        ],
+        "why": "Hebrews gives weight to Melchizedek’s blessing because Abraham was the one who had received the promises.",
+        "v": 6
+      },
+      {
+        "q": "Why can Jesus save those who approach God through Him?",
+        "right": "He always lives to intercede for them",
+        "wrong": [
+          "He regularly hands His priesthood to another person",
+          "He expects people to intercede for themselves before they approach"
+        ],
+        "why": "His priesthood does not end in death. Hebrews connects lasting intercession with the completeness of His saving work.",
+        "v": 25
+      },
+      {
+        "q": "How does Jesus’ sacrifice differ from the repeated offerings described here?",
+        "right": "He offered Himself once for all",
+        "wrong": [
+          "He offers a new sacrifice whenever people approach God",
+          "He must first make an offering for His own sins"
+        ],
+        "why": "Hebrews presents Jesus’ self-offering as sufficient rather than one more sacrifice that must be repeated.",
+        "v": 27
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "questions": [
+      {
+        "q": "Where does Hebrews say this high priest ministers?",
+        "right": "In the true tabernacle set up by the Lord",
+        "wrong": [
+          "Only in the earthly tent set up at the foot of the mountain",
+          "In the place the priests build whenever they travel"
+        ],
+        "why": "The high priest is seated in heaven and serves in a sanctuary not made by human hands.",
+        "v": 2
+      },
+      {
+        "q": "How does Hebrews describe what the earthly priests serve?",
+        "right": "A copy and shadow of what is in heaven",
+        "wrong": [
+          "The heavenly reality itself without any distinction",
+          "The pattern that God later used to build heaven"
+        ],
+        "why": "Moses was told to follow the pattern he was shown; Hebrews treats the earthly service as pointing beyond itself.",
+        "v": 5
+      },
+      {
+        "q": "Where does God say He will put His laws in the new covenant?",
+        "right": "In people’s minds and on their hearts",
+        "wrong": [
+          "Only in the records kept by the leading priests",
+          "In the places they visit to offer sacrifices, but nowhere else"
+        ],
+        "why": "The promise describes a people who receive God’s instruction inwardly and belong to Him.",
+        "v": 10
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "questions": [
+      {
+        "q": "How does Hebrews distinguish access to the inner room from access to the outer room?",
+        "right": "Only the high priest enters the inner room, and only once a year",
+        "wrong": [
+          "Every priest enters the inner room whenever there is a special need",
+          "The people enter both rooms once they have prepared together"
+        ],
+        "why": "The distinct access to the second room is part of Hebrews’ contrast with Christ’s work.",
+        "v": 7
+      },
+      {
+        "q": "What does Hebrews say Christ’s blood cleanses so people can serve God?",
+        "right": "Their consciences from dead works",
+        "wrong": [
+          "Only the outward places where people worship",
+          "Their memory of what others have done wrong"
+        ],
+        "why": "The passage contrasts external cleansing with a cleansing that reaches the conscience.",
+        "v": 14
+      },
+      {
+        "q": "What does Hebrews say Christ will appear a second time to do?",
+        "right": "Bring salvation to those who are waiting for Him",
+        "wrong": [
+          "Repeat the first sacrifice for the same sins",
+          "Test whether people can approach God without Him"
+        ],
+        "why": "The first offering bore sins; Hebrews describes His next appearing in terms of awaited salvation.",
+        "v": 28
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "questions": [
+      {
+        "q": "What limitation do the sacrifices show even though they are offered year after year?",
+        "right": "They cannot make those who draw near perfect",
+        "wrong": [
+          "They are offered too rarely for the people to learn what they mean",
+          "They make people perfect but can never point to anything beyond themselves"
+        ],
+        "why": "Hebrews calls the law a shadow of good things to come and looks beyond the repeated sacrifices.",
+        "v": 1
+      },
+      {
+        "q": "Why should believers not give up meeting together?",
+        "right": "They need to encourage one another as the Day draws near",
+        "wrong": [
+          "They need to prove publicly they have never struggled with faith",
+          "They can only show love and do good while at gatherings"
+        ],
+        "why": "Meeting together gives them a way to practice mutual encouragement and stir one another to loving action.",
+        "v": 25
+      },
+      {
+        "q": "What does Hebrews say the readers need in order to receive what was promised?",
+        "right": "Endurance as they do God’s will",
+        "wrong": [
+          "A clear timetable for when the promise will arrive",
+          "A fresh promise every time circumstances get hard"
+        ],
+        "why": "The writer calls for persevering in faith, rather than treating past faithfulness as a reason to stop now.",
+        "v": 36
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "questions": [
+      {
+        "q": "How does the opening describe faith in relation to things unseen?",
+        "right": "It involves conviction about what is not seen",
+        "wrong": [
+          "It depends on seeing the promised outcome before trusting",
+          "It treats anything a person hopes for as guaranteed"
+        ],
+        "why": "Hebrews connects faith with hope and conviction without making immediate sight a requirement.",
+        "v": 1
+      },
+      {
+        "q": "What made Abraham’s departure an act of faith?",
+        "right": "He obeyed and went without knowing where he was going",
+        "wrong": [
+          "He waited until he had inspected the inheritance himself",
+          "He left only when he received the land ahead of time"
+        ],
+        "why": "Abraham trusts the One who calls him instead of requiring the complete destination in advance.",
+        "v": 8
+      },
+      {
+        "q": "How did the people in these early examples relate to the promises when they died?",
+        "right": "They had not received them in full but welcomed them from a distance",
+        "wrong": [
+          "They had received everything promised before their lives ended",
+          "They stopped trusting the promises once they lived as strangers"
+        ],
+        "why": "The writer describes their faith as able to welcome promises that remained beyond their immediate experience.",
+        "v": 13
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "questions": [
+      {
+        "q": "What are runners told to set aside in the picture of the race?",
+        "right": "Every weight and the sin that entangles",
+        "wrong": [
+          "The people whose witness came before them",
+          "Any hope of reaching a finish they cannot yet see"
+        ],
+        "why": "The image calls for removing what trips them up so they can run with perseverance, looking to Jesus.",
+        "v": 1
+      },
+      {
+        "q": "What does Hebrews say discipline can yield for people trained by it?",
+        "right": "A peaceful harvest of righteousness",
+        "wrong": [
+          "An immediate feeling of pleasure",
+          "A lasting reason to avoid all future correction"
+        ],
+        "why": "The verse does not minimize present pain. It contrasts it with what the training can produce later.",
+        "v": 11
+      },
+      {
+        "q": "Where does Hebrews say the readers have come, in contrast to the terrifying mountain?",
+        "right": "Mount Zion and the heavenly Jerusalem",
+        "wrong": [
+          "Back to the same mountain to await the same warnings",
+          "To an earthly city where they can meet God without the mediator"
+        ],
+        "why": "Hebrews shifts the picture to the city of the living God and later names Jesus as the mediator.",
+        "v": 22
+      }
+    ]
+  },
+  {
+    "chapter": 13,
+    "questions": [
+      {
+        "q": "What reason does Hebrews give for not neglecting hospitality to strangers?",
+        "right": "Some have welcomed angels without knowing it",
+        "wrong": [
+          "A stranger who will repay the welcome is more deserving",
+          "Only people known to the community can be helped safely"
+        ],
+        "why": "The example makes the point that a guest’s identity may not be obvious to the person offering welcome.",
+        "v": 2
+      },
+      {
+        "q": "What assurance does Hebrews give about Jesus Christ over time?",
+        "right": "He is the same yesterday, today, and forever",
+        "wrong": [
+          "His character changes with the expectations of each new community",
+          "He is dependable only to people who knew Him in the past"
+        ],
+        "why": "The unchanging Jesus stands in contrast to the strange teachings the next verse warns against.",
+        "v": 8
+      },
+      {
+        "q": "What acts does Hebrews call sacrifices that please God in daily life?",
+        "right": "Doing good and sharing with others",
+        "wrong": [
+          "Keeping offerings separate from how people treat their neighbors",
+          "Waiting to give until there is no chance of personal cost"
+        ],
+        "why": "Alongside praise, the writer puts the ordinary service of doing good and sharing.",
+        "v": 16
+      }
+    ]
+  }
+]

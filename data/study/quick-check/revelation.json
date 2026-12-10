@@ -1,0 +1,772 @@
+[
+ {
+  "chapter": 1,
+  "questions": [
+   {
+    "q": "Why was John on the island of Patmos?",
+    "right": "Because of the word of God and his testimony about Jesus",
+    "wrong": [
+     "Because he was hiding from the churches in Asia",
+     "Because an angel led him there to pray alone"
+    ],
+    "why": "John says he was on Patmos “because of the word of God and my testimony about Jesus.”",
+    "v": 9
+   },
+   {
+    "q": "How did John respond when he saw One like the Son of Man?",
+    "right": "He fell at His feet like a dead man",
+    "wrong": [
+     "He hid his face and ran back",
+     "He bowed and asked to be sent"
+    ],
+    "why": "“When I saw Him, I fell at His feet like a dead man,” and Jesus placed His right hand on him.",
+    "v": 17
+   },
+   {
+    "q": "What did Jesus say the seven lampstands stand for?",
+    "right": "The seven churches",
+    "wrong": [
+     "The seven Spirits of God",
+     "The angels of the churches"
+    ],
+    "why": "Jesus explains that the stars are the angels of the churches, and the lampstands are the seven churches.",
+    "v": 20
+   }
+  ]
+ },
+ {
+  "chapter": 2,
+  "questions": [
+   {
+    "q": "What did Jesus hold against the church in Ephesus?",
+    "right": "They had abandoned their first love",
+    "wrong": [
+     "They tolerated false apostles",
+     "They had grown weary of enduring"
+    ],
+    "why": "Despite their hard work and testing of false apostles, “You have abandoned your first love.”",
+    "v": 4
+   },
+   {
+    "q": "What did Jesus tell the suffering church in Smyrna?",
+    "right": "Be faithful even unto death, and receive the crown of life",
+    "wrong": [
+     "Flee the city before the prison comes",
+     "Repent and do the deeds you did at first"
+    ],
+    "why": "He told them not to fear what they would suffer and promised the crown of life to the faithful.",
+    "v": 10
+   },
+   {
+    "q": "Why did Jesus rebuke the church in Thyatira?",
+    "right": "They tolerated Jezebel, who led His servants astray",
+    "wrong": [
+     "They denied His name under pressure",
+     "Their love had grown cold over time"
+    ],
+    "why": "Their love and service were growing, “But I have this against you: You tolerate that woman Jezebel.”",
+    "v": 20
+   }
+  ]
+ },
+ {
+  "chapter": 3,
+  "questions": [
+   {
+    "q": "What was wrong with the church in Sardis?",
+    "right": "It had a reputation for being alive but was dead",
+    "wrong": [
+     "It had only a little strength left",
+     "It was rich and thought it needed nothing"
+    ],
+    "why": "Jesus says, “you have a reputation for being alive, yet you are dead,” and calls them to wake up.",
+    "v": 1
+   },
+   {
+    "q": "Why did Jesus praise the church in Philadelphia?",
+    "right": "With little strength, they kept His word",
+    "wrong": [
+     "They had grown rich and strong",
+     "They exposed false apostles as liars"
+    ],
+    "why": "“You have only a little strength, yet you have kept My word and have not denied My name.”",
+    "v": 8
+   },
+   {
+    "q": "What did the church in Laodicea think about itself?",
+    "right": "That it was rich and needed nothing",
+    "wrong": [
+     "That it was poor and needed help",
+     "That it was dead and needed waking"
+    ],
+    "why": "They said, “I am rich... and need nothing,” not realizing they were poor, blind, and naked.",
+    "v": 17
+   }
+  ]
+ },
+ {
+  "chapter": 4,
+  "questions": [
+   {
+    "q": "What did the voice tell John when he saw the open door in heaven?",
+    "right": "Come up and see what must happen after this",
+    "wrong": [
+     "Write to the seven churches at once",
+     "Go and measure the temple of God"
+    ],
+    "why": "The voice said, “Come up here, and I will show you what must happen after these things.”",
+    "v": 1
+   },
+   {
+    "q": "What do the four living creatures say day and night?",
+    "right": "Holy, Holy, Holy is the Lord God Almighty",
+    "wrong": [
+     "Worthy is the Lamb who was slain",
+     "Salvation belongs to our God forever"
+    ],
+    "why": "They never stop saying, “Holy, Holy, Holy, is the Lord God Almighty, who was and is and is to come!”",
+    "v": 8
+   },
+   {
+    "q": "Why do the elders say God is worthy of glory and honor?",
+    "right": "Because He created all things by His will",
+    "wrong": [
+     "Because He gave them their thrones",
+     "Because He judged the earth in wrath"
+    ],
+    "why": "The elders sing, “for You created all things; by Your will they exist and came to be.”",
+    "v": 11
+   }
+  ]
+ },
+ {
+  "chapter": 5,
+  "questions": [
+   {
+    "q": "Why did John weep bitterly?",
+    "right": "No one was found worthy to open the scroll",
+    "wrong": [
+     "He was afraid of the One on the throne",
+     "The elders said the scroll was lost"
+    ],
+    "why": "John wept “because no one was found worthy to open the scroll or look inside it.”",
+    "v": 4
+   },
+   {
+    "q": "The elder spoke of the Lion of Judah. What did John then see?",
+    "right": "A Lamb that appeared to have been slain",
+    "wrong": [
+     "A lion with seven horns and eyes",
+     "A rider on a white horse"
+    ],
+    "why": "Told of the Lion, John looked and “saw a Lamb who appeared to have been slain, standing in the center of the throne.”",
+    "v": 6
+   },
+   {
+    "q": "Why is the Lamb worthy to open the scroll, as the new song says?",
+    "right": "He was slain and by His blood purchased people for God",
+    "wrong": [
+     "He is the oldest of the elders around the throne",
+     "He defeated the mighty angel who held it"
+    ],
+    "why": "“You were slain, and by Your blood You purchased for God those from every tribe and tongue and people and nation.”",
+    "v": 9
+   }
+  ]
+ },
+ {
+  "chapter": 6,
+  "questions": [
+   {
+    "q": "Who opens the seals in this chapter?",
+    "right": "The Lamb",
+    "wrong": [
+     "One of the elders",
+     "The mighty angel"
+    ],
+    "why": "Each seal is opened by the Lamb, and a living creature calls, “Come!”",
+    "v": 1
+   },
+   {
+    "q": "What did the souls under the altar cry out to the Lord?",
+    "right": "How long until You judge and avenge our blood?",
+    "wrong": [
+     "Let us return to the earth to witness",
+     "Why were we slain for Your name?"
+    ],
+    "why": "They cried, “How long, O Lord, holy and true, until You avenge our blood and judge those who dwell upon the earth?”",
+    "v": 10
+   },
+   {
+    "q": "After the sixth seal, why did people hide in caves and rocks?",
+    "right": "To hide from the One on the throne and the Lamb’s wrath",
+    "wrong": [
+     "To escape the riders on the four horses",
+     "To wait for the earthquake to pass"
+    ],
+    "why": "They begged the rocks to hide them “from the face of the One seated on the throne, and from the wrath of the Lamb.”",
+    "v": 16
+   }
+  ]
+ },
+ {
+  "chapter": 7,
+  "questions": [
+   {
+    "q": "What did the angel with God’s seal tell the four angels?",
+    "right": "Do no harm until God’s servants are sealed",
+    "wrong": [
+     "Release the winds on the land and sea",
+     "Sound the trumpets over the earth"
+    ],
+    "why": "He called out, “Do not harm the land or sea or trees until we have sealed the foreheads of the servants of our God.”",
+    "v": 3
+   },
+   {
+    "q": "Who did John see standing before the throne in white robes?",
+    "right": "A countless crowd from every nation and tongue",
+    "wrong": [
+     "Only the elders and the living creatures",
+     "The angels who held back the four winds"
+    ],
+    "why": "He saw “a multitude too large to count, from every nation and tribe and people and tongue,” before the throne and the Lamb.",
+    "v": 9
+   },
+   {
+    "q": "How did the elder say their robes were made white?",
+    "right": "They washed them in the blood of the Lamb",
+    "wrong": [
+     "They were given them for their good deeds",
+     "They washed them in the river of life"
+    ],
+    "why": "The elder said they “have washed their robes and made them white in the blood of the Lamb.”",
+    "v": 14
+   }
+  ]
+ },
+ {
+  "chapter": 8,
+  "questions": [
+   {
+    "q": "What happened in heaven when the Lamb opened the seventh seal?",
+    "right": "There was silence for about half an hour",
+    "wrong": [
+     "A great song of praise broke out",
+     "The temple of God was opened"
+    ],
+    "why": "“When the Lamb opened the seventh seal, there was silence in heaven for about half an hour.”",
+    "v": 1
+   },
+   {
+    "q": "What rose up before God with the smoke of the incense?",
+    "right": "The prayers of the saints",
+    "wrong": [
+     "The cries of those on the earth",
+     "The songs of the four living creatures"
+    ],
+    "why": "“The smoke of the incense, together with the prayers of the saints, rose up before God from the hand of the angel.”",
+    "v": 4
+   },
+   {
+    "q": "What did the eagle John heard warn about?",
+    "right": "Woe from the three trumpets still to sound",
+    "wrong": [
+     "The fall of the star called Wormwood",
+     "The coming silence in heaven"
+    ],
+    "why": "The eagle cried “Woe! Woe! Woe” because of the trumpet blasts about to be sounded by the remaining three angels.",
+    "v": 13
+   }
+  ]
+ },
+ {
+  "chapter": 9,
+  "questions": [
+   {
+    "q": "Who were the locusts from the Abyss allowed to harm?",
+    "right": "Only people without God’s seal on their foreheads",
+    "wrong": [
+     "The grass, plants and trees of the earth",
+     "Everyone on earth, sealed or not"
+    ],
+    "why": "They were told to harm “only those who did not have the seal of God on their foreheads.”",
+    "v": 4
+   },
+   {
+    "q": "What did John hear say to release the four angels at the Euphrates?",
+    "right": "A voice from the horns of the golden altar",
+    "wrong": [
+     "The eagle flying overhead",
+     "The king of the Abyss"
+    ],
+    "why": "John heard “a voice from the four horns of the golden altar before God” tell the sixth angel to release them.",
+    "v": 13
+   },
+   {
+    "q": "How did the rest of mankind respond to these plagues?",
+    "right": "They still did not repent of their idols or sins",
+    "wrong": [
+     "They turned and gave glory to God",
+     "They begged the mountains to hide them"
+    ],
+    "why": "Those not killed “still did not repent of the works of their hands” and kept worshiping demons and idols.",
+    "v": 20
+   }
+  ]
+ },
+ {
+  "chapter": 10,
+  "questions": [
+   {
+    "q": "What was John told about what the seven thunders said?",
+    "right": "Seal it up and do not write it down",
+    "wrong": [
+     "Write it and send it to the churches",
+     "Read it aloud to many peoples"
+    ],
+    "why": "A voice from heaven said, “Seal up what the seven thunders have said, and do not write it down.”",
+    "v": 4
+   },
+   {
+    "q": "What did the angel swear by the Creator of all things?",
+    "right": "There will be no more delay",
+    "wrong": [
+     "The sea will give up its dead",
+     "The thunders will speak again"
+    ],
+    "why": "He swore by Him who lives forever, “There will be no more delay!”",
+    "v": 6
+   },
+   {
+    "q": "How did the small scroll taste when John ate it?",
+    "right": "Sweet in his mouth, then bitter in his stomach",
+    "wrong": [
+     "Bitter in his mouth, then sweet within",
+     "Sweet as honey all the way through"
+    ],
+    "why": "“It was as sweet as honey in my mouth, but when I had eaten it, my stomach turned bitter.”",
+    "v": 10
+   }
+  ]
+ },
+ {
+  "chapter": 11,
+  "questions": [
+   {
+    "q": "What happened to the two witnesses after they finished their testimony?",
+    "right": "The beast from the Abyss killed them",
+    "wrong": [
+     "They were taken up to heaven at once",
+     "Their enemies were devoured by fire"
+    ],
+    "why": "“When the two witnesses have finished their testimony, the beast that comes up from the Abyss will... overpower and kill them.”",
+    "v": 7
+   },
+   {
+    "q": "What happened after the witnesses’ bodies lay in the street?",
+    "right": "God’s breath of life raised them, and they went up",
+    "wrong": [
+     "The people buried them in a tomb",
+     "An angel carried their bodies away"
+    ],
+    "why": "The breath of life from God entered them, they stood up, and they went up to heaven in a cloud.",
+    "v": 11
+   },
+   {
+    "q": "What did loud voices in heaven say at the seventh trumpet?",
+    "right": "The world’s kingdom is now the kingdom of our Lord",
+    "wrong": [
+     "The third woe is coming shortly",
+     "Seal up what the thunders said"
+    ],
+    "why": "“The kingdom of the world has become the kingdom of our Lord and of His Christ, and He will reign forever and ever.”",
+    "v": 15
+   }
+  ]
+ },
+ {
+  "chapter": 12,
+  "questions": [
+   {
+    "q": "What was the dragon waiting to do as the woman gave birth?",
+    "right": "Devour her child as soon as he was born",
+    "wrong": [
+     "Carry her child up to God’s throne",
+     "Drive the woman into the wilderness"
+    ],
+    "why": "The dragon stood before the woman, “ready to devour her child as soon as she gave birth.”",
+    "v": 4
+   },
+   {
+    "q": "Who does the text say the great dragon is?",
+    "right": "The ancient serpent called the devil and Satan",
+    "wrong": [
+     "The beast that rose from the Abyss",
+     "An angel who fought beside Michael"
+    ],
+    "why": "He is “that ancient serpent called the devil and Satan, the deceiver of the whole world.”",
+    "v": 9
+   },
+   {
+    "q": "How does the voice in heaven say believers conquered the accuser?",
+    "right": "By the Lamb’s blood and the word of their testimony",
+    "wrong": [
+     "By Michael’s sword and the angels’ strength",
+     "By fleeing into the wilderness to hide"
+    ],
+    "why": "“They have conquered him by the blood of the Lamb and by the word of their testimony.”",
+    "v": 11
+   }
+  ]
+ },
+ {
+  "chapter": 13,
+  "questions": [
+   {
+    "q": "Where did the beast from the sea get its power and authority?",
+    "right": "The dragon gave it his power and throne",
+    "wrong": [
+     "It took them from the kings of the earth",
+     "An angel from the Abyss handed them over"
+    ],
+    "why": "“The dragon gave the beast his power and his throne and great authority.”",
+    "v": 2
+   },
+   {
+    "q": "After the beast is allowed to make war on the saints, what are the saints called to?",
+    "right": "Perseverance and faith",
+    "wrong": [
+     "Fighting back with the sword",
+     "Fleeing to the wilderness"
+    ],
+    "why": "After warning of captivity and the sword, the text says, “Here is a call for the perseverance and faith of the saints.”",
+    "v": 10
+   },
+   {
+    "q": "What did the beast from the earth make people do?",
+    "right": "Worship the first beast, whose wound had healed",
+    "wrong": [
+     "Worship the dragon at the shore of the sea",
+     "Bow down at the feet of the saints"
+    ],
+    "why": "It “caused the earth and those who dwell in it to worship the first beast, whose mortal wound had been healed.”",
+    "v": 12
+   }
+  ]
+ },
+ {
+  "chapter": 14,
+  "questions": [
+   {
+    "q": "What did the angel with the eternal gospel call every nation to do?",
+    "right": "Fear God, give Him glory, and worship the Creator",
+    "wrong": [
+     "Flee from Babylon before it falls",
+     "Wait for the harvest of the earth"
+    ],
+    "why": "He said, “Fear God and give Him glory... Worship the One who made the heavens and the earth and the sea.”",
+    "v": 7
+   },
+   {
+    "q": "What did the third angel warn would happen to those who worship the beast?",
+    "right": "They will drink the wine of God’s anger",
+    "wrong": [
+     "They will be sealed by the beast forever",
+     "They will be cast out of Babylon"
+    ],
+    "why": "Anyone who worships the beast “will drink the wine of God’s anger, poured undiluted into the cup of His wrath.”",
+    "v": 10
+   },
+   {
+    "q": "Why are those who die in the Lord called blessed?",
+    "right": "They rest from their labors, and their deeds follow them",
+    "wrong": [
+     "They escape the harvest and the winepress",
+     "They are given crowns and golden sickles"
+    ],
+    "why": "The Spirit says, “they will rest from their labors, for their deeds will follow them.”",
+    "v": 13
+   }
+  ]
+ },
+ {
+  "chapter": 15,
+  "questions": [
+   {
+    "q": "What did John say the seven final plagues would complete?",
+    "right": "The wrath of God",
+    "wrong": [
+     "The mystery of the seven thunders",
+     "The harvest of the vine of the earth"
+    ],
+    "why": "The seven angels had “the seven final plagues, with which the wrath of God is completed.”",
+    "v": 1
+   },
+   {
+    "q": "What song did those who conquered the beast sing?",
+    "right": "The song of Moses and of the Lamb",
+    "wrong": [
+     "The song of the twenty-four elders",
+     "The song of the four living creatures"
+    ],
+    "why": "They “sang the song of God’s servant Moses and of the Lamb: Great and wonderful are Your works.”",
+    "v": 3
+   },
+   {
+    "q": "Why could no one enter the temple?",
+    "right": "It was filled with smoke from God’s glory and power",
+    "wrong": [
+     "The angels had sealed it shut with a key",
+     "The beast stood guard at its entrance"
+    ],
+    "why": "The temple was filled with smoke from God’s glory and power, and no one could enter until the plagues were completed.",
+    "v": 8
+   }
+  ]
+ },
+ {
+  "chapter": 16,
+  "questions": [
+   {
+    "q": "What did the altar say about God’s judgments on the waters?",
+    "right": "They are true and just",
+    "wrong": [
+     "They have come too late",
+     "They are a mystery to all"
+    ],
+    "why": "The altar replied, “Yes, Lord God Almighty, true and just are Your judgments.”",
+    "v": 7
+   },
+   {
+    "q": "How did the people scorched by the sun respond to God?",
+    "right": "They cursed His name and did not repent",
+    "wrong": [
+     "They repented and gave Him glory",
+     "They begged the angel to stop the bowls"
+    ],
+    "why": "They “cursed the name of God, who had authority over these plagues; yet they did not repent and give Him glory.”",
+    "v": 9
+   },
+   {
+    "q": "What did the loud voice from the throne say at the seventh bowl?",
+    "right": "“It is done!”",
+    "wrong": [
+     "“Come up here!”",
+     "“There will be no more delay!”"
+    ],
+    "why": "When the seventh bowl was poured into the air, a loud voice from the throne said, “It is done!”",
+    "v": 17
+   }
+  ]
+ },
+ {
+  "chapter": 17,
+  "questions": [
+   {
+    "q": "Why was the woman John saw said to be drunk?",
+    "right": "With the blood of the saints and witnesses for Jesus",
+    "wrong": [
+     "With the wine of the kings of the earth",
+     "With the wine from God’s cup of wrath"
+    ],
+    "why": "“I could see that the woman was drunk with the blood of the saints and witnesses for Jesus.”",
+    "v": 6
+   },
+   {
+    "q": "Why will the Lamb triumph over the kings who make war against Him?",
+    "right": "He is Lord of lords and King of kings",
+    "wrong": [
+     "The beast turns and fights for Him",
+     "The kings refuse to yield to the beast"
+    ],
+    "why": "“The Lamb will triumph over them, because He is Lord of lords and King of kings.”",
+    "v": 14
+   },
+   {
+    "q": "What did the angel say the woman John saw is?",
+    "right": "The great city that rules over the kings of the earth",
+    "wrong": [
+     "One of the seven kings who has fallen",
+     "The beast that came up out of the Abyss"
+    ],
+    "why": "The angel said, “the woman you saw is the great city that rules over the kings of the earth.”",
+    "v": 18
+   }
+  ]
+ },
+ {
+  "chapter": 18,
+  "questions": [
+   {
+    "q": "What did the voice from heaven tell God’s people to do about Babylon?",
+    "right": "Come out of her so as not to share her sins",
+    "wrong": [
+     "Stay and pray for the city to repent",
+     "Stand at a distance and mourn for her"
+    ],
+    "why": "“Come out of her, My people, so that you will not share in her sins or contract any of her plagues.”",
+    "v": 4
+   },
+   {
+    "q": "What did Babylon say in her heart?",
+    "right": "I sit as queen and will never see grief",
+    "wrong": [
+     "My sins are piled up to heaven",
+     "I have been judged in a single hour"
+    ],
+    "why": "She says, “I sit as queen; I am not a widow and will never see grief.”",
+    "v": 7
+   },
+   {
+    "q": "Why did the merchants of the earth weep over Babylon?",
+    "right": "No one was left to buy their cargo",
+    "wrong": [
+     "They feared God would judge them next",
+     "Their ships were sunk by the millstone"
+    ],
+    "why": "They mourned “because there is no one left to buy their cargo.”",
+    "v": 11
+   }
+  ]
+ },
+ {
+  "chapter": 19,
+  "questions": [
+   {
+    "q": "Why does the great multitude call for rejoicing?",
+    "right": "The marriage of the Lamb has come",
+    "wrong": [
+     "The beast has been thrown into the lake",
+     "The birds have been called to the supper"
+    ],
+    "why": "“Let us rejoice and be glad and give Him the glory. For the marriage of the Lamb has come, and His bride has made herself ready.”",
+    "v": 7
+   },
+   {
+    "q": "What did the angel say when John fell at his feet to worship him?",
+    "right": "Don’t do that; I’m a fellow servant. Worship God!",
+    "wrong": [
+     "Rise, for you are invited to the supper",
+     "Write down what you have seen of me"
+    ],
+    "why": "The angel said, “Do not do that! I am a fellow servant with you... Worship God!”",
+    "v": 10
+   },
+   {
+    "q": "What is the rider on the white horse called?",
+    "right": "Faithful and True, and The Word of God",
+    "wrong": [
+     "The Lion of Judah, and the Root of David",
+     "The Morning Star, and the Living One"
+    ],
+    "why": "Its rider “is called Faithful and True,” and “His name is The Word of God.”",
+    "v": 13
+   }
+  ]
+ },
+ {
+  "chapter": 20,
+  "questions": [
+   {
+    "q": "Why did the angel seal the dragon in the Abyss?",
+    "right": "So he could not deceive the nations",
+    "wrong": [
+     "So he could not accuse the saints",
+     "So he could not harm the land and sea"
+    ],
+    "why": "The angel sealed it over him, “so that he could not deceive the nations until the thousand years were complete.”",
+    "v": 3
+   },
+   {
+    "q": "What happened to the devil who deceived the nations?",
+    "right": "He was thrown into the lake of fire and sulfur",
+    "wrong": [
+     "He was chained in the Abyss forever",
+     "He was struck down by the rider’s sword"
+    ],
+    "why": "“The devil who had deceived them was thrown into the lake of fire and sulfur,” where the beast and false prophet already were.",
+    "v": 10
+   },
+   {
+    "q": "At the great white throne, how were the dead judged?",
+    "right": "According to their deeds recorded in the books",
+    "wrong": [
+     "According to the nation they came from",
+     "According to how long they had lived"
+    ],
+    "why": "“The dead were judged according to their deeds, as recorded in the books,” and one of them was the Book of Life.",
+    "v": 12
+   }
+  ]
+ },
+ {
+  "chapter": 21,
+  "questions": [
+   {
+    "q": "What did the loud voice from the throne announce about God’s dwelling place?",
+    "right": "God will dwell with His people and be their God",
+    "wrong": [
+     "God will stay hidden in heaven above",
+     "God’s people will be taken far from earth"
+    ],
+    "why": "“Behold, the dwelling place of God is with man, and He will dwell with them... God Himself will be with them as their God.”",
+    "v": 3
+   },
+   {
+    "q": "What does the One on the throne promise to the thirsty?",
+    "right": "Water from the spring of life, given freely",
+    "wrong": [
+     "A cup they must earn by their labor",
+     "Wine from the vine of the earth"
+    ],
+    "why": "“To the thirsty I will give freely from the spring of the water of life.”",
+    "v": 6
+   },
+   {
+    "q": "Why did John see no temple in the new Jerusalem?",
+    "right": "The Lord God and the Lamb are its temple",
+    "wrong": [
+     "The temple had been destroyed by fire",
+     "The city was still waiting to be built"
+    ],
+    "why": "“I saw no temple in the city, because the Lord God Almighty and the Lamb are its temple.”",
+    "v": 22
+   }
+  ]
+ },
+ {
+  "chapter": 22,
+  "questions": [
+   {
+    "q": "What was John told about the words of prophecy in this book?",
+    "right": "Don’t seal them up, because the time is near",
+    "wrong": [
+     "Seal them up until the last days come",
+     "Show them only to the seven angels"
+    ],
+    "why": "Unlike the seven thunders, the angel told him, “Do not seal up the words of prophecy in this book, because the time is near.”",
+    "v": 10
+   },
+   {
+    "q": "Who is invited to come and drink the water of life?",
+    "right": "Anyone who is thirsty and desires it",
+    "wrong": [
+     "Only the prophets and the apostles",
+     "Only those who have measured the city"
+    ],
+    "why": "“Let the one who is thirsty come, and the one who desires the water of life drink freely.”",
+    "v": 17
+   },
+   {
+    "q": "What warning does John give about the words of this book?",
+    "right": "No one may add to them or take away from them",
+    "wrong": [
+     "No one may read them aloud in church",
+     "No one may copy them for other churches"
+    ],
+    "why": "Anyone who adds to the words will receive its plagues, and anyone who takes away loses his share in the tree of life.",
+    "v": 18
+   }
+  ]
+ }
+]

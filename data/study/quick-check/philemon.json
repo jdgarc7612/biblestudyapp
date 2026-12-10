@@ -1,0 +1,37 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "How does Paul choose to make his request rather than command Philemon?",
+        "right": "He appeals to him on the basis of love",
+        "wrong": [
+          "He asks other people to decide on Philemon’s behalf",
+          "He makes the request conditional on Philemon doing him a favor first"
+        ],
+        "why": "Paul describes his appeal while introducing himself as an old man and now also a prisoner.",
+        "v": 9
+      },
+      {
+        "q": "How does Paul want Philemon to regard Onesimus when he receives him back?",
+        "right": "As more than an enslaved man: a beloved brother",
+        "wrong": [
+          "As someone who must earn a place in the household through work",
+          "As a stranger with no connection to Paul or the church"
+        ],
+        "why": "Paul asks Philemon to recognize a relationship in the Lord that goes beyond Onesimus’s status.",
+        "v": 16
+      },
+      {
+        "q": "What does Paul offer if Onesimus has wronged Philemon or owes him something?",
+        "right": "Charge it to Paul’s account",
+        "wrong": [
+          "Ask the church to decide who should pay",
+          "Wait until Onesimus can repay it before welcoming him"
+        ],
+        "why": "Paul offers to take responsibility for any debt rather than leave it as a condition of welcome.",
+        "v": 18
+      }
+    ]
+  }
+]

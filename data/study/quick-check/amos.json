@@ -1,0 +1,317 @@
+[
+ {
+  "chapter": 1,
+  "questions": [
+   {
+    "q": "Who was Amos when the LORD’s words came to him?",
+    "right": "One of the sheepherders of Tekoa",
+    "wrong": [
+     "A priest serving at Bethel",
+     "An officer in Jeroboam’s army"
+    ],
+    "why": "The book opens with ‘the words of Amos, who was among the sheepherders of Tekoa.’",
+    "v": 1
+   },
+   {
+    "q": "Why will the LORD send fire on Edom?",
+    "right": "He pursued his brother with the sword, without pity",
+    "wrong": [
+     "He burned the bones of Moab’s king",
+     "He threshed Gilead with iron sledges"
+    ],
+    "why": "Edom ‘pursued his brother with the sword and stifled all compassion; his anger raged continually.’",
+    "v": 11
+   },
+   {
+    "q": "What do the crimes of the nations in this chapter have in common?",
+    "right": "Brutal cruelty toward other peoples",
+    "wrong": [
+     "Breaking the Law given at Sinai",
+     "Neglecting the sacrifices in Jerusalem"
+    ],
+    "why": "Each nation is judged for violence: threshing Gilead, selling exiles, betraying brothers, even ripping open pregnant women.",
+    "v": 13
+   }
+  ]
+ },
+ {
+  "chapter": 2,
+  "questions": [
+   {
+    "q": "Why is Judah judged, unlike the nations before it?",
+    "right": "They rejected the Law of the LORD",
+    "wrong": [
+     "They ripped open the women of Gilead",
+     "They sold a whole people to Edom"
+    ],
+    "why": "Judah is judged ‘because they reject the Law of the LORD and fail to keep His statutes.’",
+    "v": 4
+   },
+   {
+    "q": "What does the LORD accuse Israel of doing to the needy?",
+    "right": "Selling them for a pair of sandals",
+    "wrong": [
+     "Making them hand over their fields",
+     "Withholding the wages they were owed"
+    ],
+    "why": "The charge says Israel sells the righteous for silver and the needy for a pair of sandals.",
+    "v": 6
+   },
+   {
+    "q": "How did Israel treat the prophets and Nazirites the LORD raised up?",
+    "right": "Silenced the prophets and made Nazirites drink wine",
+    "wrong": [
+     "Honored them and obeyed their words",
+     "Paid them to bless the king’s battles"
+    ],
+    "why": "‘You made the Nazirites drink wine and commanded the prophets not to prophesy.’",
+    "v": 12
+   }
+  ]
+ },
+ {
+  "chapter": 3,
+  "questions": [
+   {
+    "q": "Why does the LORD say He will punish Israel for all its iniquities?",
+    "right": "Because of all families He has known only them",
+    "wrong": [
+     "Because their prophets have kept silent",
+     "Because the nations demanded justice"
+    ],
+    "why": "‘Only you have I known from all the families of the earth; therefore I will punish you for all your iniquities.’",
+    "v": 2
+   },
+   {
+    "q": "Where do the questions about lions, snares and trumpets lead?",
+    "right": "When the LORD has spoken, a prophet must speak",
+    "wrong": [
+     "Disasters strike cities by mere chance",
+     "Prophets speak only when kings ask them"
+    ],
+    "why": "Every effect has a cause, so: ‘The lion has roared, who will not fear? The Lord GOD has spoken, who will not prophesy?’",
+    "v": 8
+   },
+   {
+    "q": "What does the shepherd and the lion picture say will be left of Samaria?",
+    "right": "Only scraps, like the corner of a bed",
+    "wrong": [
+     "A strong remnant to rebuild the city",
+     "Their great houses of ivory"
+    ],
+    "why": "As a shepherd saves only two legs or an ear from a lion, Israel will be rescued with ‘just the corner of a bed.’",
+    "v": 12
+   }
+  ]
+ },
+ {
+  "chapter": 4,
+  "questions": [
+   {
+    "q": "Who are the “cows of Bashan” the LORD addresses?",
+    "right": "Women of Samaria who oppress the poor",
+    "wrong": [
+     "Priests who serve at Bethel’s altar",
+     "Foreign soldiers camped near Samaria"
+    ],
+    "why": "They are ‘you women who oppress the poor and crush the needy, who say to your husbands, Bring us more to drink.’",
+    "v": 1
+   },
+   {
+    "q": "How did Israel respond to the hunger, drought and plagues the LORD sent?",
+    "right": "They still did not return to Him",
+    "wrong": [
+     "They repented for a short while",
+     "They cried out and were healed"
+    ],
+    "why": "After each hardship comes the same verdict: ‘yet you did not return to Me,’ declares the LORD.",
+    "v": 6
+   },
+   {
+    "q": "After all the warnings went unheeded, what does the LORD tell Israel?",
+    "right": "Prepare to meet your God",
+    "wrong": [
+     "Rebuild the altars at Bethel",
+     "Flee to Egypt for safety"
+    ],
+    "why": "Since they would not return, He says, ‘prepare to meet your God, O Israel!’",
+    "v": 12
+   }
+  ]
+ },
+ {
+  "chapter": 5,
+  "questions": [
+   {
+    "q": "Instead of going to Bethel or Gilgal, what does the LORD tell Israel to do?",
+    "right": "Seek the LORD Himself and live",
+    "wrong": [
+     "Journey to Beersheba to worship",
+     "Bring more offerings to Gilgal"
+    ],
+    "why": "‘Seek Me and live! Do not seek Bethel or go to Gilgal; do not journey to Beersheba.’",
+    "v": 4
+   },
+   {
+    "q": "What does Amos say the Day of the LORD will be for those who long for it?",
+    "right": "Darkness and not light",
+    "wrong": [
+     "A day of victory over their enemies",
+     "A bright day of feasting and joy"
+    ],
+    "why": "‘Woe to you who long for the Day of the LORD!… It will be darkness and not light,’ like escaping a lion only to meet a bear.",
+    "v": 18
+   },
+   {
+    "q": "Rather than their feasts and songs, what does the LORD want?",
+    "right": "Justice rolling on like a river",
+    "wrong": [
+     "Louder songs and finer harps",
+     "More fattened cattle on the altar"
+    ],
+    "why": "He hates their feasts and rejects their offerings: ‘But let justice roll on like a river, and righteousness like an ever-flowing stream.’",
+    "v": 24
+   }
+  ]
+ },
+ {
+  "chapter": 6,
+  "questions": [
+   {
+    "q": "What does the LORD condemn in those at ease in Zion and Samaria?",
+    "right": "Feasting in luxury but not grieving Joseph’s ruin",
+    "wrong": [
+     "Fasting so much they neglect their families",
+     "Refusing to sing the songs of David"
+    ],
+    "why": "They lounge on ivory beds and drink wine by the bowlful, ‘but you fail to grieve over the ruin of Joseph.’",
+    "v": 6
+   },
+   {
+    "q": "What will happen to these comfortable leaders?",
+    "right": "They will be the first to go into exile",
+    "wrong": [
+     "Their wealth will keep them safe",
+     "They will rule over the captives"
+    ],
+    "why": "‘You will now go into exile as the first of the captives, and your feasting and lounging will come to an end.’",
+    "v": 7
+   },
+   {
+    "q": "What did the people boast about taking Karnaim?",
+    "right": "They took it by their own strength",
+    "wrong": [
+     "The LORD handed it to them in battle",
+     "Their allies captured it for them"
+    ],
+    "why": "They rejoice and say, ‘Did we not take Karnaim by our own strength?’ So the LORD will raise up a nation against them.",
+    "v": 13
+   }
+  ]
+ },
+ {
+  "chapter": 7,
+  "questions": [
+   {
+    "q": "What happened when Amos pleaded after the visions of locusts and fire?",
+    "right": "The LORD relented and said it would not happen",
+    "wrong": [
+     "The LORD sent the judgment anyway",
+     "The LORD told Amos to stop praying"
+    ],
+    "why": "Amos cried, ‘How will Jacob survive, since he is so small?’ ‘So the LORD relented from this plan.’",
+    "v": 3
+   },
+   {
+    "q": "What does the LORD say the plumb line among His people means?",
+    "right": "He will measure Israel and no longer spare them",
+    "wrong": [
+     "He will rebuild Israel’s broken walls",
+     "He will spare Israel one more time"
+    ],
+    "why": "‘I am setting a plumb line among My people Israel; I will no longer spare them.’",
+    "v": 8
+   },
+   {
+    "q": "How did Amos answer Amaziah’s order to leave Bethel?",
+    "right": "He was a herdsman the LORD sent to prophesy",
+    "wrong": [
+     "He was a prophet trained by his father",
+     "He had been sent by the king of Judah"
+    ],
+    "why": "‘I was not a prophet, nor the son of a prophet… But the LORD took me from following the flock and said, Go, prophesy.’",
+    "v": 15
+   }
+  ]
+ },
+ {
+  "chapter": 8,
+  "questions": [
+   {
+    "q": "What does the LORD say the basket of summer fruit means?",
+    "right": "The end has come for His people Israel",
+    "wrong": [
+     "A rich harvest is coming soon",
+     "Israel will be spared one more year"
+    ],
+    "why": "After Amos names the basket, the LORD says, ‘The end has come for My people Israel; I will no longer spare them.’",
+    "v": 2
+   },
+   {
+    "q": "Why are the merchants eager for the New Moon and Sabbath to end?",
+    "right": "So they can sell grain and cheat the poor",
+    "wrong": [
+     "So they can travel to worship at Bethel",
+     "So they can bring offerings to the temple"
+    ],
+    "why": "They ask when the Sabbath will end ‘that we may market wheat,’ planning to cheat ‘with dishonest scales.’",
+    "v": 5
+   },
+   {
+    "q": "What kind of famine will the LORD send on the land?",
+    "right": "A famine of hearing the words of the LORD",
+    "wrong": [
+     "A famine of bread and grain",
+     "A drought that dries up every spring"
+    ],
+    "why": "‘Not a famine of bread or a thirst for water, but a famine of hearing the words of the LORD.’",
+    "v": 11
+   }
+  ]
+ },
+ {
+  "chapter": 9,
+  "questions": [
+   {
+    "q": "What point does the LORD make by naming Sheol, heaven, Carmel and the sea?",
+    "right": "No one can hide from His judgment",
+    "wrong": [
+     "He is present only in the heavens",
+     "The faithful will find shelter there"
+    ],
+    "why": "‘Though they dig down to Sheol, from there My hand will take them; though they climb up to heaven, from there I will pull them down.’",
+    "v": 2
+   },
+   {
+    "q": "While destroying the sinful kingdom, what does the LORD promise about the house of Jacob?",
+    "right": "He will not utterly destroy it",
+    "wrong": [
+     "It will escape any shaking at all",
+     "It will be scattered and forgotten"
+    ],
+    "why": "‘I will destroy it from the face of the earth. Yet I will not utterly destroy the house of Jacob.’",
+    "v": 8
+   },
+   {
+    "q": "How does the chapter end for Israel?",
+    "right": "Restored, rebuilding cities and planted in their land",
+    "wrong": [
+     "Scattered forever among the nations",
+     "Ruled by Edom in their own land"
+    ],
+    "why": "‘I will restore My people Israel… they will rebuild and inhabit the ruined cities,’ never again uprooted.",
+    "v": 14
+   }
+  ]
+ }
+]

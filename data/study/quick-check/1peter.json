@@ -1,0 +1,177 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "How has God given believers a new birth into a living hope?",
+        "right": "Through the resurrection of Jesus Christ",
+        "wrong": [
+          "Through their own endurance before coming to faith",
+          "Through receiving a secure inheritance in this world"
+        ],
+        "why": "Peter connects the living hope to Jesus’ resurrection and the new birth to God’s mercy.",
+        "v": 3
+      },
+      {
+        "q": "Why does Peter compare faith under trial with gold refined by fire?",
+        "right": "Genuine faith is more precious than gold and is revealed through testing",
+        "wrong": [
+          "Faith is valuable only in people who never face a trial",
+          "The point of testing is to give every believer the same experience"
+        ],
+        "why": "Gold perishes even when refined. Peter says the proven character of faith has a lasting value.",
+        "v": 7
+      },
+      {
+        "q": "What kind of seed does Peter say has brought about their new birth?",
+        "right": "Imperishable seed through God’s living and enduring word",
+        "wrong": [
+          "Perishable seed that people renew by doing enough good",
+          "Their ancestors’ faith passed down without change"
+        ],
+        "why": "Peter contrasts the durability of God’s word with what fades like grass.",
+        "v": 23
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "What are believers being built into as “living stones”?",
+        "right": "A spiritual house and a holy priesthood",
+        "wrong": [
+          "Several separate houses, each with its own cornerstone",
+          "An earthly sanctuary in which only a few may serve"
+        ],
+        "why": "Christ is the living stone to whom they come. Together they are built up to offer spiritual sacrifices.",
+        "v": 5
+      },
+      {
+        "q": "What struggle does Peter call attention to when addressing them as strangers and exiles?",
+        "right": "Desires within them that wage war against the soul",
+        "wrong": [
+          "A contest with neighbors for a more permanent home",
+          "The challenge of finding a place with no unbelievers"
+        ],
+        "why": "Peter puts the emphasis on resisting destructive desires, not withdrawing from the people around them.",
+        "v": 11
+      },
+      {
+        "q": "How does Christ respond in Peter’s example when He is insulted and suffers?",
+        "right": "He does not retaliate but entrusts Himself to the One who judges justly",
+        "wrong": [
+          "He threatens those who insult Him to stop them from doing it again",
+          "He waits for His followers to speak insults on His behalf"
+        ],
+        "why": "Peter describes Christ refusing to return threats and trusting God’s judgment.",
+        "v": 23
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What does Peter call for instead of repaying insults in kind?",
+        "right": "Responding with a blessing",
+        "wrong": [
+          "Waiting for a chance to return the insult privately",
+          "Avoiding any concern for how others are treated"
+        ],
+        "why": "Peter contrasts blessing with answering harm by repeating it.",
+        "v": 9
+      },
+      {
+        "q": "How should they respond when asked to explain the hope they have?",
+        "right": "Be ready to answer with gentleness and respect",
+        "wrong": [
+          "Answer only people who already share their hope",
+          "Defend their hope by making the other person afraid to disagree"
+        ],
+        "why": "Peter couples readiness to explain hope with care for how the answer is given.",
+        "v": 15
+      },
+      {
+        "q": "What purpose does Peter give for Christ suffering for sins?",
+        "right": "To bring people to God",
+        "wrong": [
+          "To spare believers from ever suffering for doing right",
+          "To show that people must first earn forgiveness under pressure"
+        ],
+        "why": "Peter describes the righteous One suffering for the unrighteous in order to bring them to God.",
+        "v": 18
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "Why does Peter encourage clear thinking and self-control in light of the end?",
+        "right": "So they can pray",
+        "wrong": [
+          "So they can calculate how much time remains",
+          "So they can decide who should be excluded from their gatherings"
+        ],
+        "why": "Nearness of the end is a reason for steady prayer, not a timetable to calculate.",
+        "v": 7
+      },
+      {
+        "q": "How should people use the gifts they have received?",
+        "right": "Serve one another as stewards of God’s grace",
+        "wrong": [
+          "Keep them private until the whole group agrees who has the best gift",
+          "Use them first to secure a position of honor"
+        ],
+        "why": "Peter treats each gift as something entrusted to a person for the good of others.",
+        "v": 10
+      },
+      {
+        "q": "What does Peter tell them not to confuse with suffering as a Christian?",
+        "right": "Suffering that comes from their own wrongdoing",
+        "wrong": [
+          "Suffering for bearing the name of Christ",
+          "Suffering when others insult them for their faith"
+        ],
+        "why": "Peter distinguishes consequences for harmful conduct from shame or insults for belonging to Christ.",
+        "v": 15
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "What should elders do instead of lording their position over those in their care?",
+        "right": "Become examples to the flock",
+        "wrong": [
+          "Delegate all care so they do not know the people personally",
+          "Secure obedience by appealing to the honor of their role"
+        ],
+        "why": "Peter wants their conduct to show the flock how to live rather than just giving orders.",
+        "v": 3
+      },
+      {
+        "q": "Why can believers cast their anxieties on God?",
+        "right": "He cares for them",
+        "wrong": [
+          "They will be able to prevent every danger",
+          "Anxiety itself means they have already failed"
+        ],
+        "why": "Peter’s invitation rests on God’s care, not on whether a person already feels calm.",
+        "v": 7
+      },
+      {
+        "q": "How does Peter tell believers to respond to the adversary?",
+        "right": "Resist him, standing firm in the faith",
+        "wrong": [
+          "Wait for other communities to handle the danger for them",
+          "Assume that suffering has singled them out above all others"
+        ],
+        "why": "Peter calls for steadfast resistance and reminds them that other believers are also suffering.",
+        "v": 9
+      }
+    ]
+  }
+]

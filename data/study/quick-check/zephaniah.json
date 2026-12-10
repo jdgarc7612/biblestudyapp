@@ -1,0 +1,107 @@
+[
+ {
+  "chapter": 1,
+  "questions": [
+   {
+    "q": "What kind of worship does God condemn in Judah?",
+    "right": "Swearing by the LORD while also swearing by Milcom",
+    "wrong": [
+     "Offering sacrifices outside the temple courts",
+     "Keeping the feasts on the wrong days"
+    ],
+    "why": "God will cut off those “who bow down and swear by the LORD but also swear by Milcom.”",
+    "v": 5
+   },
+   {
+    "q": "What do the complacent people of Jerusalem say to themselves?",
+    "right": "The LORD will do nothing, good or bad",
+    "wrong": [
+     "The LORD will surely protect His city",
+     "The LORD has already forgiven us"
+    ],
+    "why": "God will punish those “who say to themselves, ‘The LORD will do nothing, either good or bad.’”",
+    "v": 12
+   },
+   {
+    "q": "What can people’s silver and gold do for them on the Day of the LORD?",
+    "right": "Nothing; it cannot deliver them",
+    "wrong": [
+     "Buy them safe passage out of the city",
+     "Pay for sacrifices that turn away His anger"
+    ],
+    "why": "“Neither their silver nor their gold will be able to deliver them on the Day of the LORD’s wrath.”",
+    "v": 18
+   }
+  ]
+ },
+ {
+  "chapter": 2,
+  "questions": [
+   {
+    "q": "What does Zephaniah urge the humble to do before the day of the LORD’s anger?",
+    "right": "Seek the LORD, righteousness and humility",
+    "wrong": [
+     "Flee to the cities of the Philistines",
+     "Build up the walls of Jerusalem"
+    ],
+    "why": "“Seek the LORD, all you humble of the earth… Seek righteousness; seek humility. Perhaps you will be sheltered.”",
+    "v": 3
+   },
+   {
+    "q": "Why will Moab and Ammon be judged?",
+    "right": "They taunted God’s people and threatened their borders",
+    "wrong": [
+     "They refused to pay tribute to Judah’s king",
+     "They sided with Egypt against Assyria"
+    ],
+    "why": "God heard “the insults of the Ammonites, who have taunted My people,” and judges them for their pride.",
+    "v": 8
+   },
+   {
+    "q": "What did Nineveh say to herself before her ruin?",
+    "right": "“I am it, and there is none besides me”",
+    "wrong": [
+     "“The LORD is with us; no harm can come”",
+     "“We will repent if disaster comes near”"
+    ],
+    "why": "The carefree city thought, “I am it, and there is none besides me,” yet became a resting place for beasts.",
+    "v": 15
+   }
+  ]
+ },
+ {
+  "chapter": 3,
+  "questions": [
+   {
+    "q": "What is wrong with the city at the start of the chapter?",
+    "right": "It heeds no correction and does not trust the LORD",
+    "wrong": [
+     "It has no king and no army to defend it",
+     "It has been carried away into exile already"
+    ],
+    "why": "“She heeded no voice; she accepted no correction. She does not trust in the LORD.”",
+    "v": 2
+   },
+   {
+    "q": "What kind of people will God leave in the city?",
+    "right": "A meek and humble people who trust Him",
+    "wrong": [
+     "A strong and proud people who rule the nations",
+     "A wealthy people who rebuild the city"
+    ],
+    "why": "“I will leave within you a meek and humble people, and they will trust in the name of the LORD.”",
+    "v": 12
+   },
+   {
+    "q": "How does God feel about His restored people?",
+    "right": "He rejoices over them with singing",
+    "wrong": [
+     "He tolerates them but keeps His distance",
+     "He stays watchful in case they fall again"
+    ],
+    "why": "“He will rejoice over you with gladness; He will quiet you with His love; He will rejoice over you with singing.”",
+    "v": 17
+   }
+  ]
+ }
+]

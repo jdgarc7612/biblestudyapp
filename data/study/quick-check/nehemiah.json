@@ -1,0 +1,457 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What two kinds of trouble do the visitors report to Nehemiah?",
+        "right": "The survivors are in distress, and Jerusalem’s defenses lie in ruins",
+        "wrong": [
+          "Jerusalem is rebuilt, but the survivors cannot return home",
+          "The king’s officials have rebuilt the gates but destroyed the houses"
+        ],
+        "why": "The news concerns both the condition of the people and the broken walls and burned gates of their city.",
+        "v": 3
+      },
+      {
+        "q": "Whose wrongdoing does Nehemiah acknowledge in his prayer?",
+        "right": "His own and his family’s, as well as Israel’s",
+        "wrong": [
+          "Only the wrongdoing of the people who stayed in Jerusalem",
+          "Only the wrongdoing of the kings who sent Israel into exile"
+        ],
+        "why": "Nehemiah includes himself and his household in the confession rather than setting himself apart.",
+        "v": 6
+      },
+      {
+        "q": "What promise does Nehemiah recall when praying about the scattered people?",
+        "right": "The LORD will gather those who return to Him, however far away they are",
+        "wrong": [
+          "The LORD will gather them only if they are still near Jerusalem",
+          "The LORD will keep them scattered even if they return to Him"
+        ],
+        "why": "The prayer recalls both the warning of scattering and the promise of gathering when the people return.",
+        "v": 9
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "What does Nehemiah ask for when the king notices his sadness?",
+        "right": "Permission to go to Judah and rebuild the city of his ancestors",
+        "wrong": [
+          "Permission to bring the survivors to live near the king",
+          "A new governor to examine the city and make a report"
+        ],
+        "why": "Nehemiah briefly prays, then asks the king to send him to rebuild rather than sending someone else.",
+        "v": 5
+      },
+      {
+        "q": "What does Nehemiah do before telling the city’s officials about his plans?",
+        "right": "He goes out to inspect the wall for himself",
+        "wrong": [
+          "He calls the officials together to award sections of the wall",
+          "He asks the former governor for a list of repair crews"
+        ],
+        "why": "He sees the damage firsthand before sharing what he intends to do.",
+        "v": 16
+      },
+      {
+        "q": "What does Nehemiah share that helps the people commit to rebuilding?",
+        "right": "God’s gracious help and the king’s response to his request",
+        "wrong": [
+          "A completed wall plan approved by the surrounding rulers",
+          "A promise that none of them would have to work themselves"
+        ],
+        "why": "Nehemiah recounts God’s help and the king’s words, and the people answer that they will start building.",
+        "v": 18
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What contrast does the repair list draw between the Tekoites and their nobles?",
+        "right": "The Tekoites work on repairs, but their nobles refuse to help",
+        "wrong": [
+          "The Tekoites’ nobles work while the rest refuse to take part",
+          "The Tekoites and their nobles both refuse work outside their town"
+        ],
+        "why": "The list distinguishes the work the people of Tekoa did from the refusal of their leaders.",
+        "v": 5
+      },
+      {
+        "q": "Who helps Shallum repair his part of the wall?",
+        "right": "His daughters",
+        "wrong": [
+          "The men of Jericho",
+          "The gatekeepers of the temple"
+        ],
+        "why": "The repair list specifically says Shallum’s daughters joined him in the work.",
+        "v": 12
+      },
+      {
+        "q": "How does the chapter describe where the priests above the Horse Gate made repairs?",
+        "right": "In front of their own houses",
+        "wrong": [
+          "At the gate farthest from their homes",
+          "On the part of the wall next to the merchants"
+        ],
+        "why": "These priests worked near where they lived, one example of how sections were divided among the builders.",
+        "v": 28
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "What claim about the wall does Tobiah make with his remark about a fox?",
+        "right": "The wall is so weak that even a fox could break it down",
+        "wrong": [
+          "The wall is unfinished because people cannot see its gaps",
+          "The wall is strong enough already and does not need rebuilding"
+        ],
+        "why": "Tobiah’s comparison is meant to mock the quality of what the people are building.",
+        "v": 3
+      },
+      {
+        "q": "What problem within the rebuilding effort adds to the threat from outside?",
+        "right": "The workers are tired and there is still too much rubble",
+        "wrong": [
+          "The families cannot agree where the wall used to stand",
+          "The builders have lost permission from the king"
+        ],
+        "why": "The people describe exhaustion and the amount of debris even as their opponents threaten them.",
+        "v": 10
+      },
+      {
+        "q": "What does Nehemiah call the people to remember when they are afraid?",
+        "right": "The greatness of the Lord and the families they are defending",
+        "wrong": [
+          "The promise that their opponents will help once the wall is higher",
+          "The council’s decision to move every family out of the city"
+        ],
+        "why": "Nehemiah answers fear by pointing to who the Lord is and to the people whose homes are at stake.",
+        "v": 14
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "What shows how deeply the debt crisis is harming the families?",
+        "right": "Some children are enslaved, and families have lost control of their fields",
+        "wrong": [
+          "People own their fields but cannot agree on what to plant",
+          "The king has offered to buy their grain but not their vineyards"
+        ],
+        "why": "The families say they cannot redeem children who are enslaved because their land already belongs to others.",
+        "v": 5
+      },
+      {
+        "q": "What remedy does Nehemiah demand from the nobles and officials?",
+        "right": "Return the property and repay what they had charged on the loans",
+        "wrong": [
+          "Let the families keep their houses but raise the charges on grain",
+          "Extend the existing loans without restoring the fields and homes"
+        ],
+        "why": "He calls for immediate restitution, not simply slower collection or a smaller charge.",
+        "v": 11
+      },
+      {
+        "q": "Why does Nehemiah say he did not demand the governor’s food allowance?",
+        "right": "The people were already under a heavy burden",
+        "wrong": [
+          "He wanted the previous governor to collect it instead",
+          "The king had not yet appointed him governor of Judah"
+        ],
+        "why": "Nehemiah says he chose not to add the usual demand to what the people were already carrying.",
+        "v": 18
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "questions": [
+      {
+        "q": "What reason does Nehemiah give for declining the invitations to meet?",
+        "right": "Leaving would interrupt the great work he was doing",
+        "wrong": [
+          "He is waiting for the king to choose a place for them to meet",
+          "He has agreed to meet but only after the city officials join them"
+        ],
+        "why": "He refuses repeated requests rather than leaving work on the wall to attend the meeting.",
+        "v": 3
+      },
+      {
+        "q": "How does Nehemiah’s prayer answer the effect his opponents hope their rumors will have?",
+        "right": "They want to weaken the workers, so he asks God to strengthen his hands",
+        "wrong": [
+          "He asks God to prove to the king that he is loyal",
+          "They want the work to stop, so he asks for a different city to rebuild"
+        ],
+        "why": "Nehemiah answers the attempt to intimidate him with a prayer for strength to continue.",
+        "v": 9
+      },
+      {
+        "q": "Why does the completion of the wall discourage the surrounding nations?",
+        "right": "They realize the work was accomplished with God’s help",
+        "wrong": [
+          "They find out that the king sent his own builders to finish it",
+          "They had already agreed to pay for the wall once it was finished"
+        ],
+        "why": "Nehemiah records that even the opponents see God’s hand in the completed work.",
+        "v": 16
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "questions": [
+      {
+        "q": "What unfinished need remains after the wall and gates are in place?",
+        "right": "Few people live in the city and its houses have not been rebuilt",
+        "wrong": [
+          "The city is crowded but the priests have all moved away",
+          "The residents have built their houses but lack space to grow"
+        ],
+        "why": "The chapter separates repairing the city’s defenses from rebuilding and populating its homes.",
+        "v": 4
+      },
+      {
+        "q": "What earlier record does Nehemiah find when he begins enrolling the people?",
+        "right": "The register of the people who first returned from exile",
+        "wrong": [
+          "The list of workers who rebuilt each section of the wall",
+          "The ledger of the king’s taxes collected in Jerusalem"
+        ],
+        "why": "The material that follows comes from a genealogical register of the first returnees.",
+        "v": 5
+      },
+      {
+        "q": "Why are some men from priestly families left out of priestly service?",
+        "right": "They cannot find records that confirm their families’ status",
+        "wrong": [
+          "They are registered in a town outside the wall of Jerusalem",
+          "They are unwilling to bring supplies for the house of God"
+        ],
+        "why": "Their claim cannot be verified by the available records, so they are excluded from the priesthood.",
+        "v": 64
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "questions": [
+      {
+        "q": "What do the teachers do beyond reading the words of the Law aloud?",
+        "right": "They explain the words so the listeners can understand",
+        "wrong": [
+          "They tell everyone to wait for the next feast to learn the meaning",
+          "They ask only the family leaders to listen to the reading"
+        ],
+        "why": "The aim is understanding, not simply hearing the words read in public.",
+        "v": 8
+      },
+      {
+        "q": "What do the leaders tell the people to do instead of mourning on the holy day?",
+        "right": "Celebrate and share portions with people who have nothing ready",
+        "wrong": [
+          "End the assembly and keep eating and worshiping separate",
+          "Continue weeping until everyone has confessed before the priests"
+        ],
+        "why": "The public reading leads to rejoicing and sharing food with people who have none prepared.",
+        "v": 10
+      },
+      {
+        "q": "What do the family leaders discover in their study on the next day?",
+        "right": "At the seventh-month feast Israel was to live in booths",
+        "wrong": [
+          "The law calls for seven days of mourning in the square",
+          "The feast is to be held only by the people who own houses"
+        ],
+        "why": "Their reading leads the returned community to put the instruction about booths into practice.",
+        "v": 14
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "questions": [
+      {
+        "q": "What does the gathered community do alongside hearing the Law read?",
+        "right": "Spend time confessing and worshiping the LORD",
+        "wrong": [
+          "Appoint new governors to divide up the land",
+          "Go straight to a meal without a time of prayer"
+        ],
+        "why": "The gathering includes both reading the Law and responding to it in confession and worship.",
+        "v": 3
+      },
+      {
+        "q": "After recounting the golden calf, what example of God’s mercy does the prayer name?",
+        "right": "God keeps guiding the people with the cloud and fire",
+        "wrong": [
+          "God lets the people return to Egypt as they had wished",
+          "God stops leading them until they have built a permanent temple"
+        ],
+        "why": "The prayer contrasts Israel’s rebellion with God’s continuing guidance in the wilderness.",
+        "v": 19
+      },
+      {
+        "q": "What tension about the land do the people describe near the end of the prayer?",
+        "right": "They live in the land God gave their ancestors, but serve other rulers",
+        "wrong": [
+          "They rule the land freely, but the land no longer yields anything",
+          "They have been promised the land, but none of them has returned to it"
+        ],
+        "why": "Living in the promised land has not restored their freedom; the prayer says its harvest goes to the kings ruling over them.",
+        "v": 36
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "questions": [
+      {
+        "q": "Who joins the oath in addition to the leaders who sealed the document?",
+        "right": "The people and their families who are able to understand",
+        "wrong": [
+          "Only the elders who had not already signed the agreement",
+          "Only the priests who take turns reading the Law aloud"
+        ],
+        "why": "After naming the signers, the chapter shows an oath that includes the wider community.",
+        "v": 29
+      },
+      {
+        "q": "How does the agreement apply when merchants bring goods on the Sabbath?",
+        "right": "The people promise not to buy on the Sabbath or a holy day",
+        "wrong": [
+          "They may buy grain but must leave all other merchandise unsold",
+          "They may buy from outsiders but not from their own towns"
+        ],
+        "why": "The pledge does not change when people from outside bring goods into town.",
+        "v": 31
+      },
+      {
+        "q": "What is the yearly contribution to the house of God meant to support?",
+        "right": "Regular worship, offerings, and the duties of the house of God",
+        "wrong": [
+          "The cost of moving more families into Jerusalem",
+          "The king’s tax on fields and vineyards"
+        ],
+        "why": "The chapter lists ongoing worship and supplies rather than a one-time construction cost.",
+        "v": 33
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "questions": [
+      {
+        "q": "How do the people address who will settle in Jerusalem and who will stay in their towns?",
+        "right": "The leaders settle in Jerusalem, and lots determine a share of others to move",
+        "wrong": [
+          "The king appoints only the priests to live inside Jerusalem",
+          "Everyone moves into Jerusalem until all the homes are rebuilt"
+        ],
+        "why": "Leaders settle in the city, and a portion of the rest move by lot rather than the whole population.",
+        "v": 1
+      },
+      {
+        "q": "How does the community respond to people who volunteer to live in Jerusalem?",
+        "right": "The people bless them for going willingly",
+        "wrong": [
+          "The people require them to remain in their own towns",
+          "The people allow only the volunteers’ leaders to go"
+        ],
+        "why": "The chapter records a blessing for the willing settlers alongside its account of casting lots.",
+        "v": 2
+      },
+      {
+        "q": "What responsibility is Mattaniah given among those serving in Jerusalem?",
+        "right": "Leading in thanksgiving and prayer",
+        "wrong": [
+          "Keeping watch at the city gates",
+          "Supervising outdoor work at the temple"
+        ],
+        "why": "The list distinguishes Mattaniah’s role from the duties of the gatekeepers and supervisors.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "questions": [
+      {
+        "q": "Why are Levites brought to Jerusalem from their towns for the dedication?",
+        "right": "To lead the celebration with thanksgiving and music",
+        "wrong": [
+          "To start a new census of the families living inside the wall",
+          "To work on repairs that had been left undone"
+        ],
+        "why": "The city gathers the Levites for a joyful dedication, not another stage of construction.",
+        "v": 27
+      },
+      {
+        "q": "Where do both groups of singers end up after going in different directions along the wall?",
+        "right": "In the house of God",
+        "wrong": [
+          "At the city square outside the Water Gate",
+          "Back at the homes they left before gathering"
+        ],
+        "why": "Though they take different routes, the two thanksgiving groups come together in the house of God.",
+        "v": 40
+      },
+      {
+        "q": "How does the account show the celebration extends beyond the officials and choirs?",
+        "right": "Women and children rejoice as well, and the joy is heard far away",
+        "wrong": [
+          "The celebration is kept quiet so surrounding towns will not hear it",
+          "Only the officials can rejoice until the singers have gone home"
+        ],
+        "why": "The verse highlights the joy of the whole community and how far it could be heard.",
+        "v": 43
+      }
+    ]
+  },
+  {
+    "chapter": 13,
+    "questions": [
+      {
+        "q": "How does Nehemiah restore the room that had been set aside for Tobiah?",
+        "right": "He has it purified and puts the temple supplies back in it",
+        "wrong": [
+          "He reserves it for officials visiting from the king’s court",
+          "He closes it and moves the temple supplies outside the city"
+        ],
+        "why": "Nehemiah reverses the change and returns the storeroom to its intended use.",
+        "v": 9
+      },
+      {
+        "q": "Why have the Levites and singers gone back to their own fields?",
+        "right": "They did not receive the portions that supported their service",
+        "wrong": [
+          "Nehemiah asked them to take up farming until the wall was rebuilt",
+          "They were turned away because the register of their families was lost"
+        ],
+        "why": "Without the promised food and support, those serving the temple had gone back to their fields.",
+        "v": 10
+      },
+      {
+        "q": "What is Nehemiah trying to stop by closing the gates before the Sabbath?",
+        "right": "Goods being brought into the city for Sabbath trading",
+        "wrong": [
+          "Families coming into the city for worship",
+          "The Levites gathering the contributions for the temple"
+        ],
+        "why": "Closing the gates addresses the trade Nehemiah sees happening on a day set apart for rest.",
+        "v": 19
+      }
+    ]
+  }
+]

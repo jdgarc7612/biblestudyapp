@@ -1,0 +1,282 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "How does the woman explain the sun’s effect on her appearance?",
+        "right": "Her brothers put her to work keeping vineyards",
+        "wrong": [
+          "She had been searching the countryside for her beloved",
+          "She had spent her days tending her beloved’s flock"
+        ],
+        "why": "She says her brothers made her keep the vineyards. That work left her in the sun while her own vineyard went untended.",
+        "v": 6
+      },
+      {
+        "q": "What advice follows the woman’s question about where her beloved rests his flock?",
+        "right": "Follow the flock’s tracks and graze near the shepherds’ tents",
+        "wrong": [
+          "Wait in the vineyard until the shepherds come there at dusk",
+          "Ask the maidens of Jerusalem to lead the flock back to town"
+        ],
+        "why": "The reply gives her a way to find the shepherds, rather than leaving her to wander among other flocks.",
+        "v": 8
+      },
+      {
+        "q": "What image closes the chapter’s exchange of compliments?",
+        "right": "Cedars and firs form the beams and rafters of their house",
+        "wrong": [
+          "Vines and fig trees shade a house made of stone",
+          "The shepherds’ tents are woven with gold and silver"
+        ],
+        "why": "After a line about lying on soft grass, the song pictures trees as the beams and rafters of the lovers’ shelter.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "What does the image of the apricot tree say about the beloved?",
+        "right": "He stands out among the young men and offers welcome shade and sweet fruit",
+        "wrong": [
+          "He is hard to find because he blends in with the trees around him",
+          "He reminds her of a tree that has shade but has never borne fruit"
+        ],
+        "why": "The woman compares him to an apricot tree among forest trees, then describes the pleasure of sitting in its shade and tasting its fruit.",
+        "v": 3
+      },
+      {
+        "q": "How does the landscape reinforce the invitation to come away together?",
+        "right": "Winter has passed, and flowers and birdsong mark a new season",
+        "wrong": [
+          "Cold rain has arrived, and the countryside is emptying out",
+          "The harvest is over, and the vines and trees have lost their fruit"
+        ],
+        "why": "The beloved points to spring’s flowers, birdsong, and ripening fruit as he calls her to come away.",
+        "v": 12
+      },
+      {
+        "q": "Why do the little foxes matter in the vineyard image?",
+        "right": "They threaten the vines while the vineyards are in bloom",
+        "wrong": [
+          "They lead the lovers to the place where the flock rests",
+          "They signal that the vines have already finished bearing fruit"
+        ],
+        "why": "The song calls for catching the foxes because they ruin vineyards, and here the vineyards are just blooming.",
+        "v": 15
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "Whom does the woman ask for help as she searches through the city?",
+        "right": "The watchmen making their rounds",
+        "wrong": [
+          "The companions who tend the flocks",
+          "The daughters who decorated Solomon’s carriage"
+        ],
+        "why": "She looks through the streets and squares and asks the watchmen if they have seen the one she loves.",
+        "v": 3
+      },
+      {
+        "q": "How is the arrival from the wilderness described before Solomon’s carriage is identified?",
+        "right": "It resembles a column of smoke and smells of myrrh and frankincense",
+        "wrong": [
+          "It sounds like waters rushing through the streets after a storm",
+          "It resembles a flock streaming down a hillside at sunrise"
+        ],
+        "why": "The approach is first noticed through sight and fragrance, before the poem identifies the carriage.",
+        "v": 6
+      },
+      {
+        "q": "What occasion gives special meaning to the crown Solomon is wearing?",
+        "right": "His mother gave it to him on his wedding day",
+        "wrong": [
+          "His attendants presented it to him at his coronation",
+          "The daughters of Zion gave it to him when his carriage was finished"
+        ],
+        "why": "The daughters of Zion are invited to see Solomon in the crown his mother gave him on the day he married.",
+        "v": 11
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "After comparing the bride to many different things, how does the beloved sum up her beauty?",
+        "right": "He calls her altogether beautiful, without a flaw",
+        "wrong": [
+          "He praises the ornaments more than the one who wears them",
+          "He says only her voice surpasses his expectations"
+        ],
+        "why": "The beloved’s individual images lead into praise of the bride as a whole.",
+        "v": 7
+      },
+      {
+        "q": "What small details does the beloved say captured his heart?",
+        "right": "A glance from her eyes and one jewel at her neck",
+        "wrong": [
+          "A word of greeting and the scent of her perfume",
+          "A flower from her garden and a ribbon from her veil"
+        ],
+        "why": "A single look and a single jewel are enough to express how deeply the bride affects him.",
+        "v": 9
+      },
+      {
+        "q": "What changes at the end of the poem’s description of the enclosed garden?",
+        "right": "The bride calls for the winds to stir its fragrance and invites her beloved in",
+        "wrong": [
+          "The bride asks for the wind to fall still and the entrance to remain shut",
+          "The beloved offers to plant another garden so she can visit him there"
+        ],
+        "why": "The description of a locked garden becomes an invitation for the beloved to enter and taste its fruit.",
+        "v": 16
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "What did the woman find when she finally opened the door to her beloved?",
+        "right": "He had already gone and did not answer when she called",
+        "wrong": [
+          "He was still at the door, waiting for her to recognize his voice",
+          "The daughters of Jerusalem were waiting in his place"
+        ],
+        "why": "She finds him gone when she opens the door. She searches and calls out, but gets no answer.",
+        "v": 6
+      },
+      {
+        "q": "What message does she ask the daughters of Jerusalem to pass on if they find him?",
+        "right": "Tell him she is sick with love",
+        "wrong": [
+          "Tell him she is waiting with the watchmen",
+          "Tell him she has gone to her mother’s house"
+        ],
+        "why": "Her request is that they convey how deeply she longs for him, not that they give him directions.",
+        "v": 8
+      },
+      {
+        "q": "What comparison conveys the beloved’s overall majesty in her description?",
+        "right": "Lebanon and its cedars",
+        "wrong": [
+          "The open vineyards of En-gedi",
+          "The moon above the city of Jerusalem"
+        ],
+        "why": "After describing individual features, the woman compares his whole appearance to Lebanon and its stately cedars.",
+        "v": 15
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "questions": [
+      {
+        "q": "Where does the woman say her beloved has gone when the others offer to help look?",
+        "right": "To his garden, to pasture his flock and gather lilies",
+        "wrong": [
+          "Through the city squares, to ask the watchmen about her",
+          "To the walnut grove, to look for pomegranates and budding vines"
+        ],
+        "why": "She answers the question about her beloved’s whereabouts with the image of his garden and its lilies.",
+        "v": 2
+      },
+      {
+        "q": "Why does the beloved mention queens, concubines, and maidens?",
+        "right": "To contrast their number with the one woman who is unique to him",
+        "wrong": [
+          "To say the woman should become more like the people in the royal court",
+          "To suggest that her beauty is difficult to distinguish from theirs"
+        ],
+        "why": "The poem names a multitude, then sets the beloved apart as unique and admired even by the others.",
+        "v": 9
+      },
+      {
+        "q": "What group of images does the poem use to picture her radiance?",
+        "right": "Dawn, moon, sun, and stars",
+        "wrong": [
+          "Rain, streams, springs, and rivers",
+          "Lilies, vines, figs, and pomegranates"
+        ],
+        "why": "The question about who is approaching brings together sky images, from the dawn to the stars in procession.",
+        "v": 10
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "questions": [
+      {
+        "q": "What does the poem picture happening to the king as he admires her?",
+        "right": "He is captured by her tresses",
+        "wrong": [
+          "He is called away to the vineyards",
+          "He is hidden by the shadows on Mount Carmel"
+        ],
+        "why": "The speaker compares her head to Mount Carmel and pictures the king as captivated by her hair.",
+        "v": 5
+      },
+      {
+        "q": "How does the woman describe her relationship to her beloved?",
+        "right": "She belongs to him, and his desire is for her",
+        "wrong": [
+          "She is looking for him but is unsure whether he knows her",
+          "She admires him but believes his affection is directed elsewhere"
+        ],
+        "why": "The woman expresses both her belonging to the beloved and his desire for her.",
+        "v": 10
+      },
+      {
+        "q": "What does she propose doing together in the vineyards?",
+        "right": "Looking for buds and blooms, and showing him her love",
+        "wrong": [
+          "Harvesting the ripe crops before the people of the town arrive",
+          "Following the trail of the flock back to the shepherds’ tents"
+        ],
+        "why": "The visit is an invitation to look for signs of new growth and to be together in the countryside.",
+        "v": 12
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "questions": [
+      {
+        "q": "What does the speaker ask to be set over the beloved’s heart and on his arm?",
+        "right": "A seal",
+        "wrong": [
+          "A string of jewels",
+          "A garland of lilies"
+        ],
+        "why": "The speaker asks to be set like a seal in both places before comparing love’s strength to death.",
+        "v": 6
+      },
+      {
+        "q": "What point do the waters and the offer of an entire household’s wealth make about love?",
+        "right": "Water cannot wash it away, and money cannot buy it",
+        "wrong": [
+          "It can survive danger only if there is enough wealth to protect it",
+          "It fades like a river unless the people involved increase their wealth"
+        ],
+        "why": "Rivers are powerless to sweep away love, and the offer of wealth in exchange for it would be scorned.",
+        "v": 7
+      },
+      {
+        "q": "How does the speaker distinguish her own vineyard from Solomon’s?",
+        "right": "His is leased for payment; hers is hers to give",
+        "wrong": [
+          "Both vineyards are leased under Solomon’s authority",
+          "His is kept for himself; hers pays tribute to Solomon"
+        ],
+        "why": "The speaker describes the terms of Solomon’s vineyard, then asserts control over her own.",
+        "v": 12
+      }
+    ]
+  }
+]
