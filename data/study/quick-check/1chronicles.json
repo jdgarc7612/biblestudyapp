@@ -1,0 +1,1017 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "Where does the list from Adam first turn into three family lines that are each traced farther?",
+        "right": "With the sons of Noah, Shem, Ham, and Japheth",
+        "wrong": [
+          "With the sons of Abraham, Isaac and Ishmael",
+          "With the sons of Isaac, Esau and Israel"
+        ],
+        "why": "The opening traces one line as far as Noah and then follows the branches of his three sons.",
+        "v": 4
+      },
+      {
+        "q": "How does the chapter account for both Isaac and Ishmael after naming Abraham?",
+        "right": "It identifies both as his sons and traces descendants through both lines",
+        "wrong": [
+          "It names Isaac as Abraham’s son but leaves out Ishmael’s descendants",
+          "It traces Ishmael’s descendants but stops at Isaac’s name"
+        ],
+        "why": "The list names Isaac and Ishmael together and gives each a place in Abraham’s genealogy.",
+        "v": 28
+      },
+      {
+        "q": "How does the chapter place the rule of Edom’s kings in relation to Israel’s kings?",
+        "right": "Kings ruled in Edom before any king ruled in Israel",
+        "wrong": [
+          "Edom first received kings when Israel’s kings began to rule",
+          "Edom’s kings came after the last king of Israel"
+        ],
+        "why": "Before naming Edom’s kings, the account places them before the beginning of kingship in Israel.",
+        "v": 43
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "What kind of detail does the record add about Achar instead of simply naming his family?",
+        "right": "He brought trouble on Israel by violating a ban on devoted things",
+        "wrong": [
+          "He helped Israel by recovering possessions taken from Judah",
+          "He was entrusted with keeping the family records for Judah"
+        ],
+        "why": "The genealogy pauses to explain the trouble connected with Achar’s conduct.",
+        "v": 7
+      },
+      {
+        "q": "Where does this genealogy place David among Jesse’s sons?",
+        "right": "Last in the list of Jesse’s sons",
+        "wrong": [
+          "First in the list, before Eliab",
+          "Immediately after Eliab, before the other sons"
+        ],
+        "why": "The record goes from Eliab, named first, to David, listed seventh.",
+        "v": 15
+      },
+      {
+        "q": "How are Abishai, Joab, and Asahel connected to David’s household?",
+        "right": "They are sons of Zeruiah, David’s sister",
+        "wrong": [
+          "They are sons of David’s brother Eliab",
+          "They are sons of Abigail, David’s sister"
+        ],
+        "why": "The list includes Jesse’s daughters and identifies the three men through their mother, Zeruiah.",
+        "v": 16
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "How does the record organize the children born to David during his reign?",
+        "right": "It distinguishes the children born at Hebron from those born at Jerusalem",
+        "wrong": [
+          "It treats all of his children as born before he became king",
+          "It places Solomon among the children born at Hebron before David moved"
+        ],
+        "why": "The change of city marks a new part of David’s reign and a new group of children in the genealogy.",
+        "v": 4
+      },
+      {
+        "q": "How does the record move from David’s household to the later kings of Judah?",
+        "right": "It follows Solomon’s son Rehoboam and the line after him",
+        "wrong": [
+          "It follows Amnon and identifies him as Solomon’s successor",
+          "It follows Nathan and leaves Solomon’s descendants unnamed"
+        ],
+        "why": "After listing David’s children, the account follows a line of kings beginning with Solomon’s son.",
+        "v": 10
+      },
+      {
+        "q": "How far does the record carry the family line after Jeconiah becomes a captive?",
+        "right": "It continues with Jeconiah’s descendants",
+        "wrong": [
+          "It ends with Jeconiah and mentions no descendants",
+          "It returns to David’s first children instead of continuing the line"
+        ],
+        "why": "Jeconiah is identified as a captive, but the genealogy continues through the generations after him.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "Besides asking for a blessing and more territory, what does Jabez ask of God?",
+        "right": "For God’s hand to be with him and keep him from harm",
+        "wrong": [
+          "For God to make his brothers depend on him",
+          "For God to give him a place in the king’s household"
+        ],
+        "why": "Jabez asks for God’s presence and protection as well as a blessing, and God grants his request.",
+        "v": 10
+      },
+      {
+        "q": "What does the record tell us about the people who lived at Netaim and Gederah?",
+        "right": "They made pottery there in the service of the king",
+        "wrong": [
+          "They guarded the temple while serving in Jerusalem",
+          "They prepared linen for the elders of Simeon"
+        ],
+        "why": "The list preserves these families’ work and service as well as the places where they lived.",
+        "v": 23
+      },
+      {
+        "q": "Why does the account say Shimei’s clan did not grow as numerous as Judah’s?",
+        "right": "Shimei’s brothers had few children even though he had many",
+        "wrong": [
+          "Shimei’s household left its relatives and was counted with Judah",
+          "Shimei had fewer children than any of his brothers"
+        ],
+        "why": "The record distinguishes Shimei’s large household from the smaller households of his brothers.",
+        "v": 27
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "How does the record distinguish Judah’s position from Joseph’s?",
+        "right": "A ruler came from Judah, but Joseph’s family received the birthright",
+        "wrong": [
+          "Joseph’s family produced the ruler, but Judah received the birthright",
+          "Judah and Joseph each received a separate firstborn birthright"
+        ],
+        "why": "The genealogy distinguishes leadership from the birthright rather than assigning both to the same family.",
+        "v": 2
+      },
+      {
+        "q": "What reason does the account give for God answering the eastern tribes’ prayers?",
+        "right": "They put their trust in God when they cried out to Him",
+        "wrong": [
+          "They promised to stop praying once the conflict ended",
+          "They received a guarantee that did not require them to trust God"
+        ],
+        "why": "The account says they cried out to God and identifies their trust in Him as the reason He answered.",
+        "v": 20
+      },
+      {
+        "q": "What change in the tribes’ faithfulness precedes their exile?",
+        "right": "They turn from the God of their fathers to the gods of the land",
+        "wrong": [
+          "They move farther east but continue to worship their fathers’ God",
+          "They leave the land at the request of their own family leaders"
+        ],
+        "why": "Before naming the ruler who takes them into exile, the account describes their unfaithfulness to God.",
+        "v": 25
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "questions": [
+      {
+        "q": "Where did David’s appointed musicians serve before Solomon built the temple?",
+        "right": "At the Tent of Meeting",
+        "wrong": [
+          "At the palace in Hebron",
+          "At the city gates in Jerusalem"
+        ],
+        "why": "The musicians already served at the tent before Solomon built the Lord’s house in Jerusalem.",
+        "v": 32
+      },
+      {
+        "q": "How is the work of Aaron’s descendants distinguished from that of the other Levites?",
+        "right": "They are responsible for offerings and atonement while other Levites also serve",
+        "wrong": [
+          "They are responsible only for music while the other Levites make atonement",
+          "They are assigned no sanctuary work after the ark comes to rest"
+        ],
+        "why": "The passage distinguishes Aaron’s priestly responsibilities from the wider service of the Levites.",
+        "v": 49
+      },
+      {
+        "q": "What do the Israelites give the Levites as places to settle?",
+        "right": "Cities together with their surrounding pasturelands",
+        "wrong": [
+          "The whole territory of Judah without its cities",
+          "Temporary camps instead of permanent places to live"
+        ],
+        "why": "The settlements recorded for the Levites include both the cities and their pasturelands.",
+        "v": 64
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "questions": [
+      {
+        "q": "What does the genealogy note about Zelophehad’s children?",
+        "right": "He had daughters but no sons",
+        "wrong": [
+          "His sons are listed, while his daughters go unnamed",
+          "He had been adopted into the line of Ephraim"
+        ],
+        "why": "The account makes a point of recording that Zelophehad’s children were daughters.",
+        "v": 15
+      },
+      {
+        "q": "How do Ephraim’s relatives respond when he mourns the loss of Ezer and Elead?",
+        "right": "They come to comfort him",
+        "wrong": [
+          "They leave his household because of what has happened",
+          "They ask him to return to Gath with them"
+        ],
+        "why": "Ephraim mourns many days, and the record notices his relatives’ support.",
+        "v": 22
+      },
+      {
+        "q": "What does the account remember about Sheerah, a daughter in Ephraim’s family?",
+        "right": "She built both Beth-horon towns and Uzzen-sheerah",
+        "wrong": [
+          "She brought the family back to Bethel after a long absence",
+          "She kept the family’s genealogies in the towns Manasseh inherited"
+        ],
+        "why": "Sheerah’s record includes the work of building towns, not only her place in the family.",
+        "v": 24
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "questions": [
+      {
+        "q": "What change does the account record for the family heads who lived in Geba?",
+        "right": "They were moved from Geba to Manahath",
+        "wrong": [
+          "They moved from Jerusalem to rebuild Geba after returning",
+          "They remained in Geba even after their relatives left for Manahath"
+        ],
+        "why": "The record connects Ehud’s descendants with a move away from the place where they had been living.",
+        "v": 6
+      },
+      {
+        "q": "How does the list connect Shemed with the settlements of Ono and Lod?",
+        "right": "It identifies him as the builder of those towns and their villages",
+        "wrong": [
+          "It identifies him as the man who moved their people to Jerusalem",
+          "It names him as the ruler who brought a tribute from those towns to Saul"
+        ],
+        "why": "The list preserves what Shemed built in addition to naming his relatives.",
+        "v": 12
+      },
+      {
+        "q": "How does the recorded line of Saul continue beyond his sons?",
+        "right": "It names Jonathan’s son Merib-baal and continues with Micah",
+        "wrong": [
+          "It names Jonathan without recording any of his descendants",
+          "It ends with Saul’s last son and begins a new family with Micah"
+        ],
+        "why": "The genealogy follows Jonathan through his son and grandson instead of ending with Saul’s children.",
+        "v": 34
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "questions": [
+      {
+        "q": "What reason does the opening give for Judah’s exile to Babylon?",
+        "right": "Their unfaithfulness",
+        "wrong": [
+          "A dispute over which tribes belonged in the genealogies",
+          "Their decision to settle near Babylon voluntarily"
+        ],
+        "why": "The opening briefly recalls the reason for exile before describing those who resettle the cities.",
+        "v": 1
+      },
+      {
+        "q": "Which groups does the record identify among the first to resettle their cities?",
+        "right": "Israelites, priests, Levites, and temple servants",
+        "wrong": [
+          "Only the priests and the chief gatekeepers",
+          "Only the tribal heads who lived in Jerusalem"
+        ],
+        "why": "The account names both people living on their own property and several groups who serve in worship.",
+        "v": 2
+      },
+      {
+        "q": "Why are the musicians exempt from the other duties of the Levites?",
+        "right": "They are on duty day and night",
+        "wrong": [
+          "They work outside the temple and make only occasional visits",
+          "They have been assigned to serve the king instead of the temple"
+        ],
+        "why": "The musicians stay in the temple chambers because their regular work keeps them on duty day and night.",
+        "v": 33
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "questions": [
+      {
+        "q": "What happens to the Israelite cities in the valley after Saul’s army flees?",
+        "right": "Their people leave, and the Philistines occupy the cities",
+        "wrong": [
+          "Their people gather in the cities and crown Saul’s heir at once",
+          "Their people wait in the cities until David sends for them"
+        ],
+        "why": "The collapse of Saul’s army affects people beyond the battlefield, who abandon their towns.",
+        "v": 7
+      },
+      {
+        "q": "How do the people of Jabesh respond to what happens to Saul and his sons?",
+        "right": "They bring their remains to Jabesh, bury them, and fast",
+        "wrong": [
+          "They ask the Philistines to bury them where they were found",
+          "They take Saul’s remains to David without mourning in Jabesh"
+        ],
+        "why": "The people of Jabesh give Saul and his sons a burial and mark the loss with fasting.",
+        "v": 12
+      },
+      {
+        "q": "What failure does the narrator name when explaining the end of Saul’s reign?",
+        "right": "Saul does not seek guidance from the Lord",
+        "wrong": [
+          "Saul seeks guidance too often before making a decision",
+          "Saul gives up his position before the Lord tells him to"
+        ],
+        "why": "The account links Saul’s unfaithfulness with turning elsewhere for guidance instead of asking the Lord.",
+        "v": 14
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "questions": [
+      {
+        "q": "How do the elders and David formally mark his becoming king at Hebron?",
+        "right": "They make a covenant before the Lord, and the elders anoint him",
+        "wrong": [
+          "They ask David to return later without yet making him king",
+          "They agree that he may rule Judah but not the rest of Israel"
+        ],
+        "why": "The elders anoint David over Israel after making a covenant, as the Lord had spoken through Samuel.",
+        "v": 3
+      },
+      {
+        "q": "How does the writer describe the role of David’s leading men alongside all Israel?",
+        "right": "They strengthen David’s kingdom in keeping with the Lord’s word about Israel",
+        "wrong": [
+          "They rule for David while the rest of Israel rejects his kingship",
+          "They hold on to Saul’s kingdom instead of joining with David"
+        ],
+        "why": "The account says the leading men and Israel together support the kingdom the Lord has spoken about.",
+        "v": 10
+      },
+      {
+        "q": "What makes David unwilling to drink the water his men bring from Bethlehem?",
+        "right": "The men risked their lives to bring it",
+        "wrong": [
+          "He learns it came from a different well than he intended",
+          "He has promised to save what they bring for the elders"
+        ],
+        "why": "David considers the cost of bringing the water and pours it out to the Lord instead.",
+        "v": 19
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "questions": [
+      {
+        "q": "What connection to Saul do some of the people who help David at Ziklag have?",
+        "right": "They are Saul’s relatives from Benjamin",
+        "wrong": [
+          "They are people Saul brought from the tribe of Judah",
+          "They are outsiders from Philistine towns where Saul never lived"
+        ],
+        "why": "The record notes that some who help David come from Saul’s own tribe and family.",
+        "v": 2
+      },
+      {
+        "q": "What does Amasai say when David questions whether the men come to help him?",
+        "right": "They are with David and wish peace to him because God helps him",
+        "wrong": [
+          "They agree to stay only if Saul’s family keeps the throne",
+          "They will not decide whom to support until David offers them positions"
+        ],
+        "why": "Amasai declares their support and points to God as David’s helper, and David receives them.",
+        "v": 18
+      },
+      {
+        "q": "What common purpose brings the different groups together at Hebron?",
+        "right": "They want to make David king over all Israel",
+        "wrong": [
+          "They want each tribe to choose a separate king",
+          "They want to keep David’s rule confined to Judah"
+        ],
+        "why": "After naming many groups, the record says the men at Hebron and the rest of Israel share this one purpose.",
+        "v": 38
+      }
+    ]
+  },
+  {
+    "chapter": 13,
+    "questions": [
+      {
+        "q": "Whom does David want invited to join the assembly before bringing back the ark?",
+        "right": "The rest of Israel, including priests and Levites in their towns",
+        "wrong": [
+          "Only the leaders he has already consulted",
+          "Only the priests living near the ark’s current location"
+        ],
+        "why": "David asks the assembly to include people throughout Israel, not just those already gathered.",
+        "v": 2
+      },
+      {
+        "q": "Why does David say Israel should bring the ark back?",
+        "right": "They had not sought the Lord during Saul’s reign",
+        "wrong": [
+          "They had been told to send the ark away again once Saul died",
+          "The ark belonged to the elders rather than to all the people"
+        ],
+        "why": "David connects returning the ark with a failure to seek the Lord in the days of Saul.",
+        "v": 3
+      },
+      {
+        "q": "What happens to Obed-edom’s household while the ark stays there?",
+        "right": "The Lord blesses his household and everything he owns",
+        "wrong": [
+          "The household is sent away while the ark remains behind",
+          "The household has to move before it can receive the ark"
+        ],
+        "why": "The chapter closes by noting the blessing during the months the ark remains in Obed-edom’s home.",
+        "v": 14
+      }
+    ]
+  },
+  {
+    "chapter": 14,
+    "questions": [
+      {
+        "q": "What is Hiram’s purpose in sending people and cedar to David?",
+        "right": "To help build David a palace",
+        "wrong": [
+          "To buy back a house David had occupied",
+          "To move the ark from David’s city to Tyre"
+        ],
+        "why": "Hiram sends building materials and skilled workers for David’s palace.",
+        "v": 1
+      },
+      {
+        "q": "For whose sake does David realize the Lord has established his kingship?",
+        "right": "For the sake of the people of Israel",
+        "wrong": [
+          "For the sake of the royal household alone",
+          "For the sake of Tyre’s influence over Israel"
+        ],
+        "why": "David sees the Lord’s purpose for His people behind the strength of the kingdom.",
+        "v": 2
+      },
+      {
+        "q": "What does David do when the Philistines return after the earlier conflict?",
+        "right": "He asks God again for guidance",
+        "wrong": [
+          "He assumes the first answer gives him every instruction for later occasions",
+          "He sends for Hiram instead of asking God this time"
+        ],
+        "why": "David seeks a fresh answer rather than taking the earlier answer as all the guidance he needs.",
+        "v": 14
+      }
+    ]
+  },
+  {
+    "chapter": 15,
+    "questions": [
+      {
+        "q": "What reason does David give for the trouble on their first attempt to bring the ark?",
+        "right": "The Levites were absent, and they had not sought the Lord about the proper order",
+        "wrong": [
+          "They had invited too many people to take part in moving the ark",
+          "They had listened to the Levites instead of seeking the king’s instructions"
+        ],
+        "why": "David acknowledges that they did not seek the Lord about the proper order before acting.",
+        "v": 13
+      },
+      {
+        "q": "What part does David ask the Levites’ leaders to give to the singers?",
+        "right": "Raise their voices with joy, accompanied by instruments",
+        "wrong": [
+          "Wait in silence until everyone else has come home",
+          "Sing privately rather than joining the public celebration"
+        ],
+        "why": "The singers and musicians are appointed to give joyful voice to the celebration.",
+        "v": 16
+      },
+      {
+        "q": "How does Michal react when she sees David celebrating as the ark enters his city?",
+        "right": "She despises him in her heart",
+        "wrong": [
+          "She leaves her window to join his dancing",
+          "She praises him for leading the celebration"
+        ],
+        "why": "The account sets Michal’s private contempt beside the public celebration she watches.",
+        "v": 29
+      }
+    ]
+  },
+  {
+    "chapter": 16,
+    "questions": [
+      {
+        "q": "To whom does David give food after he blesses the assembled people?",
+        "right": "To every man and woman of Israel",
+        "wrong": [
+          "Only to the Levites assigned to serve before the ark",
+          "Only to those who brought food for the offerings"
+        ],
+        "why": "The account makes a point of giving each man and woman a share.",
+        "v": 3
+      },
+      {
+        "q": "What continuing work does David assign some Levites to do before the ark?",
+        "right": "Celebrate, give thanks, and praise the Lord",
+        "wrong": [
+          "Keep every visitor out after the first day’s celebration",
+          "Write down the family names of those who carried it"
+        ],
+        "why": "David appoints the Levites to keep giving thanks and praise rather than letting the celebration end on that day.",
+        "v": 4
+      },
+      {
+        "q": "How far does the song say the news of the Lord’s deeds should reach?",
+        "right": "To the nations and all peoples",
+        "wrong": [
+          "Only to the families who assembled with David",
+          "Only to the people who already know the song"
+        ],
+        "why": "The song directs those praising the Lord to tell other peoples what He has done.",
+        "v": 24
+      }
+    ]
+  },
+  {
+    "chapter": 17,
+    "questions": [
+      {
+        "q": "What correction does the Lord give to David about his plan for a house?",
+        "right": "David is not the one who will build the Lord a house",
+        "wrong": [
+          "David must finish the house before he can bring back the ark",
+          "David must ask all Israel to build him a better palace first"
+        ],
+        "why": "The Lord tells Nathan to correct David’s expectation that he would build a house for the Lord.",
+        "v": 4
+      },
+      {
+        "q": "What does the Lord promise about the son who will come after David?",
+        "right": "He will build a house for the Lord, who will establish his throne",
+        "wrong": [
+          "He will keep the Lord’s house unbuilt throughout his reign",
+          "He will choose a king from another family to replace David"
+        ],
+        "why": "It is David’s son who will build the house, and the Lord will establish that son’s throne.",
+        "v": 12
+      },
+      {
+        "q": "What past act of God does David recall as making Israel unlike other nations?",
+        "right": "God redeemed Israel from Egypt as a people for Himself",
+        "wrong": [
+          "God gave Israel a temple before the people left Egypt",
+          "God appointed kings over Israel before redeeming them"
+        ],
+        "why": "David’s prayer looks back to God taking Israel as His people through the rescue from Egypt.",
+        "v": 21
+      }
+    ]
+  },
+  {
+    "chapter": 18,
+    "questions": [
+      {
+        "q": "Whom does the account credit for David’s victories wherever he goes?",
+        "right": "The Lord, who makes David victorious",
+        "wrong": [
+          "Hadoram, who sends his father’s army to help David",
+          "David alone, without help from anyone"
+        ],
+        "why": "The chapter attributes David’s success to the Lord, a point it repeats later.",
+        "v": 6
+      },
+      {
+        "q": "What does David do with the precious objects brought by Hadoram and valuables from other nations?",
+        "right": "He dedicates them to the Lord",
+        "wrong": [
+          "He sends them to Hiram as payment for building his house",
+          "He keeps them apart from what he has already given to the Lord"
+        ],
+        "why": "David dedicates the articles Hadoram brings along with precious metals gathered from other nations.",
+        "v": 11
+      },
+      {
+        "q": "How does the account describe David’s responsibility to his own people after listing his victories?",
+        "right": "He administers justice and righteousness for all of them",
+        "wrong": [
+          "He hears cases only from the household of Judah",
+          "He leaves questions of justice to the nations that pay tribute"
+        ],
+        "why": "The writer describes not only the reach of David’s rule but also how he governs Israel.",
+        "v": 14
+      }
+    ]
+  },
+  {
+    "chapter": 19,
+    "questions": [
+      {
+        "q": "Why does David send messengers to Hanun after Nahash dies?",
+        "right": "To comfort him and return the kindness his father showed David",
+        "wrong": [
+          "To call in a debt that Hanun’s father had refused to pay",
+          "To ask Hanun for protection when David visits his land"
+        ],
+        "why": "David explains the visit as kindness and consolation, not the threat Hanun’s officials suspect.",
+        "v": 2
+      },
+      {
+        "q": "How does David respond when he hears that his messengers have been publicly humiliated?",
+        "right": "He lets them stay in Jericho for a time before returning",
+        "wrong": [
+          "He insists they come directly to Jerusalem before resting",
+          "He asks them to go back to Hanun without visiting Jericho"
+        ],
+        "why": "David gives the men time to recover before appearing again at home.",
+        "v": 5
+      },
+      {
+        "q": "What does Joab leave in the Lord’s hands as he calls for courage?",
+        "right": "What outcome the Lord sees fit to bring about",
+        "wrong": [
+          "Whether anyone should care about the cities of God",
+          "Whether the people have any reason to be courageous"
+        ],
+        "why": "Joab urges courage on behalf of the people while asking the Lord to do what is good in His sight.",
+        "v": 13
+      }
+    ]
+  },
+  {
+    "chapter": 20,
+    "questions": [
+      {
+        "q": "How does the opening distinguish David’s location from Joab’s?",
+        "right": "Joab leads the army away while David remains in Jerusalem",
+        "wrong": [
+          "David leads the army away while Joab remains in Jerusalem",
+          "Both go to Rabbah together when the army first leaves"
+        ],
+        "why": "The opening contrasts Joab’s leadership of the army in the field with David remaining in the city.",
+        "v": 1
+      },
+      {
+        "q": "What becomes of the Ammonite king’s crown after Rabbah falls?",
+        "right": "It is placed on David’s head",
+        "wrong": [
+          "It is sent back to the king who wore it",
+          "It is kept in Rabbah for the king’s successor"
+        ],
+        "why": "The account marks David’s victory by saying that he receives the crown that had belonged to the other king.",
+        "v": 2
+      },
+      {
+        "q": "How does the writer sum up the outcomes of the later conflicts with the Philistines?",
+        "right": "David and his men overcome the descendants of Rapha from Gath",
+        "wrong": [
+          "The people of Gath take rule over Jerusalem after these conflicts",
+          "David makes peace with the descendants of Rapha before they meet"
+        ],
+        "why": "The closing line gathers the separate episodes into one account of David and his men prevailing.",
+        "v": 8
+      }
+    ]
+  },
+  {
+    "chapter": 21,
+    "questions": [
+      {
+        "q": "How does David respond after the census has been taken?",
+        "right": "He acknowledges his sin and asks God to take away his guilt",
+        "wrong": [
+          "He says Joab has acted against his wishes and is solely responsible",
+          "He defends the decision as something God had asked him to do"
+        ],
+        "why": "David takes responsibility for the decision instead of defending it.",
+        "v": 8
+      },
+      {
+        "q": "Why does David tell Gad he would rather fall into the Lord’s hands than into human hands?",
+        "right": "He trusts the greatness of the Lord’s mercy",
+        "wrong": [
+          "He believes people have already promised him mercy",
+          "He believes nothing painful can happen if the Lord decides"
+        ],
+        "why": "David does not deny his distress, but he puts his hope in the Lord’s mercy.",
+        "v": 13
+      },
+      {
+        "q": "Why does David refuse Ornan’s offer to give him what he needs for the altar?",
+        "right": "He will not take what belongs to Ornan or offer God what costs him nothing",
+        "wrong": [
+          "He wants to build the altar somewhere other than Ornan’s property",
+          "He believes Ornan is asking for the right to own the altar afterward"
+        ],
+        "why": "David insists on paying the full price rather than making an offering out of someone else’s property.",
+        "v": 24
+      }
+    ]
+  },
+  {
+    "chapter": 22,
+    "questions": [
+      {
+        "q": "Why does David make preparations for the temple before he dies?",
+        "right": "Solomon is inexperienced, and the work on the temple will be great",
+        "wrong": [
+          "Solomon has decided not to build it unless David finishes it himself",
+          "David expects to build in a different city without Solomon"
+        ],
+        "why": "David sees both Solomon’s youth and the size of the task, so he provides what he can in advance.",
+        "v": 5
+      },
+      {
+        "q": "What reason from the Lord does David give for not building the temple himself?",
+        "right": "David has shed much blood and fought many wars",
+        "wrong": [
+          "David’s family is not part of the tribe that will rule Israel",
+          "David has waited too long to appoint priests in Jerusalem"
+        ],
+        "why": "God connects David’s exclusion from building the house with the bloodshed of his reign.",
+        "v": 8
+      },
+      {
+        "q": "What does David say Solomon must do in order to succeed?",
+        "right": "Carefully follow the statutes the Lord gave through Moses",
+        "wrong": [
+          "Trust the available supplies instead of paying attention to the law",
+          "Wait to follow the Lord’s instructions until the temple is complete"
+        ],
+        "why": "David links Solomon’s success with obeying the Lord, not merely with gathering supplies for the project.",
+        "v": 13
+      }
+    ]
+  },
+  {
+    "chapter": 23,
+    "questions": [
+      {
+        "q": "What change explains why the Levites no longer need to carry the tabernacle?",
+        "right": "The Lord has given Israel rest and taken up His dwelling in Jerusalem",
+        "wrong": [
+          "The Levites are going back to live in different countries outside Israel",
+          "The articles of the tabernacle are being returned to the people who owned them"
+        ],
+        "why": "David connects the end of carrying the tabernacle with Israel’s settled worship in Jerusalem.",
+        "v": 25
+      },
+      {
+        "q": "How does the chapter describe the Levites’ new responsibility in the house of the Lord?",
+        "right": "Assist Aaron’s descendants in the work of worship",
+        "wrong": [
+          "Take over the priesthood so Aaron’s descendants no longer serve",
+          "Serve in the king’s house instead of caring for anything holy"
+        ],
+        "why": "Their new assignments support the priests and the regular work of the sanctuary.",
+        "v": 28
+      },
+      {
+        "q": "How does daily praise fit into the Levites’ service?",
+        "right": "They stand to give thanks and praise morning and evening",
+        "wrong": [
+          "They give thanks only on days when a feast is held",
+          "They replace their evening praise with the work of carrying the tent"
+        ],
+        "why": "Thanksgiving and praise take place on an ordinary daily rhythm, not only at festivals.",
+        "v": 30
+      }
+    ]
+  },
+  {
+    "chapter": 24,
+    "questions": [
+      {
+        "q": "Why does the record continue with Eleazar and Ithamar as priests after naming all four of Aaron’s sons?",
+        "right": "Nadab and Abihu died before Aaron without sons",
+        "wrong": [
+          "Nadab and Abihu moved to other tribes with their sons",
+          "Aaron chose to leave the priesthood to his eldest two sons only"
+        ],
+        "why": "Nadab and Abihu die before Aaron and have no sons, so Eleazar and Ithamar serve as priests.",
+        "v": 2
+      },
+      {
+        "q": "Why are the divisions not the same in number for both priestly families?",
+        "right": "Eleazar’s descendants have more family leaders than Ithamar’s",
+        "wrong": [
+          "Ithamar’s descendants have twice as many family leaders as Eleazar’s",
+          "Both have the same number of leaders, but one family refuses to serve"
+        ],
+        "why": "The chapter gives the different number of family heads as the reason for the different numbers of divisions.",
+        "v": 4
+      },
+      {
+        "q": "What does the recorded order among the priestly divisions govern?",
+        "right": "Their service when they enter the house of the Lord",
+        "wrong": [
+          "The order in which their families move to Jerusalem",
+          "Who may keep each family’s property after a parent dies"
+        ],
+        "why": "The list is an assigned order for worship under the instructions that came through Aaron.",
+        "v": 19
+      }
+    ]
+  },
+  {
+    "chapter": 25,
+    "questions": [
+      {
+        "q": "How are prophecy and music connected in the service David sets apart?",
+        "right": "Some appointed people prophesy with musical accompaniment",
+        "wrong": [
+          "Music is used only after prophecy has stopped among them",
+          "The musicians are appointed to keep prophecy out of public worship"
+        ],
+        "why": "The account describes some of the musicians’ work as prophecy accompanied by instruments.",
+        "v": 1
+      },
+      {
+        "q": "How is the musicians’ work directed from the families to the king?",
+        "right": "Their fathers direct them, and the three leaders answer to the king",
+        "wrong": [
+          "Musicians are all directed by the king without any leadership in the families",
+          "Musicians work under the gatekeepers rather than under their own family leaders"
+        ],
+        "why": "Asaph, Jeduthun, and Heman direct their families’ music while serving under the king.",
+        "v": 6
+      },
+      {
+        "q": "Whom does the casting of lots for musicians’ duties include?",
+        "right": "Young and old, both teachers and pupils",
+        "wrong": [
+          "Only the oldest teachers in each family",
+          "Only the pupils who are not yet appointed to sing"
+        ],
+        "why": "The casting of lots includes people of different ages and levels of training.",
+        "v": 8
+      }
+    ]
+  },
+  {
+    "chapter": 26,
+    "questions": [
+      {
+        "q": "How does the record describe the family members of Obed-edom who are listed for service?",
+        "right": "They are capable people with strength for their work",
+        "wrong": [
+          "Their work is given to other families because they are not able to do it",
+          "They are listed for their ancestry but not considered available for service"
+        ],
+        "why": "The account notes the ability of Obed-edom’s descendants and relatives as well as naming their family.",
+        "v": 8
+      },
+      {
+        "q": "What purpose is given for dedicating some of the wealth taken in battle?",
+        "right": "It is set aside for repair of the house of the Lord",
+        "wrong": [
+          "It is set aside for replacing the king’s household goods",
+          "It is given for storage until the next rulers can divide it among themselves"
+        ],
+        "why": "The account identifies some of the dedicated wealth as provision for repairs to the Lord’s house.",
+        "v": 27
+      },
+      {
+        "q": "What kind of duties do Chenaniah and his sons have outside the sanctuary?",
+        "right": "They act as officers and judges over Israel",
+        "wrong": [
+          "They spend all their time assigned to one of the temple gates",
+          "They serve only as singers in the house of God"
+        ],
+        "why": "The chapter describes work beyond the temple itself, including duties of public oversight.",
+        "v": 29
+      }
+    ]
+  },
+  {
+    "chapter": 27,
+    "questions": [
+      {
+        "q": "How does the opening organize the service of the king’s divisions over the year?",
+        "right": "They rotate on duty from month to month",
+        "wrong": [
+          "All divisions remain on duty throughout the entire year",
+          "Each tribe serves at the same time during one season"
+        ],
+        "why": "The opening gives a monthly rotation rather than keeping all divisions on duty together.",
+        "v": 1
+      },
+      {
+        "q": "Why does the account say the census total is not in David’s chronicles?",
+        "right": "Joab does not finish the count, and wrath comes on Israel because of it",
+        "wrong": [
+          "The full count is kept in the temple records instead of David’s chronicles",
+          "David returns the census to the tribes after everyone has been counted"
+        ],
+        "why": "The account links the unfinished count with the trouble it brings and says the total is not recorded.",
+        "v": 24
+      },
+      {
+        "q": "How are David’s storehouses assigned in the account?",
+        "right": "Different officers oversee the royal stores and the stores around the country",
+        "wrong": [
+          "One priest oversees every storehouse in the city and countryside",
+          "Each settlement keeps its supplies without anyone assigned to them"
+        ],
+        "why": "The account distinguishes oversight of the royal stores from oversight of the stores in other places.",
+        "v": 25
+      }
+    ]
+  },
+  {
+    "chapter": 28,
+    "questions": [
+      {
+        "q": "How does David trace the Lord’s choice of him as king?",
+        "right": "The Lord chose Judah, then David’s household, and then David himself",
+        "wrong": [
+          "The Lord chose David first and brought him into Judah later",
+          "The Lord chose Saul’s family and left David to take the throne himself"
+        ],
+        "why": "David sees his own appointment within God’s choices of his tribe and family.",
+        "v": 4
+      },
+      {
+        "q": "Why does David urge Solomon to serve God wholeheartedly and willingly?",
+        "right": "The Lord searches hearts and understands the intent of thoughts",
+        "wrong": [
+          "The Lord considers an outwardly finished temple sufficient",
+          "The Lord will accept the leaders’ advice in place of Solomon’s devotion"
+        ],
+        "why": "David’s charge to Solomon treats the state of his heart as something the Lord knows.",
+        "v": 9
+      },
+      {
+        "q": "Where does David say the plan he gives Solomon comes from?",
+        "right": "The Lord made the details clear to David in writing",
+        "wrong": [
+          "Solomon drafted it alone and brought it to David to approve",
+          "The craftsmen copied it from a palace outside Israel"
+        ],
+        "why": "David describes the plan as something the Lord made known, not something he leaves Solomon to invent.",
+        "v": 19
+      }
+    ]
+  },
+  {
+    "chapter": 29,
+    "questions": [
+      {
+        "q": "What does David contribute beyond the materials he has already assembled?",
+        "right": "Gold and silver from his personal treasure",
+        "wrong": [
+          "Only promises of supplies after Solomon becomes king",
+          "Only items that the other officers have already offered"
+        ],
+        "why": "David says his own delight in the Lord’s house moves him to give from what belongs personally to him.",
+        "v": 3
+      },
+      {
+        "q": "How does David explain Israel’s ability to give so generously?",
+        "right": "What they give to God already comes from His hand",
+        "wrong": [
+          "They have gathered wealth with no help from God",
+          "Their gifts make God indebted to them for the temple"
+        ],
+        "why": "David’s prayer recognizes God as the source of what the people are able to offer.",
+        "v": 14
+      },
+      {
+        "q": "Which two offices are publicly marked as the assembly rejoices before God?",
+        "right": "Solomon is anointed as ruler and Zadok as priest",
+        "wrong": [
+          "Zadok is anointed as king and Solomon as priest",
+          "Solomon and Zadok are appointed together as commanders"
+        ],
+        "why": "The assembly affirms Solomon’s kingship and Zadok’s priesthood in the same celebration.",
+        "v": 22
+      }
+    ]
+  }
+]
