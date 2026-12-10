@@ -29,7 +29,7 @@ import { setNudgeReminder } from "../../lib/nudge-lock-screen";
 import { snoozeAt } from "../../lib/nudge-reminders";
 import { homeNudgeCard, type WalkStepItem } from "../../lib/nudges";
 import { deviceTimeZone } from "../../lib/reminder-facts";
-import { buildReviewQueue, deckSummary } from "../../lib/memory";
+import { buildReviewQueue, closestToForgetting, deckSummary } from "../../lib/memory";
 import { finishedADayOn, getPlan, nextDay, readingsLabel, type StudyPlan } from "../../lib/plans";
 import { getVerseOfTheDay } from "../../lib/verse-of-the-day";
 import { useAppStore } from "../../store/useAppStore";
@@ -94,6 +94,14 @@ export default function HomeScreen() {
 
   const activePlan = getPlan(activePlanId);
   const queue = buildReviewQueue(memoryDeck);
+  // A streak whose last day was before yesterday has ended, so the pill shows 0 (Restore may offer it back).
+  const readStreak = liveStreak(currentReadStreak, lastReadDate, dateKey);
+  const memoryStreak = liveStreak(currentMemoryStreak, lastMemoryDate, dateKey);
+  // Nothing to review today, but a memory streak is still running: one verse keeps it going,
+  // and the verse you're closest to forgetting is the one worth the few minutes.
+  const weakest = queue.length === 0 && memoryStreak > 0 && lastMemoryDate !== dateKey ? closestToForgetting(memoryDeck) : null;
+  const practiceWeakest = () =>
+    weakest && router.push({ pathname: "/memory/review", params: { mode: "practice", ids: weakest.id } });
   const praying = listPrayers(prayerRequests).open.length;
 
   const openChapter = (book: string, chapter: number) => {
@@ -217,6 +225,19 @@ export default function HomeScreen() {
         onCta={() => router.push({ pathname: "/memory/collection/[id]", params: { id: "pack-gospel" } })}
         why="Short reviews bring each verse back just before you'd forget it, which is what makes it stick."
       />
+    ) : weakest ? (
+      <MainCard
+        heading={heading}
+        onChange={() => router.push("/goal")}
+        goalSet
+        title={`Keep your ${memoryStreak}-day streak going`}
+        what={`Nothing's due today, so practice one verse. ${weakest.verseReference} is the one you're closest to forgetting.`}
+        progress={progress}
+        bar={learned / memoryDeck.length}
+        cta={`Practice ${weakest.verseReference}`}
+        onCta={practiceWeakest}
+        why={STREAK_WHY}
+      />
     ) : queue.length ? (
       <MainCard
         heading={heading}
@@ -294,8 +315,15 @@ export default function HomeScreen() {
       icon: "albums",
       color: "earth",
       title: "Memory verses",
-      sub: queue.length ? `${queue.length} to practice` : memoryDeck.length ? "All caught up" : "Learn a first verse",
-      onPress: () => (queue.length ? router.push("/memory/review") : router.push(growHref("memory"))),
+      sub: queue.length
+        ? `${queue.length} to practice`
+        : weakest
+          ? "Practice one to keep your streak"
+          : memoryDeck.length
+            ? "All caught up"
+            : "Learn a first verse",
+      onPress: () =>
+        queue.length ? router.push("/memory/review") : weakest ? practiceWeakest() : router.push(growHref("memory")),
     },
     journal: {
       icon: "heart",
@@ -305,10 +333,6 @@ export default function HomeScreen() {
       onPress: () => router.push(growHref("pray")),
     },
   };
-
-  // A streak whose last day was before yesterday has ended, so the pill shows 0 (Restore may offer it back).
-  const readStreak = liveStreak(currentReadStreak, lastReadDate, dateKey);
-  const memoryStreak = liveStreak(currentMemoryStreak, lastMemoryDate, dateKey);
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
@@ -360,6 +384,10 @@ export default function HomeScreen() {
 
           {card}
 
+          {weakest && hero !== "memory" ? (
+            <KeepStreakCard streak={memoryStreak} reference={weakest.verseReference} onPractice={practiceWeakest} />
+          ) : null}
+
           {/* Today's verse: the one passage of Scripture on Home. */}
           <Pressable
             onPress={() =>
@@ -410,6 +438,44 @@ function Stat({ icon, color, value }: { icon: keyof typeof Ionicons.glyphMap; co
     <View className="flex-row items-center" style={{ gap: 3 }}>
       <Ionicons name={icon} size={13} color={color} />
       <Text maxFontSizeMultiplier={1.3} className="text-sm font-bold text-gray-800 dark:text-gray-100">{value}</Text>
+    </View>
+  );
+}
+
+const STREAK_WHY =
+  "Any verse you practice counts for the day. Going over the one you're closest to forgetting is what keeps it from slipping.";
+
+/**
+ * On a day with nothing to review, while a memory streak is running: one verse keeps it going.
+ * It opens practice on the verse you're closest to forgetting, and goes once you've practiced.
+ */
+function KeepStreakCard({ streak, reference, onPractice }: { streak: number; reference: string; onPractice: () => void }) {
+  return (
+    <View className={`${CARD} px-5 pt-4 pb-4 mt-4`}>
+      <View className="flex-row items-center" style={{ gap: 12 }}>
+        <View className="w-10 h-10 rounded-full items-center justify-center" style={{ backgroundColor: `${EARTH}2E` }}>
+          <Ionicons name="flame" size={19} color={EARTH} />
+        </View>
+        <View className="flex-1">
+          <Text className={KICKER}>Memory streak · {streak} {streak === 1 ? "day" : "days"}</Text>
+          <Text style={serifTitle} className="text-[19px] leading-6 text-gray-900 dark:text-white mt-0.5">
+            Keep your streak going
+          </Text>
+        </View>
+      </View>
+      <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300 mt-2.5">
+        Nothing&apos;s due today, so practice one verse. {reference} is the one you&apos;re closest to forgetting.
+      </Text>
+      <Pressable
+        onPress={onPractice}
+        accessibilityRole="button"
+        accessibilityLabel={`Practice ${reference} to keep your ${streak}-day memory streak`}
+        className="mt-3.5 h-11 rounded-xl items-center justify-center active:opacity-80"
+        style={{ backgroundColor: BLUE }}
+      >
+        <Text className="text-[15px] font-semibold text-white">Practice {reference}</Text>
+      </Pressable>
+      <WhyNote divider>{STREAK_WHY}</WhyNote>
     </View>
   );
 }

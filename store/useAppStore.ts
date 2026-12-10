@@ -1310,7 +1310,7 @@ export const useAppStore = create<AppState>()(
     {
       name: "biblestudyapp-storage",
       storage: createJSONStorage(() => storage),
-      version: 5,
+      version: 6,
       migrate: (persisted, version) => {
         const state = { ...(persisted as Record<string, unknown>) };
         if (version < 1) {
@@ -1363,6 +1363,12 @@ export const useAppStore = create<AppState>()(
           }
           state.readLog = log;
           state.nudgesSent = 0;
+        }
+        if (version < 6) {
+          // v5 let a verse go up to a year between reviews. Now the longest gap is 30 days, so a
+          // verse scheduled further out comes due 30 days after its last review (lib/srs.ts capSrsGap).
+          const deck = Array.isArray(state.memoryDeck) ? state.memoryDeck : [];
+          state.memoryDeck = deck.map((c) => migrateCard(c as MemoryCard));
         }
         return state as unknown as AppState;
       },
