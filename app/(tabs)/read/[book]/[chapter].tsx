@@ -87,6 +87,7 @@ import { BookPickerSheet } from "../../../../components/read/book-picker-sheet";
 import { ReadingSettingsSheet } from "../../../../components/read/reading-settings";
 import { ReflectCard } from "../../../../components/read/reflect-card";
 import { ChapterQuickCheck } from "../../../../components/read/quick-check";
+import { quickCheckScrollTarget } from "../../../../lib/quick-check";
 import { useColorScheme } from "../../../../hooks/use-color-scheme";
 import {
   boldStartSegments,
@@ -396,6 +397,11 @@ function ChapterReader({
   // from how far through the chapter it is, then leaves a little room above it.
   // Picking up where you left off scrolls the same way, without selecting the verse.
   const scrollRef = useRef<ScrollView>(null);
+  const quickCheckTop = useRef<number | null>(null);
+  const keepQuickCheckInView = () => {
+    const target = quickCheckScrollTarget(quickCheckTop.current, scrollYRef.current);
+    if (target !== null) scrollRef.current?.scrollTo({ y: target, animated: false });
+  };
   const textTopRef = useRef(0);
   const textHeightRef = useRef(0);
   const chapterVersesRef = useRef(chapterData.verses);
@@ -1655,7 +1661,8 @@ function ChapterReader({
               dark={dark}
               themeColors={themeColors}
               onSeeVerse={seeVerse}
-              onGrow={() => scrollRef.current?.scrollToEnd({ animated: true })}
+              onMeasure={(top) => { quickCheckTop.current = top; }}
+              onStepChange={keepQuickCheckInView}
             />
             <ReflectCard
               key={`reflect-${bookId}-${chapterNum}`}

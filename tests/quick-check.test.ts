@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 
-import { buildQuickCheck } from "../lib/quick-check";
+import { buildQuickCheck, quickCheckScrollTarget } from "../lib/quick-check";
 import type { QuickCheckChapter } from "../data/study/quick-check/types";
 import { boldStartSegments } from "../lib/reading-prefs";
 
@@ -79,4 +79,12 @@ test("every written quick check is complete and sound", () => {
       }
     }
   }
+});
+
+test("an explicit Quick Check step change only scrolls back to a clipped card", () => {
+  assert.equal(quickCheckScrollTarget(null, 340), null);
+  assert.equal(quickCheckScrollTarget(362, 340), null, "leave an already visible question where it is");
+  assert.equal(quickCheckScrollTarget(340, 340), null, "the heading is flush with the viewport");
+  assert.equal(quickCheckScrollTarget(321, 340), 309, "scroll up to the card, not down to the end");
+  assert.equal(quickCheckScrollTarget(4, 161), 0, "never overscroll the top");
 });

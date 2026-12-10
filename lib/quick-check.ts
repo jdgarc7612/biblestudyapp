@@ -30,3 +30,9 @@ export function buildQuickCheck(chapter: QuickCheckChapter | null | undefined, s
     return { prompt: item.q, choices, answer: choices.indexOf(item.right), why: item.why, verse: item.v };
   });
 }
+
+/** On an explicit step change, reveal the card heading only if it was scrolled off the top. */
+export function quickCheckScrollTarget(cardTop: number | null, currentOffset: number): number | null {
+  if (cardTop === null || cardTop >= currentOffset) return null;
+  return Math.max(0, cardTop - 12);
+}
