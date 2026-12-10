@@ -1,0 +1,37 @@
+[
+ {
+  "chapter": 1,
+  "questions": [
+   {
+    "q": "What does the elder praise Gaius for doing?",
+    "right": "Caring faithfully for traveling brothers who were strangers",
+    "wrong": [
+     "Writing letters to the other churches",
+     "Correcting Diotrephes in front of the church"
+    ],
+    "why": "“You are faithful in what you are doing for the brothers, and especially since they are strangers to you.”",
+    "v": 5
+   },
+   {
+    "q": "Why does the elder say believers ought to support such traveling workers?",
+    "right": "So they may be fellow workers for the truth",
+    "wrong": [
+     "So the church will grow wealthy and strong",
+     "So the workers will not need to preach"
+    ],
+    "why": "They went out for the Name, taking nothing from the Gentiles. “We ought to support such men, so that we may be fellow workers for the truth.”",
+    "v": 8
+   },
+   {
+    "q": "What is the problem with Diotrephes?",
+    "right": "He loves to be first and refuses to welcome the brothers",
+    "wrong": [
+     "He teaches that Jesus did not come in the flesh",
+     "He has taken the church’s money for himself"
+    ],
+    "why": "Diotrephes “loves to be first,” slanders the elder, refuses the brothers, and puts out those who welcome them.",
+    "v": 10
+   }
+  ]
+ }
+]

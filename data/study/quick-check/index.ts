@@ -40,6 +40,7 @@ export const quickCheckLoaders: Record<string, Loader> = {
   john: () => import("./john.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
   acts: () => import("./acts.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
   romans: () => import("./romans.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
+  "1corinthians": () => import("./1corinthians.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
   "2corinthians": () => import("./2corinthians.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
   galatians: () => import("./galatians.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
   ephesians: () => import("./ephesians.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
@@ -55,6 +56,11 @@ export const quickCheckLoaders: Record<string, Loader> = {
   james: () => import("./james.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
   "1peter": () => import("./1peter.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
   "2peter": () => import("./2peter.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
+  "1john": () => import("./1john.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
+  "2john": () => import("./2john.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
+  "3john": () => import("./3john.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
+  jude: () => import("./jude.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
+  revelation: () => import("./revelation.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
 };
 
 const cache = new Map<string, Promise<QuickCheckChapter[]>>();
