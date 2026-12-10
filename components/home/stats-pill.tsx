@@ -9,6 +9,11 @@ import type { PendingStreakCelebrations } from "../../lib/streak-celebration";
 import { useAppStore } from "../../store/useAppStore";
 
 const SPARKS = [[-13, -9], [6, -13], [14, 6]] as const;
+const STREAK_ACCENT = {
+  book: { icon: "#4C86CC", number: "text-[#22558F] dark:text-[#A9CDFF]", spark: "#69A3EF" },
+  flame: { icon: "#B77C36", number: "text-[#82501F] dark:text-[#FFD399]", spark: "#CC934E" },
+} as const;
+type StreakAccent = (typeof STREAK_ACCENT)[keyof typeof STREAK_ACCENT];
 
 export function HomeStatsPill({ day, read, memory, tokens, inView, expanded, onPress }: {
   day: string;
@@ -54,16 +59,16 @@ export function HomeStatsPill({ day, read, memory, tokens, inView, expanded, onP
   );
 }
 
-function Stat({ icon, color, value, lit }: {
+function Stat({ icon, color, value, accent }: {
   icon: keyof typeof Ionicons.glyphMap;
   color: string;
   value: number;
-  lit?: boolean;
+  accent?: StreakAccent;
 }) {
   return (
     <View className="flex-row items-center" style={{ gap: 3 }}>
-      <Ionicons name={icon} size={13} color={lit ? "#B77C36" : color} />
-      <Text maxFontSizeMultiplier={1.3} className={`text-sm font-bold ${lit ? "text-[#82501F] dark:text-[#FFD399]" : "text-gray-800 dark:text-gray-100"}`}>
+      <Ionicons name={icon} size={13} color={accent?.icon ?? color} />
+      <Text maxFontSizeMultiplier={1.3} className={`text-sm font-bold ${accent?.number ?? "text-gray-800 dark:text-gray-100"}`}>
         {value}
       </Text>
     </View>
@@ -76,6 +81,7 @@ function StreakStat({ icon, color, value, event }: {
   value: number;
   event?: string;
 }) {
+  const accent = STREAK_ACCENT[icon];
   const motion = useRef(new Animated.Value(0)).current;
   const played = useRef<string | null>(null);
   const reduced = useReduceMotion();
@@ -119,7 +125,7 @@ function StreakStat({ icon, color, value, event }: {
         <View pointerEvents="none" aria-hidden accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: "absolute", top: "50%", left: "50%" }}>
           {SPARKS.map(([x, y]) => (
             <Animated.View key={x} style={{
-              position: "absolute", left: -2, top: -2, width: 4, height: 4, borderRadius: 2, backgroundColor: "#CC934E",
+              position: "absolute", left: -2, top: -2, width: 4, height: 4, borderRadius: 2, backgroundColor: accent.spark,
               opacity: motion.interpolate({ inputRange: [0, 0.18, 1], outputRange: [0, 1, 0] }),
               transform: [
                 { translateX: motion.interpolate({ inputRange: [0, 1], outputRange: [0, x] }) },
@@ -132,7 +138,7 @@ function StreakStat({ icon, color, value, event }: {
       <Animated.View testID={`home-streak-${icon}`} style={{ transform: [{ scale: motion.interpolate({
         inputRange: [0, 0.29, 0.61, 1], outputRange: [1, 1.17, 0.99, 1],
       }) }] }}>
-        <Stat icon={icon} color={color} value={value} lit={lit} />
+        <Stat icon={icon} color={color} value={value} accent={lit ? accent : undefined} />
       </Animated.View>
     </View>
   );
