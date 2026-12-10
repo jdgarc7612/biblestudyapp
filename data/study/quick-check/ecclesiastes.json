@@ -1,0 +1,422 @@
+[
+  {
+    "chapter": 1,
+    "questions": [
+      {
+        "q": "What contrast does the Teacher draw between human generations and the earth?",
+        "right": "Generations come and go, but the earth remains",
+        "wrong": [
+          "The earth changes with each generation, but people stay the same",
+          "The more generations pass, the less of the earth remains"
+        ],
+        "why": "The Teacher sets the passing of generations against the enduring earth before describing cycles in the natural world.",
+        "v": 4
+      },
+      {
+        "q": "How do the rivers illustrate the pattern the Teacher is noticing?",
+        "right": "They keep flowing into the sea without filling it",
+        "wrong": [
+          "They stop flowing each time the sea reaches its limit",
+          "They carve a new path to the sea each generation"
+        ],
+        "why": "Like the sun and wind in the preceding lines, the streams keep moving in a recurring pattern without arriving at a final state.",
+        "v": 7
+      },
+      {
+        "q": "What unexpected cost does the Teacher connect to increasing knowledge?",
+        "right": "Grief increases along with knowledge",
+        "wrong": [
+          "The person who gains knowledge loses any desire to work",
+          "Knowledge makes the passing of time harder to notice"
+        ],
+        "why": "Exploring what happens under the sun gave the Teacher more wisdom, but he also found that more knowledge brought more grief.",
+        "v": 18
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "questions": [
+      {
+        "q": "How does looking back change the Teacher’s assessment of his pleasures and projects?",
+        "right": "They brought delight as he worked, but yielded no lasting gain",
+        "wrong": [
+          "They gave him no delight at first, but left lasting satisfaction",
+          "Their lasting gain made up for the disappointment of doing them"
+        ],
+        "why": "He acknowledges the pleasure he took in his work, yet sees no enduring gain when he considers all he accomplished.",
+        "v": 11
+      },
+      {
+        "q": "What limit does the Teacher notice after comparing wisdom to light?",
+        "right": "The wise see more clearly, yet share the fool’s fate",
+        "wrong": [
+          "The wise are remembered forever, though they work harder than fools",
+          "The wise and the foolish have equal insight, but wisdom brings longer life"
+        ],
+        "why": "The Teacher sees an advantage to wisdom, but it does not prevent either the wise person or the fool from dying.",
+        "v": 14
+      },
+      {
+        "q": "Why is the thought of leaving his work to a successor troubling to the Teacher?",
+        "right": "Someone will take it over, and he cannot know how wisely they will use it",
+        "wrong": [
+          "No one will be able to inherit what he spent his life building",
+          "Only someone who helped with the work can receive it"
+        ],
+        "why": "The successor will inherit the results of the Teacher’s skill, whether that person is wise or foolish.",
+        "v": 19
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "questions": [
+      {
+        "q": "What limit does the Teacher put beside the idea that God set eternity in human hearts?",
+        "right": "People cannot see the whole of God’s work from beginning to end",
+        "wrong": [
+          "People can see God’s whole work but cannot change any of it",
+          "People will understand all of God’s work once their labor is finished"
+        ],
+        "why": "The verse puts the sense of eternity alongside the inability to grasp what God has done from start to finish.",
+        "v": 11
+      },
+      {
+        "q": "In the middle of considering work and time, what does the Teacher call a gift from God?",
+        "right": "Eating, drinking, and finding satisfaction in one’s labor",
+        "wrong": [
+          "Knowing how the results of one’s work will turn out",
+          "Having enough wealth to avoid labor altogether"
+        ],
+        "why": "The Teacher calls the ability to enjoy food and find satisfaction in work a gift, despite the limits people face.",
+        "v": 13
+      },
+      {
+        "q": "How does the Teacher respond to finding wrongdoing where he expected justice?",
+        "right": "He says God will judge both the righteous and the wicked",
+        "wrong": [
+          "He concludes there can be no judgment for wrongdoing",
+          "He expects the presence of courts to end the injustice"
+        ],
+        "why": "Seeing wickedness in places meant for judgment leads the Teacher to look to God’s judgment of both groups.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "questions": [
+      {
+        "q": "What does the comparison of one handful with two say about the cost of having more?",
+        "right": "A smaller share with tranquility can be better than more gained by toil",
+        "wrong": [
+          "Having more is always better, even when it adds to one’s toil",
+          "Tranquility comes only when a person has all they want"
+        ],
+        "why": "The Teacher values peace over the greater amount a person might gain by wearisome striving.",
+        "v": 6
+      },
+      {
+        "q": "What makes the solitary worker question all his labor?",
+        "right": "He has no one to share it with and is never satisfied by what he has",
+        "wrong": [
+          "He has people to share it with but cannot find steady work",
+          "He is satisfied with his wealth but feels pressured to give it all away"
+        ],
+        "why": "The man has neither son nor brother, and the wealth he gains never satisfies him. He asks whom he is working for.",
+        "v": 8
+      },
+      {
+        "q": "What makes the poor youth a better choice than the old king in the comparison?",
+        "right": "The youth is wise; the king no longer knows how to take a warning",
+        "wrong": [
+          "The youth has greater wealth with which to serve the people",
+          "The youth is already loved by all the generations that will follow"
+        ],
+        "why": "The contrast turns on wisdom and receptiveness to correction, not on wealth or age by themselves.",
+        "v": 13
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "questions": [
+      {
+        "q": "What attitude does the Teacher recommend when drawing near to God’s house?",
+        "right": "Be ready to listen rather than offering thoughtlessly",
+        "wrong": [
+          "Speak at length to show that one has prepared well",
+          "Rely on the offering even if one pays little attention to conduct"
+        ],
+        "why": "Listening is preferred to the sacrifice of people who do not pay enough attention to recognize their wrongdoing.",
+        "v": 1
+      },
+      {
+        "q": "Which is better than making a vow and failing to keep it?",
+        "right": "Not making the vow in the first place",
+        "wrong": [
+          "Making the vow again with more serious words",
+          "Making several smaller vows to take its place"
+        ],
+        "why": "The Teacher stresses keeping what is promised to God over the mere act of making a promise.",
+        "v": 5
+      },
+      {
+        "q": "What contrast does the Teacher make between the worker’s and the rich person’s sleep?",
+        "right": "The worker sleeps well even with little, while abundance can keep the rich awake",
+        "wrong": [
+          "The worker sleeps poorly unless well fed, but the rich always sleep well",
+          "Both sleep equally well as long as their income increases"
+        ],
+        "why": "The worker’s sleep is sweet whether there is much or little to eat, while abundance can deprive the rich person of rest.",
+        "v": 12
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "questions": [
+      {
+        "q": "What can be missing even when someone has all the wealth and honor they desire?",
+        "right": "The ability to enjoy what they have",
+        "wrong": [
+          "The desire to earn anything at all",
+          "The ability of anyone else to enjoy it"
+        ],
+        "why": "The Teacher pictures a person who lacks nothing they desire, yet a stranger enjoys the possessions instead.",
+        "v": 2
+      },
+      {
+        "q": "What comparison does the Teacher make about desire?",
+        "right": "What is before one’s eyes is better than wandering desire",
+        "wrong": [
+          "A wider range of desires guarantees more enjoyment",
+          "What one sees only makes it unwise to enjoy anything"
+        ],
+        "why": "The Teacher contrasts what is actually before a person with desires that keep roaming.",
+        "v": 9
+      },
+      {
+        "q": "What does the image of a passing shadow help express about a person’s life?",
+        "right": "Life is brief, and a person cannot see what will come afterward",
+        "wrong": [
+          "Life follows a pattern everyone can predict in advance",
+          "Only a person who lives a short time faces an uncertain future"
+        ],
+        "why": "The closing questions compare fleeting life to a shadow and ask who can tell someone what follows it.",
+        "v": 12
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "questions": [
+      {
+        "q": "Why does the Teacher say a house of mourning can be better to visit than a feast?",
+        "right": "It prompts the living to take their own mortality to heart",
+        "wrong": [
+          "It lets people avoid having to think about death",
+          "It offers a place to show that they are wiser than their neighbors"
+        ],
+        "why": "The house of mourning confronts people with an end everyone shares, which the living can take to heart.",
+        "v": 2
+      },
+      {
+        "q": "What does the Teacher advise remembering when a day of adversity comes?",
+        "right": "God has made days of both trouble and prosperity, and the future is unknown",
+        "wrong": [
+          "Past prosperity lets a person predict when the present trouble will end",
+          "A day of trouble proves a person never really prospered"
+        ],
+        "why": "The Teacher invites joy when things go well and reflection in adversity, since people cannot work out everything that follows.",
+        "v": 14
+      },
+      {
+        "q": "What reason does the Teacher give for not taking every overheard insult to heart?",
+        "right": "You know you have also spoken against others",
+        "wrong": [
+          "People who speak in private seldom mean what they say",
+          "A wise person has never had anything unkind said about them"
+        ],
+        "why": "The Teacher grounds restraint in self-knowledge: the hearer knows they have also cursed others.",
+        "v": 22
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "questions": [
+      {
+        "q": "What danger does the Teacher see when wrongdoing goes unpunished for a long time?",
+        "right": "People become more set on doing wrong",
+        "wrong": [
+          "People begin to correct themselves without any judgment",
+          "People stop paying attention to either good deeds or bad"
+        ],
+        "why": "The Teacher connects a delayed sentence with hearts becoming more resolved to do evil.",
+        "v": 11
+      },
+      {
+        "q": "What reversal does the Teacher notice in the way people sometimes fare?",
+        "right": "The righteous receive what the wicked deserve, and the wicked the reverse",
+        "wrong": [
+          "The righteous and wicked always receive exactly what their actions deserve",
+          "The wicked face consequences quickly while the righteous never do"
+        ],
+        "why": "The Teacher sees outcomes that do not match the actions of either group and calls this another kind of futility.",
+        "v": 14
+      },
+      {
+        "q": "What limit does the Teacher see even for a wise person who searches diligently?",
+        "right": "They cannot fully comprehend the work God is doing",
+        "wrong": [
+          "They can explain all of God’s work if they never stop studying",
+          "They can know what comes next, even if they miss what happened before"
+        ],
+        "why": "The Teacher concludes that diligent searching and claims of wisdom do not give anyone a full grasp of God’s work.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "questions": [
+      {
+        "q": "How does the Teacher say to approach the work that is available now?",
+        "right": "Do it with all your might while you can",
+        "wrong": [
+          "Wait until you can see how the work will turn out",
+          "Save your energy for the work that follows this life"
+        ],
+        "why": "The call to work wholeheartedly is framed by the coming end of the work, planning, and knowledge available now.",
+        "v": 10
+      },
+      {
+        "q": "Why don’t speed, strength, or skill guarantee success in the Teacher’s examples?",
+        "right": "Time and chance happen to everyone",
+        "wrong": [
+          "People with natural advantages always lose interest too soon",
+          "Only previous victories determine who succeeds"
+        ],
+        "why": "The fastest runner and strongest fighter do not always win. The Teacher points to timing and chance beyond people’s control.",
+        "v": 11
+      },
+      {
+        "q": "What happened after a poor wise man saved the small city?",
+        "right": "People did not remember him",
+        "wrong": [
+          "He was chosen to rule the city",
+          "His words became the city’s permanent law"
+        ],
+        "why": "The story shows that wisdom can save a city without earning its possessor lasting recognition.",
+        "v": 15
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "questions": [
+      {
+        "q": "What does the image of dead flies spoiling perfumer’s oil illustrate?",
+        "right": "A little folly can outweigh wisdom and honor",
+        "wrong": [
+          "Wisdom is valuable only when it leads to wealth",
+          "A good reputation prevents even serious foolishness from doing harm"
+        ],
+        "why": "A small thing spoils valuable oil, just as a little foolishness can outweigh what is otherwise wise and honorable.",
+        "v": 1
+      },
+      {
+        "q": "How does the Teacher recommend responding when a ruler becomes angry with you?",
+        "right": "Stay at your post and respond calmly",
+        "wrong": [
+          "Leave your post until the ruler calls you back",
+          "Match the ruler’s anger so the offense is taken seriously"
+        ],
+        "why": "The Teacher says not to abandon your place, because a calm response can put serious offenses to rest.",
+        "v": 4
+      },
+      {
+        "q": "What distinguishes the feasting of leaders in the land the Teacher calls blessed?",
+        "right": "They feast at the right time for strength, not for drunkenness",
+        "wrong": [
+          "They feast early so the day can be spent recovering",
+          "They avoid every kind of feast while they have authority"
+        ],
+        "why": "The contrast is not between feasting and abstaining, but between the proper use of a feast and self-indulgence.",
+        "v": 17
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "questions": [
+      {
+        "q": "What happens to someone who keeps watching for just the right wind or clouds?",
+        "right": "They miss the chance to sow and reap",
+        "wrong": [
+          "They know in advance which seed will succeed",
+          "They can move all their work to a season without risk"
+        ],
+        "why": "The images warn that waiting on perfect conditions can keep a person from planting or harvesting at all.",
+        "v": 4
+      },
+      {
+        "q": "Why does the Teacher mention the path of the wind and bones forming before birth?",
+        "right": "They show how much about God’s work people cannot understand",
+        "wrong": [
+          "They show which natural signs tell a farmer when to harvest",
+          "They show that studying nature makes the future knowable"
+        ],
+        "why": "The Teacher compares these unseen or mysterious processes with the limits of what people can understand about the work of God.",
+        "v": 5
+      },
+      {
+        "q": "What reminder accompanies the Teacher’s invitation to enjoy youth?",
+        "right": "God will bring one’s actions into judgment",
+        "wrong": [
+          "Enjoyment is permitted only after youth has passed",
+          "What a person chooses in youth has no lasting consequence"
+        ],
+        "why": "The invitation to enjoy the days of youth is paired with accountability to God, not a dismissal of it.",
+        "v": 9
+      }
+    ]
+  },
+  {
+    "chapter": 12,
+    "questions": [
+      {
+        "q": "When does the Teacher urge the reader to remember their Creator?",
+        "right": "In youth, before the difficult years come",
+        "wrong": [
+          "After the difficult years have passed",
+          "Only when old age leaves time for reflection"
+        ],
+        "why": "The invitation comes before the chapter’s images of loss and decline: remember your Creator while still young.",
+        "v": 1
+      },
+      {
+        "q": "What two qualities did the Teacher seek in the sayings he recorded?",
+        "right": "Words that were delightful and true",
+        "wrong": [
+          "Words that were new and hard to understand",
+          "Words that were familiar and easily repeated"
+        ],
+        "why": "The Teacher put care into finding pleasing sayings without sacrificing accuracy or truth.",
+        "v": 10
+      },
+      {
+        "q": "What does the book give as its conclusion after everything has been heard?",
+        "right": "Fear God and keep His commandments",
+        "wrong": [
+          "Find enough wisdom to make life fully predictable",
+          "Keep adding to what you have until you can finally rest"
+        ],
+        "why": "The book closes by naming reverence and obedience as the human duty, then reminding readers that their deeds matter to God.",
+        "v": 13
+      }
+    ]
+  }
+]

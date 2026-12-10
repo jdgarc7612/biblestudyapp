@@ -24,6 +24,7 @@ export const quickCheckLoaders: Record<string, Loader> = {
   ezra: () => import("./ezra.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
   nehemiah: () => import("./nehemiah.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
   esther: () => import("./esther.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
+  ecclesiastes: () => import("./ecclesiastes.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
   jonah: () => import("./jonah.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
   micah: () => import("./micah.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
   nahum: () => import("./nahum.json") as unknown as Promise<{ default: QuickCheckChapter[] }>,
