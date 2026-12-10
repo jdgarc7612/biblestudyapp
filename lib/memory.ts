@@ -336,6 +336,7 @@ export function previewOutcomes(
 export interface RecallAttempt {
   method: RecallMethod;
   accuracy?: number;
+  negationChanged?: boolean;
   /** True once the person used a cue, peeked, or opened the verse during this attempt. */
   usedHelp: boolean;
 }
@@ -358,7 +359,11 @@ export function scoreRecallAttempt(card: MemoryCard, kind: SessionKind, attempt:
   // A guided first sitting sets up a short follow-up, not a passing grade. A weak unaided
   // attempt goes back into learning instead of using Hard to postpone recall by weeks.
   const grade: Grade =
-    fresh ? "again" : accuracy === undefined ? "good" : accuracy === 1 ? "easy" : accuracy >= 0.9 ? "good" : "again";
+    fresh ? "again"
+      : accuracy === undefined ? "good"
+      : attempt.negationChanged ? "again"
+      : accuracy === 1 ? "easy"
+      : accuracy >= 0.9 ? "good" : "again";
   const session = accuracy !== undefined && kind === "review" && isDueSrs(card.srs, now) ? "review" : "practice";
   const outcome = previewOutcomes(card, session, attempt.method, now, accuracy)[grade];
   return { ...outcome, grade, accuracy };

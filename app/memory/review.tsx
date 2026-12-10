@@ -170,11 +170,11 @@ function MemorySession({ params }: { params: SessionParams }) {
     setTier(card.srs.scheduled_days >= 21 ? 2 : weak ? 0 : 1);
   }, [card?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const finishAttempt = (accuracy?: number) => {
+  const finishAttempt = (accuracy?: number, negationChanged = false) => {
     if (!card || savedAttempt.current) return;
     savedAttempt.current = true;
     const at = new Date();
-    const saved = saveMemoryAttempt(card.id, kind, { method, accuracy, usedHelp: usedHelp.current }, at);
+    const saved = saveMemoryAttempt(card.id, kind, { method, accuracy, negationChanged, usedHelp: usedHelp.current }, at);
     if (!saved) return;
     const { before, result } = saved;
     setChecked({ at, method, result });
@@ -365,9 +365,9 @@ function MemorySession({ params }: { params: SessionParams }) {
                 text={card.verseText}
                 onInputFocus={showCheckButton}
                 onPeek={markHelp}
-                onComplete={(a) => {
+                onComplete={(accuracy, negationChanged) => {
                   if (checked) setRetry("done");
-                  else finishAttempt(a);
+                  else finishAttempt(accuracy, negationChanged);
                 }}
               />
             )}

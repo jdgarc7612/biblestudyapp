@@ -14,7 +14,7 @@ export function TypingRecall({
   onInputFocus,
 }: {
   text: string;
-  onComplete: (accuracy: number) => void;
+  onComplete: (accuracy: number, negationChanged: boolean) => void;
   /** Present only where Peek & restart should be offered. */
   onPeek?: () => void;
   onInputFocus?: () => void;
@@ -28,7 +28,7 @@ export function TypingRecall({
     const r = diffVerse(text, typed);
     setResult(r);
     if (r.tokens.some((t) => t.type !== "match")) errorHaptic();
-    onComplete(r.accuracy);
+    onComplete(r.accuracy, r.negationChanged);
   };
 
   if (showAnswer) {
@@ -129,7 +129,8 @@ export function TypingRecall({
       <ResultLine
         ok={result.accuracy === 1}
         text={[`${result.accuracy === 1 ? 100 : Math.min(99, Math.round(result.accuracy * 100))}% accurate`,
-          missed ? "[Bracketed] words were missed" : "", extra ? "Struck words were extra" : ""].filter(Boolean).join(" · ")}
+          missed ? "[Bracketed] words were missed" : "", extra ? "Struck words were extra" : "",
+          result.negationChanged ? "A negative word was added or missed" : ""].filter(Boolean).join(" · ")}
       />
     </View>
   );

@@ -139,3 +139,25 @@ test("Home checks the local midnight boundary when the app stays open, including
   }
   assert.equal(localDayCheckDelay(NOW), 60_000);
 });
+
+test("a missing or added negative sends otherwise near-exact recall back sooner", () => {
+  const verse = "For God did not send His Son into the world to condemn the world, but to save the world through Him.";
+  const c = card({ id: "john-3-17-17", last: -25 });
+  for (const diff of [
+    diffVerse(verse, verse.replace("did not", "did")),
+    diffVerse(verse, verse.replace("but to save", "but not to save")),
+  ]) {
+    assert.ok(diff.accuracy >= 0.90, "ordinary overlap alone would pass");
+    assert.equal(diff.negationChanged, true);
+    const result = scoreRecallAttempt(c, "review", { ...proof(diff.accuracy), negationChanged: diff.negationChanged }, NOW);
+    assert.equal(result.grade, "again");
+    assert.equal(result.card.srs.state, SrsStateId.Relearning);
+    assert.ok(Date.parse(result.card.srs.due) < at(1).getTime());
+  }
+  const exact = diffVerse(verse, verse.toLowerCase());
+  assert.equal(exact.negationChanged, false);
+  assert.equal(scoreRecallAttempt(c, "review", proof(exact.accuracy), NOW).grade, "easy");
+  assert.equal(diffVerse("He can’t hide", "He can hide").negationChanged, true);
+  assert.equal(diffVerse("He can’t hide", "he can't hide").negationChanged, false);
+  assert.equal(diffVerse("His servant came", "His household came").negationChanged, false);
+});
