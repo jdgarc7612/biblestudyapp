@@ -1,0 +1,107 @@
+[
+ {
+  "chapter": 1,
+  "questions": [
+   {
+    "q": "What disaster has struck the land in Joel 1?",
+    "right": "Wave after wave of locusts has eaten the crops",
+    "wrong": [
+     "An earthquake has toppled the cities",
+     "A flood has swept away the fields"
+    ],
+    "why": "What one kind of locust left, the next ate, until vines, fig trees and fields were stripped bare.",
+    "v": 4
+   },
+   {
+    "q": "Why are the priests told to put on sackcloth and wail?",
+    "right": "Grain and drink offerings are withheld from God’s house",
+    "wrong": [
+     "Enemies have torn down the temple",
+     "The people have turned to Baal"
+    ],
+    "why": "The harvest failed, so ‘the grain and drink offerings are withheld from the house of your God.’",
+    "v": 13
+   },
+   {
+    "q": "What does Joel tell the leaders to do in response?",
+    "right": "Call a fast and gather everyone to cry out to the LORD",
+    "wrong": [
+     "Buy grain from Egypt to feed the people",
+     "Move the people to greener lands"
+    ],
+    "why": "‘Consecrate a fast; proclaim a solemn assembly!’ Gather the elders and all residents to the LORD’s house ‘and cry out to the LORD.’",
+    "v": 14
+   }
+  ]
+ },
+ {
+  "chapter": 2,
+  "questions": [
+   {
+    "q": "Facing the dreadful Day of the LORD, what does the LORD call His people to do “even now”?",
+    "right": "Return to Him with all their heart",
+    "wrong": [
+     "Flee the land before the army comes",
+     "Bring more sacrifices to the altar"
+    ],
+    "why": "‘Yet even now,’ declares the LORD, ‘return to Me with all your heart, with fasting, weeping, and mourning.’",
+    "v": 12
+   },
+   {
+    "q": "Why does Joel say returning to the LORD is worth it?",
+    "right": "He is gracious, compassionate and slow to anger",
+    "wrong": [
+     "The army has already turned back",
+     "The people have kept His law faithfully"
+    ],
+    "why": "‘Rend your hearts and not your garments’ and return, for He is gracious and compassionate and ‘relents from sending disaster.’",
+    "v": 13
+   },
+   {
+    "q": "What does the LORD promise to do “afterward,” when sons and daughters prophesy?",
+    "right": "Pour out His Spirit on all people",
+    "wrong": [
+     "Give a new law to the priests on Zion",
+     "Send His prophets only to the elders"
+    ],
+    "why": "‘I will pour out My Spirit on all people,’ on sons and daughters, old and young, even servants.",
+    "v": 28
+   }
+  ]
+ },
+ {
+  "chapter": 3,
+  "questions": [
+   {
+    "q": "Why will the LORD judge the nations in the Valley of Jehoshaphat?",
+    "right": "They scattered His people and divided His land",
+    "wrong": [
+     "They refused to trade with Judah",
+     "They built temples on His holy mountain"
+    ],
+    "why": "He judges them ‘concerning My people… whom they have scattered among the nations as they divided up My land.’",
+    "v": 2
+   },
+   {
+    "q": "What are the nations told to do as they prepare for war?",
+    "right": "Beat their plowshares into swords",
+    "wrong": [
+     "Beat their swords into plowshares",
+     "Lay down their spears and seek peace"
+    ],
+    "why": "The call to war is ‘Beat your plowshares into swords and your pruning hooks into spears.’",
+    "v": 10
+   },
+   {
+    "q": "When heaven and earth tremble, what will the LORD be for His people?",
+    "right": "A refuge and a stronghold",
+    "wrong": [
+     "A judge who turns against them",
+     "A silent king far away"
+    ],
+    "why": "The LORD roars from Zion and the heavens shake, ‘But the LORD will be a refuge for His people, a stronghold.’",
+    "v": 16
+   }
+  ]
+ }
+]
