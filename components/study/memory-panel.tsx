@@ -1,5 +1,5 @@
 import { useRouter } from "expo-router";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Pressable, Switch, Text, TextInput, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
@@ -13,6 +13,7 @@ import {
   deckSummary,
   isDue,
   newRemainingToday,
+  nextLearningReviewAt,
   passageMembers,
   practiceDays,
   sortDeck,
@@ -22,7 +23,7 @@ import {
 } from "../../lib/memory";
 import { challengeProgress, type MemoryChallenge } from "../../lib/memory-challenge";
 import { memberCardsFor } from "../../lib/memory-text";
-import { daysUntil } from "../../lib/srs";
+import { daysUntil, formatWaitSpoken } from "../../lib/srs";
 import { useColorScheme } from "../../hooks/use-color-scheme";
 import { useAppStore } from "../../store/useAppStore";
 import { CARD, GrowChips, GrowList, GrowRow, SEPARATOR, SquareIcon, UpNextCard } from "../grow/ui";
@@ -47,7 +48,7 @@ const STATUS_STYLE: Record<CardStatus, { label: string; color: string }> = {
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 /** Memory in the Grow tab: today's review up next, your verses, collections, together, progress. */
-export function MemoryPanel() {
+export function MemoryPanel({ now }: { now: Date }) {
   const router = useRouter();
   const memoryDeck = useAppStore((s) => s.memoryDeck);
   const memoryLists = useAppStore((s) => s.memoryLists);
@@ -67,7 +68,7 @@ export function MemoryPanel() {
   const [menuFor, setMenuFor] = useState<MemoryCard | null>(null);
   const [newListOpen, setNewListOpen] = useState(false);
 
-  const now = new Date();
+  const waitingUntil = nextLearningReviewAt(memoryDeck, now);
   const dueCount = memoryDeck.filter((c) => isDue(c, now)).length;
   const newLeft = newRemainingToday(memoryDeck, now);
   const queueSize = buildReviewQueue(memoryDeck, now).length;
@@ -76,12 +77,12 @@ export function MemoryPanel() {
     .filter((c) => !c.left)
     .sort((a, b) => b.createdAt - a.createdAt);
 
-  const sorted = useMemo(() => sortDeck(memoryDeck), [memoryDeck]);
+  const sorted = sortDeck(memoryDeck, now);
   const shown = sorted.filter((c) => {
     if (filter === "all") return true;
-    if (filter === "due") return cardStatus(c) === "due";
-    if (filter === "new") return cardStatus(c) === "new";
-    if (filter === "secure") return cardStatus(c) === "secure";
+    if (filter === "due") return cardStatus(c, now) === "due";
+    if (filter === "new") return cardStatus(c, now) === "new";
+    if (filter === "secure") return cardStatus(c, now) === "secure";
     return c.collections.includes(filter);
   });
   const visible = allVerses ? shown : shown.slice(0, SHOWN);
@@ -157,7 +158,9 @@ export function MemoryPanel() {
         <UpNextCard
           context={`${plural(memoryDeck.length, "verse")}${streak > 0 ? ` · ${streak}-day streak` : ""}`}
           title="All caught up"
-          line="Nothing is due. Practice anytime; it won't change your schedule."
+          line={waitingUntil !== null && localDateString(new Date(waitingUntil)) === localDateString(now)
+            ? `Nothing is due right now. Next review in ${formatWaitSpoken(now, new Date(waitingUntil).toISOString())}.`
+            : "Nothing is due. You can practice anytime."}
           action="Practice anyway"
           onAction={() => practice()}
           link="Add a verse"
@@ -171,9 +174,15 @@ export function MemoryPanel() {
         onAction={findVerse}
         note={memoryDeck.length > 4 ? <GrowChips items={filters} value={filter} onChange={(f) => { setFilter(f); setAllVerses(false); }} /> : null}
       >
-        {visible.map((card) => (
-          <DeckRow key={card.id} card={card} inList onMenu={() => setMenuFor(card)} onPress={() => practice({ ids: card.id })} />
-        ))}
+        {visible.map((card) => {
+          const due = isDue(card, now);
+          return (
+            <DeckRow key={card.id} card={card} now={now} inList reviewOnPress={due} onMenu={() => setMenuFor(card)}
+              onPress={() => due
+                ? router.push({ pathname: "/memory/review", params: { mode: "review", ids: card.id } })
+                : practice({ ids: card.id })} />
+          );
+        })}
         {shown.length === 0 ? <GrowRow color="earth"
             icon="albums-outline" title="No verses here yet" sub="Try another filter" /> : null}
         {shown.length > SHOWN ? (
@@ -386,10 +395,10 @@ function ChallengeRow({ challenge, deck, onPress }: { challenge: MemoryChallenge
   );
 }
 
-export function statusText(card: MemoryCard): string {
-  const status = cardStatus(card);
+export function statusText(card: MemoryCard, now: Date = new Date()): string {
+  const status = cardStatus(card, now);
   if (status === "due" || status === "new") return STATUS_STYLE[status].label;
-  const days = daysUntil(card.srs);
+  const days = daysUntil(card.srs, now);
   const when = days <= 0 ? "later today" : days === 1 ? "tomorrow" : `in ${days} days`;
   return `${STATUS_STYLE[status].label} · next ${when}`;
 }
@@ -399,21 +408,25 @@ export function DeckRow({
   onPress,
   onMenu,
   inList,
+  now = new Date(),
+  reviewOnPress = false,
 }: {
   card: MemoryCard;
   onPress: () => void;
   onMenu: () => void;
   /** Inside a Grow list: no card of its own, with the list's round icon. */
   inList?: boolean;
+  now?: Date;
+  reviewOnPress?: boolean;
 }) {
-  const status = cardStatus(card);
+  const status = cardStatus(card, now);
   const style = STATUS_STYLE[status];
   return (
     <View className={`flex-row items-center ${inList ? "" : CARD}`}>
       <Pressable
         onPress={onPress}
         accessibilityRole="button"
-        accessibilityLabel={`${card.verseReference}, ${card.translation}. ${statusText(card)}. Practice this verse`}
+        accessibilityLabel={`${card.verseReference}, ${card.translation}. ${statusText(card, now)}. ${reviewOnPress ? "Review this verse" : "Practice this verse"}`}
         className={`flex-1 pl-4 py-3 active:opacity-70 ${inList ? "flex-row items-center" : ""}`}
       >
         {inList && (
@@ -432,7 +445,7 @@ export function DeckRow({
           <View className="flex-row items-center mt-1.5">
             <View className="w-1.5 h-1.5 rounded-full mr-1.5" style={{ backgroundColor: style.color }} />
             <Text className="text-[11px] font-semibold" style={{ color: style.color }}>
-              {statusText(card)}
+              {statusText(card, now)}
             </Text>
           </View>
         </View>

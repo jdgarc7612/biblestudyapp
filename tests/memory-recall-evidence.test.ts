@@ -9,6 +9,7 @@ import {
   displayMemoryMethod,
   isPerfectSession,
   migrateCard,
+  nextLearningReviewAt,
   optionalReferenceCard,
   pickNewerCard,
   scoreRecallAttempt,
@@ -160,4 +161,34 @@ test("a missing or added negative sends otherwise near-exact recall back sooner"
   assert.equal(diffVerse("He can’t hide", "He can hide").negationChanged, true);
   assert.equal(diffVerse("He can’t hide", "he can't hide").negationChanged, false);
   assert.equal(diffVerse("His servant came", "His household came").negationChanged, false);
+});
+
+test("a focused review includes only the chosen due verse, not other due or new cards", () => {
+  const chosen = card();
+  const other = card({ id: "john-3-16-16" });
+  const later = card({ id: "john-3-17-17", due: 1 });
+  const fresh = addCard([], {
+    id: "psalms-23-2-2", verseReference: "Psalm 23:2", verseText: text, translation: "BSB",
+  }, NOW).deck[0];
+  const deck = [chosen, other, later, fresh];
+  assert.equal(buildReviewQueue(deck, NOW).length, 3);
+  assert.deepEqual(buildReviewQueue(deck, NOW, [chosen.id, later.id, fresh.id]), [chosen.id]);
+  const saved = scoreRecallAttempt(chosen, "review", proof(1), NOW);
+  assert.ok(saved.scheduled);
+  assert.deepEqual(buildReviewQueue([saved.card, other, later, fresh], NOW, [chosen.id]), []);
+});
+
+test("a short learning or relearning step is not due again until its scheduled minute", () => {
+  const fresh = addCard([], { id, verseReference: "Psalm 23:1", verseText: text, translation: "BSB" }, NOW).deck[0];
+  const first = scoreRecallAttempt(fresh, "review", { method: "learn", usedHelp: false }, NOW);
+  const missed = scoreRecallAttempt(card(), "review", proof(0.3), NOW);
+  for (const result of [first, missed]) {
+    const due = Date.parse(result.card.srs.due);
+    assert.ok(due > NOW.getTime());
+    assert.equal(nextLearningReviewAt([result.card], NOW), due);
+    assert.deepEqual(buildReviewQueue([result.card], NOW), []);
+    assert.deepEqual(buildReviewQueue([result.card], new Date(due - 1)), []);
+    assert.deepEqual(buildReviewQueue([result.card], new Date(due)), [id]);
+    assert.equal(nextLearningReviewAt([result.card], new Date(due)), null);
+  }
 });
