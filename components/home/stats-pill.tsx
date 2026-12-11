@@ -1,17 +1,20 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useIsFocused } from "@react-navigation/native";
 import { useEffect, useRef, useState } from "react";
-import { AccessibilityInfo, Animated, Easing, Platform, Pressable, Text, View } from "react-native";
+import { AccessibilityInfo, Animated, AppState, Easing, Platform, Pressable, Text, View } from "react-native";
 
 import { useReduceMotion } from "../../hooks/use-reduce-motion";
 import { useAccount } from "../../lib/auth/account";
 import type { PendingStreakCelebrations } from "../../lib/streak-celebration";
 import { useAppStore } from "../../store/useAppStore";
 
-const SPARKS = [[-13, -9], [6, -13], [14, 6]] as const;
+// Let people orient after returning from Read or Memory before starting the pulse.
+const HOME_SETTLE_MS = 450;
+const STREAK_PULSE_MS = 1200;
+const SPARKS = [[-16, -12], [5, -16], [18, 7]] as const;
 const STREAK_ACCENT = {
-  book: { icon: "#4C86CC", number: "text-[#22558F] dark:text-[#A9CDFF]", spark: "#69A3EF" },
-  flame: { icon: "#B77C36", number: "text-[#82501F] dark:text-[#FFD399]", spark: "#CC934E" },
+  book: { icon: "#4C86CC", number: "text-[#22558F] dark:text-[#A9CDFF]", spark: "#69A3EF", glow: "#679EE934" },
+  flame: { icon: "#B77C36", number: "text-[#82501F] dark:text-[#FFD399]", spark: "#CC934E", glow: "#DEA76432" },
 } as const;
 type StreakAccent = (typeof STREAK_ACCENT)[keyof typeof STREAK_ACCENT];
 
@@ -25,7 +28,8 @@ export function HomeStatsPill({ day, read, memory, tokens, inView, expanded, onP
   onPress: () => void;
 }) {
   const focused = useIsFocused();
-  const visible = focused && inView;
+  const [foreground, setForeground] = useState(() => AppState.currentState === "active");
+  const visible = focused && inView && foreground;
   const ready = useAccount((state) => state.ready);
   const ownerId = useAccount((state) => state.user?.id ?? null);
   const pending = useAppStore((state) => state.streakCelebrations.pending);
@@ -33,13 +37,24 @@ export function HomeStatsPill({ day, read, memory, tokens, inView, expanded, onP
   const [burst, setBurst] = useState<PendingStreakCelebrations>({});
 
   useEffect(() => {
+    const subscription = AppState.addEventListener("change", (state) => setForeground(state === "active"));
+    setForeground(AppState.currentState === "active");
+    return () => subscription?.remove();
+  }, []);
+
+  useEffect(() => {
     if (!visible) {
       setBurst((previous) => previous.read || previous.memory ? {} : previous);
       return;
     }
     if (!ready || (!pending.read && !pending.memory)) return;
-    const earned = take(day, ownerId);
-    if (earned.read || earned.memory) setBurst((previous) => ({ ...previous, ...earned }));
+    // Do not consume a pending celebration until Home has stayed visible for the full delay.
+    const timer = setTimeout(() => {
+      if (AppState.currentState !== "active") return;
+      const earned = take(day, ownerId);
+      if (earned.read || earned.memory) setBurst((previous) => ({ ...previous, ...earned }));
+    }, HOME_SETTLE_MS);
+    return () => clearTimeout(timer);
   }, [day, ownerId, pending, ready, take, visible]);
 
   return (
@@ -102,7 +117,7 @@ function StreakStat({ icon, color, value, event }: {
       if (reduce) return;
       setLit(true);
       animation = Animated.timing(motion, {
-        toValue: 1, duration: 680, easing: Easing.linear, useNativeDriver: Platform.OS !== "web",
+        toValue: 1, duration: STREAK_PULSE_MS, easing: Easing.linear, useNativeDriver: Platform.OS !== "web",
       });
       animation.start(({ finished }) => {
         if (active && finished) {
@@ -122,11 +137,26 @@ function StreakStat({ icon, color, value, event }: {
   return (
     <View style={{ position: "relative" }}>
       {lit ? (
+        <Animated.View
+          testID={`home-streak-${icon}-accent`}
+          pointerEvents="none"
+          aria-hidden
+          accessible={false}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={{
+            position: "absolute", top: -4, right: -5, bottom: -4, left: -5,
+            borderRadius: 12, backgroundColor: accent.glow,
+            opacity: motion.interpolate({ inputRange: [0, 0.16, 0.68, 1], outputRange: [0, 1, 1, 0] }),
+          }}
+        />
+      ) : null}
+      {lit ? (
         <View pointerEvents="none" aria-hidden accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: "absolute", top: "50%", left: "50%" }}>
           {SPARKS.map(([x, y]) => (
             <Animated.View key={x} style={{
               position: "absolute", left: -2, top: -2, width: 4, height: 4, borderRadius: 2, backgroundColor: accent.spark,
-              opacity: motion.interpolate({ inputRange: [0, 0.18, 1], outputRange: [0, 1, 0] }),
+              opacity: motion.interpolate({ inputRange: [0, 0.22, 0.78], outputRange: [0, 0.9, 0], extrapolate: "clamp" }),
               transform: [
                 { translateX: motion.interpolate({ inputRange: [0, 1], outputRange: [0, x] }) },
                 { translateY: motion.interpolate({ inputRange: [0, 1], outputRange: [0, y] }) },
@@ -136,7 +166,7 @@ function StreakStat({ icon, color, value, event }: {
         </View>
       ) : null}
       <Animated.View testID={`home-streak-${icon}`} style={{ transform: [{ scale: motion.interpolate({
-        inputRange: [0, 0.29, 0.61, 1], outputRange: [1, 1.17, 0.99, 1],
+        inputRange: [0, 0.19, 0.6, 1], outputRange: [1, 1.22, 1.18, 1],
       }) }] }}>
         <Stat icon={icon} color={color} value={value} accent={lit ? accent : undefined} />
       </Animated.View>
