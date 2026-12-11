@@ -36,7 +36,7 @@ export function TodayVerseRow({
       </Pressable>
       {expanded ? (
         <View className="px-1">
-          <Text style={{ fontFamily: serifFont }} className="text-[17px] leading-7 text-gray-900 dark:text-gray-100">
+          <Text style={{ fontFamily: serifFont }} className="text-[16px] leading-[25px] text-gray-900 dark:text-gray-100">
             {verse.text[translation]}
           </Text>
           <Pressable onPress={onRead} accessibilityRole="button" className="min-h-11 self-start justify-center active:opacity-70">

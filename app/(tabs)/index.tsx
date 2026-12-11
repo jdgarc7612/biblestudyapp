@@ -8,7 +8,7 @@ import { BackButton } from "../../components/back-button";
 import { writeParams } from "../../components/journal/journal-card";
 import { growHref } from "../../constants/nav";
 import { AI_PURPLE } from "../../constants/ai";
-import { serifFont, serifTitle } from "../../constants/fonts";
+import { serifTitle } from "../../constants/fonts";
 import { CARD, GrowList, GrowRow, KICKER, type IconColor } from "../../components/grow/ui";
 import { useSettled } from "../../hooks/use-nudge-tip";
 import { chapterTitle, getBook } from "../../lib/bible";
