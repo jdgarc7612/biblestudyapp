@@ -13,6 +13,7 @@ import { CARD, GrowList, GrowRow, KICKER, type IconColor } from "../../component
 import { useSettled } from "../../hooks/use-nudge-tip";
 import { chapterTitle, getBook } from "../../lib/bible";
 import { localDateString } from "../../lib/date";
+import { useHomeCheckInCues } from "../../hooks/use-home-check-in-cues";
 import { useLocalDay } from "../../hooks/use-local-day";
 import { useMemoryReviewClock } from "../../hooks/use-memory-review-clock";
 import {
@@ -91,6 +92,7 @@ function HomeContent({ dateKey }: { dateKey: string }) {
   // The first time someone reaches Home, ask what brings them here. Waits for the account's
   // copy, so a goal picked on another device isn't asked for again.
   const settled = useSettled();
+  const { report, scrolled, viewportLayout, cardLayout, playing } = useHomeCheckInCues(account, settled);
   useEffect(() => {
     if (settled && homeGoal === null) router.push("/goal");
   }, [settled, homeGoal, router]);
@@ -365,8 +367,10 @@ function HomeContent({ dateKey }: { dateKey: string }) {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           scrollEventThrottle={32}
+          onLayout={viewportLayout}
           onScroll={(event) => {
             homeScroll.current = event.nativeEvent.contentOffset.y;
+            scrolled(homeScroll.current);
             syncStatsVisibility();
           }}
         >
@@ -411,9 +415,14 @@ function HomeContent({ dateKey }: { dateKey: string }) {
             <KeepStreakCard streak={memoryStreak} reference={weakest.verseReference} onPractice={practiceWeakest} />
           ) : null}
 
-          <HomeNudges />
+          <View collapsable={false} onLayout={(event) => cardLayout("nudge", event)}>
+            <HomeNudges reportCue={report} playingKey={playing?.kind === "nudge" ? playing.key : undefined} />
+          </View>
 
-          <PrayerCheckIn key={account} dateKey={dateKey} />
+          <View collapsable={false} onLayout={(event) => cardLayout("prayer", event)}>
+            <PrayerCheckIn key={account} dateKey={dateKey} reportCue={report}
+              playingKey={playing?.kind === "prayer" ? playing.key : undefined} />
+          </View>
 
           <View className="mt-7">
             <GrowList label="Your other habits">

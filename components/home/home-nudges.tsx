@@ -1,40 +1,50 @@
-import Ionicons from "@expo/vector-icons/Ionicons";
+import { useIsFocused } from "@react-navigation/native";
 import { useRouter } from "expo-router";
-import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { AppState, Pressable, Text, View } from "react-native";
 
 import { serifFont } from "../../constants/fonts";
 import { growHref } from "../../constants/nav";
 import { useAccount } from "../../lib/auth/account";
+import { checkInCueKey, type CheckInKind } from "../../lib/home-check-in-cues";
 import { setNudgeReminder } from "../../lib/nudge-lock-screen";
 import { snoozeAt } from "../../lib/nudge-reminders";
-import { homeNudgeCard, type WalkStepItem } from "../../lib/nudges";
+import { homeNudgeCard, isFinished, type WalkStep, type WalkStepItem } from "../../lib/nudges";
 import { deviceTimeZone } from "../../lib/reminder-facts";
 import { useAppStore } from "../../store/useAppStore";
 import { CARD, KICKER } from "../grow/ui";
-import { NUDGE_FILL } from "../nudge-button";
+import { NudgeCheckInIcon } from "./check-in-icons";
 
 const WARM_CARD = "rounded-2xl border border-[#E6CCAA] dark:border-[#76563B] bg-[#FFF7EB] dark:bg-[#2B231F]";
 const WARM_TEXT = "text-[#805126] dark:text-[#F4C58F]";
 const BUTTON = "min-h-[44px] justify-center active:opacity-65";
 
 /** Only a personal, saved Nudge gets the spotlight. Live It is still a separate check-in. */
-export function HomeNudges() {
+type CueProps = { reportCue: (kind: CheckInKind, key: string | null) => void; playingKey?: string };
+
+export function HomeNudges(cue: CueProps) {
   const account = useAccount((state) => state.user?.id ?? "guest");
-  return <HomeNudgeCards key={account} />;
+  return <HomeNudgeCards key={account} {...cue} />;
 }
 
-function HomeNudgeCards() {
+function HomeNudgeCards({ reportCue, playingKey }: CueProps) {
   const router = useRouter();
   const steps = useAppStore((state) => state.walkSteps);
   const liveItSteps = useAppStore((state) => state.liveItSteps);
   const setStepStatus = useAppStore((state) => state.setStepStatus);
   const [letGo, setLetGo] = useState<WalkStepItem | null>(null);
-  const nudge = homeNudgeCard(steps);
-  const readingStep = homeNudgeCard(liveItSteps);
+  const now = useReminderDisplayClock(steps);
+  const nudge = homeNudgeCard(steps, now);
+  const readingStep = homeNudgeCard(liveItSteps, now);
   const nudgeDue = letGo && letGo.origin !== "live_it" ? letGo : nudge.kind === "check-in" ? nudge.step : null;
   const liveItDue = letGo?.origin === "live_it" ? letGo
     : !nudgeDue && readingStep.kind === "check-in" ? readingStep.step : null;
+  const cueKey = nudgeDue?.remindAt && letGo?.id !== nudgeDue.id
+    ? checkInCueKey("nudge", nudgeDue.id, nudgeDue.remindAt) : null;
+  useEffect(() => {
+    reportCue("nudge", cueKey);
+    return () => reportCue("nudge", null);
+  }, [reportCue, cueKey]);
   const open = (step: WalkStepItem, outcome?: "did" | "later") => router.push({
     pathname: "/nudge", params: { id: step.id, ...(outcome ? { outcome } : {}) },
   });
@@ -43,7 +53,7 @@ function HomeNudgeCards() {
     const dismissed = letGo?.id === step.id;
     return (
       <View className={`${personal ? WARM_CARD : CARD} px-4 pt-3 pb-2 mt-4`}>
-        {personal ? <Heading /> : <Text className={`${KICKER} mb-1.5`}>A step you saved</Text>}
+        {personal ? <Heading play={cueKey !== null && playingKey === cueKey} /> : <Text className={`${KICKER} mb-1.5`}>A step you saved</Text>}
         <StepText step={step} onPress={() => open(step)} />
         {dismissed ? (
           <View className="flex-row items-center mt-1">
@@ -114,12 +124,35 @@ function HomeNudgeCards() {
   );
 }
 
-function Heading() {
+/** Refresh the shown card if a personal reminder comes due while Home is open. */
+function useReminderDisplayClock(steps: Record<string, WalkStep>): number {
+  const focused = useIsFocused();
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (!focused) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const refresh = () => {
+      clearTimeout(timer);
+      if (AppState.currentState === "background" || AppState.currentState === "inactive") return;
+      const at = Date.now();
+      let next = Infinity;
+      for (const step of Object.values(steps)) {
+        if (!step.deleted && !isFinished(step) && step.remindAt && step.remindAt > at) next = Math.min(next, step.remindAt);
+      }
+      setNow(at);
+      if (Number.isFinite(next)) timer = setTimeout(refresh, Math.min(2_147_483_647, next - at));
+    };
+    refresh();
+    const subscription = AppState.addEventListener("change", refresh);
+    return () => { clearTimeout(timer); subscription?.remove(); };
+  }, [focused, steps]);
+  return now;
+}
+
+function Heading({ play }: { play?: boolean }) {
   return (
     <View className="flex-row items-center mb-1.5" style={{ gap: 8 }}>
-      <View aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" className="h-7 w-7 rounded-full items-center justify-center bg-[#F5E3CA] dark:bg-[#493426]">
-        <Ionicons name="footsteps" size={15} color={NUDGE_FILL} />
-      </View>
+      <NudgeCheckInIcon play={play} />
       <Text accessibilityRole="header" className={`text-[13px] font-bold tracking-wide ${WARM_TEXT}`}>Your nudge</Text>
     </View>
   );
