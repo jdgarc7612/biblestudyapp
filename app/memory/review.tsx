@@ -14,6 +14,7 @@ import { StitchRecall } from "../../components/memory/stitch-recall";
 import { TypingRecall } from "../../components/memory/typing-recall";
 import { WordBankRecall, type BlankLevel } from "../../components/memory/word-bank-recall";
 import { WordOrderRecall } from "../../components/memory/word-order-recall";
+import { localDateString } from "../../lib/date";
 import { getPack } from "../../data/study/memory-packs";
 import {
   buildReviewQueue,
@@ -36,7 +37,7 @@ import {
 } from "../../lib/memory";
 import type { Grade } from "../../lib/srs";
 import { sessionRecap, type SessionRecap } from "../../lib/session-recap";
-import { formatWait, formatWaitSpoken } from "../../lib/srs";
+import { formatWait, formatWaitSpoken, isTimedReview } from "../../lib/srs";
 import { useAppStore } from "../../store/useAppStore";
 import { AI_PURPLE } from "../../constants/ai";
 
@@ -84,6 +85,7 @@ export default function MemorySessionScreen() {
 function MemorySession({ params }: { params: SessionParams }) {
   const router = useRouter();
   const kind: SessionKind = params.mode === "practice" ? "practice" : "review";
+  const focusedReview = kind === "review" && !!params.ids;
 
   const memoryDeck = useAppStore((s) => s.memoryDeck);
   const defaultMethod = useAppStore((s) => s.memoryMethod);
@@ -97,7 +99,7 @@ function MemorySession({ params }: { params: SessionParams }) {
   // The queue is fixed when the session opens, so grading never reshuffles it.
   const [queue] = useState(() => {
     const deck = useAppStore.getState().memoryDeck;
-    if (kind === "review") return stitchOrder(buildReviewQueue(deck), deck);
+    if (kind === "review") return stitchOrder(buildReviewQueue(deck, new Date(), params.ids?.split(",")), deck);
     if (params.passage) return passageOrder(params.passage, deck);
     if (params.ids) {
       const wanted = params.ids.split(",");
@@ -202,16 +204,19 @@ function MemorySession({ params }: { params: SessionParams }) {
   useEffect(() => {
     if (!isComplete || bonusChecked.current || kind !== "review") return;
     bonusChecked.current = true;
-    // If a due verse was only practiced with clues, don't hide that it still needs a review.
-    const onlyPracticedDue = history.some(({ before, accuracy }) =>
-      accuracy === undefined && isDue(before) && useAppStore.getState().memoryDeck.some((c) => c.id === before.id && isDue(c))
-    );
-    if (!onlyPracticedDue) markMemoryReviewDone();
-    if (history.length === queue.length && isPerfectSession(history)) awardPerfectRecallBonus();
-  }, [isComplete, kind, history, queue.length, awardPerfectRecallBonus, markMemoryReviewDone]);
+    // A focused review or a practice with clues must not hide other verses that still need review.
+    const deck = useAppStore.getState().memoryDeck;
+    const now = new Date();
+    const proved = new Set(history.filter((entry) => entry.accuracy !== undefined).map((entry) => entry.before.id));
+    if (!deck.some((card) => isDue(card, now) && !proved.has(card.id))) markMemoryReviewDone();
+    if (history.length === queue.length && isPerfectSession(history)
+      && (!focusedReview || buildReviewQueue(deck, now).length === 0)) awardPerfectRecallBonus();
+  }, [isComplete, kind, history, queue.length, focusedReview, awardPerfectRecallBonus, markMemoryReviewDone]);
 
   const close = () => (router.canGoBack() ? router.back() : router.replace({ pathname: "/study", params: { section: "memory" } }));
-  const done = () => router.dismissTo({ pathname: "/study", params: { section: "memory" } });
+  const done = () => focusedReview
+    ? close()
+    : router.dismissTo({ pathname: "/study", params: { section: "memory" } });
   const leavingForHelp = () => {
     markHelp();
     if (!checked && method === "flashcard") setAttempt((a) => a + 1);
@@ -260,7 +265,7 @@ function MemorySession({ params }: { params: SessionParams }) {
 
   // The reference quiz asks for the address, so it stays hidden until answered.
   const hideReference = method === "reference" && !checked;
-  const bonus = isComplete && kind === "review" && history.length > 0 && currentStreak > 0 && currentStreak % 3 === 0
+  const bonus = isComplete && kind === "review" && !focusedReview && history.length > 0 && currentStreak > 0 && currentStreak % 3 === 0
     ? optionalReferenceCard(memoryDeck, queue)
     : null;
 
@@ -308,10 +313,15 @@ function MemorySession({ params }: { params: SessionParams }) {
             (id) => memoryDeck.find((c) => c.id === id)?.srs.due
           )}
           queueEmpty={queue.length === 0}
+          focusedReview={focusedReview}
+          practicedDue={history.some(({ before, accuracy }) => accuracy === undefined
+            && memoryDeck.some((current) => current.id === before.id && isDue(current)))}
           stillDue={memoryDeck.filter((c) => isDue(c)).length}
           streak={currentStreak}
           onDone={done}
-          onPractice={() => router.replace({ pathname: "/memory/review", params: { mode: "practice", fresh: String(Date.now()) } })}
+          onPractice={() => router.replace({ pathname: "/memory/review", params: {
+            mode: "practice", fresh: String(Date.now()), ...(focusedReview ? { ids: params.ids } : {}),
+          } })}
           deckSize={memoryDeck.length}
           onReference={bonus ? () => router.replace({
             pathname: "/memory/review",
@@ -453,14 +463,19 @@ function MemorySession({ params }: { params: SessionParams }) {
 function AttemptReceipt({ checked }: { checked: CheckedAttempt }) {
   const { result, method, at } = checked;
   const first = result.accuracy === undefined ? null : result.accuracy === 1 ? 100 : Math.min(99, Math.round(result.accuracy * 100));
-  const title = method === "learn" ? "First practice saved" : result.accuracy !== undefined ? "Recall saved" : "Practice saved";
+  const { srs } = result.card;
+  const reviewed = result.card.log.at(-1)?.kind === "review";
+  const grade = reviewed ? GRADE_NAMES.find(([id]) => id === result.grade)?.[1] : undefined;
+  const title = reviewed ? `Review saved · ${grade}` : method === "learn" ? "First practice saved" : "Practice saved";
+  const due = new Date(srs.due);
+  const next = isTimedReview(srs) || localDateString(due) === localDateString(at)
+    ? `in ${formatWaitSpoken(at, srs.due)}`
+    : `on ${due.toLocaleDateString(undefined, { month: "short", day: "numeric", ...(at.getFullYear() !== due.getFullYear() ? { year: "numeric" } : {}) })}`;
   const detail = result.scheduled
-    ? method === "learn"
-      ? "This verse is ready for an unaided review. Your first practice counts toward your streak."
-      : result.grade === "again"
-        ? "This verse will come back soon. Retrying here is just practice."
-        : `Next review in ${formatWaitSpoken(at, result.card.srs.due)}. Retrying here won’t change it.`
-    : "This counts toward your streak, without changing when your next review is due.";
+    ? `Next review ${next}.${method === "flashcard" ? " Retrying here won’t change it." : ""}`
+    : isDue(result.card, at)
+      ? "This verse is still due. A Flashcard review without hints will set its next date."
+      : "This counts toward your streak without changing your next review date.";
   return (
     <View className="rounded-2xl bg-gray-50 px-4 py-3 dark:bg-gray-800" accessibilityLiveRegion="polite">
       <Text className="text-sm font-semibold text-gray-900 dark:text-white">{title}</Text>
@@ -561,6 +576,8 @@ function Complete({
   reviewed,
   recap,
   queueEmpty,
+  focusedReview,
+  practicedDue,
   stillDue,
   streak,
   deckSize,
@@ -572,6 +589,8 @@ function Complete({
   reviewed: number;
   recap: SessionRecap;
   queueEmpty: boolean;
+  focusedReview: boolean;
+  practicedDue: boolean;
   stillDue: number;
   streak: number;
   deckSize: number;
@@ -580,17 +599,19 @@ function Complete({
   onReference?: () => void;
 }) {
   const caughtUp = queueEmpty && kind === "review";
+  const onlyPractice = kind === "review" && practicedDue && recap.total === 0;
   return (
     <View className="flex-1 items-center justify-center px-8" style={{ maxWidth: 520, width: "100%", alignSelf: "center" }}>
       <View className="w-16 h-16 rounded-full bg-brand-earth/15 items-center justify-center mb-5">
         <Ionicons name={caughtUp ? "leaf" : "checkmark"} size={28} color="#C19A6B" />
       </View>
       <Text className="text-2xl font-bold text-gray-900 dark:text-white mb-2 text-center" accessibilityRole="header">
-        {caughtUp ? "All caught up" : kind === "review" ? "Review complete" : "Practice complete"}
+        {caughtUp ? (focusedReview ? "This verse isn’t due" : "All caught up") : onlyPractice ? "Practice saved" : kind === "review" ? "Review complete" : "Practice complete"}
       </Text>
       <Text className="text-base text-gray-500 dark:text-gray-400 text-center leading-6">
         {caughtUp
-          ? "Nothing is due right now. A little extra practice won't push any verse further out."
+          ? focusedReview ? "You can still practice it without postponing its review." : "Nothing is due right now. A little extra practice won't push any verse further out."
+          : onlyPractice ? "A verse practiced with hints stays due until you review it without hints."
           : `You went over ${reviewed} ${reviewed === 1 ? "verse" : "verses"}${
               recap.total ? `, and ${recap.solid} of ${recap.total} felt solid` : ""
             }.`}

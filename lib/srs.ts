@@ -145,9 +145,14 @@ export function isNewSrs(srs: MemorySrs): boolean {
   return srs.state === SrsStateId.New;
 }
 
-/** Due today or earlier, by the local calendar. New cards are never "due"; they're new. */
+export function isTimedReview(srs: MemorySrs): boolean {
+  return srs.state === SrsStateId.Learning || srs.state === SrsStateId.Relearning;
+}
+
+/** Regular reviews are day-based; short learning steps wait until their scheduled time. */
 export function isDueSrs(srs: MemorySrs, now: Date = new Date()): boolean {
-  return !isNewSrs(srs) && dueDateOf(srs) <= localDateString(now);
+  if (isNewSrs(srs)) return false;
+  return isTimedReview(srs) ? Date.parse(srs.due) <= now.getTime() : dueDateOf(srs) <= localDateString(now);
 }
 
 export function daysUntil(srs: MemorySrs, now: Date = new Date()): number {

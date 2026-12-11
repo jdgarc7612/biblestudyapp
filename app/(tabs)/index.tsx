@@ -14,6 +14,7 @@ import { useSettled } from "../../hooks/use-nudge-tip";
 import { chapterTitle, getBook } from "../../lib/bible";
 import { localDateString } from "../../lib/date";
 import { useLocalDay } from "../../hooks/use-local-day";
+import { useMemoryReviewClock } from "../../hooks/use-memory-review-clock";
 import {
   FIRST_BOOK,
   goalHeading,
@@ -111,7 +112,8 @@ function HomeContent({ dateKey }: { dateKey: string }) {
   const today = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
 
   const activePlan = getPlan(activePlanId);
-  const queue = buildReviewQueue(memoryDeck);
+  const memoryNow = useMemoryReviewClock(memoryDeck);
+  const queue = buildReviewQueue(memoryDeck, memoryNow);
   // A streak whose last day was before yesterday has ended, so the pill shows 0 (Restore may offer it back).
   const readStreak = liveStreak(currentReadStreak, lastReadDate, dateKey);
   const memoryStreak = liveStreak(currentMemoryStreak, lastMemoryDate, dateKey);
@@ -229,7 +231,7 @@ function HomeContent({ dateKey }: { dateKey: string }) {
       );
     }
   } else if (hero === "memory") {
-    const summary = deckSummary(memoryDeck);
+    const summary = deckSummary(memoryDeck, memoryNow);
     const learned = summary.secure;
     const progress = memoryDeck.length ? `${learned} of ${memoryDeck.length} learned` : "6 verses · The gospel";
     card = memoryDeck.length === 0 ? (

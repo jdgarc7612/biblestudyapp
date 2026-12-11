@@ -9,6 +9,7 @@ import {
   isDueSrs,
   isNewSrs,
   isSecureSrs,
+  isTimedReview,
   localMidnight,
   newSrs,
   retrievability,
@@ -423,8 +424,10 @@ export function newRemainingToday(deck: MemoryCard[], now: Date = new Date()): n
  * Today's Review queue: every due card (most overdue first) plus up to today's new-card
  * allowance, with the new ones spread through the due ones rather than all at the start.
  */
-export function buildReviewQueue(deck: MemoryCard[], now: Date = new Date()): string[] {
+export function buildReviewQueue(deck: MemoryCard[], now: Date = new Date(), onlyDueIds?: readonly string[]): string[] {
   const due = deck.filter((c) => isDue(c, now)).sort((a, b) => a.srs.due.localeCompare(b.srs.due));
+  // Opening a Due row should review that verse only, not pull in other verses or new cards.
+  if (onlyDueIds) return due.filter((card) => onlyDueIds.includes(card.id)).map((card) => card.id);
   const fresh = deck
     .filter(isNew)
     .sort((a, b) => a.dateAdded.localeCompare(b.dateAdded))
@@ -439,6 +442,17 @@ export function buildReviewQueue(deck: MemoryCard[], now: Date = new Date()): st
   });
   while (f < fresh.length) out.push(fresh[f++].id);
   return out;
+}
+
+/** Next minute-based learning step, if one is still waiting. */
+export function nextLearningReviewAt(deck: MemoryCard[], now: Date): number | null {
+  let next = Infinity;
+  for (const { srs } of deck) {
+    if (!isTimedReview(srs)) continue;
+    const at = Date.parse(srs.due);
+    if (at > now.getTime() && at < next) next = at;
+  }
+  return Number.isFinite(next) ? next : null;
 }
 
 /**

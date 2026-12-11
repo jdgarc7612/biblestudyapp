@@ -15,6 +15,7 @@ import { useAppStore } from "../../../store/useAppStore";
 import { BackButton } from "../../../components/back-button";
 import { serifTitle } from "../../../constants/fonts";
 import { NudgeButton, NudgeTip } from "../../../components/nudge-button";
+import { useMemoryReviewClock } from "../../../hooks/use-memory-review-clock";
 import { useNudgeTip } from "../../../hooks/use-nudge-tip";
 
 const EARTH = "#C19A6B";
@@ -54,10 +55,11 @@ export default function GrowScreen() {
   const liveItSteps = useAppStore((s) => s.liveItSteps);
   const memoryDeck = useAppStore((s) => s.memoryDeck);
   const reviewDoneDate = useAppStore((s) => s.memoryReviewDoneDate);
+  const memoryNow = useMemoryReviewClock(memoryDeck);
   const waiting: Record<GrowSection, boolean> = {
     studies: studyDayWaiting(activePlanId, planProgress),
     pray: nextCheckIn(prayers) !== null || dueStep(walkSteps) !== null || dueStep(liveItSteps) !== null,
-    memory: reviewNudgeCount(memoryDeck, reviewDoneDate, null) > 0,
+    memory: reviewNudgeCount(memoryDeck, reviewDoneDate, null, memoryNow) > 0,
     journal: false,
   };
 
@@ -136,7 +138,7 @@ export default function GrowScreen() {
         ) : side === "pray" ? (
           <PraySection />
         ) : side === "memory" ? (
-          <MemoryPanel />
+          <MemoryPanel now={memoryNow} />
         ) : (
           <JournalSection show={show} />
         )}
