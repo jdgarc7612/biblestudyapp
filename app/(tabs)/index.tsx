@@ -35,6 +35,8 @@ import { WhyNote } from "../../components/ui/why-note";
 import { NudgeButton } from "../../components/nudge-button";
 import { HomeStatsPill } from "../../components/home/stats-pill";
 import { HomeNudges } from "../../components/home/home-nudges";
+import { HomeStudyArt } from "../../components/home/study-art";
+import { TodayVerseRow } from "../../components/home/today-verse";
 import { useAccount } from "../../lib/auth/account";
 
 const BLUE = "#4A6FA5";
@@ -52,8 +54,8 @@ const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? o
 type Tile = "reading" | "study" | "memory" | "journal";
 
 /**
- * Home: one main card for the goal they picked ("What brings you here?"), today's verse, three
- * small doors to their other habits, and Ask AI pinned at the bottom.
+ * Home: the next step for their goal, saved follow-ups, three doors to other habits,
+ * and an optional daily verse. Ask Ora stays pinned at the bottom.
  */
 export default function HomeScreen() {
   const dateKey = useLocalDay();
@@ -177,6 +179,7 @@ function HomeContent({ dateKey }: { dateKey: string }) {
       card = (
         <MainCard
           heading={heading}
+          studyId={plan.id}
           onChange={() => router.push("/goal")}
           goalSet={!!goal}
           title="Done for today"
@@ -214,6 +217,7 @@ function HomeContent({ dateKey }: { dateKey: string }) {
           heading={heading}
           onChange={() => router.push("/goal")}
           goalSet={!!goal}
+          studyId={plan.id}
           title={`${ref}: ${day.title}`}
           what={what}
           progress={`Day ${next} of ${plan.days.length} · ${plan.title}`}
@@ -405,33 +409,7 @@ function HomeContent({ dateKey }: { dateKey: string }) {
             <KeepStreakCard streak={memoryStreak} reference={weakest.verseReference} onPractice={practiceWeakest} />
           ) : null}
 
-          <HomeNudges verse={
-            <Pressable
-              onPress={() =>
-                router.push({
-                  pathname: "/read/[book]/[chapter]",
-                  params: {
-                    book: daily.book,
-                    chapter: String(daily.chapter),
-                    v: String(daily.start),
-                    ...(daily.end !== daily.start ? { e: String(daily.end) } : {}),
-                    study: "1",
-                  },
-                })
-              }
-              accessibilityRole="button"
-              accessibilityLabel={`Today's verse, ${daily.reference}. Read and study it`}
-              className={`${CARD} px-4 pt-4 pb-3.5 mt-4 active:opacity-70`}
-            >
-              <Text className={KICKER} numberOfLines={1}>
-                Today&apos;s verse · {daily.reference}
-              </Text>
-              <Text style={{ fontFamily: serifFont }} className="text-[17px] leading-7 text-gray-900 dark:text-gray-100 mt-1.5">
-                {daily.text[translation]}
-              </Text>
-              <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300 mt-2.5">Read and study ›</Text>
-            </Pressable>
-          } />
+          <HomeNudges />
 
           <PrayerCheckIn key={account} dateKey={dateKey} />
 
@@ -442,6 +420,21 @@ function HomeContent({ dateKey }: { dateKey: string }) {
               ))}
             </GrowList>
           </View>
+
+          <TodayVerseRow
+            key={`${account}:${dateKey}`}
+            verse={daily}
+            translation={translation}
+            onRead={() => router.push({
+              pathname: "/read/[book]/[chapter]",
+              params: {
+                book: daily.book,
+                chapter: String(daily.chapter),
+                v: String(daily.start),
+                ...(daily.end !== daily.start ? { e: String(daily.end) } : {}),
+              },
+            })}
+          />
         </ScrollView>
 
         <AskBar onAsk={(q) => router.push({ pathname: "/ai", params: { question: q } })} />
@@ -532,9 +525,10 @@ function StatsDetails({
   );
 }
 
-function CardShell({ children }: { children: ReactNode }) {
+function CardShell({ children, studyId }: { children: ReactNode; studyId?: string }) {
   return (
-    <View className={`${CARD} px-5 pt-5 pb-4`}>
+    <View testID="home-goal-card" className={`${CARD} relative px-5 pt-5 pb-4`}>
+      {studyId ? <HomeStudyArt studyId={studyId} /> : null}
       {children}
     </View>
   );
@@ -558,6 +552,7 @@ function CardHeading({ heading, goalSet, onChange }: { heading: string; goalSet:
 /** The one main card: what to do today for their goal, how far along they are, and why (folded away). */
 function MainCard(props: {
   heading: string;
+  studyId?: string;
   goalSet: boolean;
   onChange: () => void;
   title: string;
@@ -570,7 +565,7 @@ function MainCard(props: {
 }) {
   const pct = `${Math.round(Math.min(1, Math.max(0.04, props.bar)) * 100)}%` as const;
   return (
-    <CardShell>
+    <CardShell studyId={props.studyId}>
       <CardHeading heading={props.heading} goalSet={props.goalSet} onChange={props.onChange} />
       <Text style={serifTitle} className="text-[21px] leading-7 text-gray-900 dark:text-white mt-1.5">
         {props.title}
@@ -612,7 +607,7 @@ function FinishedCard({
   onBrowse: () => void;
 }) {
   return (
-    <CardShell>
+    <CardShell studyId={plan.id}>
       <Text className={KICKER} numberOfLines={1}>
         {heading}
       </Text>

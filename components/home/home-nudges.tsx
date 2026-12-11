@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
 import { serifFont } from "../../constants/fonts";
@@ -19,12 +19,12 @@ const WARM_TEXT = "text-[#805126] dark:text-[#F4C58F]";
 const BUTTON = "min-h-[44px] justify-center active:opacity-65";
 
 /** Only a personal, saved Nudge gets the spotlight. Live It is still a separate check-in. */
-export function HomeNudges({ verse }: { verse: ReactNode }) {
+export function HomeNudges() {
   const account = useAccount((state) => state.user?.id ?? "guest");
-  return <HomeNudgeCards key={account} verse={verse} />;
+  return <HomeNudgeCards key={account} />;
 }
 
-function HomeNudgeCards({ verse }: { verse: ReactNode }) {
+function HomeNudgeCards() {
   const router = useRouter();
   const steps = useAppStore((state) => state.walkSteps);
   const liveItSteps = useAppStore((state) => state.liveItSteps);
@@ -97,8 +97,6 @@ function HomeNudgeCards({ verse }: { verse: ReactNode }) {
           </Pressable>
         </View>
       ) : null}
-
-      {verse}
 
       {liveItDue ? checkIn(liveItDue, false) : !nudgeDue && nudge.kind === "prompt" ? (
         <View className={`${CARD} px-4 py-4 mt-4`}>
