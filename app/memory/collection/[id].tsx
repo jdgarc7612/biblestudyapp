@@ -9,10 +9,11 @@ import { Sheet } from "../../../components/memory/sheet";
 import { serifFont } from "../../../constants/fonts";
 import { getPack, MEMORY_PACKS, versesOf, type MemoryPack } from "../../../data/study/memory-packs";
 import { getTranslation } from "../../../lib/bible";
-import { sortDeck, type MemoryCard } from "../../../lib/memory";
+import { isDue, sortDeck, type MemoryCard } from "../../../lib/memory";
 import { cardForPassage, passageId, passageReference, usePassageTexts } from "../../../lib/memory-text";
 import { useAppStore } from "../../../store/useAppStore";
 import { BackButton } from "../../../components/back-button";
+import { useMemoryReviewClock } from "../../../hooks/use-memory-review-clock";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -214,7 +215,8 @@ function ListView({ id, name }: { id: string; name: string }) {
   const memoryDeck = useAppStore((s) => s.memoryDeck);
   const renameMemoryList = useAppStore((s) => s.renameMemoryList);
   const deleteMemoryList = useAppStore((s) => s.deleteMemoryList);
-  const cards = sortDeck(memoryDeck.filter((c) => c.collections.includes(id)));
+  const now = useMemoryReviewClock(memoryDeck);
+  const cards = sortDeck(memoryDeck.filter((c) => c.collections.includes(id)), now);
   const [menuFor, setMenuFor] = useState<MemoryCard | null>(null);
   const [renaming, setRenaming] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -245,14 +247,21 @@ function ListView({ id, name }: { id: string; name: string }) {
           </Pressable>
           <TogetherButton from={id} label={name} />
           <View className="mt-5" style={{ gap: 8 }}>
-            {cards.map((card) => (
-              <DeckRow
-                key={card.id}
-                card={card}
-                onMenu={() => setMenuFor(card)}
-                onPress={() => router.push({ pathname: "/memory/review", params: { mode: "practice", ids: card.id } })}
-              />
-            ))}
+            {cards.map((card) => {
+              const due = isDue(card, now);
+              return (
+                <DeckRow
+                  key={card.id}
+                  card={card}
+                  now={now}
+                  reviewOnPress={due}
+                  onMenu={() => setMenuFor(card)}
+                  onPress={() => router.push({
+                    pathname: "/memory/review", params: { mode: due ? "review" : "practice", ids: card.id },
+                  })}
+                />
+              );
+            })}
           </View>
         </>
       )}

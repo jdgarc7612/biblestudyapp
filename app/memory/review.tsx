@@ -214,7 +214,9 @@ function MemorySession({ params }: { params: SessionParams }) {
   }, [isComplete, kind, history, queue.length, focusedReview, awardPerfectRecallBonus, markMemoryReviewDone]);
 
   const close = () => (router.canGoBack() ? router.back() : router.replace({ pathname: "/study", params: { section: "memory" } }));
-  const done = () => router.dismissTo({ pathname: "/study", params: { section: "memory" } });
+  const done = () => focusedReview
+    ? close()
+    : router.dismissTo({ pathname: "/study", params: { section: "memory" } });
   const leavingForHelp = () => {
     markHelp();
     if (!checked && method === "flashcard") setAttempt((a) => a + 1);
