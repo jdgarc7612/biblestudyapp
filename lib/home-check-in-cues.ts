@@ -2,7 +2,8 @@ export type CheckInKind = "nudge" | "prayer";
 export type CheckInEvents = Record<CheckInKind, string | null>;
 
 export const CHECK_IN_SETTLE_MS = 480;
-export const CHECK_IN_DURATION_MS: Record<CheckInKind, number> = { nudge: 900, prayer: 740 };
+export const CHECK_IN_DURATION_MS: Record<CheckInKind, number> = { nudge: 1280, prayer: 1120 };
+const MAX_CHECK_IN_RECEIPTS = 96;
 export const CHECK_IN_BITS = { nudge: 1, prayer: 2 } as const;
 const KINDS = ["nudge", "prayer"] as const;
 
@@ -27,11 +28,15 @@ export function nextCheckInCue(events: CheckInEvents, visible: number, seen: rea
   return null;
 }
 
+export function rememberCompletedCheckIn(seen: string[], key: string): string[] {
+  return seen.includes(key) ? seen : [...seen, key].slice(-MAX_CHECK_IN_RECEIPTS);
+}
+
 /** Device-only receipts. No prayer or nudge text is stored. */
 export function readCheckInReceipts(value: string | null): string[] {
   try {
     const rows: unknown = JSON.parse(value ?? "[]");
-    return Array.isArray(rows) ? rows.filter((row): row is string => typeof row === "string").slice(-96) : [];
+    return Array.isArray(rows) ? rows.filter((row): row is string => typeof row === "string").slice(-MAX_CHECK_IN_RECEIPTS) : [];
   } catch {
     return [];
   }
