@@ -11,6 +11,8 @@ import { PassagePicker } from "../components/study/passage-picker";
 import { serifFont } from "../constants/fonts";
 import { growHref } from "../constants/nav";
 import { useBack } from "../hooks/use-back";
+import { useAccount } from "../lib/auth/account";
+import { recordHomeNudgeCompletion } from "../lib/home-nudge-completion";
 import { getBook } from "../lib/bible";
 import type { JournalVerse } from "../lib/journal";
 import { getLiveItSuggestion, LIVE_IT_TEXT_LIMIT } from "../lib/live-it";
@@ -39,7 +41,7 @@ function chapterVerse(book?: string, chapter?: string): JournalVerse | null {
 export default function NudgeScreen() {
   const router = useRouter();
   const back = useBack(growHref("pray"));
-  const { id, book, chapter, saved, outcome, live } = useLocalSearchParams<{ id?: string; book?: string; chapter?: string; saved?: string; outcome?: string; live?: string }>();
+  const { id, book, chapter, saved, outcome, live, fromHome } = useLocalSearchParams<{ id?: string; book?: string; chapter?: string; saved?: string; outcome?: string; live?: string; fromHome?: string }>();
   const step = useAppStore((s) => (id ? getSavedStep(s, id) : undefined));
   const source = getLiveItSuggestion(live);
   const liveIt = !!live || isLiveItStepId(id);
@@ -305,6 +307,10 @@ export default function NudgeScreen() {
                         onPress={() => {
                           saveText();
                           setStepStatus(id!, "acted", note);
+                          if (fromHome === "1" && id && step?.origin === "nudge"
+                            && useAppStore.getState().walkSteps[id]?.status === "acted") {
+                            recordHomeNudgeCompletion(useAccount.getState().user?.id ?? "guest", id);
+                          }
                           setDoing(false);
                         }}
                         className="flex-1 flex-row items-center justify-center rounded-2xl py-3 active:opacity-80"

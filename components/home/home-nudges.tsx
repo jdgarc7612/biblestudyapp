@@ -1,12 +1,14 @@
-import { useIsFocused } from "@react-navigation/native";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { useFocusEffect, useIsFocused } from "@react-navigation/native";
 import { useRouter } from "expo-router";
-import { useEffect, useState } from "react";
-import { AppState, Pressable, Text, View } from "react-native";
+import { useCallback, useEffect, useState } from "react";
+import { AccessibilityInfo, AppState, Platform, Pressable, Text, View } from "react-native";
 
 import { serifFont } from "../../constants/fonts";
 import { growHref } from "../../constants/nav";
 import { useAccount } from "../../lib/auth/account";
 import { checkInCueKey, type CheckInKind } from "../../lib/home-check-in-cues";
+import { takeHomeNudgeCompletion } from "../../lib/home-nudge-completion";
 import { setNudgeReminder } from "../../lib/nudge-lock-screen";
 import { snoozeAt } from "../../lib/nudge-reminders";
 import { homeNudgeCard, isFinished, type WalkStep, type WalkStepItem } from "../../lib/nudges";
@@ -24,15 +26,31 @@ type CueProps = { reportCue: (kind: CheckInKind, key: string | null) => void; pl
 
 export function HomeNudges(cue: CueProps) {
   const account = useAccount((state) => state.user?.id ?? "guest");
-  return <HomeNudgeCards key={account} {...cue} />;
+  return <HomeNudgeCards key={account} account={account} {...cue} />;
 }
 
-function HomeNudgeCards({ reportCue, playingKey }: CueProps) {
+function HomeNudgeCards({ account, reportCue, playingKey }: CueProps & { account: string }) {
   const router = useRouter();
   const steps = useAppStore((state) => state.walkSteps);
   const liveItSteps = useAppStore((state) => state.liveItSteps);
   const setStepStatus = useAppStore((state) => state.setStepStatus);
   const [letGo, setLetGo] = useState<WalkStepItem | null>(null);
+  const [completed, setCompleted] = useState(false);
+  useFocusEffect(useCallback(() => {
+    const id = takeHomeNudgeCompletion(account);
+    const { walkSteps, liveItSteps } = useAppStore.getState();
+    const step = id ? walkSteps[id] : undefined;
+    const at = Date.now();
+    if (!step || step.deleted || step.status !== "acted" || homeNudgeCard(walkSteps, at).kind !== "prompt"
+      || homeNudgeCard(liveItSteps, at).kind === "check-in") return;
+    setCompleted(true);
+    if (Platform.OS === "ios") AccessibilityInfo.announceForAccessibility("Nudge marked done");
+    const timer = setTimeout(() => setCompleted(false), 3500);
+    return () => {
+      clearTimeout(timer);
+      setCompleted(false);
+    };
+  }, [account]));
   const now = useReminderDisplayClock(steps);
   const nudge = homeNudgeCard(steps, now);
   const readingStep = homeNudgeCard(liveItSteps, now);
@@ -46,7 +64,7 @@ function HomeNudgeCards({ reportCue, playingKey }: CueProps) {
     return () => reportCue("nudge", null);
   }, [reportCue, cueKey]);
   const open = (step: WalkStepItem, outcome?: "did" | "later") => router.push({
-    pathname: "/nudge", params: { id: step.id, ...(outcome ? { outcome } : {}) },
+    pathname: "/nudge", params: { id: step.id, ...(step.origin === "nudge" ? { fromHome: "1" } : {}), ...(outcome ? { outcome } : {}) },
   });
 
   const checkIn = (step: WalkStepItem, personal: boolean) => {
@@ -109,16 +127,28 @@ function HomeNudgeCards({ reportCue, playingKey }: CueProps) {
       ) : null}
 
       {liveItDue ? checkIn(liveItDue, false) : !nudgeDue && nudge.kind === "prompt" ? (
-        <View className={`${CARD} px-4 py-4 mt-4`}>
-          <Text className="text-[15px] leading-6 text-gray-800 dark:text-gray-100">Felt a nudge? Save it.</Text>
+        completed ? (
+          <View className={`${CARD} mt-4 min-h-[52px] flex-row items-center gap-2.5 px-3 py-2`}>
+            <View aria-hidden className="h-7 w-7 items-center justify-center rounded-full bg-[#F7E9D7] dark:bg-[#47301E]">
+              <Text className={`text-[16px] font-bold ${WARM_TEXT}`}>✓</Text>
+            </View>
+            <Text className="flex-1 text-[14px] font-semibold text-gray-800 dark:text-gray-100" accessibilityLiveRegion="polite">
+              Nudge marked done
+            </Text>
+          </View>
+        ) : (
           <Pressable
             onPress={() => router.push("/nudge")}
             accessibilityRole="button"
-            className={`self-start mt-2 rounded-full px-4 bg-[#895626] ${BUTTON}`}
+            className={`${CARD} mt-4 min-h-[52px] flex-row items-center gap-2.5 px-3 py-2 active:opacity-65`}
           >
-            <Text className="text-[14px] font-semibold text-white">Save a nudge</Text>
+            <NudgeCheckInIcon />
+            <Text className="flex-1 text-[14px] font-semibold text-gray-800 dark:text-gray-100">Save a nudge</Text>
+            <View aria-hidden className="text-gray-500 dark:text-gray-400">
+              <Ionicons name="chevron-forward" size={16} color="#8993A4" />
+            </View>
           </Pressable>
-        </View>
+        )
       ) : null}
     </>
   );
