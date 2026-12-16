@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "../../components/safe-area-view";
 
 import { BackButton } from "../../components/back-button";
@@ -73,6 +73,10 @@ export default function HomeScreen() {
 
 function HomeContent({ dateKey }: { dateKey: string }) {
   const router = useRouter();
+  const { width, fontScale } = useWindowDimensions();
+  const [headerWidth, setHeaderWidth] = useState<number | null>(null);
+  // Leave the full row to the greeting when the controls would squeeze its text.
+  const stackGreeting = (headerWidth ?? width - 40) < 440 * Math.max(1, fontScale);
   const account = useAccount((state) => state.user?.id ?? "guest");
   const currentReadStreak = useAppStore((s) => s.currentReadStreak);
   const currentMemoryStreak = useAppStore((s) => s.currentMemoryStreak);
@@ -110,6 +114,11 @@ function HomeContent({ dateKey }: { dateKey: string }) {
     statsWereVisible.current = visible;
     setStatsVisible(visible);
   };
+  const greeting = (
+    <Text accessibilityRole="header" style={serifTitle} className="text-[30px] leading-10 text-gray-900 dark:text-white mt-0.5">
+      {getGreeting()}
+    </Text>
+  );
   const daily = getVerseOfTheDay(new Date(`${dateKey}T12:00:00`));
   const today = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
 
@@ -376,34 +385,36 @@ function HomeContent({ dateKey }: { dateKey: string }) {
         >
           <BackButton onlyAfterLink className="self-start -ml-1 mb-3" />
           <View
-            className="flex-row items-start justify-between mb-6"
+            className="mb-6"
             style={{ zIndex: 10 }}
             onLayout={(event) => {
               headerTop.current = event.nativeEvent.layout.y;
+              setHeaderWidth(event.nativeEvent.layout.width);
               syncStatsVisibility();
             }}
           >
-            <View className="flex-1">
-              <Text className="text-sm font-medium text-gray-500 dark:text-gray-400">{today}</Text>
-              <Text style={serifTitle} className="text-[30px] leading-10 text-gray-900 dark:text-white mt-0.5">
-                {getGreeting()}
-              </Text>
-            </View>
-            <View className="items-end" style={{ zIndex: 10 }}>
-              <View className="flex-row items-center mt-0.5" style={{ gap: 8 }}>
-                <NudgeButton />
-                <HomeStatsPill key={account} day={dateKey} read={readStreak} memory={memoryStreak}
-                  tokens={tokenBalance} inView={statsVisible} expanded={statsKey} onPress={() => setStatsKey((v) => !v)} />
+            <View className="flex-row items-start justify-between" style={{ gap: 12, zIndex: 10 }}>
+              <View className="flex-1">
+                <Text className="text-sm font-medium text-gray-500 dark:text-gray-400">{today}</Text>
+                {!stackGreeting ? greeting : null}
               </View>
-              {statsKey ? (
-                <StatsDetails
-                  readStreak={readStreak}
-                  memoryStreak={memoryStreak}
-                  tokens={tokenBalance}
-                  onClose={() => setStatsKey(false)}
-                />
-              ) : null}
+              <View className="items-end" style={{ zIndex: 10 }}>
+                <View className="flex-row items-center mt-0.5" style={{ gap: 8 }}>
+                  <NudgeButton />
+                  <HomeStatsPill key={account} day={dateKey} read={readStreak} memory={memoryStreak}
+                    tokens={tokenBalance} inView={statsVisible} expanded={statsKey} onPress={() => setStatsKey((v) => !v)} />
+                </View>
+                {statsKey ? (
+                  <StatsDetails
+                    readStreak={readStreak}
+                    memoryStreak={memoryStreak}
+                    tokens={tokenBalance}
+                    onClose={() => setStatsKey(false)}
+                  />
+                ) : null}
+              </View>
             </View>
+            {stackGreeting ? greeting : null}
           </View>
 
           <StorageNotice />
