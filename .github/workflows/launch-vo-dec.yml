@@ -1,0 +1,29 @@
+name: Launch video voiceover (Dec recut)
+on:
+  push:
+    branches: [claude/project-thread-54wb8h]
+    paths: [scripts/launch-vo-dec/**, .github/workflows/launch-vo-dec.yml]
+permissions:
+  contents: write
+jobs:
+  vo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GOOGLE_TTS_SA_KEY }}
+      - run: pip install -q faster-whisper
+      - run: node scripts/launch-vo-dec/tts.mjs
+      - run: python scripts/launch-vo-dec/check.py
+      - name: Commit
+        run: |
+          rm -f gha-creds-*.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add marketing-tmp/vo-dec
+          git commit -m "Launch video recut voiceover takes [skip ci]" && git push || echo "nothing to commit"
