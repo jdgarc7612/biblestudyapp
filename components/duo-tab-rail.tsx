@@ -15,10 +15,13 @@ export function DuoTabRail({
   layout,
   dark,
   colors,
+  hidden = [],
 }: BottomTabBarProps & {
   layout: DuoLayout;
   dark: boolean;
   colors: { active: string; inactive: string };
+  /** Tabs turned off in the tab bar settings (lib/tab-bar.ts). */
+  hidden?: string[];
 }) {
   const edge = layout.tabs === "left" ? { borderRightWidth: 1 } : { borderLeftWidth: 1 };
   return (
@@ -36,6 +39,7 @@ export function DuoTabRail({
       }}
     >
       {state.routes.map((route, index) => {
+        if (hidden.includes(route.name)) return null;
         const { options } = descriptors[route.key];
         const focused = state.index === index;
         const color = focused ? colors.active : colors.inactive;

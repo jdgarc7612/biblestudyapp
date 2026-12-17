@@ -190,6 +190,15 @@ export default function RootLayout() {
           <Stack.Screen name="friends/blocked" />
           <Stack.Screen name="friends/[id]" />
           <Stack.Screen name="together/join" />
+          <Stack.Screen name="account" />
+          <Stack.Screen name="tab-bar" />
+          <Stack.Screen name="church/find" />
+          <Stack.Screen name="church/add" />
+          <Stack.Screen name="church/[id]" />
+          <Stack.Screen name="church/staff" />
+          <Stack.Screen name="circles/start" />
+          <Stack.Screen name="circles/[id]" />
+          <Stack.Screen name="circles/check-in" />
         </Stack.Protected>
         <Stack.Protected guard={gate !== "not-invited"}>
           <Stack.Screen name="sign-in" options={{ presentation: "modal" }} />
@@ -197,6 +206,8 @@ export default function RootLayout() {
         <Stack.Screen name="privacy" />
         <Stack.Screen name="terms" />
         <Stack.Screen name="auth-callback" />
+        {/* A parent's OK for a circle opens from an email, with no sign-in. */}
+        <Stack.Screen name="parent-ok" />
       </Stack>
       <ConsentBanner />
       <AiConsentSheet />

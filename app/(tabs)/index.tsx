@@ -9,6 +9,7 @@ import { writeParams } from "../../components/journal/journal-card";
 import { growHref } from "../../constants/nav";
 import { AI_PURPLE } from "../../constants/ai";
 import { serifTitle } from "../../constants/fonts";
+import { HomeCircleCard } from "../../components/circles/circle-card";
 import { CARD, GrowList, GrowRow, KICKER, type IconColor } from "../../components/grow/ui";
 import { useSettled } from "../../hooks/use-nudge-tip";
 import { chapterTitle, getBook } from "../../lib/bible";
@@ -421,6 +422,8 @@ function HomeContent({ dateKey }: { dateKey: string }) {
           <RestoreStreakCard today={dateKey} />
 
           {card}
+
+          <HomeCircleCard />
 
           {weakest && hero !== "memory" ? (
             <KeepStreakCard streak={memoryStreak} reference={weakest.verseReference} onPractice={practiceWeakest} />

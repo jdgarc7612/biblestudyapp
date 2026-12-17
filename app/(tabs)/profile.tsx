@@ -1,16 +1,18 @@
 import { useFocusEffect, useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "../../components/safe-area-view";
 
 import { AppearancePicker } from "../../components/appearance-picker";
+import { ChurchName } from "../../components/church/church-ui";
+import { CircleCard } from "../../components/circles/circle-card";
 import { JourneyCard } from "../../components/friends/journey-card";
 import { ActivityRow } from "../../components/friends/shared-activity";
 import { MyAvatar } from "../../components/friends/my-avatar";
 import { CARD, GrowList, GrowRow } from "../../components/grow/ui";
 import { TranslationSheet } from "../../components/read/translation-picker";
-import { deleteAccount, signOut, useAccount } from "../../lib/auth/account";
+import { useAccount } from "../../lib/auth/account";
 import { useBetaGate } from "../../lib/auth/beta-gate";
 import { TRANSLATIONS } from "../../lib/bible";
 import { localDateString } from "../../lib/date";
@@ -21,6 +23,10 @@ import { getSyncStatus, onSyncStatus, SyncStatus } from "../../lib/sync";
 import { useAppStore } from "../../store/useAppStore";
 import { BackButton } from "../../components/back-button";
 import { useBadges } from "../../hooks/use-badges";
+import { refreshMyAccount, useMyAccount } from "../../lib/account-profile";
+import { refreshMyChurch, useMyChurch } from "../../lib/churches";
+import { refreshCircles, useCircles } from "../../lib/circles";
+import { shareText, webAppUrl } from "../../lib/share";
 import { serifTitle } from "../../constants/fonts";
 
 
@@ -88,101 +94,6 @@ function Divider() {
   return <View className="h-px bg-gray-100 dark:bg-gray-700/60 ml-11" />;
 }
 
-function ConfirmDeleteSheet({
-  visible,
-  onCancel,
-  onConfirm,
-  busy,
-  error,
-}: {
-  visible: boolean;
-  onCancel: () => void;
-  onConfirm: () => void;
-  busy: boolean;
-  error: string | null;
-}) {
-  return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onCancel}>
-      <Pressable className="flex-1 justify-end" style={{ backgroundColor: "#00000066" }} onPress={onCancel}>
-        <Pressable className="bg-white dark:bg-gray-900 rounded-t-3xl px-6 pt-5" style={{ paddingBottom: 36 }}>
-          <View className="self-center w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700 mb-5" />
-          <Text className="text-lg font-bold text-gray-900 dark:text-white mb-2">Delete your account?</Text>
-          <Text className="text-sm text-gray-500 dark:text-gray-400 leading-5 mb-6">
-            This permanently deletes your account and everything saved to it: your notes, study
-            answers, memory verses, streaks, badges and tokens. It also clears them from this device. This can&apos;t be undone.
-          </Text>
-          {error && <Text className="text-sm text-red-600 dark:text-red-400 mb-3">{error}</Text>}
-          <Pressable
-            onPress={onConfirm}
-            disabled={busy}
-            className="items-center justify-center rounded-2xl active:opacity-80"
-            style={{ height: 50, backgroundColor: "#DC2626" }}
-          >
-            {busy ? (
-              <ActivityIndicator color="#FFFFFF" />
-            ) : (
-              <Text className="text-base font-semibold text-white">Delete account</Text>
-            )}
-          </Pressable>
-          <Pressable onPress={onCancel} className="items-center justify-center mt-2" style={{ height: 48 }}>
-            <Text className="text-base font-semibold text-gray-500 dark:text-gray-400">Keep my account</Text>
-          </Pressable>
-        </Pressable>
-      </Pressable>
-    </Modal>
-  );
-}
-
-/** Shown when sign-out stopped because this device's latest changes didn't reach the account. */
-function UnsavedSignOutSheet({
-  visible,
-  onCancel,
-  onRetry,
-  onForce,
-  busy,
-}: {
-  visible: boolean;
-  onCancel: () => void;
-  onRetry: () => void;
-  onForce: () => void;
-  busy: boolean;
-}) {
-  return (
-    <Modal visible={visible} transparent animationType="slide" onRequestClose={onCancel}>
-      <Pressable className="flex-1 justify-end" style={{ backgroundColor: "#00000066" }} onPress={onCancel}>
-        <Pressable className="bg-white dark:bg-gray-900 rounded-t-3xl px-6 pt-5" style={{ paddingBottom: 36 }}>
-          <View className="self-center w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700 mb-5" />
-          <Text className="text-lg font-bold text-gray-900 dark:text-white mb-2">Not saved yet</Text>
-          <Text className="text-sm text-gray-500 dark:text-gray-400 leading-5 mb-6">
-            Your latest changes haven&apos;t reached your account yet. Check your connection and try
-            again. If you sign out anyway, those changes will be cleared from this device.
-          </Text>
-          <Pressable
-            onPress={onRetry}
-            disabled={busy}
-            className="items-center justify-center rounded-2xl active:opacity-80"
-            style={{ height: 50, backgroundColor: "#4A6FA5" }}
-          >
-            {busy ? (
-              <ActivityIndicator color="#FFFFFF" />
-            ) : (
-              <Text className="text-base font-semibold text-white">Try again</Text>
-            )}
-          </Pressable>
-          <Pressable
-            onPress={onForce}
-            disabled={busy}
-            className="items-center justify-center mt-2"
-            style={{ height: 48 }}
-          >
-            <Text className="text-base font-semibold text-red-600 dark:text-red-400">Sign out anyway</Text>
-          </Pressable>
-        </Pressable>
-      </Pressable>
-    </Modal>
-  );
-}
-
 export default function ProfileScreen() {
   const router = useRouter();
   const user = useAccount((s) => s.user);
@@ -193,10 +104,11 @@ export default function ProfileScreen() {
   const [editingName, setEditingName] = useState(false);
   const [draftName, setDraftName] = useState("");
   const [translationOpen, setTranslationOpen] = useState(false);
-  const [confirmDelete, setConfirmDelete] = useState(false);
-  const [busy, setBusy] = useState<null | "signout" | "delete">(null);
-  const [unsaved, setUnsaved] = useState(false);
-  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [shareNote, setShareNote] = useState<string | null>(null);
+  const account = useMyAccount((s) => s.account);
+  const church = useMyChurch((s) => s.church);
+  const circles = useCircles((s) => s.circles);
+  const tabBar = useAppStore((s) => s.tabBar);
   const displayName = useAppStore((state) => state.displayName);
   const tokenBalance = useAppStore((state) => state.tokenBalance);
   const currentReadStreak = useAppStore((state) => state.currentReadStreak);
@@ -256,20 +168,27 @@ export default function ProfileScreen() {
     if (name) setDisplayName(name);
     setEditingName(false);
   };
-  const handleSignOut = async (force = false) => {
-    setBusy("signout");
-    const result = await signOut({ force });
-    setBusy(null);
-    setUnsaved(result === "unsaved");
+  // Your circle, church and About line come from the account, so look again each visit.
+  useFocusEffect(
+    useCallback(() => {
+      if (!user) return;
+      void refreshMyAccount();
+      void refreshMyChurch();
+      void refreshCircles();
+    }, [user])
+  );
+  const circle = (circles ?? []).find((c) => c.status !== "invited") ?? (circles ?? [])[0] ?? null;
+  const joinedOn = user?.createdAt ? new Date(user.createdAt) : null;
+  const joined =
+    joinedOn && !Number.isNaN(joinedOn.getTime())
+      ? `joined ${joinedOn.toLocaleDateString("en-US", { month: "short", year: "numeric" })}`
+      : null;
+  const shareProfile = async () => {
+    if (!myProfile) return;
+    const r = await shareText(`Add me as a friend on Omeora, a Bible app: @${myProfile.username}\n${webAppUrl("/friends")}`);
+    setShareNote(r === "copied" ? "Copied. Paste it in a text to a friend." : null);
   };
-  const handleDelete = async () => {
-    setDeleteError(null);
-    setBusy("delete");
-    const problem = await deleteAccount();
-    setBusy(null);
-    if (problem) setDeleteError(problem);
-    else setConfirmDelete(false);
-  };
+  const tabNames: Record<string, string> = { read: "Read", study: "Grow", ai: "Ask Ora", circles: "Circles" };
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
@@ -319,9 +238,66 @@ export default function ProfileScreen() {
             )}
             <Text className="text-sm text-gray-400 dark:text-gray-400" numberOfLines={1}>
               {myProfile ? `@${myProfile.username}` : user ? "Signed in" : "Guest · saved on this device only"}
+              {myProfile && joined ? ` · ${joined}` : ""}
             </Text>
+            {church ? (
+              <Pressable
+                onPress={() => router.push(`/church/${church.id}`)}
+                accessibilityRole="link"
+                className="flex-row items-center mt-1 self-start active:opacity-70"
+                style={{ gap: 5 }}
+              >
+                <Ionicons name="business-outline" size={13} color="#8A6A44" />
+                <ChurchName church={church} className="text-[13px] font-medium text-[#8A6A44] dark:text-[#D6B68E] flex-shrink" />
+              </Pressable>
+            ) : null}
           </View>
         </View>
+        {account?.bio ? (
+          <Text className="text-[15px] leading-[22px] text-gray-700 dark:text-gray-300 -mt-2 mb-4">{account.bio}</Text>
+        ) : null}
+        {user ? (
+          <View className="flex-row mb-6" style={{ gap: 10 }}>
+            <Pressable
+              onPress={() => router.push("/account")}
+              accessibilityRole="button"
+              className="flex-1 items-center justify-center rounded-xl py-2.5 bg-[#F4F5F7] dark:bg-[#1C2433] active:opacity-70"
+            >
+              <Text className="text-[14px] font-semibold text-gray-900 dark:text-white">Edit profile</Text>
+            </Pressable>
+            {myProfile ? (
+              <Pressable
+                onPress={() => void shareProfile()}
+                accessibilityRole="button"
+                className="flex-1 items-center justify-center rounded-xl py-2.5 bg-[#F4F5F7] dark:bg-[#1C2433] active:opacity-70"
+              >
+                <Text className="text-[14px] font-semibold text-gray-900 dark:text-white">Share profile</Text>
+              </Pressable>
+            ) : null}
+          </View>
+        ) : null}
+        {shareNote ? <Text className="text-[13px] text-gray-500 dark:text-gray-400 -mt-4 mb-4">{shareNote}</Text> : null}
+
+        {circle ? (
+          <CircleCard
+            circle={circle}
+            link={
+              (circles ?? []).length > 1
+                ? { label: "All circles", onPress: () => router.push("/circles") }
+                : { label: "Start another", onPress: () => router.push("/circles/start") }
+            }
+          />
+        ) : myProfile ? (
+          <GrowList label="Circles">
+            <GrowRow
+              icon="people-circle-outline"
+              color="rose"
+              title="Start a circle"
+              sub="A few friends who check in each week and pray for each other"
+              onPress={() => router.push("/circles")}
+            />
+          </GrowList>
+        ) : null}
 
         {photoError ? (
           <Text className="text-[13px] text-red-600 dark:text-red-400 -mt-3 mb-4" accessibilityLiveRegion="polite">
@@ -390,6 +366,12 @@ export default function ProfileScreen() {
         <View className="mt-2">
           <SectionLabel>Settings</SectionLabel>
           <View className={`${CARD} mb-6`}>
+            {user ? (
+              <>
+                <SettingsRow icon="person-circle-outline" label="Account and privacy" onPress={() => router.push("/account")} />
+                <Divider />
+              </>
+            ) : null}
             <SettingsRow
               icon="book-outline"
               label="Translation"
@@ -406,6 +388,13 @@ export default function ProfileScreen() {
               </View>
               <AppearancePicker />
             </View>
+            <Divider />
+            <SettingsRow
+              icon="apps-outline"
+              label="Tab bar"
+              value={tabBar.map((t) => tabNames[t]).join(", ")}
+              onPress={() => router.push("/tab-bar")}
+            />
           </View>
 
           {isTestOrganizer && (
@@ -469,26 +458,8 @@ export default function ProfileScreen() {
                   </Text>
                 </View>
                 <Divider />
-                <SettingsRow
-                  icon="log-out-outline"
-                  label="Sign out"
-                  onPress={() => void handleSignOut()}
-                  busy={busy === "signout"}
-                />
-                <Divider />
-                <SettingsRow
-                  icon="trash-outline"
-                  label="Delete account"
-                  danger
-                  onPress={() => {
-                    setDeleteError(null);
-                    setConfirmDelete(true);
-                  }}
-                />
+                <SettingsRow icon="log-out-outline" label="Sign out or delete account" onPress={() => router.push("/account")} />
               </View>
-              <Text className="text-xs text-gray-400 dark:text-gray-400 mt-3 leading-5">
-                Signing out keeps your progress in your account and clears it from this device.
-              </Text>
             </>
           ) : (
             <View className={`${CARD} px-5 py-5`}>
@@ -517,20 +488,6 @@ export default function ProfileScreen() {
         </View>
       </ScrollView>
       <TranslationSheet visible={translationOpen} onClose={() => setTranslationOpen(false)} />
-      <UnsavedSignOutSheet
-        visible={unsaved}
-        onCancel={() => setUnsaved(false)}
-        onRetry={() => void handleSignOut()}
-        onForce={() => void handleSignOut(true)}
-        busy={busy === "signout"}
-      />
-      <ConfirmDeleteSheet
-        visible={confirmDelete}
-        onCancel={() => setConfirmDelete(false)}
-        onConfirm={handleDelete}
-        busy={busy === "delete"}
-        error={deleteError}
-      />
     </SafeAreaView>
   );
 }

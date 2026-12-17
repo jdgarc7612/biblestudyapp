@@ -60,6 +60,7 @@ import {
   type ReadingThemeId,
 } from "../lib/reading-prefs";
 import { DEFAULT_APPEARANCE, normalizeAppearance, type Appearance } from "../lib/appearance";
+import { DEFAULT_TABS, normalizeTabs, type MiddleTab } from "../lib/tab-bar";
 import type { HomeGoal } from "../lib/home-goal";
 import {
   canFinish,
@@ -222,6 +223,9 @@ interface AppState {
   setLiveItCard: (on: boolean) => void;
   /** Dark, light or Auto (lib/appearance.ts). This device only. */
   appearance: Appearance;
+  /** The tabs between Home and Profile (lib/tab-bar.ts). This device only. */
+  tabBar: MiddleTab[];
+  setTabBar: (tabs: MiddleTab[]) => void;
   /** The reading theme in use (lib/reading-prefs.ts). Synced. */
   readingTheme: ReadingThemeId;
   /** Reading themes bought in the Rewards Shop. Synced. */
@@ -524,6 +528,7 @@ export const useAppStore = create<AppState>()(
       chapterQuickCheck: true,
       liveItCard: true,
       appearance: DEFAULT_APPEARANCE,
+      tabBar: DEFAULT_TABS,
       readingTheme: "default",
       ownedReadingThemes: [],
       homeGoal: null,
@@ -756,6 +761,7 @@ export const useAppStore = create<AppState>()(
       setLiveItCard: (on) => set({ liveItCard: on }),
       setChapterQuickCheck: (on) => set({ chapterQuickCheck: on }),
       setAppearance: (appearance) => set({ appearance: normalizeAppearance(appearance) }),
+      setTabBar: (tabs) => set({ tabBar: normalizeTabs(tabs) }),
       setReadingTheme: (id) => {
         const theme = getReadingTheme(id);
         if (theme.cost > 0 && !get().ownedReadingThemes.includes(theme.id)) return;
@@ -1341,6 +1347,7 @@ export const useAppStore = create<AppState>()(
         }
         // Light or dark belongs to the device, not the account, so it stays after signing out.
         delete (data as Record<string, unknown>).appearance;
+        delete (data as Record<string, unknown>).tabBar;
         set(data);
       },
       };

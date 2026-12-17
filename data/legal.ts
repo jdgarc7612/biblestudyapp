@@ -10,7 +10,7 @@
  */
 
 export const LEGAL_DRAFT = false;
-export const LEGAL_UPDATED = "December 9, 2026";
+export const LEGAL_UPDATED = "December 17, 2026";
 /** Temporary until the app has its own address. */
 export const CONTACT_EMAIL = "hello@omeora.com";
 /** Who runs Omeora. */
@@ -61,6 +61,22 @@ export const PRIVACY: LegalSection[] = [
       "When you do a guided study with a group, its members see which days you've finished, the answers you choose to share with the group, and the prayer requests you add. Your other answers, notes and journal stay private.",
       "If you turn on Share my activity, your friends see your highlights, the guided study days you finish and the verses you add to memorize, for 30 days. Never your notes, answers, journal, prayers, nudges, Reflect answers or Live It steps. Turning it off removes what you shared.",
       "If you block someone, they can't find you, send you requests or join a study with you, and they aren't told. If you report someone, we keep the report, including the words reported, so we can review it, even if either account is later deleted.",
+      "If you add an About line, your friends see it. If you add your birthday, nobody else ever sees it. We use it only to keep Circles in one age group and to ask a parent's OK for anyone under 18.",
+    ],
+  },
+  {
+    heading: "Your church",
+    body: [
+      "If you pick your church, we keep which church it is. If you choose to show yourself on its page, other members can see your username and name there and send you a friend request. You can hide yourself or leave the church anytime.",
+      "When you add a church, we keep its name, address, place on the map and website. Church places on the map come from OpenStreetMap, and looking up a city sends what you typed to OpenStreetMap's search.",
+      "If you claim a church page as staff, we keep the email you used and send it a code. Staff see the church's leaders and staff list and can add a logo.",
+    ],
+  },
+  {
+    heading: "Circles",
+    body: [
+      "Everyone in a circle sees the check-ins and prayer requests shared in it, and who has checked in that week. Nothing from a circle shows anywhere else. If you leave a circle, what you shared there is deleted.",
+      "If someone under 18 asks to join a circle, we keep the parent or guardian email they enter and send that person a private link to say OK or no. The parent sees the circle's name, who's in it and its commitments, never what anyone shares.",
     ],
   },
   {
@@ -117,6 +133,8 @@ export const PRIVACY: LegalSection[] = [
     heading: "Who helps us run Omeora",
     body: [
       "• Supabase stores accounts, synced study, test activity and feedback.",
+      "• Resend sends the emails for church staff codes and parent OKs.",
+      "• OpenStreetMap shows church places and maps, and finds the city you type.",
       "• Cloudflare runs our Ask Ora server. It sees your IP address, which we use only to slow down floods of requests.",
       "• Anthropic writes Ask Ora answers, study hints, reflections and verse suggestions.",
       "• For services used to host the public website or manage early access, see the separate website privacy notice.",
@@ -129,7 +147,7 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "Deleting your data",
     body: [
-      "You can delete your account anytime in Profile → Delete account. That permanently deletes your email, everything synced to your account, your username, friends and anything you shared with friends or study groups, your recorded activity and any feedback linked to it, and clears it from that device. It can't be undone.",
+      "You can delete your account anytime in Profile → Account and privacy → Delete account. That permanently deletes your email, everything synced to your account, your username, birthday, friends, church connection and anything you shared with friends, study groups or circles, your recorded activity and any feedback linked to it, and clears it from that device. It can't be undone.",
     ],
   },
   {
@@ -175,9 +193,9 @@ export const TERMS: LegalSection[] = [
     ],
   },
   {
-    heading: "Friends and study groups",
+    heading: "Friends, study groups and circles",
     body: [
-      "Be kind. Usernames, names, shared answers and prayer requests must not be offensive, hateful, sexual, threatening or meant to impersonate someone. You can block or report anyone from their name, and we review every report within 24 hours.",
+      "Be kind. Usernames, names, About lines, church pages, check-ins, shared answers and prayer requests must not be offensive, hateful, sexual, threatening or meant to impersonate someone. You can block or report anyone from their name, and we review every report within 24 hours.",
       "We may remove content, change a username, or suspend accounts that break these rules.",
     ],
   },
