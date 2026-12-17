@@ -36,7 +36,7 @@ function base64ToBytes(base64: string): Uint8Array {
 }
 
 /** Opens the photo library. Null if you cancel or the library can't be opened. */
-async function pickSquare(): Promise<Uint8Array | null> {
+export async function pickSquare(): Promise<Uint8Array | null> {
   const picked = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: ["images"],
     allowsEditing: true,

@@ -10,6 +10,8 @@ import { GROW_TAB } from "../../constants/nav";
 import { markTabPress } from "../../hooks/use-back";
 import { useColorScheme } from "../../hooks/use-color-scheme";
 import { useDuo } from "../../hooks/use-duo";
+import { MIDDLE_TABS } from "../../lib/tab-bar";
+import { useAppStore } from "../../store/useAppStore";
 
 const COLORS = {
   active: "#4A6FA5", // soft blue
@@ -23,11 +25,16 @@ export default function TabLayout() {
   // keeps the bottom bar.
   const duo = useDuo();
   const rail = duo && duo.tabs !== "bottom" ? duo : null;
+  // The tabs between Home and Profile are the ones you picked (app/tab-bar.tsx). A tab you turned
+  // off still opens from a link; it just leaves the bar.
+  const picked = useAppStore((s) => s.tabBar);
+  const hidden: string[] = MIDDLE_TABS.filter((t) => !picked.includes(t));
+  const shown = (name: string) => (hidden.includes(name) ? { href: null } : {});
 
   return (
     <Tabs
       tabBar={(props) =>
-        rail ? <DuoTabRail {...props} layout={rail} dark={isDark} colors={COLORS} /> : <BottomTabBar {...props} />
+        rail ? <DuoTabRail {...props} layout={rail} dark={isDark} colors={COLORS} hidden={hidden} /> : <BottomTabBar {...props} />
       }
       // Choosing a tab starts a fresh way back; following a link adds to it (hooks/use-back.ts).
       screenListeners={{ tabPress: markTabPress }}
@@ -74,6 +81,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="read"
         options={{
+          ...shown("read"),
           title: "Read",
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="book" size={size} color={color} />
@@ -83,6 +91,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="study"
         options={{
+          ...shown("study"),
           title: GROW_TAB,
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="leaf" size={size} color={color} />
@@ -92,10 +101,21 @@ export default function TabLayout() {
       <Tabs.Screen
         name="ai"
         options={{
+          ...shown("ai"),
           title: "Ask Ora",
           // Gray like the other tabs until selected, then AI purple.
           tabBarIcon: ({ color, size, focused }) => (
             <Ionicons name="sparkles" size={size} color={focused ? AI_PURPLE : color} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="circles"
+        options={{
+          ...shown("circles"),
+          title: "Circles",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="people" size={size} color={color} />
           ),
         }}
       />

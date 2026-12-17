@@ -158,7 +158,7 @@ export function PersonSheet({
   isFriend?: boolean;
   onClose: () => void;
   /** What's being reported, when it's a shared answer or prayer rather than the person. */
-  report?: { context: "answer" | "prayer"; content: string };
+  report?: { context: "answer" | "prayer" | "checkin"; content: string };
 }) {
   const [step, setStep] = useState<"menu" | "unfriend" | "block" | "report" | "done">("menu");
   const [busy, setBusy] = useState(false);
@@ -198,7 +198,7 @@ export function PersonSheet({
         <>
           <Text className="text-lg font-bold text-gray-900 dark:text-white mb-2" numberOfLines={1}>{name}</Text>
           {report ? (
-            <SheetRow icon="flag-outline" label={`Report this ${report.context}`} onPress={() => setStep("report")} />
+            <SheetRow icon="flag-outline" label={`Report this ${report.context === "checkin" ? "check-in" : report.context}`} onPress={() => setStep("report")} />
           ) : null}
           {isFriend && <SheetRow icon="person-remove-outline" label="Remove friend" onPress={() => setStep("unfriend")} />}
           <SheetRow icon="hand-left-outline" label="Block" onPress={() => setStep("block")} danger />
@@ -233,7 +233,7 @@ export function PersonSheet({
       {step === "report" && (
         <ScrollView keyboardShouldPersistTaps="handled">
           <Text className="text-lg font-bold text-gray-900 dark:text-white mb-1">
-            {report ? `Report this ${report.context}` : `Report ${name}`}
+            {report ? `Report this ${report.context === "checkin" ? "check-in" : report.context}` : `Report ${name}`}
           </Text>
           <Text className="text-sm text-gray-500 dark:text-gray-400 leading-5 mb-3">
             Reports go to the Omeora team, who look at each one within a day. {person.display_name || "They"} won&apos;t know who reported.

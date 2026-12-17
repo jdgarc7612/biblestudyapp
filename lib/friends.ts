@@ -140,9 +140,9 @@ export function friendlyError(error: { code?: string; message?: string } | null 
   return "That didn't go through. Check your connection and try again.";
 }
 
-type Result<T> = { data: T; error: null } | { data: null; error: string };
+export type Result<T> = { data: T; error: null } | { data: null; error: string };
 
-async function call<T>(fn: string, args?: Record<string, unknown>): Promise<Result<T>> {
+export async function call<T>(fn: string, args?: Record<string, unknown>): Promise<Result<T>> {
   const supabase = getSupabase();
   if (!supabase) return { data: null, error: "Sign in to use friends." };
   const { data, error } = await supabase.rpc(fn, args);
@@ -151,11 +151,18 @@ async function call<T>(fn: string, args?: Record<string, unknown>): Promise<Resu
 }
 
 let currentUser: string | null = null;
+const userListeners: ((userId: string | null) => void)[] = [];
+
+/** Lets the church, circle and account stores clear and reload when someone signs in or out. */
+export function onSocialUser(fn: (userId: string | null) => void) {
+  userListeners.push(fn);
+}
 
 /** Called by the account code on sign-in and sign-out. */
 export function setSocialUser(userId: string | null) {
   if (userId === currentUser) return;
   currentUser = userId;
+  for (const fn of userListeners) fn(userId);
   useSocial.setState({ social: null, groups: {}, details: {}, loadedFor: null });
   if (userId) void refreshSocial();
 }
@@ -213,7 +220,7 @@ export async function reportUser(
   userId: string,
   reason: ReportReason,
   note: string,
-  context: "profile" | "answer" | "prayer" = "profile",
+  context: "profile" | "answer" | "prayer" | "checkin" = "profile",
   content: string | null = null
 ) {
   const r = await call<unknown>("report_user", {

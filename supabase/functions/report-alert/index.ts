@@ -21,7 +21,7 @@ const REASONS: Record<string, string> = {
   inappropriate: "Inappropriate content",
   other: "Something else",
 };
-const CONTEXTS: Record<string, string> = { profile: "their profile", answer: "a shared answer", prayer: "a prayer request" };
+const CONTEXTS: Record<string, string> = { profile: "their profile", answer: "a shared answer", prayer: "a prayer request", checkin: "a circle check-in" };
 
 const json = (b: unknown, status = 200) =>
   new Response(JSON.stringify(b), { status, headers: { "Content-Type": "application/json" } });
