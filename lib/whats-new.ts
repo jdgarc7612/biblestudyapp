@@ -32,6 +32,55 @@ export interface WhatsNewRelease {
 
 export const RELEASES: WhatsNewRelease[] = [
   {
+    id: "2026-12-17-circles",
+    date: "2026-12-17",
+    title: "Circles, and your church",
+    items: [
+      {
+        id: "circles",
+        icon: "people-circle-outline",
+        title: "Start a circle",
+        line: "A few friends check in once a week and pray for each other.",
+        href: "/circles",
+      },
+      {
+        id: "find-church",
+        icon: "location-outline",
+        title: "Find your church",
+        line: "Pick it on the map and see who else goes there.",
+        href: "/church/find",
+      },
+      {
+        id: "tab-bar",
+        icon: "apps-outline",
+        title: "Make the tab bar yours",
+        line: "Swap in the tabs you use most, like Circles.",
+        href: "/tab-bar",
+      },
+      {
+        id: "account",
+        icon: "person-circle-outline",
+        title: "Account and privacy",
+        line: "Your photo, About line and birthday, all in one place.",
+        href: "/account",
+      },
+      {
+        id: "quick-checks",
+        icon: "checkmark-done-outline",
+        title: "New Quick Checks",
+        line: "Written for each chapter, with the verse behind every answer.",
+        href: "/read",
+      },
+      {
+        id: "typed-flashcards",
+        icon: "create-outline",
+        title: "Type your flashcards",
+        line: "Type the verse from memory and see what you missed.",
+        href: "/memory",
+      },
+    ],
+  },
+  {
     id: "2026-12-09-reflect",
     date: "2026-12-09",
     title: "Reflect",
