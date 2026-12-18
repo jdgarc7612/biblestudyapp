@@ -34,7 +34,9 @@ export default function FindChurchScreen() {
   const [churches, setChurches] = useState<ChurchCard[] | null>(null);
   const [places, setPlaces] = useState<MapPlace[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [mapDown, setMapDown] = useState(false);
   const seq = useRef(0);
+  const looked = useRef("");
 
   const search = useCallback(async (q: string, at: Near | null) => {
     const n = ++seq.current;
@@ -45,10 +47,10 @@ export default function FindChurchScreen() {
     setChurches(found);
     if (at) {
       setPlaces(null);
-      const map = await mapChurchesNear(at, found);
+      const map = await mapChurchesNear(at, found, q);
       if (n !== seq.current) return;
-      const ql = q.trim().toLowerCase();
-      setPlaces((map ?? []).filter((p) => !ql || p.name.toLowerCase().includes(ql)).slice(0, 8));
+      setMapDown(map === null);
+      setPlaces((map ?? []).slice(0, 8));
     } else setPlaces(null);
   }, []);
 
@@ -64,16 +66,25 @@ export default function FindChurchScreen() {
     setLocating(false);
     if (!at) return setError("Your location isn't available. Type a city or ZIP instead.");
     setWhere("");
+    looked.current = "";
     setNear({ ...at, label: "you" });
   };
 
   const lookUp = async () => {
-    if (!where.trim()) return setNear(null);
+    if (!where.trim()) {
+      looked.current = "";
+      return setNear(null);
+    }
+    if (where.trim() === looked.current) return;
+    looked.current = where.trim();
     setLocating(true);
     setError(null);
     const hit = await findPlace(where);
     setLocating(false);
-    if (!hit) return setError("We couldn't find that place. Try a city and state, or a ZIP.");
+    if (!hit) {
+      looked.current = "";
+      return setError("We couldn't find that place. Try a city and state, or a ZIP.");
+    }
     setNear(hit);
   };
 
@@ -113,7 +124,7 @@ export default function FindChurchScreen() {
                 value={where}
                 onChangeText={setWhere}
                 onSubmitEditing={lookUp}
-                onBlur={() => where.trim() && near?.label !== where && void lookUp()}
+                onBlur={() => where.trim() && void lookUp()}
                 returnKeyType="search"
                 placeholder={near?.label === "you" ? "Near you" : "City or ZIP"}
                 placeholderTextColor={near?.label === "you" ? BLUE : "#9CA3AF"}
@@ -220,19 +231,28 @@ export default function FindChurchScreen() {
               ))}
             </View>
           </View>
+        ) : near && places && (mapDown || query.trim()) ? (
+          <Text className="text-[13px] leading-5 text-gray-500 dark:text-gray-400 mt-6 px-1">
+            {mapDown
+              ? "The map didn't answer just now. Try again in a minute, or add your church by its street address."
+              : `No church on the map near ${near.label === "you" ? "you" : near.label} matches "${query.trim()}". You can add it by its street address.`}
+          </Text>
         ) : null}
 
         <View className={`${CARD} px-4 py-4 mt-7`}>
           <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">Don&apos;t see your church?</Text>
           <Text className="text-[13px] leading-5 text-gray-500 dark:text-gray-400 mt-0.5 mb-2">
-            Add it from the map so it&apos;s tied to a real address.
+            Pick it on the map, or add it by its street address.
           </Text>
           <TextAction
             label="Add your church"
             onPress={() =>
               router.push({
                 pathname: "/church/add",
-                params: near && near.label !== "you" ? { where: where || near.label } : {},
+                params: {
+                  ...(near && near.label !== "you" ? { where: where || near.label } : {}),
+                  ...(query.trim() ? { q: query.trim() } : {}),
+                },
               })
             }
           />

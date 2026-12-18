@@ -287,6 +287,8 @@ export default function AccountScreen() {
               : "Saved once and never shown. It tells Circles whether you're 18 or older, so younger people need a parent's OK to join."}
         </Text>
         {editing === "birthday" ? (
+          // Each field starts from zero width and shares the row. Without that, a web input keeps its
+          // default width and pushes DD and YYYY off the sheet on a wide screen.
           <View className="flex-row" style={{ gap: 10 }}>
             {(
               [
@@ -304,7 +306,7 @@ export default function AccountScreen() {
                 keyboardType="number-pad"
                 accessibilityLabel={key}
                 maxLength={len}
-                style={{ flex: grow }}
+                style={{ flexGrow: grow, flexShrink: 1, flexBasis: 0, minWidth: 0, width: 0 }}
                 className="rounded-xl bg-[#F4F5F7] dark:bg-[#1C2433] px-4 py-3 text-[16px] text-center text-gray-900 dark:text-white"
               />
             ))}

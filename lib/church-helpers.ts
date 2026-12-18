@@ -128,9 +128,47 @@ export function parseOverpass(json: unknown, near: { lat: number; lon: number } 
 }
 
 /** The query for churches within a few miles of a point. */
-export function overpassQuery(lat: number, lon: number, radiusMeters = 16000): string {
+export function overpassQuery(lat: number, lon: number, radiusMeters = 24000): string {
   const around = `around:${Math.round(radiusMeters)},${lat.toFixed(5)},${lon.toFixed(5)}`;
-  return `[out:json][timeout:20];(nwr["amenity"="place_of_worship"]["religion"="christian"](${around});nwr["amenity"="place_of_worship"]["denomination"](${around}););out center tags 120;`;
+  const pow = `nwr["amenity"="place_of_worship"]`;
+  // Every church in the area, with no cap. A cap came back in map order, not distance order, so in
+  // a city with hundreds of churches it dropped ones at random, and a search by name missed them.
+  // Places with no religion tag count too when the name reads like a church, since many are mapped
+  // that way.
+  return (
+    `[out:json][timeout:25];(` +
+    `${pow}["religion"="christian"](${around});` +
+    `${pow}["denomination"](${around});` +
+    `${pow}[!"religion"]["name"~"church|chapel|fellowship|ministr|cathedral|parish|assembly|tabernacle|baptist|methodist|lutheran|catholic|bible",i](${around});` +
+    `);out center tags;`
+  );
+}
+
+const LOOSE_WORDS = new Set(["the", "of", "and", "a", "at", "in", "on", "church", "community", "fellowship", "ministries", "ministry"]);
+
+function nameWords(s: string): string[] {
+  return s.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean);
+}
+
+/** The one word to send the server for a typed name: the longest main word, or "" for none. */
+export function searchWord(query: string): string {
+  const typed = nameWords(query);
+  const main = typed.filter((w) => !LOOSE_WORDS.has(w));
+  return (main.length > 0 ? main : typed).reduce((a, b) => (b.length > a.length ? b : a), "");
+}
+
+/**
+ * Whether a church's name fits what was typed: every main word typed starts a word in the name,
+ * so "turning point community church" finds "Turning Point Church", and a half-typed word still
+ * counts. Words like "church" and "community" only count when they're all that was typed.
+ */
+export function nameMatches(name: string, query: string): boolean {
+  const typed = nameWords(query);
+  if (typed.length === 0) return true;
+  const main = typed.filter((w) => !LOOSE_WORDS.has(w));
+  const need = main.length > 0 ? main : typed;
+  const have = nameWords(name);
+  return need.every((w) => have.some((h) => h.startsWith(w)));
 }
 
 /** Map places that aren't already Omeora churches (same map id, or the same name within 300 m). */

@@ -23,7 +23,7 @@ type Spot = { lat: number; lon: number; address: string | null; osm: string | nu
  */
 export default function AddChurchScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ osm?: string; name?: string; lat?: string; lon?: string; address?: string; website?: string; where?: string }>();
+  const params = useLocalSearchParams<{ osm?: string; name?: string; lat?: string; lon?: string; address?: string; website?: string; where?: string; q?: string }>();
   const fromMap =
     params.lat && params.lon
       ? { lat: Number(params.lat), lon: Number(params.lon), address: params.address ?? null, osm: params.osm ?? null }
@@ -32,7 +32,7 @@ export default function AddChurchScreen() {
   const [where, setWhere] = useState(params.where ?? "");
   const [options, setOptions] = useState<MapPlace[] | null>(null);
   const [looked, setLooked] = useState<{ lat: number; lon: number; label: string } | null>(null);
-  const [name, setName] = useState(params.name ?? "");
+  const [name, setName] = useState(params.name ?? params.q ?? "");
   const [website, setWebsite] = useState(params.website ?? "");
   const [busy, setBusy] = useState<null | "find" | "add" | "join">(null);
   const [error, setError] = useState<string | null>(null);
@@ -48,8 +48,11 @@ export default function AddChurchScreen() {
       return setError("We couldn't find that address. Try the street and city, or a ZIP.");
     }
     setLooked(hit);
-    const map = await mapChurchesNear(hit, []);
+    // The name typed on Find my church comes first; with no match, the nearest churches show.
+    const named = params.q ? await mapChurchesNear(hit, [], params.q) : null;
+    const map = named?.length ? named : await mapChurchesNear(hit, []);
     setBusy(null);
+    if (map === null) setError("The map didn't answer just now. You can still add it by the address you typed.");
     setOptions((map ?? []).slice(0, 6));
   };
 
