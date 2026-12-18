@@ -3,8 +3,11 @@ import assert from "node:assert/strict";
 import {
   churchInitials,
   milesLabel,
+  nameMatches,
   newPlaces,
+  overpassQuery,
   parseOverpass,
+  searchWord,
   tileFor,
   websiteHost,
   type ChurchCard,
@@ -59,4 +62,27 @@ test("tileFor finds the tile and the spot inside it", () => {
   assert.deepEqual(t, { x: 1, y: 1, px: 0, py: 0 });
   const l = tileFor(33.58, -101.86, 12);
   assert.ok(l.px >= 0 && l.px < 256 && l.py >= 0 && l.py < 256);
+});
+
+test("nameMatches finds a church by its main words, in any order", () => {
+  assert.ok(nameMatches("Turning Point Church", "Turning point community church"));
+  assert.ok(nameMatches("Turning Point Community Church", "turning poi"));
+  assert.ok(nameMatches("Turning Point Church", "point turning"));
+  assert.ok(!nameMatches("Grace Church", "turning point"));
+  assert.ok(nameMatches("Hope Community Church", "community church"));
+  assert.ok(!nameMatches("Grace Church", "community"));
+  assert.ok(nameMatches("Anything", "  "));
+});
+
+test("searchWord sends the server one main word", () => {
+  assert.equal(searchWord("Turning point community church"), "turning");
+  assert.equal(searchWord("the church"), "church");
+  assert.equal(searchWord(""), "");
+});
+
+test("overpassQuery asks for every church around, with no cap", () => {
+  const q = overpassQuery(33.5, -101.85);
+  assert.ok(q.includes("around:24000,33.50000,-101.85000"));
+  assert.ok(q.endsWith("out center tags;"));
+  assert.ok(q.includes('[!"religion"]'));
 });

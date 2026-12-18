@@ -10,7 +10,9 @@ import { create } from "zustand";
 
 import { pickSquare } from "./avatar";
 import {
+  nameMatches,
   newPlaces,
+  searchWord,
   overpassQuery,
   parseOverpass,
   websiteIconUrl,
@@ -73,8 +75,15 @@ export function churchLogoUrl(c: Pick<ChurchCard, "logo" | "website">): string |
   return websiteIconUrl(c.website);
 }
 
-export const searchChurches = (query: string, near: { lat: number; lon: number } | null) =>
-  call<ChurchCard[]>("search_churches", { p_query: query, p_lat: near?.lat ?? null, p_lon: near?.lon ?? null });
+/**
+ * Omeora churches by name, near a point if given. The server matches one piece of the name, so
+ * the app sends the longest main word typed and checks the rest itself: "turning point community
+ * church" still finds "Turning Point Church".
+ */
+export async function searchChurches(query: string, near: { lat: number; lon: number } | null): Promise<Result<ChurchCard[]>> {
+  const r = await call<ChurchCard[]>("search_churches", { p_query: searchWord(query), p_lat: near?.lat ?? null, p_lon: near?.lon ?? null });
+  return r.data ? { ...r, data: r.data.filter((c) => nameMatches(c.name, query)) } : r;
+}
 
 export async function addChurch(place: {
   name: string;
@@ -179,19 +188,46 @@ export async function findPlace(text: string): Promise<{ lat: number; lon: numbe
   }
 }
 
-/** Churches on the map near a point that aren't in Omeora yet. */
-export async function mapChurchesNear(near: { lat: number; lon: number }, known: ChurchCard[]): Promise<MapPlace[] | null> {
-  try {
-    const res = await fetch("https://overpass-api.de/api/interpreter", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: `data=${encodeURIComponent(overpassQuery(near.lat, near.lon))}`,
-    });
-    if (!res.ok) return null;
-    return newPlaces(parseOverpass(await res.json(), near), known);
-  } catch {
-    return null;
+const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
+const mapCache = new Map<string, MapPlace[]>();
+let mapDownUntil = 0;
+
+/**
+ * Every church on the map around a point, nearest first. Asked for once per place and kept, so
+ * typing in the search box filters what's here instead of asking the map again on each letter
+ * (the free map refuses quick repeat asks). Null when neither map server answered.
+ */
+async function mapAround(near: { lat: number; lon: number }): Promise<MapPlace[] | null> {
+  const key = `${near.lat.toFixed(3)},${near.lon.toFixed(3)}`;
+  const kept = mapCache.get(key);
+  if (kept) return kept;
+  // After both servers fail, wait a little before asking again, so typing doesn't keep knocking.
+  if (Date.now() < mapDownUntil) return null;
+  const body = `data=${encodeURIComponent(overpassQuery(near.lat, near.lon))}`;
+  for (const url of OVERPASS) {
+    try {
+      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
+      if (!res.ok) continue;
+      const places = parseOverpass(await res.json(), near);
+      mapCache.set(key, places);
+      return places;
+    } catch {
+      // Try the other server.
+    }
   }
+  mapDownUntil = Date.now() + 20000;
+  return null;
+}
+
+/** Churches on the map near a point that aren't in Omeora yet, matching a typed name if given. */
+export async function mapChurchesNear(
+  near: { lat: number; lon: number },
+  known: ChurchCard[],
+  query = ""
+): Promise<MapPlace[] | null> {
+  const all = await mapAround(near);
+  if (!all) return null;
+  return newPlaces(all, known).filter((p) => nameMatches(p.name, query));
 }
 
 onSocialUser((userId) => {
