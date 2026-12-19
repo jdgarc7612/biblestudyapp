@@ -2,11 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   churchInitials,
+  mergePlaces,
   milesLabel,
   nameMatches,
   newPlaces,
   overpassQuery,
+  parseNominatim,
   parseOverpass,
+  pointAt,
   searchWord,
   tileFor,
   websiteHost,
@@ -85,4 +88,29 @@ test("overpassQuery asks for every church around, with no cap", () => {
   assert.ok(q.includes("around:24000,33.50000,-101.85000"));
   assert.ok(q.endsWith("out center tags;"));
   assert.ok(q.includes('[!"religion"]'));
+});
+
+test("parseNominatim keeps churches, not other places with the same words", () => {
+  const rows = [
+    { osm_type: "way", osm_id: 5, lat: "33.55", lon: "-101.9", name: "Church on the Rock", category: "amenity", type: "place_of_worship", address: { house_number: "5", road: "Elm St", city: "Lubbock" }, extratags: { website: "cotr.org" } },
+    { osm_type: "node", osm_id: 6, lat: "33.5", lon: "-101.85", name: "Rock Shop", category: "shop", type: "gift" },
+    { osm_type: "node", osm_id: 7, lat: "33.5", lon: "-101.85", name: "Temple", type: "place_of_worship", extratags: { religion: "jewish" } },
+    { osm_type: "way", osm_id: 5, lat: "33.55", lon: "-101.9", name: "Church on the Rock", type: "place_of_worship" },
+  ];
+  const out = parseNominatim(rows, { lat: 33.5, lon: -101.85 });
+  assert.deepEqual(out.map((p) => p.osm), ["way/5"]);
+  assert.equal(out[0].address, "5 Elm St, Lubbock");
+  assert.equal(out[0].website, "cotr.org");
+  assert.equal(parseNominatim(null, null).length, 0);
+});
+
+test("mergePlaces keeps each place once, nearest first", () => {
+  const p = (osm: string, distance: number): MapPlace => ({ osm, name: osm, address: null, lat: 0, lon: 0, website: null, distance });
+  assert.deepEqual(mergePlaces([p("a", 5), p("b", 1)], [p("a", 5), p("c", 3)]).map((x) => x.osm), ["b", "c", "a"]);
+});
+
+test("pointAt undoes tileFor", () => {
+  const t = tileFor(33.58, -101.86, 14);
+  const back = pointAt(t.x * 256 + t.px, t.y * 256 + t.py, 14);
+  assert.ok(Math.abs(back.lat - 33.58) < 0.001 && Math.abs(back.lon + 101.86) < 0.001);
 });

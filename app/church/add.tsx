@@ -6,12 +6,13 @@ import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from 
 import { ScreenTitle } from "../../components/account/rows";
 import { BackButton } from "../../components/back-button";
 import { ChurchLogo, ChurchName } from "../../components/church/church-ui";
+import { ChurchMap } from "../../components/church/church-map";
 import { MapPreview } from "../../components/church/map-preview";
 import { Notice } from "../../components/friends/ui";
 import { BLUE, CARD, KICKER, SEPARATOR } from "../../components/grow/ui";
 import { SafeAreaView } from "../../components/safe-area-view";
 import { milesLabel } from "../../lib/church-helpers";
-import { addChurch, findPlace, joinChurch, mapChurchesNear, type ChurchCard, type MapPlace } from "../../lib/churches";
+import { addChurch, findPlace, joinChurch, mapChurchesNear, searchMapByName, type ChurchCard, type MapPlace } from "../../lib/churches";
 
 const FIELD = "rounded-xl bg-white dark:bg-[#263043] px-3.5 py-3 text-[15px] text-gray-900 dark:text-white";
 
@@ -49,6 +50,7 @@ export default function AddChurchScreen() {
     }
     setLooked(hit);
     // The name typed on Find my church comes first; with no match, the nearest churches show.
+    if (params.q) await searchMapByName(hit, params.q);
     const named = params.q ? await mapChurchesNear(hit, [], params.q) : null;
     const map = named?.length ? named : await mapChurchesNear(hit, []);
     setBusy(null);
@@ -130,10 +132,21 @@ export default function AddChurchScreen() {
 
             {looked ? (
               <View className="mt-5">
-                <MapPreview
+                <ChurchMap
                   center={looked}
                   pins={(options ?? []).map((p, i) => ({ key: p.osm, lat: p.lat, lon: p.lon, label: String(i + 1), primary: i === 0 }))}
+                  onSelect={(key) => {
+                    const p = (options ?? []).find((o) => o.osm === key);
+                    if (p) pick(p);
+                  }}
+                  onPickSpot={(at) => {
+                    setSpot({ lat: at.lat, lon: at.lon, address: null, osm: null });
+                    setMatch(null);
+                  }}
                 />
+                <Text className="text-[12.5px] text-gray-500 dark:text-gray-400 mt-2 px-1">
+                  Tap a numbered church, or tap the map where yours is to drop a pin.
+                </Text>
                 <Text className={`${KICKER} mt-5 mb-2 px-1`}>
                   {options === null ? "Checking the map…" : options.length ? "Churches on the map near there" : "No churches on the map right there"}
                 </Text>

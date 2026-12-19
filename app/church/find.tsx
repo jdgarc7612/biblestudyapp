@@ -6,7 +6,7 @@ import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from 
 import { ScreenTitle } from "../../components/account/rows";
 import { BackButton } from "../../components/back-button";
 import { ChurchRow, VerifiedBadge } from "../../components/church/church-ui";
-import { MapPreview } from "../../components/church/map-preview";
+import { ChurchMap } from "../../components/church/church-map";
 import { Notice } from "../../components/friends/ui";
 import { BLUE, CARD, KICKER, RowPill, SEPARATOR, TextAction } from "../../components/grow/ui";
 import { SafeAreaView } from "../../components/safe-area-view";
@@ -16,6 +16,7 @@ import {
   findPlace,
   mapChurchesNear,
   searchChurches,
+  searchMapByName,
   useMyChurch,
   type ChurchCard,
   type MapPlace,
@@ -35,6 +36,8 @@ export default function FindChurchScreen() {
   const [places, setPlaces] = useState<MapPlace[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [mapDown, setMapDown] = useState(false);
+  const [named, setNamed] = useState<"idle" | "busy" | "done" | "down">("idle");
+  const [selected, setSelected] = useState<string | null>(null);
   const seq = useRef(0);
   const looked = useRef("");
 
@@ -50,14 +53,38 @@ export default function FindChurchScreen() {
       const map = await mapChurchesNear(at, found, q);
       if (n !== seq.current) return;
       setMapDown(map === null);
-      setPlaces((map ?? []).slice(0, 8));
+      setPlaces((map ?? []).slice(0, 20));
     } else setPlaces(null);
   }, []);
 
   useEffect(() => {
     const t = setTimeout(() => void search(query, near), 300);
+    setNamed("idle");
     return () => clearTimeout(t);
   }, [query, near, search]);
+
+  // The map's own name search, for a church the nearby list doesn't have. It runs on the search
+  // key or a tap, not on every letter, since the free map asks for that.
+  const searchByName = async () => {
+    if (!near || !query.trim() || named === "busy") return;
+    setNamed("busy");
+    const r = await searchMapByName(near, query);
+    setNamed(r === null ? "down" : "done");
+    void search(query, near);
+  };
+
+  const addPlace = (p: MapPlace) =>
+    router.push({
+      pathname: "/church/add",
+      params: {
+        osm: p.osm,
+        name: p.name,
+        lat: String(p.lat),
+        lon: String(p.lon),
+        ...(p.address ? { address: p.address } : {}),
+        ...(p.website ? { website: p.website } : {}),
+      },
+    });
 
   const useMyLocation = async () => {
     setLocating(true);
@@ -89,9 +116,14 @@ export default function FindChurchScreen() {
   };
 
   const shown = churches ?? [];
-  const pins = near
-    ? shown.slice(0, 3).map((c, i) => ({ key: c.id, lat: c.lat, lon: c.lon, label: String(i + 1), primary: i === 0 }))
-    : [];
+  const listed = (places ?? []).slice(0, 8);
+  const pins = [
+    ...shown.map((c, i) => ({ key: c.id, lat: c.lat, lon: c.lon, label: String(i + 1), primary: true })),
+    ...(places ?? []).map((p) => ({ key: p.osm, lat: p.lat, lon: p.lon })),
+  ];
+  const pickedChurch = shown.find((c) => c.id === selected) ?? null;
+  const pickedPlace = (places ?? []).find((p) => p.osm === selected) ?? null;
+  const placeName = near ? (near.label === "you" ? "you" : near.label) : "";
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
@@ -115,6 +147,8 @@ export default function FindChurchScreen() {
               autoCorrect={false}
               className="flex-1 px-2.5 py-3 text-[15px] text-gray-900 dark:text-white"
               accessibilityLabel="Search churches"
+              returnKeyType="search"
+              onSubmitEditing={() => void searchByName()}
             />
           </View>
           <View className="flex-row items-center mt-1.5" style={{ gap: 6 }}>
@@ -145,9 +179,34 @@ export default function FindChurchScreen() {
         </View>
         <Notice text={error} />
 
-        {near && pins.length > 0 ? (
+        {near ? (
           <View className="mt-3 mb-5">
-            <MapPreview center={near} pins={pins} />
+            <ChurchMap center={near} pins={pins} selected={selected} onSelect={setSelected} />
+            {pickedChurch || pickedPlace ? (
+              <View className={`${CARD} flex-row items-center pl-4 pr-3 py-3 mt-2`}>
+                <View className="flex-1 pr-3">
+                  <Text className="text-[15px] font-semibold text-gray-900 dark:text-white" numberOfLines={1}>
+                    {pickedChurch?.name ?? pickedPlace?.name}
+                  </Text>
+                  <Text className="text-[12.5px] text-gray-500 dark:text-gray-400 mt-0.5" numberOfLines={1}>
+                    {pickedChurch
+                      ? [milesLabel(pickedChurch.distance), `${pickedChurch.members} ${pickedChurch.members === 1 ? "member" : "members"}`].filter(Boolean).join(" · ")
+                      : [milesLabel(pickedPlace!.distance), pickedPlace!.address].filter(Boolean).join(" · ") || "Address not listed"}
+                  </Text>
+                </View>
+                <RowPill
+                  label={pickedChurch ? "Open" : "Add"}
+                  accessibilityLabel={`${pickedChurch ? "Open" : "Add"} ${pickedChurch?.name ?? pickedPlace?.name}`}
+                  onPress={() =>
+                    pickedChurch ? router.push({ pathname: "/church/[id]", params: { id: pickedChurch.id } }) : addPlace(pickedPlace!)
+                  }
+                />
+              </View>
+            ) : (
+              <Text className="text-[12.5px] text-gray-500 dark:text-gray-400 mt-2 px-1">
+                Drag to look around, and tap a pin to see the church.
+              </Text>
+            )}
           </View>
         ) : null}
 
@@ -192,52 +251,53 @@ export default function FindChurchScreen() {
             <ActivityIndicator size="small" color={BLUE} />
             <Text className="text-[13px] text-gray-500 dark:text-gray-400 ml-2">Checking the map for more churches…</Text>
           </View>
-        ) : places && places.length > 0 ? (
-          <View className="mt-7">
-            <Text className={`${KICKER} mb-1 px-1`}>On the map, not added yet</Text>
-            <Text className="text-[12.5px] text-gray-500 dark:text-gray-400 mb-2 px-1">Add yours and you&apos;ll be its first member.</Text>
-            <View className={`${CARD} overflow-hidden`}>
-              {places.map((p, i) => (
-                <Fragment key={p.osm}>
-                  {i > 0 && <View className={`${SEPARATOR} ml-4`} />}
-                  <View className="flex-row items-center pl-4 pr-3 py-3">
-                    <View className="flex-1 pr-3">
-                      <Text className="text-[15px] font-semibold text-gray-900 dark:text-white" numberOfLines={1}>
-                        {p.name}
-                      </Text>
-                      <Text className="text-[12.5px] text-gray-500 dark:text-gray-400 mt-0.5" numberOfLines={1}>
-                        {[milesLabel(p.distance), p.address].filter(Boolean).join(" · ") || "Address not listed"}
-                      </Text>
-                    </View>
-                    <RowPill
-                      label="Add"
-                      accessibilityLabel={`Add ${p.name}`}
-                      onPress={() =>
-                        router.push({
-                          pathname: "/church/add",
-                          params: {
-                            osm: p.osm,
-                            name: p.name,
-                            lat: String(p.lat),
-                            lon: String(p.lon),
-                            ...(p.address ? { address: p.address } : {}),
-                            ...(p.website ? { website: p.website } : {}),
-                          },
-                        })
-                      }
-                    />
-                  </View>
-                </Fragment>
-              ))}
-            </View>
-          </View>
-        ) : near && places && (mapDown || query.trim()) ? (
-          <Text className="text-[13px] leading-5 text-gray-500 dark:text-gray-400 mt-6 px-1">
-            {mapDown
-              ? "The map didn't answer just now. Try again in a minute, or add your church by its street address."
-              : `No church on the map near ${near.label === "you" ? "you" : near.label} matches "${query.trim()}". You can add it by its street address.`}
-          </Text>
-        ) : null}
+        ) : (
+          <>
+            {listed.length > 0 ? (
+              <View className="mt-7">
+                <Text className={`${KICKER} mb-1 px-1`}>On the map, not added yet</Text>
+                <Text className="text-[12.5px] text-gray-500 dark:text-gray-400 mb-2 px-1">Add yours and you&apos;ll be its first member.</Text>
+                <View className={`${CARD} overflow-hidden`}>
+                  {listed.map((p, i) => (
+                    <Fragment key={p.osm}>
+                      {i > 0 && <View className={`${SEPARATOR} ml-4`} />}
+                      <View className="flex-row items-center pl-4 pr-3 py-3">
+                        <Pressable onPress={() => setSelected(p.osm)} accessibilityRole="button" className="flex-1 pr-3 active:opacity-70">
+                          <Text className="text-[15px] font-semibold text-gray-900 dark:text-white" numberOfLines={1}>
+                            {p.name}
+                          </Text>
+                          <Text className="text-[12.5px] text-gray-500 dark:text-gray-400 mt-0.5" numberOfLines={1}>
+                            {[milesLabel(p.distance), p.address].filter(Boolean).join(" · ") || "Address not listed"}
+                          </Text>
+                        </Pressable>
+                        <RowPill label="Add" accessibilityLabel={`Add ${p.name}`} onPress={() => addPlace(p)} />
+                      </View>
+                    </Fragment>
+                  ))}
+                </View>
+              </View>
+            ) : null}
+            {near && places && query.trim() && listed.length === 0 && named !== "done" ? (
+              <Pressable
+                onPress={() => void searchByName()}
+                accessibilityRole="button"
+                className={`${CARD} flex-row items-center px-4 py-3.5 mt-6 active:opacity-70`}
+              >
+                {named === "busy" ? <ActivityIndicator size="small" color={BLUE} /> : <Ionicons name="search" size={16} color={BLUE} />}
+                <Text className="flex-1 text-[15px] font-semibold text-brand-blue dark:text-blue-300 ml-2.5" numberOfLines={1}>
+                  Search the map for &ldquo;{query.trim()}&rdquo;
+                </Text>
+              </Pressable>
+            ) : null}
+            {near && places && (named === "down" || (mapDown && !query.trim()) || (named === "done" && listed.length === 0)) ? (
+              <Text className="text-[13px] leading-5 text-gray-500 dark:text-gray-400 mt-3 px-1">
+                {named === "done"
+                  ? `No church called "${query.trim()}" on the map near ${placeName}. You can add it by its street address.`
+                  : "The map didn't answer just now. Try again in a minute, or add your church by its street address."}
+              </Text>
+            ) : null}
+          </>
+        )}
 
         <View className={`${CARD} px-4 py-4 mt-7`}>
           <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">Don&apos;t see your church?</Text>

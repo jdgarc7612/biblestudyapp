@@ -196,3 +196,75 @@ export function tileFor(lat: number, lon: number, zoom: number): { x: number; y:
   const y = Math.floor(yf);
   return { x, y, px: Math.round((xf - x) * 256), py: Math.round((yf - y) * 256) };
 }
+
+/** The point under a spot on a map tile grid: the inverse of tileFor, in whole-map pixels. */
+export function pointAt(x: number, y: number, zoom: number): { lat: number; lon: number } {
+  const size = 256 * 2 ** zoom;
+  const lon = (x / size) * 360 - 180;
+  const lat = (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / size))) * 180) / Math.PI;
+  return { lat, lon };
+}
+
+type NominatimRow = {
+  osm_type?: string;
+  osm_id?: number;
+  lat?: string;
+  lon?: string;
+  name?: string;
+  display_name?: string;
+  category?: string;
+  type?: string;
+  address?: Record<string, string>;
+  extratags?: Record<string, string> | null;
+};
+
+const CHURCHY = /church|chapel|fellowship|ministr|cathedral|parish|assembly|tabernacle|baptist|methodist|lutheran|catholic|bible|worship/i;
+
+/**
+ * Churches from a Nominatim search, nearest first. Nominatim is the map's own search, so it finds a
+ * church by name when the place list (Overpass) is busy. Anything that isn't a place of worship or
+ * named like a church is left out, so "Church on the Rock" doesn't bring back a rock shop.
+ */
+export function parseNominatim(json: unknown, near: { lat: number; lon: number } | null): MapPlace[] {
+  const rows = Array.isArray(json) ? (json as NominatimRow[]) : [];
+  const out: MapPlace[] = [];
+  const seen = new Set<string>();
+  for (const r of rows) {
+    const name = (r.name || "").trim();
+    const lat = Number(r.lat);
+    const lon = Number(r.lon);
+    if (!name || !r.osm_type || r.osm_id == null || !Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+    const worship = r.type === "place_of_worship" || r.type === "church" || r.type === "chapel" || r.type === "cathedral";
+    if (!worship && !CHURCHY.test(name)) continue;
+    const religion = r.extratags?.religion;
+    if (religion && religion !== "christian") continue;
+    const osm = `${r.osm_type}/${r.osm_id}`;
+    if (seen.has(osm)) continue;
+    seen.add(osm);
+    const a = r.address ?? {};
+    const street = [a.house_number, a.road].filter(Boolean).join(" ");
+    const city = a.city ?? a.town ?? a.village ?? a.hamlet;
+    out.push({
+      osm,
+      name,
+      address: [street, city].filter(Boolean).join(", ") || null,
+      lat,
+      lon,
+      website: r.extratags?.website ?? r.extratags?.["contact:website"] ?? null,
+      distance: near ? distanceMeters(near.lat, near.lon, lat, lon) : null,
+    });
+  }
+  return out.sort((a, b) => (a.distance ?? 0) - (b.distance ?? 0));
+}
+
+/** One list of map places with each place once, nearest first. */
+export function mergePlaces(...lists: MapPlace[][]): MapPlace[] {
+  const seen = new Set<string>();
+  const out: MapPlace[] = [];
+  for (const p of lists.flat()) {
+    if (seen.has(p.osm)) continue;
+    seen.add(p.osm);
+    out.push(p);
+  }
+  return out.sort((a, b) => (a.distance ?? 0) - (b.distance ?? 0));
+}

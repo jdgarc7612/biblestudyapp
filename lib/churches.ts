@@ -10,10 +10,12 @@ import { create } from "zustand";
 
 import { pickSquare } from "./avatar";
 import {
+  mergePlaces,
   nameMatches,
   newPlaces,
   searchWord,
   overpassQuery,
+  parseNominatim,
   parseOverpass,
   websiteIconUrl,
   type ChurchCard,
@@ -171,52 +173,78 @@ export function currentPosition(): Promise<{ lat: number; lon: number } | null> 
   });
 }
 
-/** A typed city, ZIP or address, as a point and a short name. Null if nothing matched. */
-export async function findPlace(text: string): Promise<{ lat: number; lon: number; label: string } | null> {
-  const q = text.trim();
-  if (!q) return null;
+// Nominatim asks for at most one search a second, and none while someone is still typing, so
+// every call here waits its turn and the app only searches when asked.
+let nominatimFree = 0;
+async function nominatim(params: Record<string, string>): Promise<unknown | null> {
+  const wait = nominatimFree - Date.now();
+  nominatimFree = Math.max(Date.now(), nominatimFree) + 1100;
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
   try {
-    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&q=${encodeURIComponent(q)}`;
-    const res = await fetch(url, { headers: { Accept: "application/json" } });
-    if (!res.ok) return null;
-    const rows = (await res.json()) as { lat: string; lon: string; display_name: string }[];
-    const hit = rows[0];
-    if (!hit) return null;
-    return { lat: Number(hit.lat), lon: Number(hit.lon), label: hit.display_name.split(",").slice(0, 2).join(",").trim() };
+    const qs = new URLSearchParams({ format: "jsonv2", countrycodes: "us", ...params }).toString();
+    const res = await fetch(`https://nominatim.openstreetmap.org/search?${qs}`, { headers: { Accept: "application/json" } });
+    return res.ok ? await res.json() : null;
   } catch {
     return null;
   }
 }
 
-const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
+/** A typed city, ZIP or address, as a point and a short name. Null if nothing matched. */
+export async function findPlace(text: string): Promise<{ lat: number; lon: number; label: string } | null> {
+  const q = text.trim();
+  if (!q) return null;
+  const rows = (await nominatim({ q, limit: "1" })) as { lat: string; lon: string; display_name: string }[] | null;
+  const hit = rows?.[0];
+  if (!hit) return null;
+  return { lat: Number(hit.lat), lon: Number(hit.lon), label: hit.display_name.split(",").slice(0, 2).join(",").trim() };
+}
+
+/** A box around a point, as Nominatim's viewbox: left, top, right, bottom. */
+const box = (p: { lat: number; lon: number }, d: number) =>
+  [p.lon - d * 1.2, p.lat + d, p.lon + d * 1.2, p.lat - d].map((n) => n.toFixed(4)).join(",");
+
+// The public Overpass servers are often full (they answer "at capacity"), so each gets a few
+// seconds and then the next is tried; after both, Nominatim's own search fills in.
+const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"];
 const mapCache = new Map<string, MapPlace[]>();
-let mapDownUntil = 0;
+const nameCache = new Map<string, MapPlace[]>();
+let overpassDownUntil = 0;
+
+async function overpassAround(near: { lat: number; lon: number }): Promise<MapPlace[] | null> {
+  if (Date.now() < overpassDownUntil) return null;
+  const body = `data=${encodeURIComponent(overpassQuery(near.lat, near.lon))}`;
+  for (const url of OVERPASS) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 9000);
+    try {
+      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body, signal: ctrl.signal });
+      if (res.ok) return parseOverpass(await res.json(), near);
+    } catch {
+      // Busy or too slow; try the next server.
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  overpassDownUntil = Date.now() + 60000;
+  return null;
+}
 
 /**
- * Every church on the map around a point, nearest first. Asked for once per place and kept, so
- * typing in the search box filters what's here instead of asking the map again on each letter
- * (the free map refuses quick repeat asks). Null when neither map server answered.
+ * Churches on the map around a point, nearest first, asked for once per place and kept, so typing
+ * filters what's here instead of asking again. Null when neither source answered.
  */
 async function mapAround(near: { lat: number; lon: number }): Promise<MapPlace[] | null> {
   const key = `${near.lat.toFixed(3)},${near.lon.toFixed(3)}`;
   const kept = mapCache.get(key);
   if (kept) return kept;
-  // After both servers fail, wait a little before asking again, so typing doesn't keep knocking.
-  if (Date.now() < mapDownUntil) return null;
-  const body = `data=${encodeURIComponent(overpassQuery(near.lat, near.lon))}`;
-  for (const url of OVERPASS) {
-    try {
-      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
-      if (!res.ok) continue;
-      const places = parseOverpass(await res.json(), near);
-      mapCache.set(key, places);
-      return places;
-    } catch {
-      // Try the other server.
-    }
+  let places = await overpassAround(near);
+  if (!places) {
+    const rows = await nominatim({ q: "church", viewbox: box(near, 0.12), bounded: "1", limit: "40", addressdetails: "1", extratags: "1" });
+    if (rows === null) return null;
+    places = parseNominatim(rows, near);
   }
-  mapDownUntil = Date.now() + 20000;
-  return null;
+  mapCache.set(key, places);
+  return places;
 }
 
 /** Churches on the map near a point that aren't in Omeora yet, matching a typed name if given. */
@@ -227,7 +255,26 @@ export async function mapChurchesNear(
 ): Promise<MapPlace[] | null> {
   const all = await mapAround(near);
   if (!all) return null;
-  return newPlaces(all, known).filter((p) => nameMatches(p.name, query));
+  const q = query.trim().toLowerCase();
+  const named = q ? (nameCache.get(`${near.lat.toFixed(3)},${near.lon.toFixed(3)}|${q}`) ?? []) : [];
+  return newPlaces(mergePlaces(all, named), known).filter((p) => nameMatches(p.name, query));
+}
+
+/**
+ * Asks the map's search for a church by name around a point, for when the nearby list doesn't
+ * have it. Only on a tap or the search key, never per letter. Null when the map didn't answer.
+ */
+export async function searchMapByName(near: { lat: number; lon: number }, query: string): Promise<MapPlace[] | null> {
+  const q = query.trim().toLowerCase();
+  if (!q) return [];
+  const key = `${near.lat.toFixed(3)},${near.lon.toFixed(3)}|${q}`;
+  const kept = nameCache.get(key);
+  if (kept) return kept;
+  const rows = await nominatim({ q: query.trim(), viewbox: box(near, 0.35), bounded: "1", limit: "15", addressdetails: "1", extratags: "1" });
+  if (rows === null) return null;
+  const places = parseNominatim(rows, near);
+  nameCache.set(key, places);
+  return places;
 }
 
 onSocialUser((userId) => {
