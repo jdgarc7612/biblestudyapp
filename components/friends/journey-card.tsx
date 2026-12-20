@@ -102,13 +102,13 @@ export function JourneyCard({
             onPress={onSeeAll}
             disabled={!onSeeAll}
             accessibilityRole="button"
-            accessibilityLabel={`Badges, ${earned.length} of ${badges.length} earned. See all`}
+            accessibilityLabel={`Badges, ${earned.length} earned. See all`}
             className="flex-row items-center justify-between mb-2 active:opacity-70"
           >
             <Text className="text-[11px] font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-400">Badges</Text>
             <View className="flex-row items-center" style={{ gap: 2 }}>
               <Text className="text-xs font-semibold text-brand-blue">
-                {earned.length} of {badges.length} · See all
+                {earned.length} earned · See all
               </Text>
               <Ionicons name="chevron-forward" size={12} color="#4A6FA5" />
             </View>
