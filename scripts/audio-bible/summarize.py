@@ -6,7 +6,8 @@ from pathlib import Path
 d = Path(sys.argv[1] if len(sys.argv) > 1 else 'audio-bible/reports')
 order = [b['id'] for b in json.loads(Path('data/bible/books.json').read_text())]
 reps = {p.stem: json.loads(p.read_text()) for p in d.glob('*.json')}
-lines = ['# BSB audio Bible: recording report', '',
+tr = sys.argv[2] if len(sys.argv) > 2 else 'BSB'
+lines = [f'# {tr} audio Bible: recording report', '',
          '| Book | Audio (min) | Re-recordings | Still flagged | Est. cost |', '|---|---|---|---|---|']
 tot = [0.0, 0, 0, 0.0]
 for b in order:

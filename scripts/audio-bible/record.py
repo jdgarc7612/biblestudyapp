@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Record one BSB book as audio with Gemini TTS (voice Algenib, the faster take
+"""Record one Bible book (BSB or WEB) as audio with Gemini TTS (voice Algenib, the faster take
 Josh picked), check every verse by transcribing it with Whisper and comparing it
 with the text, re-record verses that fail, and build one MP3 per chapter with
 verse timings.
 
-Usage: record.py --book ruth --out out
+Usage: record.py --book ruth --out out [--translation web]
 Needs GOOGLE_APPLICATION_CREDENTIALS (service account JSON) and ffmpeg.
-Writes out/audio/bsb/<book>/ (MP3s + timings.json) and out/report/<book>.json.
+Writes out/audio/<translation>/<book>/ (MP3s + timings.json) and out/report/<book>.json.
 """
 import argparse, base64, concurrent.futures as cf, difflib, json, math, os, random, re
 import subprocess, sys, threading, time, wave
@@ -24,6 +24,9 @@ MODEL, VOICE = 'gemini-2.5-flash-tts', 'Algenib'
 PROMPT = ('Read this aloud as Holy Scripture: reverent, warm and sincere, at a brisk, natural '
           'speaking pace, like a modern audiobook narrator. Keep it flowing; do not slow down, '
           'linger or draw out words.')
+# A retake uses a plainer direction: the first one was sometimes read aloud
+# on short verses, and asking again with the same words repeated the mistake.
+ALT_PROMPT = 'Narrate this passage from the Bible like a modern audiobook narrator, at a natural pace.'
 SPEAKING_RATE = 1.15
 RATE = 24000
 LEAD, HEAD_GAP, VERSE_GAP, TAIL = 0.4, 1.2, 0.75, 0.3  # seconds of silence
@@ -227,11 +230,12 @@ class TTS:
             return {'Authorization': f'Bearer {self.creds.token}', 'x-goog-user-project': self.project,
                     'Content-Type': 'application/json'}
 
-    def body(self, text):
+    def body(self, text, prompt=None):
+        prompt = prompt or PROMPT  # read at call time (fix.py swaps PROMPT)
         ac = {'audioEncoding': 'LINEAR16', 'sampleRateHertz': RATE}
         if self.rate:
             ac['speakingRate'] = self.rate
-        return {'input': {'prompt': PROMPT, 'text': text},
+        return {'input': {'prompt': prompt, 'text': text},
                 'voice': {'languageCode': 'en-US', 'name': VOICE, 'modelName': MODEL},
                 'audioConfig': ac}
 
@@ -254,7 +258,8 @@ class TTS:
             sys.exit(f'TTS probe failed: HTTP {r.status_code} {r.text[:300]}')
         sys.exit('TTS probe kept failing')
 
-    def say(self, text):
+    def say(self, text, prompt=None):
+        prompt = prompt or PROMPT
         # Most requests finish in 4-10 s, but about 1 in 4 hangs until Google's
         # gateway gives up (502 after 240 s). Cut those off early and retry.
         read_to = max(30.0, len(text) / CPS * 1.5 + 15)
@@ -263,7 +268,7 @@ class TTS:
         for attempt in range(60):
             self.pace()
             try:
-                r = requests.post(URL, headers=self.headers(), json=self.body(text), timeout=(10, read_to))
+                r = requests.post(URL, headers=self.headers(), json=self.body(text, prompt), timeout=(10, read_to))
             except requests.RequestException:
                 with self.lock:
                     self.timeouts += 1
@@ -275,7 +280,7 @@ class TTS:
                     with self.lock:
                         self.gap = max(self.min_gap, self.gap * 0.98)
                         self.billed_seconds += len(a) / RATE
-                        self.input_chars += len(text) + len(PROMPT)
+                        self.input_chars += len(text) + len(prompt)
                         self.requests += 1
                     return trim(a)
             elif r.status_code == 429:
@@ -301,6 +306,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--book', required=True)
     ap.add_argument('--out', default='out')
+    ap.add_argument('--translation', default='bsb', choices=['bsb', 'web'])
     ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--whisper', default='small.en')
     ap.add_argument('--rpm', type=float, default=30, help='max TTS requests per minute for this job')
@@ -309,7 +315,7 @@ def main():
     args = ap.parse_args()
 
     meta = {b['id']: b for b in json.loads((ROOT / 'data/bible/books.json').read_text())}[args.book]
-    data = json.loads((ROOT / f'data/bible/bsb/{args.book}.json').read_text())
+    data = json.loads((ROOT / f'data/bible/{args.translation}/{args.book}.json').read_text())
     titles = data.get('t') or {}
     n_ch = len(data['c'])
     items = []  # (chapter, verse, text) verse 0 = heading
@@ -325,7 +331,7 @@ def main():
 
     out = Path(args.out)
     work = out / 'work' / args.book
-    audio_dir = out / 'audio' / 'bsb' / args.book
+    audio_dir = out / 'audio' / args.translation / args.book
     report_dir = out / 'report'
     for d in (work, audio_dir, report_dir):
         d.mkdir(parents=True, exist_ok=True)
@@ -378,7 +384,8 @@ def main():
 
     def submit(item):
         takes[item[:2]] += 1
-        pending[pool.submit(tts.say, item[2])] = (item, takes[item[:2]])
+        n = takes[item[:2]]
+        pending[pool.submit(tts.say, item[2], ALT_PROMPT if n == 2 else PROMPT)] = (item, n)
 
     queue = [it for it in reversed(items) if unfinished(it)]
     done_clips = len(items) - len(queue)
@@ -431,7 +438,7 @@ def main():
         stop('Ran out of time; the next run carries on from here.')
 
     # build chapters
-    timings = {'book': args.book, 'name': meta['name'], 'translation': 'BSB', 'voice': f'{MODEL} {VOICE}',
+    timings = {'book': args.book, 'name': meta['name'], 'translation': args.translation.upper(), 'voice': f'{MODEL} {VOICE}',
                'chapters': []}
     texts = {(c, v): x for c, v, x in items}
     for ci in range(1, n_ch + 1):

@@ -1,5 +1,6 @@
-name: Audio Bible (BSB)
-# Records the books listed in audio-bible/request.json with Gemini TTS, checks
+name: Audio Bible (record)
+# Records the books listed in audio-bible/request.json, in its translation
+# (bsb or web, default bsb), with Gemini TTS, checks
 # every verse with Whisper and re-records failures. Each book's MP3s and timings
 # are kept as a workflow artifact; the reports are committed back to this branch.
 on:
@@ -29,6 +30,8 @@ jobs:
       parallel: ${{ steps.p.outputs.parallel }}
       rpm: ${{ steps.p.outputs.rpm }}
       commit_audio: ${{ steps.p.outputs.commit_audio }}
+      tr: ${{ steps.p.outputs.tr }}
+      reports: ${{ steps.p.outputs.reports }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -39,6 +42,9 @@ jobs:
           echo "parallel=$(jq -r '.parallel // 4' audio-bible/request.json)" >> "$GITHUB_OUTPUT"
           echo "rpm=$(jq -r '((.rpm // 100) / (.parallel // 4))' audio-bible/request.json)" >> "$GITHUB_OUTPUT"
           echo "commit_audio=$(jq -r '.commit_audio // false' audio-bible/request.json)" >> "$GITHUB_OUTPUT"
+          tr=$(jq -r '.translation // "bsb"' audio-bible/request.json)
+          echo "tr=$tr" >> "$GITHUB_OUTPUT"
+          if [ "$tr" = bsb ]; then echo "reports=audio-bible/reports"; else echo "reports=audio-bible/reports/$tr"; fi >> "$GITHUB_OUTPUT"
   record:
     needs: plan
     runs-on: ubuntu-latest
@@ -64,7 +70,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          url=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=work-${{ matrix.book }}&per_page=1" \
+          url=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=work-${{ needs.plan.outputs.tr }}-${{ matrix.book }}&per_page=1" \
                 --jq '[.artifacts[] | select(.expired | not)][0].archive_download_url // empty')
           if [ -n "$url" ]; then
             mkdir -p "out/work/${{ matrix.book }}"
@@ -82,21 +88,21 @@ jobs:
           if [ "${{ matrix.book }}" = "diagnose" ]; then
             python -u scripts/audio-bible/diagnose.py 2>&1 | tee out/report/diagnose.log
           else
-            python -u scripts/audio-bible/record.py --book "${{ matrix.book }}" --out out --rpm "${{ needs.plan.outputs.rpm }}" --deadline 315 2>&1 | tee "out/report/${{ matrix.book }}.log"
+            python -u scripts/audio-bible/record.py --book "${{ matrix.book }}" --translation "${{ needs.plan.outputs.tr }}" --out out --rpm "${{ needs.plan.outputs.rpm }}" --deadline 315 2>&1 | tee "out/report/${{ matrix.book }}.log"
           fi
       - if: always()
         run: rm -f gha-creds-*.json
       - if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: audio-bsb-${{ matrix.book }}
-          path: out/audio/bsb/${{ matrix.book }}
+          name: audio-${{ needs.plan.outputs.tr }}-${{ matrix.book }}
+          path: out/audio/${{ needs.plan.outputs.tr }}/${{ matrix.book }}
           retention-days: 90
           compression-level: 0
       - if: (failure() || cancelled()) && matrix.book != 'diagnose'
         uses: actions/upload-artifact@v4
         with:
-          name: work-${{ matrix.book }}
+          name: work-${{ needs.plan.outputs.tr }}-${{ matrix.book }}
           path: out/work/${{ matrix.book }}
           retention-days: 14
           compression-level: 1
@@ -104,7 +110,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: report-${{ matrix.book }}
+          name: report-${{ needs.plan.outputs.tr }}-${{ matrix.book }}
           path: out/report
           retention-days: 90
   report:
@@ -115,20 +121,22 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          pattern: report-*
-          path: audio-bible/reports
+          pattern: report-${{ needs.plan.outputs.tr }}-*
+          path: ${{ needs.plan.outputs.reports }}
           merge-multiple: true
       - if: needs.plan.outputs.commit_audio == 'true'
         uses: actions/download-artifact@v4
         with:
-          pattern: audio-bsb-*
+          pattern: audio-${{ needs.plan.outputs.tr }}-*
           path: audio-bible/pilot
-      - run: python3 scripts/audio-bible/summarize.py audio-bible/reports
+      - run: |
+          tr=${{ needs.plan.outputs.tr }}
+          python3 scripts/audio-bible/summarize.py ${{ needs.plan.outputs.reports }} "${tr^^}"
       - name: Commit reports
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add audio-bible/reports
+          git add ${{ needs.plan.outputs.reports }}
           [ -d audio-bible/pilot ] && git add audio-bible/pilot
           git commit -m "Audio Bible: recording reports [skip ci]" || exit 0
           for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push && break; sleep 5; done

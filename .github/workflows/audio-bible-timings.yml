@@ -1,12 +1,17 @@
 name: Audio Bible timings
 # Copies each book's verse timings from the R2 bucket into the app
-# (data/audio/bsb/<book>.json) so the reader can highlight the verse being read
+# (data/audio/<translation>/<book>.json) so the reader can highlight the verse being read
 # without fetching anything but the MP3s. Also checks the public audio address.
 on:
   push:
     branches: [claude/project-thread-paj95p]
     paths: [.github/workflows/audio-bible-timings.yml]
   workflow_dispatch:
+    inputs:
+      translation:
+        description: bsb or web
+        required: false
+        default: bsb
 permissions:
   contents: write
 jobs:
@@ -14,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BUCKET: omeora-audio
+      TR: ${{ inputs.translation || 'bsb' }}
       PUBLIC: https://pub-3949372ba9834f148e30c24d3d6079ab.r2.dev
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
@@ -25,17 +31,17 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check the public address
         run: |
-          curl -sI "$PUBLIC/bsb/ruth/ruth-001.mp3" | grep -i -E '^HTTP|content-type|content-length|accept-ranges|cache-control' || true
+          curl -sI "$PUBLIC/$TR/ruth/ruth-001.mp3" | grep -i -E '^HTTP|content-type|content-length|accept-ranges|cache-control' || true
           echo "--- with an Origin header"
-          curl -sI -H 'Origin: https://app.omeora.com' "$PUBLIC/bsb/ruth/ruth-001.mp3" | grep -i -E '^HTTP|access-control' || true
+          curl -sI -H 'Origin: https://app.omeora.com' "$PUBLIC/$TR/ruth/ruth-001.mp3" | grep -i -E '^HTTP|access-control' || true
       - name: Copy timings into the app
         run: |
           set -euo pipefail
           ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-          mkdir -p raw data/audio/bsb
-          aws --endpoint-url "$ep" s3 cp "s3://$BUCKET/bsb/" raw/ --recursive --exclude '*' --include '*/timings.json' --only-show-errors
+          mkdir -p raw data/audio/$TR
+          aws --endpoint-url "$ep" s3 cp "s3://$BUCKET/$TR/" raw/ --recursive --exclude '*' --include '*/timings.json' --only-show-errors
           python3 - <<'PY'
-          import json, pathlib
+          import json, os, pathlib
           books = json.load(open('data/bible/books.json'))
           n = 0
           for b in books:
@@ -44,16 +50,16 @@ jobs:
               chapters = sorted(t['chapters'], key=lambda c: c['chapter'])
               assert [c['chapter'] for c in chapters] == list(range(1, b['chapters'] + 1)), b['id']
               out = {'c': [[c['duration'], c.get('heading'), c['verses']] for c in chapters]}
-              pathlib.Path(f"data/audio/bsb/{b['id']}.json").write_text(json.dumps(out, separators=(',', ':')))
+              pathlib.Path(f"data/audio/{os.environ['TR']}/{b['id']}.json").write_text(json.dumps(out, separators=(',', ':')))
               n += 1
           print(f'{n} books written')
           PY
-          du -sh data/audio/bsb
+          du -sh data/audio/$TR
       - name: Commit
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add data/audio/bsb
+          git add data/audio/$TR
           git diff --cached --quiet && exit 0
           git commit -q -m "Audio Bible verse timings for the reader"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
