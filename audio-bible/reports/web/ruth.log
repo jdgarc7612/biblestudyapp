@@ -1,0 +1,5 @@
+Ruth: 4 chapters, 89 clips, 12553 characters, cost cap $0.62
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/89 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Ruth: done. 14.3 min of audio, 0 re-recordings, 0 verses still flagged, about $0.20
