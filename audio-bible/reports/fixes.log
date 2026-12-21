@@ -1,46 +1,428 @@
 model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
-exodus 25:14 take 1: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (11.9s, expected about 5.6s)
-exodus 25:14 take 2: ok
-exodus 28:34 take 1: added "reverent warm and sincere at the"
-exodus 28:34 take 2: ok
-exodus 39:26 take 1: added "reverent warm and sincere"
-exodus 39:26 take 2: ok
-numbers 28:22 take 1: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (12.1s, expected about 4.7s)
-numbers 28:22 take 2: ok
-numbers 28:30 take 1: repeated "one male goat to"; added "reverent warm and sincere and one male goat to make atonement for you"; too long (10.1s, expected about 3.4s)
-numbers 28:30 take 2: ok
-numbers 29:5 take 1: added "reverent warm and sincere at a brisk natural speaking pace keep it flowing do not slow down linger or draw out words"; too long (15.2s, expected about 4.7s)
-numbers 29:5 take 2: ok
-numbers 29:11 take 1: ok
-numbers 29:16 take 1: wording differs (4 words)
-numbers 29:16 take 2: ok
-numbers 29:19 take 1: added "reverant warm and sincere"
-numbers 29:19 take 2: ok
-numbers 29:22 take 1: added "and reverent warm and sincere and"
-numbers 29:22 take 2: ok
-numbers 29:25 take 1: added "reverent warm and sincere and cling once closely to god reading as a modern audiobook narrator"
-numbers 29:25 take 2: ok
-numbers 29:28 take 1: wording differs (9 words)
-numbers 29:28 take 2: ok
-numbers 29:31 take 1: skipped "include one male goat"
-numbers 29:31 take 2: ok
-numbers 29:34 take 1: added "reverent warm and sincere at a brisk natural speaking pace"
-numbers 29:34 take 2: ok
-2kings 10:3 take 1: ok
-ezra 1:2 take 1: ok
-jeremiah 12:14 take 1: ok
-ezekiel 16:36 take 1: ok
-ezekiel 34:10 take 1: skipped "behold i am against the shepherds and i will demand from them my flock and remove them from tending the flock so that they can no longer feed themselves for i will deliver my flock from their mouths and it will no longer be food for them"
-ezekiel 34:10 take 2: skipped "behold i am against the shepherds and i will demand from them my flock and remove them from tending the flock so that they can no longer feed themselves for i will deliver my flock from their mouths and it will no longer be food for them"
-ezekiel 34:10 take 3: skipped "behold i am against the shepherds and i will demand from them my flock and remove them from tending the flock so that they can no longer feed themselves for i will deliver my flock from their mouths and it will no longer be food for them"
-ezekiel 34:10 take 4: ok
-john 9:39 take 1: ok
-hebrews 10:8 take 1: skipped "sacrifices and offerings burnt offerings and sin offerings you did not desire nor did you delight in them although they are offered according to the law"
-hebrews 10:8 take 2: ok
-judges 16:11 take 1: ok
-proverbs 8:33 take 1: ok
-2chronicles 19:0 take 1: too long (5.8s, expected about 2.1s)
-2chronicles 19:0 take 2: ok
-psalms 117:0 take 1: added "reverand warm and sincere"; too long (5.4s, expected about 0.7s)
-psalms 117:0 take 2: ok
-Fixes: 25 fixed, 0 still flagged, about $0.11
+1chronicles 2:14 take 1: wording differs (3 words)
+1chronicles 2:14 take 2: wording differs (3 words)
+1chronicles 2:14 take 3: wording differs (3 words)
+1chronicles 2:14 take 4: wording differs (3 words)
+1chronicles 2:14 take 5: wording differs (3 words)
+1chronicles 2:14 take 6: wording differs (3 words)
+1chronicles 2:14 take 7: wording differs (4 words)
+1chronicles 2:14 take 8: wording differs (3 words)
+1chronicles 2:15 take 1: wording differs (3 words)
+1chronicles 2:15 take 2: wording differs (3 words)
+1chronicles 2:15 take 3: wording differs (3 words)
+1chronicles 2:15 take 4: wording differs (3 words)
+1chronicles 2:15 take 5: wording differs (3 words)
+1chronicles 2:15 take 6: ok
+1chronicles 2:37 take 1: repeated "eflal"
+1chronicles 2:37 take 2: repeated "eflal"
+1chronicles 2:37 take 3: repeated "eflal"
+1chronicles 2:37 take 4: repeated "eflal"
+1chronicles 2:37 take 5: repeated "eflal"
+1chronicles 2:37 take 6: repeated "eflal"
+1chronicles 2:37 take 7: repeated "eflal"
+1chronicles 2:37 take 8: repeated "eflal"
+1chronicles 2:39 take 1: repeated "helaz"
+1chronicles 2:39 take 2: repeated "heliz"
+1chronicles 2:39 take 3: repeated "heliz"
+1chronicles 2:39 take 4: repeated "helaz"
+1chronicles 2:39 take 5: repeated "heliz"
+1chronicles 2:39 take 6: repeated "heliz"
+1chronicles 2:39 take 7: repeated "heliz"
+1chronicles 2:39 take 8: repeated "heliz"
+1chronicles 2:40 take 1: repeated "sismi"
+1chronicles 2:40 take 2: repeated "sismi"
+1chronicles 2:40 take 3: repeated "sismi"
+1chronicles 2:40 take 4: repeated "sismi"
+1chronicles 2:40 take 5: repeated "sismi"
+1chronicles 2:40 take 6: repeated "sismi"
+1chronicles 2:40 take 7: repeated "sismi"
+1chronicles 2:40 take 8: repeated "sismi"
+1chronicles 6:4 take 1: repeated "finahaz"; added "was the father of finahaz finahaz"
+1chronicles 6:4 take 2: repeated "finahas"
+1chronicles 6:4 take 3: repeated "finnahaz"
+1chronicles 6:4 take 4: repeated "finnehas"
+1chronicles 6:4 take 5: repeated "phineas"
+1chronicles 6:4 take 6: repeated "finnhaz"
+1chronicles 6:4 take 7: repeated "finahaz"
+1chronicles 6:4 take 8: repeated "finias"
+1chronicles 6:5 take 1: repeated "buki"
+1chronicles 6:5 take 2: repeated "buki"
+1chronicles 6:5 take 3: repeated "buki"
+1chronicles 6:5 take 4: repeated "bookie"
+1chronicles 6:5 take 5: repeated "buki"
+1chronicles 6:5 take 6: repeated "buki"
+1chronicles 6:5 take 7: repeated "buki"
+1chronicles 6:5 take 8: repeated "buki"
+1chronicles 6:7 take 1: repeated "amaria"
+1chronicles 6:7 take 2: repeated "amoriah"
+1chronicles 6:7 take 3: repeated "amoriah"
+1chronicles 6:7 take 4: repeated "amoriah"
+1chronicles 6:7 take 5: repeated "amaria"
+1chronicles 6:7 take 6: repeated "amoriah"
+1chronicles 6:7 take 7: repeated "amaraiah"
+1chronicles 6:7 take 8: repeated "amoriah"
+1chronicles 6:11 take 1: repeated "amoriah"
+1chronicles 6:11 take 2: repeated "amoriah"
+1chronicles 6:11 take 3: repeated "amoriah"
+1chronicles 6:11 take 4: repeated "amoriah"
+1chronicles 6:11 take 5: repeated "amoriah"
+1chronicles 6:11 take 6: repeated "amoriah"
+1chronicles 6:11 take 7: repeated "amoriah"
+1chronicles 6:11 take 8: repeated "amoriah"
+1chronicles 7:20 take 1: repeated "his son thoth his"
+1chronicles 7:20 take 2: repeated "his son tahoth his"
+1chronicles 7:20 take 3: ok
+1chronicles 8:36 take 1: repeated "jehoa daa"
+1chronicles 8:36 take 2: repeated "jehoedah"
+1chronicles 8:36 take 3: repeated "jehuwada"
+1chronicles 8:36 take 4: repeated "jehoedah"
+1chronicles 8:36 take 5: repeated "jehoada"
+1chronicles 8:36 take 6: repeated "jehoada"
+1chronicles 8:36 take 7: repeated "jehoedah"
+1chronicles 8:36 take 8: repeated "jehoedah"
+1chronicles 9:42 take 1: repeated "jarrah"
+1chronicles 9:42 take 2: repeated "jarrah"
+1chronicles 9:42 take 3: repeated "jerah"
+1chronicles 9:42 take 4: repeated "jehara"
+1chronicles 9:42 take 5: repeated "jarrah"
+1chronicles 9:42 take 6: repeated "jera"
+1chronicles 9:42 take 7: repeated "jarrah"
+1chronicles 9:42 take 8: repeated "jarrah"
+1chronicles 12:12 take 1: wording differs (4 words)
+1chronicles 12:12 take 2: wording differs (4 words)
+1chronicles 12:12 take 3: wording differs (4 words)
+1chronicles 12:12 take 4: wording differs (4 words)
+1chronicles 12:12 take 5: wording differs (4 words)
+1chronicles 12:12 take 6: wording differs (4 words)
+1chronicles 12:12 take 7: wording differs (4 words)
+1chronicles 12:12 take 8: wording differs (4 words)
+1chronicles 12:13 take 1: wording differs (3 words)
+1chronicles 12:13 take 2: wording differs (4 words)
+1chronicles 12:13 take 3: wording differs (5 words)
+1chronicles 12:13 take 4: wording differs (5 words)
+1chronicles 12:13 take 5: wording differs (4 words)
+1chronicles 12:13 take 6: wording differs (3 words)
+1chronicles 12:13 take 7: wording differs (3 words)
+1chronicles 12:13 take 8: wording differs (3 words)
+1chronicles 15:18 take 1: ok
+1chronicles 24:17 take 1: wording differs (5 words)
+1chronicles 24:17 take 2: wording differs (5 words)
+1chronicles 24:17 take 3: wording differs (4 words)
+1chronicles 24:17 take 4: wording differs (4 words)
+1chronicles 24:17 take 5: wording differs (4 words)
+1chronicles 24:17 take 6: wording differs (4 words)
+1chronicles 24:17 take 7: wording differs (4 words)
+1chronicles 24:17 take 8: wording differs (5 words)
+1chronicles 26:3 take 1: wording differs (7 words)
+1chronicles 26:3 take 2: wording differs (7 words)
+1chronicles 26:3 take 3: wording differs (8 words)
+1chronicles 26:3 take 4: wording differs (7 words)
+1chronicles 26:3 take 5: wording differs (6 words)
+1chronicles 26:3 take 6: wording differs (8 words)
+1chronicles 26:3 take 7: wording differs (6 words)
+1chronicles 26:3 take 8: wording differs (6 words)
+1chronicles 26:7 take 1: ok
+1kings 22:7 take 1: ok
+1samuel 11:9 take 1: ok
+1samuel 19:23 take 1: repeated "to nyath in rama"
+1samuel 19:23 take 2: repeated "to nyoth in rama"
+1samuel 19:23 take 3: repeated "to naoth in rama"
+1samuel 19:23 take 4: repeated "to nyoth in ramah"
+1samuel 19:23 take 5: repeated "to nyath in rama"
+1samuel 19:23 take 6: repeated "to nyath in rama"
+1samuel 19:23 take 7: repeated "to naoth in rama"
+1samuel 19:23 take 8: repeated "to nyoth in rama"
+1thessalonians 4:12 take 1: ok
+2chronicles 2:10 take 1: repeated "twenty thousand cores of"
+2chronicles 2:10 take 2: repeated "twenty thousand cores of"
+2chronicles 2:10 take 3: repeated "twenty thousand cores of"
+2chronicles 2:10 take 4: repeated "twenty thousand cores of"
+2chronicles 2:10 take 5: repeated "twenty thousand cores of"
+2chronicles 2:10 take 6: repeated "twenty thousand cores of"
+2chronicles 2:10 take 7: repeated "twenty thousand cores of"
+2chronicles 2:10 take 8: repeated "twenty thousand cores of"
+2chronicles 6:22 take 1: ok
+2chronicles 15:19 take 1: wording differs (3 words)
+2chronicles 15:19 take 2: wording differs (3 words)
+2chronicles 15:19 take 3: ok
+2chronicles 20:1 take 1: ok
+2chronicles 20:26 take 1: repeated "the valley of baraka"
+2chronicles 20:26 take 2: repeated "the valley of baraka"
+2chronicles 20:26 take 3: repeated "the valley of baraka"
+2chronicles 20:26 take 4: repeated "the valley of baraka"
+2chronicles 20:26 take 5: repeated "the valley of barakah"
+2chronicles 20:26 take 6: repeated "the valley of baraka"
+2chronicles 20:26 take 7: repeated "the valley of baraka"
+2chronicles 20:26 take 8: repeated "the valley of baraka"
+2chronicles 23:13 take 1: ok
+2chronicles 27:5 take 1: repeated "ten thousand cores of"
+2chronicles 27:5 take 2: repeated "ten thousand cores of"
+2chronicles 27:5 take 3: repeated "ten thousand cores of"
+2chronicles 27:5 take 4: repeated "ten thousand cores of"
+2chronicles 27:5 take 5: repeated "ten thousand cores of"
+2chronicles 27:5 take 6: repeated "ten thousand cores of"
+2chronicles 27:5 take 7: repeated "ten thousand cores of"
+2chronicles 27:5 take 8: repeated "ten thousand cores of"
+2kings 2:23 take 1: repeated "go up you bald head"
+2kings 2:23 take 2: repeated "go up you bald head"
+2kings 2:23 take 3: repeated "go up you bald head"
+2kings 2:23 take 4: repeated "go up you bald head"
+2kings 2:23 take 5: ok
+2samuel 4:8 take 1: repeated "the head of ishbosheth"
+2samuel 4:8 take 2: repeated "the head of ishbochith"
+2samuel 4:8 take 3: repeated "head of ish bashath"
+2samuel 4:8 take 4: repeated "head of ish bashath"
+2samuel 4:8 take 5: repeated "head of ish bashath"
+2samuel 4:8 take 6: repeated "the head of ishbosheth"
+2samuel 4:8 take 7: repeated "head of ish bashath"
+2samuel 4:8 take 8: repeated "the head of ishbosheth"
+2samuel 23:31 take 1: ok
+2timothy 3:3 take 1: ok
+acts 16:40 take 1: ok
+daniel 5:25 take 1: repeated "men"
+daniel 5:25 take 2: repeated "menet"
+daniel 5:25 take 3: repeated "men"
+daniel 5:25 take 4: repeated "men"
+daniel 5:25 take 5: repeated "menet"
+daniel 5:25 take 6: repeated "menet"
+daniel 5:25 take 7: repeated "men"
+daniel 5:25 take 8: repeated "men"
+deuteronomy 2:13 take 1: repeated "the brook of zared"
+deuteronomy 2:13 take 2: repeated "the brook of zaret"
+deuteronomy 2:13 take 3: repeated "the brook of zared"
+deuteronomy 2:13 take 4: repeated "the brook of zared"
+deuteronomy 2:13 take 5: repeated "the brook of zared"
+deuteronomy 2:13 take 6: repeated "the brook of zared"
+deuteronomy 2:13 take 7: repeated "the brook of zared"
+deuteronomy 2:13 take 8: repeated "the brook of zared"
+deuteronomy 15:19 take 1: ok
+ephesians 4:26 take 1: ok
+esther 4:15 take 1: repeated "then esther sent this reply to mordecai"; added "then esther sent this reply to mordecai"
+esther 4:15 take 2: ok
+exodus 12:29 take 1: ok
+exodus 29:40 take 1: repeated "a quarter hen of"
+exodus 29:40 take 2: repeated "a quarter hen of"
+exodus 29:40 take 3: repeated "a quarter hen of"
+exodus 29:40 take 4: ok
+ezekiel 30:17 take 1: wording differs (3 words)
+ezekiel 30:17 take 2: ok
+ezekiel 37:4 take 1: ok
+ezekiel 41:13 take 1: ok
+ezekiel 43:14 take 1: repeated "qubits and the ledge"
+ezekiel 43:14 take 2: repeated "qubits and the ledge"
+ezekiel 43:14 take 3: repeated "qubits and the ledge"
+ezekiel 43:14 take 4: repeated "qubits and the ledge"
+ezekiel 43:14 take 5: repeated "qubits and the ledge"
+ezekiel 43:14 take 6: repeated "qubits and the ledge"
+ezekiel 43:14 take 7: repeated "qubits and the ledge"
+ezekiel 43:14 take 8: repeated "qubits and the ledge"
+ezekiel 45:10 take 1: wording differs (3 words)
+ezekiel 45:10 take 2: wording differs (3 words)
+ezekiel 45:10 take 3: wording differs (3 words)
+ezekiel 45:10 take 4: wording differs (3 words)
+ezekiel 45:10 take 5: wording differs (4 words)
+ezekiel 45:10 take 6: wording differs (3 words)
+ezekiel 45:10 take 7: ok
+ezekiel 45:13 take 1: repeated "sixth of an efa"
+ezekiel 45:13 take 2: repeated "sixth of an ifa"
+ezekiel 45:13 take 3: repeated "sixth of an efah"
+ezekiel 45:13 take 4: repeated "sixth of an ifa"
+ezekiel 45:13 take 5: repeated "sixth of an ifa"
+ezekiel 45:13 take 6: repeated "sixth of an efa"
+ezekiel 45:13 take 7: repeated "sixth of an ifa"
+ezekiel 45:13 take 8: repeated "sixth of an ifa"
+ezekiel 46:11 take 1: ok
+ezekiel 47:4 take 1: repeated "a thousand qubits and"
+ezekiel 47:4 take 2: repeated "a thousand qubits and"
+ezekiel 47:4 take 3: repeated "a thousand qubits and"
+ezekiel 47:4 take 4: repeated "a thousand qubits and"
+ezekiel 47:4 take 5: repeated "a thousand qubits and"
+ezekiel 47:4 take 6: repeated "a thousand qubits and"
+ezekiel 47:4 take 7: repeated "a thousand qubits and"
+ezekiel 47:4 take 8: repeated "a thousand qubits and"
+ezekiel 48:16 take 1: repeated "thousand five hundred qubits"
+ezekiel 48:16 take 2: repeated "thousand five hundred qubits"
+ezekiel 48:16 take 3: repeated "thousand five hundred qubits"
+ezekiel 48:16 take 4: repeated "thousand five hundred qubits"
+ezekiel 48:16 take 5: repeated "thousand five hundred qubits"
+ezekiel 48:16 take 6: repeated "thousand five hundred qubits"
+ezekiel 48:16 take 7: repeated "thousand five hundred qubits"
+ezekiel 48:16 take 8: repeated "thousand five hundred qubits"
+ezra 2:18 take 1: repeated "one"
+ezra 2:18 take 2: repeated "one"
+ezra 2:18 take 3: repeated "one"
+ezra 2:18 take 4: ok
+ezra 2:51 take 1: ok
+ezra 4:1 take 1: ok
+ezra 7:22 take 1: repeated "a hundred baves of"
+ezra 7:22 take 2: repeated "one hundred baths of"
+ezra 7:22 take 3: repeated "one hundred baths of"
+ezra 7:22 take 4: repeated "one hundred baths of"
+ezra 7:22 take 5: repeated "one hundred baths of"
+ezra 7:22 take 6: ok
+galatians 4:29 take 1: repeated "the sun born by"
+galatians 4:29 take 2: repeated "the sun born by"
+galatians 4:29 take 3: repeated "the sun born by"; added "is the same now the sun"
+galatians 4:29 take 4: repeated "the sun born by"
+galatians 4:29 take 5: repeated "the sun born by"
+galatians 4:29 take 6: repeated "the sun born by"
+galatians 4:29 take 7: repeated "the sun born by"
+galatians 4:29 take 8: repeated "the sun born by"
+genesis 8:5 take 1: ok
+genesis 11:27 take 1: repeated "terra"
+genesis 11:27 take 2: ok
+genesis 20:1 take 1: ok
+genesis 22:16 take 1: ok
+genesis 25:4 take 1: repeated "ephr"
+genesis 25:4 take 2: repeated "ephr"
+genesis 25:4 take 3: ok
+hebrews 1:10 take 1: ok
+hebrews 3:15 take 1: ok
+jeremiah 39:13 take 1: wording differs (5 words)
+jeremiah 39:13 take 2: wording differs (4 words)
+jeremiah 39:13 take 3: ok
+jeremiah 52:26 take 1: ok
+john 20:1 take 1: repeated "on"
+john 20:1 take 2: repeated "on"
+john 20:1 take 3: ok
+joshua 7:17 take 1: repeated "clan of the zeraites"
+joshua 7:17 take 2: repeated "clan of the zeraites"
+joshua 7:17 take 3: repeated "clan of the zeraites"
+joshua 7:17 take 4: repeated "clan of the zaraites"
+joshua 7:17 take 5: repeated "clan of the zeraites"
+joshua 7:17 take 6: repeated "clan of the zeraites"
+joshua 7:17 take 7: repeated "clan of the zeraites"
+joshua 7:17 take 8: repeated "clan of the zeraites"
+joshua 8:18 take 1: repeated "battle lance toward i"
+joshua 8:18 take 2: repeated "battle lance toward i"
+joshua 8:18 take 3: repeated "battle lance toward i"
+joshua 8:18 take 4: repeated "battle lance toward i"
+joshua 8:18 take 5: repeated "battle lance toward i"
+joshua 8:18 take 6: repeated "battle lance toward i"
+joshua 8:18 take 7: repeated "battle lance toward i"
+joshua 8:18 take 8: repeated "battle lands toward i"
+joshua 15:50 take 1: ok
+joshua 19:25 take 1: ok
+judges 7:24 take 1: repeated "far as beth bara"
+judges 7:24 take 2: repeated "far as beth bara"
+judges 7:24 take 3: repeated "far as beth bara"
+judges 7:24 take 4: repeated "far as beth bara"
+judges 7:24 take 5: repeated "far as beth bara"
+judges 7:24 take 6: repeated "far as beth bara"
+judges 7:24 take 7: repeated "far as beth bara"
+judges 7:24 take 8: repeated "far as beth bara"
+judges 7:25 take 1: repeated "of oreb and zeb"
+judges 7:25 take 2: repeated "of oreb and zeb"
+judges 7:25 take 3: repeated "of oreb and zeb"
+judges 7:25 take 4: repeated "of oreb and zeb"
+judges 7:25 take 5: repeated "of oreb and zeb"
+judges 7:25 take 6: repeated "of oreb and zeb"
+judges 7:25 take 7: repeated "of oreb and zeb"
+judges 7:25 take 8: repeated "of oreb and zeb"
+judges 9:20 take 1: ok
+judges 10:11 take 1: ok
+judges 15:16 take 1: ok
+leviticus 7:22 take 1: ok
+leviticus 19:18 take 1: ok
+luke 11:30 take 1: wording differs (4 words)
+luke 11:30 take 2: wording differs (4 words)
+luke 11:30 take 3: wording differs (4 words)
+luke 11:30 take 4: wording differs (4 words)
+luke 11:30 take 5: wording differs (4 words)
+luke 11:30 take 6: wording differs (4 words)
+luke 11:30 take 7: wording differs (4 words)
+luke 11:30 take 8: wording differs (4 words)
+mark 16:2 take 1: ok
+matthew 1:4 take 1: repeated "amenadab"
+matthew 1:4 take 2: repeated "amenadab"
+matthew 1:4 take 3: repeated "amenadab"
+matthew 1:4 take 4: repeated "amenadab"
+matthew 1:4 take 5: repeated "amenadab"
+matthew 1:4 take 6: repeated "amenadab"
+matthew 1:4 take 7: repeated "amenadab"
+matthew 1:4 take 8: repeated "amenadab"
+matthew 1:10 take 1: repeated "ammon"
+matthew 1:10 take 2: repeated "ammon"
+matthew 1:10 take 3: repeated "ammon"
+matthew 1:10 take 4: repeated "ammon"
+matthew 1:10 take 5: repeated "ammon"
+matthew 1:10 take 6: repeated "ammon"
+matthew 1:10 take 7: repeated "amun"
+matthew 1:10 take 8: repeated "ammon"
+matthew 1:12 take 1: repeated "sheltiel"
+matthew 1:12 take 2: ok
+matthew 1:15 take 1: repeated "mathan"
+matthew 1:15 take 2: repeated "mathan"
+matthew 1:15 take 3: repeated "mathan"
+matthew 1:15 take 4: repeated "mathan"
+matthew 1:15 take 5: repeated "mathan"
+matthew 1:15 take 6: repeated "eliazar"
+matthew 1:15 take 7: repeated "mathan"
+matthew 1:15 take 8: repeated "mathan"
+matthew 13:8 take 1: wording differs (4 words)
+matthew 13:8 take 2: wording differs (3 words)
+matthew 13:8 take 3: wording differs (4 words)
+matthew 13:8 take 4: wording differs (3 words)
+matthew 13:8 take 5: wording differs (3 words)
+matthew 13:8 take 6: ok
+matthew 15:12 take 1: ok
+nehemiah 7:24 take 1: repeated "one"
+nehemiah 7:24 take 2: ok
+nehemiah 7:53 take 1: ok
+nehemiah 7:61 take 1: ok
+nehemiah 10:2 take 1: ok
+nehemiah 11:29 take 1: ok
+nehemiah 12:10 take 1: repeated "joyakim"
+nehemiah 12:10 take 2: repeated "joyakim"
+nehemiah 12:10 take 3: repeated "eliasheib"
+nehemiah 12:10 take 4: repeated "joyakim"
+nehemiah 12:10 take 5: repeated "joachim"
+nehemiah 12:10 take 6: repeated "joachim"
+nehemiah 12:10 take 7: repeated "joyakim"
+nehemiah 12:10 take 8: repeated "joyakim"
+numbers 28:28 take 1: repeated "tenths of an efa"
+numbers 28:28 take 2: repeated "tenths of an ifa"
+numbers 28:28 take 3: repeated "tenths of an efah"
+numbers 28:28 take 4: repeated "tenths of an ephoe"
+numbers 28:28 take 5: repeated "tenths of an effa"
+numbers 28:28 take 6: repeated "tenths of an effa"
+numbers 28:28 take 7: repeated "tenths of an ifa"
+numbers 28:28 take 8: repeated "tenths of an ifa"
+numbers 29:3 take 1: repeated "tenths of an efa"
+numbers 29:3 take 2: repeated "tenths of an ifa"
+numbers 29:3 take 3: repeated "tenths of an effa"
+numbers 29:3 take 4: repeated "tenths of an eefa"
+numbers 29:3 take 5: repeated "tenths of an aifa"
+numbers 29:3 take 6: repeated "tenths of an effa"
+numbers 29:3 take 7: repeated "tenths of an ifa"
+numbers 29:3 take 8: repeated "tenths of an ifa"
+numbers 29:9 take 1: repeated "tenths of an ifa"
+numbers 29:9 take 2: repeated "tenths of an ifa"
+numbers 29:9 take 3: repeated "tenths of an effa"
+numbers 29:9 take 4: repeated "tenths of an efa"
+numbers 29:9 take 5: repeated "tenths of an aifa"
+numbers 29:9 take 6: repeated "tenths of an epho"
+numbers 29:9 take 7: repeated "tenths of an ifa"
+numbers 29:9 take 8: repeated "tenths of an ifa"
+proverbs 3:31 take 1: ok
+proverbs 26:2 take 1: ok
+psalms 119:111 take 1: ok
+revelation 1:18 take 1: repeated "ever and"
+revelation 1:18 take 2: repeated "ever and"
+revelation 1:18 take 3: repeated "ever and"
+revelation 1:18 take 4: repeated "ever and"
+revelation 1:18 take 5: repeated "ever and"
+revelation 1:18 take 6: ok
+revelation 11:13 take 1: ok
+revelation 18:10 take 1: ok
+ruth 4:20 take 1: repeated "nakhshan"
+ruth 4:20 take 2: repeated "nashan"
+ruth 4:20 take 3: repeated "nashan"
+ruth 4:20 take 4: repeated "nashon"
+ruth 4:20 take 5: repeated "nashan"
+ruth 4:20 take 6: repeated "nashan"
+ruth 4:20 take 7: repeated "nashan"
+ruth 4:20 take 8: repeated "nashan"
+zechariah 1:21 take 1: ok
+zechariah 11:7 take 1: ok
+Fixes: 63 fixed, 39 still flagged, about $0.86
