@@ -61,7 +61,7 @@ jobs:
           aws --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" s3 cp \
             "s3://$BUCKET/$TR/${{ matrix.book }}/" "dl/${{ matrix.book }}/" --recursive --only-show-errors
       - name: Re-check every verse
-        run: python -u scripts/audio-bible/scan.py --book "${{ matrix.book }}" --audio "dl/${{ matrix.book }}" --translation "$TR" --out out
+        run: python -u scripts/audio-bible/scan.py --book "${{ matrix.book }}" --audio "dl/${{ matrix.book }}" --translation "$TR" --out out --debug "$(jq -r '.debug // ""' audio-bible/scan.json)"
       - uses: actions/upload-artifact@v4
         with:
           name: scan-${{ needs.plan.outputs.tr }}-${{ matrix.book }}
