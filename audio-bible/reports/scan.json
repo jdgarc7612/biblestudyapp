@@ -1,0 +1,22 @@
+[
+ {
+  "book": "hebrews",
+  "chapter": 1,
+  "verse": 10,
+  "reasons": [
+   "repeated \"and\""
+  ],
+  "heard": "And, and in the beginning, O Lord, you laid the foundations of the earth, and the heavens are the work of your hands.",
+  "text": "And: \u201cIn the beginning, O Lord, You laid the foundations of the earth, and the heavens are the work of Your hands."
+ },
+ {
+  "book": "hebrews",
+  "chapter": 10,
+  "verse": 8,
+  "reasons": [
+   "skipped \"sacrifices and offerings burnt offerings and sin offerings you did not desire nor did you delight in them although they are offered according to the law\""
+  ],
+  "heard": "In the passage above, he says,",
+  "text": "In the passage above He says, \u201cSacrifices and offerings, burnt offerings and sin offerings You did not desire, nor did You delight in them\u201d (although they are offered according to the law)."
+ }
+]
