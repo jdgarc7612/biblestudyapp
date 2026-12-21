@@ -17,25 +17,45 @@ jobs:
   plan:
     runs-on: ubuntu-latest
     outputs:
-      books: ${{ steps.p.outputs.books }}
+      jobs: ${{ steps.p.outputs.jobs }}
       tr: ${{ steps.p.outputs.tr }}
     steps:
       - uses: actions/checkout@v4
       - id: p
         run: |
-          books=$(jq -c .books audio-bible/scan.json)
-          [ "$books" = '"all"' ] && books=$(jq -c '[.[].id]' data/bible/books.json)
-          echo "books=$books" >> "$GITHUB_OUTPUT"
-          echo "tr=$(jq -r '.translation // "bsb"' audio-bible/scan.json)" >> "$GITHUB_OUTPUT"
+          tr=$(jq -r '.translation // "bsb"' audio-bible/scan.json)
+          echo "tr=$tr" >> "$GITHUB_OUTPUT"
+          # Split long books into chapter ranges of about 45 minutes of audio, so
+          # each job (two Whisper models on CPU) stays well inside its time limit.
+          python3 - "$tr" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, math, pathlib, sys
+          tr = sys.argv[1]
+          req = json.load(open('audio-bible/scan.json'))
+          books = {b['id']: b for b in json.load(open('data/bible/books.json'))}
+          want = list(books) if req['books'] == 'all' else req['books']
+          rd = pathlib.Path('audio-bible/reports' + ('' if tr == 'bsb' else f'/{tr}'))
+          jobs = []
+          for b in want:
+              rp = rd / f'{b}.json'
+              mins = json.loads(rp.read_text())['audio_minutes'] if rp.exists() else 60
+              n = books[b]['chapters']
+              parts = min(n, max(1, math.ceil(mins / 45)))
+              step = math.ceil(n / parts)
+              for lo in range(1, n + 1, step):
+                  hi = min(n, lo + step - 1)
+                  jobs.append({'book': b, 'chapters': '' if parts == 1 else f'{lo}-{hi}'})
+          print('jobs=' + json.dumps(jobs, separators=(',', ':')))
+          print(len(jobs), 'jobs', file=sys.stderr)
+          PY
   scan:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 16
       matrix:
-        book: ${{ fromJSON(needs.plan.outputs.books) }}
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
     env:
       BUCKET: omeora-audio
       TR: ${{ needs.plan.outputs.tr }}
@@ -52,7 +72,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: whisper-small-en-v1
+          key: whisper-small-medium-en-v1
       - run: |
           pip install -q faster-whisper num2words google-auth requests numpy
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
@@ -61,10 +81,10 @@ jobs:
           aws --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" s3 cp \
             "s3://$BUCKET/$TR/${{ matrix.book }}/" "dl/${{ matrix.book }}/" --recursive --only-show-errors
       - name: Re-check every verse
-        run: python -u scripts/audio-bible/scan.py --book "${{ matrix.book }}" --audio "dl/${{ matrix.book }}" --translation "$TR" --out out --debug "$(jq -r '.debug // ""' audio-bible/scan.json)"
+        run: python -u scripts/audio-bible/scan.py --book "${{ matrix.book }}" --audio "dl/${{ matrix.book }}" --translation "$TR" --out out --chapters "${{ matrix.chapters }}"
       - uses: actions/upload-artifact@v4
         with:
-          name: scan-${{ needs.plan.outputs.tr }}-${{ matrix.book }}
+          name: scan-${{ needs.plan.outputs.tr }}-${{ matrix.book }}-${{ strategy.job-index }}
           path: out/scan
           retention-days: 30
   report:
@@ -88,9 +108,10 @@ jobs:
           order = [b['id'] for b in json.load(open('data/bible/books.json'))]
           rows = []
           for b in order:
-              p = pathlib.Path('scan') / f'{b}.json'
-              if p.exists():
-                  rows += json.loads(p.read_text())
+              for p in sorted(pathlib.Path('scan').glob(f'{b}*.json'), key=lambda p: int((p.stem.split('@') + ['0-'])[1].split('-')[0])):
+                  if p.stem.split('@')[0] == b:
+                      rows += json.loads(p.read_text())
+          rows.sort(key=lambda r: (order.index(r['book']), r['chapter'], r['verse']))
           (d / 'scan.json').write_text(json.dumps(rows, indent=1))
           md = [f'# Re-check: {len(rows)} verses flagged', '']
           md += [f"- **{r['book']} {r['chapter']}:{r['verse']}**: {'; '.join(r['reasons'])}. Heard: \"{r['heard']}\"" for r in rows]
