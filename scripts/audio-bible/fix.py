@@ -65,6 +65,8 @@ def main():
 
     from faster_whisper import WhisperModel
     whisper = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
+    # medium.en hears repeated phrases that small.en smooths over (BSB Hebrews 3:15).
+    big = WhisperModel('medium.en', device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
     tts = R.TTS(os.environ['GOOGLE_APPLICATION_CREDENTIALS'])
     tts.gap = tts.min_gap = 60.0 / args.rpm
     tts.probe()
@@ -102,6 +104,13 @@ def main():
                                              condition_on_previous_text=False, without_timestamps=False)
                 heard = ' '.join(s.text.strip() for s in segs)
                 reasons, score = R.check(text, heard, len(a) / R.RATE)
+                if not reasons:
+                    segs, _ = big.transcribe(str(path), language='en', beam_size=5, temperature=0.0,
+                                             condition_on_previous_text=False, without_timestamps=False)
+                    heard2 = ' '.join(s.text.strip() for s in segs)
+                    reasons = [r for r in R.check(text, heard2, len(a) / R.RATE)[0] if r.startswith('repeated')]
+                    if reasons:
+                        heard, score = heard2, score + 10
                 print(f'{book} {ch}:{v} take {take}: {"ok" if not reasons else "; ".join(reasons)}', flush=True)
                 if best is None or score < best[0]:
                     best = (score, reasons, heard, a, take)
