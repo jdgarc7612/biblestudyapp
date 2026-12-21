@@ -109,7 +109,8 @@ def doubled(ws, n):
 
 
 def repeat_in(ref, hyp):
-    for n in range(2, 9):
+    # n = 1 catches a doubled single word ("And and"), which Josh heard in BSB Hebrews 1:10.
+    for n in range(1, 9):
         extra = doubled(hyp, n) - doubled(ref, n)
         if extra:
             return ' '.join(sorted(extra)[0])
