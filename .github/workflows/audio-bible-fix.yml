@@ -9,13 +9,14 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: audio-bible-fix
   cancel-in-progress: false
 jobs:
   fix:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 340
     env:
       BUCKET: omeora-audio
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -55,7 +56,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p out/report
-          python -u scripts/audio-bible/fix.py --list audio-bible/fixes.json --audio out/audio/bsb --out out 2>&1 | tee out/report/fixes.log
+          python -u scripts/audio-bible/fix.py --list audio-bible/fixes.json --audio out/audio/bsb --out out --rpm 3 2>&1 | tee out/report/fixes.log
       - if: always()
         run: rm -f gha-creds-*.json
       - name: Upload changed chapters
@@ -92,3 +93,8 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Audio Bible verse fix report"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+      - name: Refresh the app's verse timings
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/audio-bible-timings.yml/dispatches" -f ref="$GITHUB_REF_NAME" -f "inputs[translation]=bsb"
