@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 
-import { BSB_AUDIO_CREDIT } from "../../constants/audio";
+import { AUDIO_CREDIT } from "../../constants/audio";
 import { closePlayer, cycleRate, stepVerse, togglePlay, useAudioBible } from "../../lib/audio-bible";
 import type { ThemeColors } from "../../lib/reading-prefs";
 import { useAppStore } from "../../store/useAppStore";
@@ -31,6 +31,7 @@ export function AudioPlayerBar({ title, themeColors }: { title: string; themeCol
   const duration = useAudioBible((s) => s.timings?.[0] ?? 0);
   const rate = useAppStore((s) => s.audioRate);
   const translation = useAppStore((s) => s.translation);
+  const version = useAudioBible((s) => s.version);
 
   const accent = themeColors?.accent ?? BLUE;
   const chip = themeColors ? { backgroundColor: `${themeColors.accent}1F` } : undefined;
@@ -39,9 +40,9 @@ export function AudioPlayerBar({ title, themeColors }: { title: string; themeCol
   const where = verse ? `${title}:${verse}` : title;
   const caption = failed
     ? "Couldn't load the audio. Tap play to try again."
-    : translation === "BSB"
+    : translation === version.toUpperCase()
       ? where
-      : `${where} · read from the BSB`;
+      : `${where} · read from the ${version.toUpperCase()}`;
 
   return (
     <View
@@ -79,7 +80,7 @@ export function AudioPlayerBar({ title, themeColors }: { title: string; themeCol
           className="px-5 pt-1 text-xs text-gray-500 dark:text-gray-400"
           style={themeColors ? { color: themeColors.text, opacity: 0.8 } : undefined}
         >
-          {BSB_AUDIO_CREDIT}
+          {AUDIO_CREDIT[version]}
         </Text>
       )}
       <View className="flex-row items-center px-4 pt-1.5 pb-2.5">

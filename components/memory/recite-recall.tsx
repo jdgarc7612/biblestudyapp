@@ -8,7 +8,7 @@ import { speechChunks } from "../../lib/memory-reference";
 import { useSpeechSupport } from "../../hooks/use-speech-support";
 import { playChunks, type Playback } from "../../lib/speech";
 import { playRange, prefetchTimings, stopRange } from "../../lib/audio-bible";
-import { canUseRecording, type CardAudio } from "./listen-recall";
+import { canUseRecording, recordingOf, type CardAudio } from "./listen-recall";
 
 /**
  * Say the passage aloud from memory, start to finish (nothing is recorded or transcribed),
@@ -39,7 +39,7 @@ export function ReciteRecall({
   const recording = canUseRecording(audio) && !recordingFailed;
 
   useEffect(() => {
-    if (audio && canUseRecording(audio)) void prefetchTimings(audio.book);
+    if (audio && canUseRecording(audio)) void prefetchTimings(audio.book, recordingOf(audio));
   }, [audio?.book]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(
@@ -84,7 +84,7 @@ export function ReciteRecall({
           setHearing(false);
           setRecordingFailed(true);
         },
-      })
+      }, recordingOf(audio))
     ) {
       return;
     }

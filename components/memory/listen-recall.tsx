@@ -3,7 +3,7 @@ import { useFocusEffect } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
-import { BSB_AUDIO_CREDIT } from "../../constants/audio";
+import { AUDIO_CREDIT, audioVersionFor } from "../../constants/audio";
 import { serifFont } from "../../constants/fonts";
 import { analyticsEvent } from "../../lib/analytics";
 import {
@@ -34,12 +34,16 @@ export interface CardAudio {
   translation: string;
 }
 
-/** The Audio Bible reads the BSB, so only a BSB card can use it; others use the device's voice. */
-export const canUseRecording = (audio?: CardAudio) => !!audio && audio.translation === "BSB" && hasAudio(audio.book);
+/** The Audio Bible reads the BSB and the WEB, so only those cards use it; others use the device's voice. */
+export const canUseRecording = (audio?: CardAudio) =>
+  !!audio && (audio.translation === "BSB" || audio.translation === "WEB") && hasAudio(audio.book, recordingOf(audio));
+
+/** The recording a card plays. */
+export const recordingOf = (audio: CardAudio) => audioVersionFor(audio.translation);
 
 /**
  * Hear the passage read aloud (never on its own: the person presses Play), as often as they
- * like, saying it along. A BSB verse plays the Audio Bible's recording of just its verses; other
+ * like, saying it along. A BSB or WEB verse plays the Audio Bible's recording of just its verses; other
  * translations use the device's voice. Then check the words, or say it back from memory.
  */
 export function ListenRecall({
@@ -77,7 +81,7 @@ export function ListenRecall({
   const multiVerse = !!audio && audio.end > audio.start;
 
   useEffect(() => {
-    if (audio && canUseRecording(audio)) void prefetchTimings(audio.book);
+    if (audio && canUseRecording(audio)) void prefetchTimings(audio.book, recordingOf(audio));
   }, [audio?.book]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(
@@ -119,7 +123,7 @@ export function ListenRecall({
           setStatus("idle");
           setError("recording");
         },
-      });
+      }, recordingOf(audio));
       if (started) {
         usingRecording.current = true;
         setError(null);
@@ -269,7 +273,7 @@ export function ListenRecall({
               />
             </View>
             <Text className="text-xs text-gray-500 dark:text-gray-400 text-center mt-3">
-              {recording ? BSB_AUDIO_CREDIT : "Read by your device's voice"}
+              {recording && audio ? AUDIO_CREDIT[recordingOf(audio)] : "Read by your device's voice"}
             </Text>
           </>
         ) : (
