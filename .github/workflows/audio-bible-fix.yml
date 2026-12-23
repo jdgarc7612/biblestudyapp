@@ -39,14 +39,17 @@ jobs:
       - name: Download the chapters to fix
         run: |
           set -euo pipefail
+          TR=$(jq -r '.translation // "bsb"' audio-bible/fixes.json)
+          echo "TR=$TR" >> "$GITHUB_ENV"
+          if [ "$TR" = bsb ]; then echo "RD=audio-bible/reports"; else echo "RD=audio-bible/reports/$TR"; fi >> "$GITHUB_ENV"
           ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
           jq -r '.fixes[] | "\(.[0]) \(.[1])"' audio-bible/fixes.json | sort -u | while read -r book ch; do
             f=$(printf '%s-%03d.mp3' "$book" "$ch")
-            mkdir -p "out/audio/bsb/$book" "out/orig/$book"
-            aws --endpoint-url "$ep" s3 cp "s3://$BUCKET/bsb/$book/$f" "out/audio/bsb/$book/$f" --only-show-errors
-            cp "out/audio/bsb/$book/$f" "out/orig/$book/$f"
-            [ -f "out/audio/bsb/$book/timings.json" ] || \
-              aws --endpoint-url "$ep" s3 cp "s3://$BUCKET/bsb/$book/timings.json" "out/audio/bsb/$book/timings.json" --only-show-errors
+            mkdir -p "out/audio/$TR/$book" "out/orig/$book"
+            aws --endpoint-url "$ep" s3 cp "s3://$BUCKET/$TR/$book/$f" "out/audio/$TR/$book/$f" --only-show-errors
+            cp "out/audio/$TR/$book/$f" "out/orig/$book/$f"
+            [ -f "out/audio/$TR/$book/timings.json" ] || \
+              aws --endpoint-url "$ep" s3 cp "s3://$BUCKET/$TR/$book/timings.json" "out/audio/$TR/$book/timings.json" --only-show-errors
           done
       - uses: google-github-actions/auth@v2
         with:
@@ -56,22 +59,22 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p out/report
-          python -u scripts/audio-bible/fix.py --list audio-bible/fixes.json --audio out/audio/bsb --out out --rpm 3 2>&1 | tee out/report/fixes.log
+          python -u scripts/audio-bible/fix.py --list audio-bible/fixes.json --audio out/audio/$TR --out out --rpm 9 2>&1 | tee out/report/fixes.log
       - if: always()
         run: rm -f gha-creds-*.json
       - name: Upload changed chapters
         run: |
           set -euo pipefail
           ep="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-          for d in out/audio/bsb/*/; do
+          for d in out/audio/$TR/*/; do
             book=$(basename "$d")
             for f in "$d"*.mp3; do
               cmp -s "$f" "out/orig/$book/$(basename "$f")" && continue
-              aws --endpoint-url "$ep" s3 cp "$f" "s3://$BUCKET/bsb/$book/$(basename "$f")" \
+              aws --endpoint-url "$ep" s3 cp "$f" "s3://$BUCKET/$TR/$book/$(basename "$f")" \
                 --content-type audio/mpeg --cache-control 'public, max-age=31536000' --only-show-errors
               echo "uploaded $book/$(basename "$f")"
             done
-            aws --endpoint-url "$ep" s3 cp "$d/timings.json" "s3://$BUCKET/bsb/$book/timings.json" \
+            aws --endpoint-url "$ep" s3 cp "$d/timings.json" "s3://$BUCKET/$TR/$book/timings.json" \
               --content-type application/json --cache-control 'public, max-age=3600' --only-show-errors
           done
       - if: always()
@@ -80,16 +83,16 @@ jobs:
           name: audio-bible-fixes
           path: |
             out/report/
-            out/audio/bsb/
+            out/audio/
           retention-days: 90
           compression-level: 0
       - name: Commit the report
         if: always()
         run: |
-          cp out/report/fixes.md out/report/fixes.log audio-bible/reports/ 2>/dev/null || exit 0
+          mkdir -p "$RD"; cp out/report/fixes.md out/report/fixes.log "$RD/" 2>/dev/null || exit 0
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add audio-bible/reports
+          git add "$RD"
           git diff --cached --quiet && exit 0
           git commit -m "Audio Bible verse fix report"
           for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
@@ -97,4 +100,4 @@ jobs:
         if: success()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/audio-bible-timings.yml/dispatches" -f ref="$GITHUB_REF_NAME" -f "inputs[translation]=bsb"
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/audio-bible-timings.yml/dispatches" -f ref="$GITHUB_REF_NAME" -f "inputs[translation]=$TR"

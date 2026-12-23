@@ -2,7 +2,7 @@ name: Audio Bible re-check
 # Re-checks finished books already in R2 (audio-bible/scan.json lists the
 # translation and books): every verse is transcribed again and run through the
 # recorder's verse check. Free (no text-to-speech); the list of flagged verses
-# is committed to audio-bible/reports/<translation>/scan.md. For the BSB the
+# is committed to audio-bible/reports/<translation>/scan.md. The
 # flagged verses then go to audio-bible/fixes.json and the fix workflow starts.
 on:
   push:
@@ -124,8 +124,8 @@ jobs:
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           git add "$d/scan.json" "$d/scan.md"
           n=$(jq length "$d/scan.json")
-          if [ "$tr" = bsb ] && [ "$n" -gt 0 ]; then
-            jq -c '{fixes: ([.[] | [.book, .chapter, .verse]] + [["hebrews", 1, 10], ["hebrews", 3, 15]]) | unique}' "$d/scan.json" > audio-bible/fixes.json
+          if [ "$n" -gt 0 ]; then
+            jq -c --arg tr "$tr" '{translation: $tr, fixes: [.[] | [.book, .chapter, .verse]] | unique}' "$d/scan.json" > audio-bible/fixes.json
             git add audio-bible/fixes.json
           fi
           git commit -m "Audio Bible: re-check list [skip ci]" || exit 0
