@@ -1,6 +1,4 @@
 [
- {"id": "l0", "engine": "gemini", "text": "You don't just want to read the Bible. You want to live it."},
- {"id": "l1", "engine": "gemini", "text": "Oh-may-ORA walks with you through every chapter, with the setting and the original words."},
- {"id": "l3", "engine": "gemini", "text": "Then pause, ask God what it means for you today, and save what He puts on your heart."},
- {"id": "l4", "engine": "gemini", "text": "And the next day, it's there to help you follow through."}
+ {"id": "h0", "engine": "gemini", "text": "You don't just want to read the Bible. You want to understand it, and live it."},
+ {"id": "u1", "engine": "gemini", "text": "See the setting, the original words, and the questions that take you deeper."}
 ]
