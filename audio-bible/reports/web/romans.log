@@ -1,0 +1,20 @@
+Romans: 16 chapters, 449 clips, 50071 characters, cost cap $2.16
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/449 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/449 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/449 clips done, about $0.19 so far
+  [15 min] 135/449 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 181/449 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/449 clips done, about $0.39 so far
+  [25 min] 226/449 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 272/449 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/449 clips done, about $0.58 so far
+  [35 min] 317/449 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:11 take 1 flagged: repeated "not lagging in diligence"; added "not lagging in diligence reverent warm and sincere at a brisk natural speaking pace like a modern audiobook nairier"; too long (14.0s, expected about 4.4s); re-recording
+  12:13 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (11.7s, expected about 4.4s); re-recording
+  13:10 take 1 flagged: repeated "therefore is the fulfillment of the law"; added "therefore is the fulfillment of the law"; re-recording
+  [40 min] 359/449 done; 363 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/449 clips done, about $0.79 so far
+  [45 min] 404/449 done; 408 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:0 take 1 flagged: too long (4.5s, expected about 1.4s); re-recording
+Romans: done. 61.3 min of audio, 4 re-recordings, 0 verses still flagged, about $0.89

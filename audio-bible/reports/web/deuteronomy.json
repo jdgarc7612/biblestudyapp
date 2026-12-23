@@ -1,0 +1,28 @@
+{
+ "book": "deuteronomy",
+ "name": "Deuteronomy",
+ "chapters": 34,
+ "clips": 993,
+ "characters": 139521,
+ "retakes": 14,
+ "requests": 1007,
+ "billed_audio_seconds": 9164.5,
+ "audio_minutes": 159.0,
+ "estimated_cost_usd": 2.333,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 4,
+   "verse": 35,
+   "reasons": [
+    "skipped \"that you might know\""
+   ],
+   "heard": "It was shown to you so that Yahweh is God. There is no one else besides Him.\"",
+   "text": "It was shown to you so that you might know that Yahweh is God. There is no one else besides him.",
+   "takes": 1
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "book": "1chronicles",
+ "name": "1 Chronicles",
+ "chapters": 29,
+ "clips": 971,
+ "characters": 106049,
+ "retakes": 68,
+ "requests": 1039,
+ "billed_audio_seconds": 7918.9,
+ "audio_minutes": 131.5,
+ "estimated_cost_usd": 2.018,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 1,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 2,
+   "verse": 13,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "and Jesse became the father of his firstborn, Eliab, and Abinadab II, and Shimya III.",
+   "text": "and Jesse became the father of his firstborn Eliab, and Abinadab the second, and Shimea the third,",
+   "takes": 2
+  },
+  {
+   "chapter": 2,
+   "verse": 20,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Her became the father of Yuri, and Yuri became the father of Bezalel.",
+   "text": "Hur became the father of Uri, and Uri became the father of Bezalel.",
+   "takes": 1
+  },
+  {
+   "chapter": 7,
+   "verse": 3,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "The Son of Uzi, Israel. The Sons of Israel, Michael, Obadiah, Joel, and Ishiiah, five, all of them chief men.",
+   "text": "The son of Uzzi: Izrahiah. The sons of Izrahiah: Michael, Obadiah, Joel, and Isshiah, five; all of them chief men.",
+   "takes": 1
+  },
+  {
+   "chapter": 7,
+   "verse": 8,
+   "reasons": [
+    "repeated \"the sons of becker\""
+   ],
+   "heard": "the sons of Becker, Zemira, Joash, Eliezer, Elionai, Omri, Jeramoth, Abadiah, Anathoth, and Alimath. All these were the sons of Becker.",
+   "text": "The sons of Becher: Zemirah, Joash, Eliezer, Elioenai, Omri, Jeremoth, Abijah, Anathoth, and Alemeth. All these were the sons of Becher.",
+   "takes": 1
+  },
+  {
+   "chapter": 7,
+   "verse": 20,
+   "reasons": [
+    "repeated \"his son thath his\""
+   ],
+   "heard": "The Sons of Ephraim, Shuthala, Bered his son, T'Hath his son, Elayatah his son, T'Hath his son.",
+   "text": "The sons of Ephraim: Shuthelah, Bered his son, Tahath his son, Eleadah his son, Tahath his son,",
+   "takes": 1
+  },
+  {
+   "chapter": 7,
+   "verse": 36,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "the sons of Zopha, Sua, Harnafir, Shul, Barry, Imra.",
+   "text": "The sons of Zophah: Suah, Harnepher, Shual, Beri, Imrah,",
+   "takes": 1
+  },
+  {
+   "chapter": 9,
+   "verse": 36,
+   "reasons": [
+    "wording differs (5 words)"
+   ],
+   "heard": "his firstborn son Abdon, Zor, Kish, B'al, N-E-R, Nadab.",
+   "text": "his firstborn son Abdon, Zur, Kish, Baal, Ner, Nadab,",
+   "takes": 3
+  },
+  {
+   "chapter": 12,
+   "verse": 11,
+   "reasons": [
+    "wording differs (5 words)"
+   ],
+   "heard": "Attai VI, L.E.L. VII.",
+   "text": "Attai the sixth, Eliel the seventh,",
+   "takes": 1
+  },
+  {
+   "chapter": 12,
+   "verse": 12,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "Johannon VIII, Elzebad IX.",
+   "text": "Johanan the eighth, Elzabad the ninth,",
+   "takes": 1
+  },
+  {
+   "chapter": 12,
+   "verse": 13,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Jeremiah the 10th, and Machbanai the 11th.",
+   "text": "Jeremiah the tenth, and Machbannai the eleventh.",
+   "takes": 1
+  },
+  {
+   "chapter": 24,
+   "verse": 12,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "11th to Eliashib 12th to Jachim",
+   "text": "the eleventh to Eliashib, the twelfth to Jakim,",
+   "takes": 1
+  },
+  {
+   "chapter": 24,
+   "verse": 15,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "17th to Hazir 18th to Hepizaz",
+   "text": "the seventeenth to Hezir, the eighteenth to Happizzez,",
+   "takes": 1
+  },
+  {
+   "chapter": 24,
+   "verse": 17,
+   "reasons": [
+    "wording differs (5 words)"
+   ],
+   "heard": "The 21st to Jokken. The 22nd to Gamul.",
+   "text": "the twenty-first to Jachin, the twenty-second to Gamul,",
+   "takes": 1
+  },
+  {
+   "chapter": 24,
+   "verse": 23,
+   "reasons": [
+    "wording differs (7 words)"
+   ],
+   "heard": "the sons of Hebron, Geriah, Amoriah II, Jehaziel III, and Jechimaeum IV.",
+   "text": "The sons of Hebron: Jeriah, Amariah the second, Jahaziel the third, and Jekameam the fourth.",
+   "takes": 1
+  },
+  {
+   "chapter": 25,
+   "verse": 24,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "For the 17th, to Josh Bakasha, his sons and his brothers, 12.",
+   "text": "for the seventeenth to Joshbekashah, his sons and his brothers, twelve;",
+   "takes": 1
+  },
+  {
+   "chapter": 26,
+   "verse": 3,
+   "reasons": [
+    "wording differs (6 words)"
+   ],
+   "heard": "Elam V, Jehohenon VI, and Eliehohani VII.",
+   "text": "Elam the fifth, Jehohanan the sixth, and Eliehoenai the seventh.",
+   "takes": 1
+  },
+  {
+   "chapter": 26,
+   "verse": 5,
+   "reasons": [
+    "wording differs (6 words)"
+   ],
+   "heard": "Amiel VI, Issachar VII, and Peulthai VIII, for God blessed him.",
+   "text": "Ammiel the sixth, Issachar the seventh, and Peullethai the eighth; for God blessed him.",
+   "takes": 1
+  },
+  {
+   "chapter": 26,
+   "verse": 11,
+   "reasons": [
+    "wording differs (6 words)"
+   ],
+   "heard": "Hilkiah II, Tebaliah III, and Zachariah IV. All the sons and brothers of Hosuh were 13.",
+   "text": "Hilkiah the second, Tebaliah the third, and Zechariah the fourth: all the sons and brothers of Hosah were thirteen.",
+   "takes": 1
+  },
+  {
+   "chapter": 28,
+   "verse": 15,
+   "reasons": [
+    "repeated \"for the lampstands of\""
+   ],
+   "heard": "by weight also for the lampstands of gold, and for its lamps of gold, by weight for every lampstand and for its lamps, and for the lampstands of silver, by weight for every lampstand and for its lamps, according to the use of every lampstand.",
+   "text": "by weight also for the lamp stands of gold, and for its lamps, of gold, by weight for every lamp stand and for its lamps; and for the lamp stands of silver, by weight for every lamp stand and for its lamps, according to the use of every lamp stand;",
+   "takes": 1
+  }
+ ]
+}

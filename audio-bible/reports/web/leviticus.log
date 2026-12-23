@@ -1,0 +1,40 @@
+Leviticus: 27 chapters, 886 clips, 120772 characters, cost cap $5.06
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/886 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/886 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/886 clips done, about $0.22 so far
+  6:19 take 1 flagged: repeated "yahweh spoke to moses saying"; added "yahweh spoke to moses saying"; re-recording
+  [15 min] 135/886 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 181/886 done; 183 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:7 take 1 flagged: repeated "the effort on him"; re-recording
+  200/886 clips done, about $0.44 so far
+  8:22 take 1 flagged: repeated "the ram"; added "of consecration was a very important part of the"; re-recording
+  [26 min] 225/886 done; 229 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [31 min] 271/886 done; 275 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/886 clips done, about $0.66 so far
+  [36 min] 317/886 done; 321 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 363/886 done; 367 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  13:58 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; re-recording
+  400/886 clips done, about $0.90 so far
+  [46 min] 407/886 done; 412 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:33 take 1 flagged: repeated "yahweh spoke to moses and to aaron saying"; added "yahweh spoke to moses and to aaron saying"; too long (7.7s, expected about 3.1s); re-recording
+  [51 min] 452/886 done; 458 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  15:19 take 1 flagged: repeated "unclean until the evening"; re-recording
+  [56 min] 497/886 done; 504 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/886 clips done, about $1.13 so far
+  18:5 take 1 flagged: repeated "i am yahweh"; added "i am yahweh"; re-recording
+  [61 min] 542/886 done; 550 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 587/886 done; 595 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  20:4 take 1 flagged: repeated "be the one who will"; added "then the people of the land will be able to be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will"; re-recording
+  600/886 clips done, about $1.35 so far
+  20:4 take 2 flagged: repeated "able to be"; added "then the people of the land will be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able to be able"; re-recording
+  [71 min] 630/886 done; 640 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 676/886 done; 686 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/886 clips done, about $1.58 so far
+  [81 min] 721/886 done; 731 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  24:20 take 1 flagged: added "reverent warm and sincere as"; re-recording
+  [86 min] 765/886 done; 776 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/886 clips done, about $1.79 so far
+  [91 min] 810/886 done; 821 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [96 min] 856/886 done; 867 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Leviticus: done. 135.7 min of audio, 10 re-recordings, 0 verses still flagged, about $1.98

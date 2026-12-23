@@ -1,0 +1,75 @@
+Genesis: 50 chapters, 1583 clips, 186335 characters, cost cap $7.75
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/1583 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:5 take 1 flagged: skipped "his face fell"; re-recording
+  [10 min] 88/1583 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1583 clips done, about $0.21 so far
+  4:18 take 1 flagged: repeated "methu shayal"; re-recording
+  5:11 take 1 flagged: repeated "then he died"; added "then he died"; re-recording
+  5:17 take 1 flagged: repeated "then he died"; added "then he died"; re-recording
+  [15 min] 130/1583 done; 135 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:27 take 1 flagged: repeated "then he died"; added "then he died"; re-recording
+  [20 min] 175/1583 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/1583 clips done, about $0.40 so far
+  [25 min] 220/1583 done; 226 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 266/1583 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/1583 clips done, about $0.57 so far
+  [35 min] 311/1583 done; 317 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:4 take 1 flagged: wording differs (3 words); re-recording
+  14:5 take 1 flagged: wording differs (6 words); re-recording
+  [40 min] 355/1583 done; 363 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1583 clips done, about $0.78 so far
+  [46 min] 401/1583 done; 409 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  17:27 take 1 flagged: repeated "all the men of"; added "all the men of his house those born in the house and those bought with money from a foreigner were circumcised with him"; re-recording
+  [51 min] 446/1583 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  18:21 take 1 flagged: repeated "a decision to make"; added "i will be able to make a decision to make a decision i will be able to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision to make a decision"; re-recording
+  [56 min] 490/1583 done; 500 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1583 clips done, about $1.00 so far
+  [61 min] 536/1583 done; 546 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  21:22 take 1 flagged: skipped "god is with you in all that you do"; re-recording
+  21:30 take 1 flagged: skipped "you shall take these seven ewe lambs from my hand that it may be a witness to me that i have dug this well"; re-recording
+  [66 min] 580/1583 done; 592 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/1583 clips done, about $1.20 so far
+  23:17 take 1 flagged: added "deep in the"; re-recording
+  [71 min] 624/1583 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  24:25 take 1 flagged: added "she said moreover"; re-recording
+  [76 min] 668/1583 done; 682 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  25:13 take 1 flagged: repeated "the first born of"; added "the first born of ishmael nabaioth then kedar adbyal mibsam and the other sons of ishmael the first born of ishmael nabaioth then kedar adbyal mibsam and the other sons of ishmael the first born of ishmael nabaioth then kedar adbyal mibsam and the other sons of ishmael the first born of ishmael nabaioth then kedar adbyal mibsam and the other sons of ishmael"; re-recording
+  700/1583 clips done, about $1.41 so far
+  [81 min] 713/1583 done; 728 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 759/1583 done; 774 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1583 clips done, about $1.62 so far
+  [91 min] 804/1583 done; 819 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [96 min] 849/1583 done; 864 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  30:8 take 1 flagged: repeated "she named him naftali"; added "she named him naftali"; re-recording
+  30:11 take 1 flagged: repeated "she named him gad"; added "she named him gad"; re-recording
+  [101 min] 892/1583 done; 909 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1583 clips done, about $1.82 so far
+  [106 min] 937/1583 done; 954 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  32:8 take 1 flagged: repeated "and he said"; added "and he said"; re-recording
+  [111 min] 982/1583 done; 1000 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1583 clips done, about $2.03 so far
+  [116 min] 1028/1583 done; 1046 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [121 min] 1073/1583 done; 1091 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  36:22 take 1 flagged: wording differs (4 words); re-recording
+  1100/1583 clips done, about $2.23 so far
+  36:41 take 1 flagged: wording differs (3 words); re-recording
+  [126 min] 1117/1583 done; 1137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [131 min] 1162/1583 done; 1182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1200/1583 clips done, about $2.43 so far
+  [136 min] 1207/1583 done; 1227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  40:4 take 1 flagged: repeated "they stayed in prison many days"; added "stayed in prison many days"; re-recording
+  [141 min] 1251/1583 done; 1272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [146 min] 1297/1583 done; 1318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1300/1583 clips done, about $2.62 so far
+  42:23 take 1 flagged: repeated "for there was an interpreter between them"; added "them for there was an interpreter between"; re-recording
+  [152 min] 1341/1583 done; 1363 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [157 min] 1387/1583 done; 1409 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1400/1583 clips done, about $2.83 so far
+  [162 min] 1432/1583 done; 1454 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  46:12 take 1 flagged: added "reverant warm and sincere"; re-recording
+  [167 min] 1476/1583 done; 1499 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1500/1583 clips done, about $3.05 so far
+  [172 min] 1523/1583 done; 1546 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [177 min] 1569/1583 done; 1592 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Genesis: done. 222.5 min of audio, 22 re-recordings, 0 verses still flagged, about $3.23

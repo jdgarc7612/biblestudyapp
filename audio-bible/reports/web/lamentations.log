@@ -1,0 +1,8 @@
+Lamentations: 5 chapters, 159 clips, 17848 characters, cost cap $0.83
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/159 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:3 take 1 flagged: skipped "against me"; re-recording
+  [10 min] 89/159 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/159 clips done, about $0.21 so far
+  [15 min] 134/159 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Lamentations: done. 22.0 min of audio, 1 re-recordings, 0 verses still flagged, about $0.31

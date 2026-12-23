@@ -1,0 +1,17 @@
+{
+ "book": "isaiah",
+ "name": "Isaiah",
+ "chapters": 66,
+ "clips": 1358,
+ "characters": 186519,
+ "retakes": 5,
+ "requests": 1363,
+ "billed_audio_seconds": 12754.1,
+ "audio_minutes": 225.1,
+ "estimated_cost_usd": 3.245,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

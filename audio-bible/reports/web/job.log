@@ -1,0 +1,49 @@
+Job: 42 chapters, 1112 clips, 90977 characters, cost cap $3.84
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:9 take 1 flagged: skipped "do you still maintain your integrity renounce god and die"; re-recording
+  [5 min] 43/1112 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:1 take 1 flagged: wording differs (3 words); re-recording
+  [10 min] 88/1112 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1112 clips done, about $0.18 so far
+  [15 min] 133/1112 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 179/1112 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:18 take 1 flagged: repeated "saying i have not seen you"; added "saying i have not seen you"; re-recording
+  200/1112 clips done, about $0.33 so far
+  [25 min] 224/1112 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 269/1112 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/1112 clips done, about $0.47 so far
+  [36 min] 315/1112 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 361/1112 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1112 clips done, about $0.62 so far
+  [46 min] 407/1112 done; 411 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 452/1112 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 497/1112 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1112 clips done, about $0.77 so far
+  [61 min] 543/1112 done; 547 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  22:11 take 1 flagged: wording differs (3 words); re-recording
+  23:0 take 1 flagged: too long (4.6s, expected about 1.1s); re-recording
+  [66 min] 586/1112 done; 592 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:14 take 1 flagged: repeated "many such things are with him"; added "many such things are with him"; re-recording
+  600/1112 clips done, about $0.91 so far
+  25:0 take 1 flagged: too long (5.0s, expected about 1.1s); re-recording
+  [71 min] 630/1112 done; 638 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 676/1112 done; 684 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/1112 clips done, about $1.06 so far
+  [81 min] 722/1112 done; 730 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 767/1112 done; 775 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  31:37 take 1 flagged: repeated "a prince would i go near to him"; added "a prince would i go near to him"; re-recording
+  800/1112 clips done, about $1.21 so far
+  [91 min] 812/1112 done; 821 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  33:0 take 1 flagged: too long (5.3s, expected about 1.1s); re-recording
+  [96 min] 857/1112 done; 867 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1112 clips done, about $1.35 so far
+  [101 min] 903/1112 done; 913 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  36:4 take 1 flagged: repeated "perfect in knowledge is"; added "is perfect in knowledge"; re-recording
+  [107 min] 947/1112 done; 958 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [112 min] 993/1112 done; 1004 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1112 clips done, about $1.50 so far
+  39:21 take 1 flagged: repeated "he goes out to meet the armed men"; added "he goes out to meet the armed men"; re-recording
+  [117 min] 1038/1112 done; 1050 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [122 min] 1084/1112 done; 1096 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1100/1112 clips done, about $1.64 so far
+Job: done. 117.0 min of audio, 11 re-recordings, 0 verses still flagged, about $1.67

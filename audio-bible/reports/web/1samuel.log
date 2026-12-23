@@ -1,0 +1,38 @@
+1 Samuel: 31 chapters, 841 clips, 122816 characters, cost cap $5.14
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/841 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/841 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/841 clips done, about $0.23 so far
+  [15 min] 136/841 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 182/841 done; 183 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/841 clips done, about $0.47 so far
+  [25 min] 228/841 done; 229 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [31 min] 273/841 done; 274 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/841 clips done, about $0.72 so far
+  [36 min] 319/841 done; 320 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:51 take 1 flagged: wording differs (3 words); re-recording
+  [41 min] 364/841 done; 366 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:51 take 2 flagged: wording differs (3 words); re-recording
+  400/841 clips done, about $0.96 so far
+  [46 min] 409/841 done; 412 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  17:21 take 1 flagged: wording differs (3 words); re-recording
+  [51 min] 454/841 done; 458 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 499/841 done; 503 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/841 clips done, about $1.19 so far
+  19:0 take 1 flagged: too long (5.2s, expected about 1.8s); re-recording
+  19:23 take 1 flagged: repeated "to nyoth in rama"; re-recording
+  [61 min] 542/841 done; 548 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  19:23 take 2 flagged: repeated "to nyoth in rama"; re-recording
+  20:12 take 1 flagged: skipped "david by yahweh the god of israel when i have sounded my father about this time tomorrow or the third day behold if there is good toward"; re-recording
+  [66 min] 585/841 done; 593 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/841 clips done, about $1.44 so far
+  [71 min] 631/841 done; 639 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:25 take 1 flagged: repeated "the wilderness of mayan"; re-recording
+  [76 min] 676/841 done; 685 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/841 clips done, about $1.68 so far
+  [81 min] 722/841 done; 731 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  26:7 take 1 flagged: repeated "so david and abishai"; added "so david and abishai came to the people by night and behold saul lay sleeping within the place of the wagons with his spear stuck in the ground at his head and abner and the people lay around him"; re-recording
+  [86 min] 766/841 done; 776 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/841 clips done, about $1.95 so far
+  [91 min] 812/841 done; 822 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+1 Samuel: done. 140.4 min of audio, 9 re-recordings, 1 verses still flagged, about $2.04

@@ -1,0 +1,129 @@
+Psalms: 150 chapters, 2611 clips, 219017 characters, cost cap $9.10
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:0 take 1 flagged: added "follow after the lord among all your god walk in his ways and love his name live in his presence serve him with all your heart and soul and rejoice in the lord"; too long (15.1s, expected about 0.6s); re-recording
+  [5 min] 43/2611 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/2611 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/2611 clips done, about $0.18 so far
+  [15 min] 134/2611 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 179/2611 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/2611 clips done, about $0.35 so far
+  [25 min] 225/2611 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 271/2611 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  22:5 take 1 flagged: repeated "they trusted in you and were not disappointed"; added "they trusted in you and were not disappointed"; re-recording
+  300/2611 clips done, about $0.52 so far
+  [35 min] 315/2611 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:0 take 1 flagged: skipped "a psalm by david"; re-recording
+  [41 min] 360/2611 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/2611 clips done, about $0.69 so far
+  [46 min] 405/2611 done; 409 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 451/2611 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 496/2611 done; 500 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/2611 clips done, about $0.85 so far
+  35:2 take 1 flagged: added "s h i e l"; re-recording
+  35:2 take 2 flagged: added "s h i e l"; re-recording
+  [61 min] 540/2611 done; 546 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 586/2611 done; 592 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/2611 clips done, about $1.02 so far
+  [71 min] 631/2611 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  43:0 take 1 flagged: added "revererent warm and sincere at a brisk natural speaking pace"; too long (7.3s, expected about 0.6s); re-recording
+  [76 min] 675/2611 done; 682 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/2611 clips done, about $1.21 so far
+  [81 min] 721/2611 done; 728 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 767/2611 done; 774 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/2611 clips done, about $1.37 so far
+  [91 min] 813/2611 done; 820 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  52:0 take 1 flagged: wording differs (4 words); re-recording
+  52:0 take 2 flagged: wording differs (4 words); re-recording
+  [96 min] 856/2611 done; 865 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  56:3 take 1 flagged: too long (8.2s, expected about 3.2s); re-recording
+  900/2611 clips done, about $1.55 so far
+  [101 min] 901/2611 done; 911 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [106 min] 947/2611 done; 957 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [111 min] 992/2611 done; 1002 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/2611 clips done, about $1.73 so far
+  [117 min] 1038/2611 done; 1048 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  68:15 take 1 flagged: skipped "of bashan"; re-recording
+  68:15 take 2 flagged: repeated "the mountains of bishan"; re-recording
+  [122 min] 1082/2611 done; 1094 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1100/2611 clips done, about $1.90 so far
+  [127 min] 1127/2611 done; 1139 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [132 min] 1173/2611 done; 1185 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1200/2611 clips done, about $2.06 so far
+  [137 min] 1219/2611 done; 1231 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [142 min] 1265/2611 done; 1277 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1300/2611 clips done, about $2.22 so far
+  [147 min] 1311/2611 done; 1323 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [152 min] 1356/2611 done; 1368 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1400/2611 clips done, about $2.37 so far
+  [157 min] 1401/2611 done; 1413 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [162 min] 1446/2611 done; 1458 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  88:0 take 1 flagged: repeated "a psalm"; re-recording
+  88:0 take 2 flagged: repeated "a psalm"; re-recording
+  [167 min] 1490/2611 done; 1504 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1500/2611 clips done, about $2.54 so far
+  [172 min] 1536/2611 done; 1550 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  93:0 take 1 flagged: added "reverend warm and sincere"; too long (5.0s, expected about 0.6s); re-recording
+  [177 min] 1581/2611 done; 1596 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1600/2611 clips done, about $2.70 so far
+  [183 min] 1627/2611 done; 1642 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [188 min] 1672/2611 done; 1687 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  102:0 take 1 flagged: repeated "psalm chapter one hundred"; added "psalm chapter one hundred two a prayer of the afflicted when he is overwhelmed and pours out his complaint before yahweh"; too long (16.7s, expected about 7.4s); re-recording
+  1700/2611 clips done, about $2.86 so far
+  [193 min] 1717/2611 done; 1733 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [198 min] 1763/2611 done; 1779 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1800/2611 clips done, about $3.00 so far
+  105:35 take 1 flagged: wording differs (3 words); re-recording
+  [203 min] 1807/2611 done; 1824 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [208 min] 1853/2611 done; 1870 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  107:12 take 1 flagged: repeated "therefore he brought down"; added "therefore he brought down their heart with labor they fell down and there was no one to help"; re-recording
+  [213 min] 1897/2611 done; 1915 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1900/2611 clips done, about $3.15 so far
+  [218 min] 1942/2611 done; 1960 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  109:22 take 1 flagged: repeated "my heart is wounded within me"; added "my heart is wounded within me"; re-recording
+  113:0 take 1 flagged: too long (2.9s, expected about 0.7s); re-recording
+  [223 min] 1986/2611 done; 2006 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2000/2611 clips done, about $3.30 so far
+  [228 min] 2031/2611 done; 2051 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  118:0 take 1 flagged: too long (2.8s, expected about 0.7s); re-recording
+  118:6 take 1 flagged: repeated "what can man do to me"; added "what can man do to me"; re-recording
+  [233 min] 2074/2611 done; 2096 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2100/2611 clips done, about $3.44 so far
+  [238 min] 2120/2611 done; 2142 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [243 min] 2165/2611 done; 2187 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2200/2611 clips done, about $3.57 so far
+  [248 min] 2211/2611 done; 2233 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  120:0 take 1 flagged: too long (5.8s, expected about 2.1s); re-recording
+  [253 min] 2255/2611 done; 2278 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  120:0 take 2 flagged: wording differs (3 words); re-recording
+  122:0 take 1 flagged: wording differs (3 words); too long (7.8s, expected about 2.8s); re-recording
+  122:0 take 2 flagged: wording differs (3 words); re-recording
+  125:0 take 1 flagged: wording differs (3 words); re-recording
+  [258 min] 2296/2611 done; 2323 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2300/2611 clips done, about $3.72 so far
+  126:0 take 1 flagged: wording differs (3 words); re-recording
+  125:0 take 2 flagged: wording differs (3 words); re-recording
+  126:0 take 2 flagged: wording differs (3 words); re-recording
+  129:0 take 1 flagged: wording differs (3 words); re-recording
+  130:0 take 1 flagged: wording differs (3 words); re-recording
+  129:0 take 2 flagged: wording differs (3 words); re-recording
+  [263 min] 2336/2611 done; 2369 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  131:0 take 1 flagged: wording differs (3 words); re-recording
+  132:0 take 1 flagged: wording differs (3 words); re-recording
+  131:0 take 2 flagged: wording differs (3 words); re-recording
+  132:0 take 2 flagged: wording differs (3 words); re-recording
+  [268 min] 2376/2611 done; 2413 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  2400/2611 clips done, about $3.88 so far
+  [273 min] 2422/2611 done; 2459 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  137:7 take 1 flagged: repeated "raise it"; re-recording
+  137:7 take 2 flagged: repeated "raise it"; re-recording
+  139:17 take 1 flagged: repeated "how vast is there some"; added "how vast is there some"; re-recording
+  [278 min] 2465/2611 done; 2505 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  2500/2611 clips done, about $4.05 so far
+  [284 min] 2510/2611 done; 2550 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  146:0 take 1 flagged: too long (2.9s, expected about 0.7s); re-recording
+  146:1 take 1 flagged: skipped "praise yah"; re-recording
+  [289 min] 2553/2611 done; 2595 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  147:0 take 1 flagged: repeated "bless the lord o"; added "bless the lord o my soul and o god lord of my life i will bless the lord all my days i will sing of him while i live bless the lord o my soul o my friends"; too long (17.8s, expected about 0.7s); re-recording
+  [294 min] 2598/2611 done; 2641 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  2600/2611 clips done, about $4.21 so far
+Psalms: done. 295.4 min of audio, 42 re-recordings, 7 verses still flagged, about $4.23

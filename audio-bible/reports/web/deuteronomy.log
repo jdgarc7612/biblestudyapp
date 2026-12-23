@@ -1,0 +1,48 @@
+Deuteronomy: 34 chapters, 993 clips, 139521 characters, cost cap $5.83
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/993 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/993 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/993 clips done, about $0.23 so far
+  [15 min] 134/993 done; 135 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:35 take 1 flagged: skipped "that you might know"; re-recording
+  4:35 take 2 flagged: skipped "that you might know"; re-recording
+  [20 min] 178/993 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/993 clips done, about $0.46 so far
+  [25 min] 223/993 done; 226 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 269/993 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:7 take 1 flagged: skipped "you provoked"; re-recording
+  300/993 clips done, about $0.70 so far
+  10:0 take 1 flagged: added "and the lord said to moses go and make for yourself two images of horns like those and go up again to me on mount sinai and i will eat with you at that time and the people shall not come near the mountain neither let any man or beast get near the mountain when i come down with you then they shall come near"; too long (26.5s, expected about 1.7s); re-recording
+  [35 min] 312/993 done; 317 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [40 min] 358/993 done; 363 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/993 clips done, about $0.95 so far
+  [46 min] 404/993 done; 409 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:29 take 1 flagged: repeated "bible says the"; added "the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says"; re-recording
+  [51 min] 448/993 done; 454 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 493/993 done; 499 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/993 clips done, about $1.18 so far
+  18:0 take 1 flagged: too long (5.1s, expected about 1.7s); re-recording
+  [61 min] 538/993 done; 545 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 584/993 done; 591 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  21:10 take 1 flagged: repeated "be this is the way you will"; added "you will be able to be a part of the god of the lord this is the way you will be this is the way you will be this is the way you will be this is the way you will be this is the way you will be this is the way you will be this is the way you will be this is the way you will be this is the way you will be this is the way you will be this is the way you will be this is the way you will be this is the way you will be this is the way you will be this is the way you will be this is the way you will be this is the way you will be"; re-recording
+  600/993 clips done, about $1.42 so far
+  22:14 take 1 flagged: wording differs (5 words); re-recording
+  [71 min] 627/993 done; 636 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:0 take 1 flagged: too long (5.4s, expected about 1.7s); re-recording
+  [76 min] 671/993 done; 681 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/993 clips done, about $1.64 so far
+  [81 min] 716/993 done; 726 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 761/993 done; 771 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  28:52 take 1 flagged: repeated "they will be siege"; re-recording
+  800/993 clips done, about $1.87 so far
+  [91 min] 806/993 done; 817 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  28:52 take 2 flagged: repeated "they will be seed"; re-recording
+  [96 min] 850/993 done; 862 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [101 min] 895/993 done; 907 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/993 clips done, about $2.12 so far
+  32:28 take 1 flagged: repeated "there is no understanding in them"; added "there is no understanding in them"; re-recording
+  [106 min] 940/993 done; 953 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  33:13 take 1 flagged: skipped "his land is blessed by yahweh for the precious things of the heavens for the dew for the deep that couches beneath"; re-recording
+  33:13 take 2 flagged: skipped "his land is blessed by yahweh for the precious things of the heavens for the dew for the deep that couches beneath"; re-recording
+  [111 min] 983/993 done; 998 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Deuteronomy: done. 159.0 min of audio, 14 re-recordings, 1 verses still flagged, about $2.33

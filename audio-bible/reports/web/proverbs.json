@@ -1,0 +1,28 @@
+{
+ "book": "proverbs",
+ "name": "Proverbs",
+ "chapters": 31,
+ "clips": 946,
+ "characters": 76471,
+ "retakes": 15,
+ "requests": 961,
+ "billed_audio_seconds": 5511.5,
+ "audio_minutes": 98.6,
+ "estimated_cost_usd": 1.41,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 2,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 31,
+   "verse": 2,
+   "reasons": [
+    "repeated \"o son of my\""
+   ],
+   "heard": "O my son, O son of my womb, O son of my vows!",
+   "text": "\u201cOh, my son! Oh, son of my womb! Oh, son of my vows!",
+   "takes": 1
+  }
+ ]
+}

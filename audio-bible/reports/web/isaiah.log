@@ -1,0 +1,50 @@
+Isaiah: 66 chapters, 1358 clips, 186519 characters, cost cap $7.76
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/1358 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/1358 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1358 clips done, about $0.21 so far
+  [15 min] 135/1358 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 181/1358 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/1358 clips done, about $0.43 so far
+  [25 min] 227/1358 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  13:0 take 1 flagged: repeated "isaiah chapter thirteen"; added "isaiah chapter thirteen"; too long (5.0s, expected about 1.4s); re-recording
+  [30 min] 271/1358 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/1358 clips done, about $0.66 so far
+  [35 min] 316/1358 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  15:8 take 1 flagged: wording differs (3 words); re-recording
+  [41 min] 361/1358 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  19:2 take 1 flagged: repeated "every one against his"; re-recording
+  400/1358 clips done, about $0.91 so far
+  [46 min] 405/1358 done; 409 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 451/1358 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  25:0 take 1 flagged: too long (5.5s, expected about 1.4s); re-recording
+  [56 min] 495/1358 done; 500 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1358 clips done, about $1.13 so far
+  [61 min] 541/1358 done; 546 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 587/1358 done; 592 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/1358 clips done, about $1.37 so far
+  [71 min] 633/1358 done; 638 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 678/1358 done; 683 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/1358 clips done, about $1.61 so far
+  [81 min] 723/1358 done; 728 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 769/1358 done; 774 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1358 clips done, about $1.85 so far
+  [91 min] 814/1358 done; 819 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  41:21 take 1 flagged: skipped "produce your"; re-recording
+  [96 min] 859/1358 done; 865 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1358 clips done, about $2.08 so far
+  [101 min] 905/1358 done; 911 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [106 min] 950/1358 done; 956 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [111 min] 996/1358 done; 1002 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1358 clips done, about $2.32 so far
+  [117 min] 1042/1358 done; 1048 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [122 min] 1087/1358 done; 1093 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1100/1358 clips done, about $2.59 so far
+  [127 min] 1132/1358 done; 1138 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [132 min] 1178/1358 done; 1184 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1200/1358 clips done, about $2.84 so far
+  [137 min] 1223/1358 done; 1229 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [142 min] 1269/1358 done; 1275 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1300/1358 clips done, about $3.09 so far
+  [147 min] 1314/1358 done; 1320 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Isaiah: done. 225.1 min of audio, 5 re-recordings, 0 verses still flagged, about $3.25

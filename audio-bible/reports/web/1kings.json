@@ -1,0 +1,28 @@
+{
+ "book": "1kings",
+ "name": "1 Kings",
+ "chapters": 22,
+ "clips": 838,
+ "characters": 119901,
+ "retakes": 9,
+ "requests": 847,
+ "billed_audio_seconds": 7860.7,
+ "audio_minutes": 137.1,
+ "estimated_cost_usd": 2.001,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 16,
+   "verse": 29,
+   "reasons": [
+    "repeated \"the son of amri\""
+   ],
+   "heard": "In the 38th year of Asa, King of Judah, Ahab, the son of Amri, began to reign over Israel. Ahab, the son of Amri, reigned over Israel in Samaria 22 years.",
+   "text": "In the thirty-eighth year of Asa king of Judah, Ahab the son of Omri began to reign over Israel. Ahab the son of Omri reigned over Israel in Samaria twenty-two years.",
+   "takes": 1
+  }
+ ]
+}

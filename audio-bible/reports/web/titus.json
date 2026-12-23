@@ -1,0 +1,17 @@
+{
+ "book": "titus",
+ "name": "Titus",
+ "chapters": 3,
+ "clips": 49,
+ "characters": 5190,
+ "retakes": 0,
+ "requests": 49,
+ "billed_audio_seconds": 364.8,
+ "audio_minutes": 6.4,
+ "estimated_cost_usd": 0.093,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

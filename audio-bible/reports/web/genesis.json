@@ -1,0 +1,17 @@
+{
+ "book": "genesis",
+ "name": "Genesis",
+ "chapters": 50,
+ "clips": 1583,
+ "characters": 186335,
+ "retakes": 22,
+ "requests": 1605,
+ "billed_audio_seconds": 12669.6,
+ "audio_minutes": 222.5,
+ "estimated_cost_usd": 3.229,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

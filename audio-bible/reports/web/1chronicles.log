@@ -1,0 +1,102 @@
+1 Chronicles: 29 chapters, 971 clips, 106049 characters, cost cap $4.46
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:4 take 1 flagged: wording differs (3 words); re-recording
+  1:11 take 1 flagged: wording differs (3 words); re-recording
+  1:40 take 1 flagged: wording differs (3 words); re-recording
+  [5 min] 41/971 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1:42 take 1 flagged: wording differs (3 words); re-recording
+  2:13 take 1 flagged: wording differs (5 words); re-recording
+  2:20 take 1 flagged: wording differs (3 words); re-recording
+  2:13 take 2 flagged: wording differs (4 words); re-recording
+  [10 min] 83/971 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2:20 take 2 flagged: wording differs (3 words); re-recording
+  100/971 clips done, about $0.17 so far
+  3:2 take 1 flagged: wording differs (4 words); re-recording
+  [15 min] 126/971 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:6 take 1 flagged: wording differs (3 words); re-recording
+  4:12 take 1 flagged: wording differs (4 words); re-recording
+  4:15 take 1 flagged: wording differs (5 words); re-recording
+  4:12 take 2 flagged: wording differs (4 words); re-recording
+  4:15 take 2 flagged: wording differs (3 words); re-recording
+  4:28 take 1 flagged: wording differs (3 words); re-recording
+  [20 min] 165/971 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:0 take 1 flagged: repeated "one chronicles chapter five"; added "one chronicles chapter five"; re-recording
+  5:14 take 1 flagged: skipped "the son of jahdo"; re-recording
+  200/971 clips done, about $0.37 so far
+  [25 min] 209/971 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 255/971 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  6:74 take 1 flagged: repeated "abden with its suburbs"; added "with its suburbs abden"; re-recording
+  7:3 take 1 flagged: wording differs (3 words); re-recording
+  7:8 take 1 flagged: repeated "the sons of becker"; re-recording
+  [35 min] 297/971 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/971 clips done, about $0.55 so far
+  7:3 take 2 flagged: wording differs (3 words); re-recording
+  7:8 take 2 flagged: repeated "the sons of becker"; re-recording
+  7:20 take 1 flagged: repeated "his son thath his"; re-recording
+  7:24 take 1 flagged: wording differs (4 words); re-recording
+  7:20 take 2 flagged: repeated "his son tahoth his"; re-recording
+  7:36 take 1 flagged: wording differs (3 words); re-recording
+  8:1 take 1 flagged: wording differs (4 words); re-recording
+  7:36 take 2 flagged: wording differs (3 words); re-recording
+  [41 min] 335/971 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:0 take 1 flagged: repeated "one chronicles nine"; re-recording
+  [46 min] 379/971 done; 409 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/971 clips done, about $0.74 so far
+  9:36 take 1 flagged: wording differs (6 words); re-recording
+  9:40 take 1 flagged: repeated "morib baal"; re-recording
+  9:36 take 2 flagged: wording differs (6 words); re-recording
+  [51 min] 422/971 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  11:31 take 1 flagged: repeated "gibeah of"; re-recording
+  [56 min] 467/971 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:11 take 1 flagged: wording differs (5 words); re-recording
+  12:12 take 1 flagged: wording differs (4 words); re-recording
+  12:13 take 1 flagged: wording differs (3 words); re-recording
+  12:22 take 1 flagged: skipped "until there was a great army like gods army"; re-recording
+  12:11 take 2 flagged: wording differs (4 words); re-recording
+  12:12 take 2 flagged: wording differs (4 words); re-recording
+  12:13 take 2 flagged: wording differs (3 words); re-recording
+  500/971 clips done, about $0.96 so far
+  [61 min] 505/971 done; 546 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 550/971 done; 591 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [71 min] 596/971 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/971 clips done, about $1.15 so far
+  [76 min] 641/971 done; 682 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [81 min] 685/971 done; 726 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  19:14 take 1 flagged: repeated "so joab and the"; added "so joab and the people who were with him came near to the front of the syrians to the battle and they fled before him"; re-recording
+  19:17 take 1 flagged: repeated "the battle in a"; re-recording
+  700/971 clips done, about $1.37 so far
+  21:9 take 1 flagged: repeated "yahweh spoke to gad david seer saying"; added "yahweh spoke to gad david seer saying"; too long (7.5s, expected about 3.0s); re-recording
+  [86 min] 728/971 done; 772 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  [91 min] 774/971 done; 818 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  24:1 take 1 flagged: repeated "the sons of aran"; re-recording
+  24:10 take 1 flagged: added "reverent warm and sincere at"; re-recording
+  24:11 take 1 flagged: wording differs (4 words); re-recording
+  24:12 take 1 flagged: wording differs (4 words); re-recording
+  24:14 take 1 flagged: wording differs (3 words); re-recording
+  24:15 take 1 flagged: wording differs (4 words); re-recording
+  24:17 take 1 flagged: wording differs (5 words); re-recording
+  800/971 clips done, about $1.61 so far
+  24:11 take 2 flagged: wording differs (4 words); re-recording
+  24:12 take 2 flagged: wording differs (5 words); re-recording
+  24:15 take 2 flagged: wording differs (4 words); re-recording
+  24:23 take 1 flagged: wording differs (7 words); re-recording
+  24:17 take 2 flagged: wording differs (5 words); re-recording
+  [96 min] 808/971 done; 864 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  24:23 take 2 flagged: wording differs (7 words); re-recording
+  25:4 take 1 flagged: wording differs (6 words); re-recording
+  25:24 take 1 flagged: wording differs (3 words); re-recording
+  [101 min] 851/971 done; 910 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  26:2 take 1 flagged: added "the fourth and"; re-recording
+  26:3 take 1 flagged: wording differs (6 words); re-recording
+  25:24 take 2 flagged: wording differs (3 words); re-recording
+  26:5 take 1 flagged: wording differs (6 words); re-recording
+  26:11 take 1 flagged: wording differs (6 words); re-recording
+  26:3 take 2 flagged: wording differs (9 words); re-recording
+  26:5 take 2 flagged: wording differs (6 words); re-recording
+  26:11 take 2 flagged: wording differs (6 words); re-recording
+  [106 min] 889/971 done; 956 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  900/971 clips done, about $1.82 so far
+  28:15 take 1 flagged: repeated "for the lampstands of"; re-recording
+  [112 min] 934/971 done; 1002 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  28:15 take 2 flagged: repeated "for the lampstands of"; re-recording
+1 Chronicles: done. 131.5 min of audio, 68 re-recordings, 19 verses still flagged, about $2.02

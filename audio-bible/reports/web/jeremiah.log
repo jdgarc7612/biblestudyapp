@@ -1,0 +1,62 @@
+Jeremiah: 52 chapters, 1416 clips, 215395 characters, cost cap $8.95
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/1416 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/1416 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1416 clips done, about $0.25 so far
+  [15 min] 135/1416 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 181/1416 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/1416 clips done, about $0.49 so far
+  [25 min] 226/1416 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 272/1416 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/1416 clips done, about $0.73 so far
+  [35 min] 317/1416 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:14 take 1 flagged: skipped "concerning all my evil neighbors who touch the inheritance which i have caused my people israel to inherit behold i will pluck them up from off their land and will pluck up the house of judah from among them"; re-recording
+  [41 min] 362/1416 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1416 clips done, about $1.00 so far
+  [46 min] 408/1416 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:5 take 1 flagged: skipped "says dont enter into the house of mourning dont go to lament dont bemoan them for i have taken away my peace from this people"; re-recording
+  17:24 take 1 flagged: repeated "bible says the"; added "the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says"; re-recording
+  [51 min] 451/1416 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 497/1416 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1416 clips done, about $1.26 so far
+  [61 min] 542/1416 done; 546 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 587/1416 done; 591 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/1416 clips done, about $1.51 so far
+  25:0 take 1 flagged: too long (5.5s, expected about 1.5s); re-recording
+  [71 min] 632/1416 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  26:4 take 1 flagged: repeated "will not listen to"; added "you i will not listen to"; re-recording
+  [76 min] 677/1416 done; 683 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/1416 clips done, about $1.77 so far
+  28:2 take 1 flagged: skipped "i have broken the yoke of the king of babylon"; re-recording
+  [81 min] 721/1416 done; 728 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 766/1416 done; 773 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1416 clips done, about $2.03 so far
+  [91 min] 812/1416 done; 819 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  32:22 take 1 flagged: skipped "with milk and honey"; re-recording
+  [96 min] 856/1416 done; 864 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  33:10 take 1 flagged: skipped "yet again there will be heard in this place about which you say it is waste without man and without animal even in the cities of judah and in the streets of jerusalem that are desolate without man and without inhabitant and without animal"; re-recording
+  33:10 take 2 flagged: skipped "yet again there will be heard in this place about which you say it is waste without man and without animal even in the cities of judah and in the streets of jerusalem that are desolate without man and without inhabitant and without animal"; re-recording
+  [101 min] 899/1416 done; 909 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1416 clips done, about $2.30 so far
+  [106 min] 945/1416 done; 955 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  37:6 take 1 flagged: repeated "then yahwehs word came"; added "then yahwehs word came to the prophet jeremiah saying"; re-recording
+  [111 min] 990/1416 done; 1001 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1416 clips done, about $2.57 so far
+  38:15 take 1 flagged: repeated "then jeremiah said to zedekiah"; added "then jeremiah said to zedekiah"; re-recording
+  39:13 take 1 flagged: wording differs (9 words); re-recording
+  [116 min] 1034/1416 done; 1047 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [122 min] 1080/1416 done; 1093 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1100/1416 clips done, about $2.85 so far
+  [127 min] 1125/1416 done; 1138 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [132 min] 1170/1416 done; 1183 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1200/1416 clips done, about $3.12 so far
+  [137 min] 1216/1416 done; 1229 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [142 min] 1261/1416 done; 1274 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1300/1416 clips done, about $3.37 so far
+  [147 min] 1307/1416 done; 1320 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [152 min] 1352/1416 done; 1365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  52:16 take 1 flagged: wording differs (3 words); re-recording
+  [157 min] 1397/1416 done; 1411 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1400/1416 clips done, about $3.63 so far
+  52:28 take 1 flagged: skipped "this is the number of the people whom"; re-recording
+Jeremiah: done. 251.3 min of audio, 14 re-recordings, 1 verses still flagged, about $3.67

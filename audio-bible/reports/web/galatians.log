@@ -1,0 +1,8 @@
+Galatians: 6 chapters, 155 clips, 16389 characters, cost cap $0.77
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:23 take 1 flagged: repeated "but they only heard"; added "but they only heard"; re-recording
+  [5 min] 43/155 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/155 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/155 clips done, about $0.19 so far
+  [15 min] 135/155 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Galatians: done. 20.2 min of audio, 1 re-recordings, 0 verses still flagged, about $0.29

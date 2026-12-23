@@ -1,0 +1,15 @@
+2 Corinthians: 13 chapters, 270 clips, 32168 characters, cost cap $1.42
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:11 take 1 flagged: repeated "for we are not ignorant of his schemes"; added "for we are not ignorant of his schemes"; re-recording
+  [5 min] 43/270 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/270 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/270 clips done, about $0.20 so far
+  6:2 take 1 flagged: skipped "at an acceptable time i listened to you in a day of salvation i helped you behold now is the acceptable time behold now is the day of salvation"; re-recording
+  [15 min] 133/270 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:9 take 1 flagged: skipped "he has given to the poor his righteousness remains forever"; re-recording
+  [20 min] 178/270 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/270 clips done, about $0.42 so far
+  11:11 take 1 flagged: repeated "god knows"; re-recording
+  [25 min] 222/270 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 268/270 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+2 Corinthians: done. 39.3 min of audio, 4 re-recordings, 0 verses still flagged, about $0.57

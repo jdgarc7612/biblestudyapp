@@ -1,0 +1,10 @@
+Zechariah: 14 chapters, 225 clips, 31329 characters, cost cap $1.39
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/225 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/225 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/225 clips done, about $0.22 so far
+  [15 min] 134/225 done; 135 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 179/225 done; 180 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/225 clips done, about $0.46 so far
+  [25 min] 224/225 done; 225 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Zechariah: done. 37.1 min of audio, 0 re-recordings, 0 verses still flagged, about $0.53

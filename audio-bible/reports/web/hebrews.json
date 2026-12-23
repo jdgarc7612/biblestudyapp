@@ -1,0 +1,28 @@
+{
+ "book": "hebrews",
+ "name": "Hebrews",
+ "chapters": 13,
+ "clips": 316,
+ "characters": 37337,
+ "retakes": 5,
+ "requests": 321,
+ "billed_audio_seconds": 2551.1,
+ "audio_minutes": 44.1,
+ "estimated_cost_usd": 0.65,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 9,
+   "verse": 2,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "for a tabernacle was prepared. In the first part were the lampstand, the table, and the showbread, which is called the Holy Place.",
+   "text": "For a tabernacle was prepared. In the first part were the lamp stand, the table, and the show bread; which is called the Holy Place.",
+   "takes": 1
+  }
+ ]
+}

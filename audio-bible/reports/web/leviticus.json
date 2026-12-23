@@ -1,0 +1,17 @@
+{
+ "book": "leviticus",
+ "name": "Leviticus",
+ "chapters": 27,
+ "clips": 886,
+ "characters": 120772,
+ "retakes": 10,
+ "requests": 896,
+ "billed_audio_seconds": 7783.4,
+ "audio_minutes": 135.7,
+ "estimated_cost_usd": 1.982,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

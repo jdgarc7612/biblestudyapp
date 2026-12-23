@@ -1,0 +1,38 @@
+John: 21 chapters, 900 clips, 96302 characters, cost cap $4.06
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/900 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/900 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/900 clips done, about $0.17 so far
+  [15 min] 135/900 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 180/900 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/900 clips done, about $0.35 so far
+  [25 min] 225/900 done; 226 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 271/900 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:0 take 1 flagged: repeated "john chapter seven"; added "john chapter seven"; too long (3.9s, expected about 1.1s); re-recording
+  300/900 clips done, about $0.52 so far
+  [35 min] 316/900 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 362/900 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/900 clips done, about $0.71 so far
+  [46 min] 407/900 done; 409 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:19 take 1 flagged: repeated "and asked them"; added "and asked them"; re-recording
+  [51 min] 452/900 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 497/900 done; 500 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/900 clips done, about $0.88 so far
+  11:26 take 1 flagged: repeated "do you believe this"; added "do you believe this"; re-recording
+  [61 min] 541/900 done; 545 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 587/900 done; 591 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/900 clips done, about $1.06 so far
+  [71 min] 633/900 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  15:0 take 1 flagged: too long (4.5s, expected about 1.2s); re-recording
+  [76 min] 677/900 done; 682 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/900 clips done, about $1.25 so far
+  [81 min] 722/900 done; 727 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 768/900 done; 773 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  18:27 take 1 flagged: repeated "and immediately the rooster crowed"; added "and immediately the rooster crowed"; re-recording
+  800/900 clips done, about $1.45 so far
+  [91 min] 812/900 done; 818 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  20:6 take 1 flagged: skipped "he saw the linen cloths lying"; re-recording
+  20:10 take 1 flagged: repeated "so the disciples went"; added "so the disciples went away again to their own homes"; re-recording
+  [96 min] 855/900 done; 863 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/900 clips done, about $1.67 so far
+John: done. 116.4 min of audio, 7 re-recordings, 0 verses still flagged, about $1.67

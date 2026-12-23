@@ -1,0 +1,17 @@
+{
+ "book": "1corinthians",
+ "name": "1 Corinthians",
+ "chapters": 16,
+ "clips": 453,
+ "characters": 48782,
+ "retakes": 2,
+ "requests": 455,
+ "billed_audio_seconds": 3323.0,
+ "audio_minutes": 59.2,
+ "estimated_cost_usd": 0.848,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

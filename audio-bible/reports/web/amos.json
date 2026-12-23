@@ -1,0 +1,17 @@
+{
+ "book": "amos",
+ "name": "Amos",
+ "chapters": 9,
+ "clips": 155,
+ "characters": 21082,
+ "retakes": 6,
+ "requests": 161,
+ "billed_audio_seconds": 1497.8,
+ "audio_minutes": 25.0,
+ "estimated_cost_usd": 0.381,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

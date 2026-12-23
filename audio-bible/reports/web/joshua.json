@@ -1,0 +1,58 @@
+{
+ "book": "joshua",
+ "name": "Joshua",
+ "chapters": 24,
+ "clips": 682,
+ "characters": 94464,
+ "retakes": 19,
+ "requests": 701,
+ "billed_audio_seconds": 6232.9,
+ "audio_minutes": 107.5,
+ "estimated_cost_usd": 1.587,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 7,
+   "verse": 17,
+   "reasons": [
+    "repeated \"family of the zeraites\""
+   ],
+   "heard": "He brought near the family of Judah, and he selected the family of the Zeraites. He brought near the family of the Zeraites man by man, and Zabdai was selected.",
+   "text": "He brought near the family of Judah; and he selected the family of the Zerahites. He brought near the family of the Zerahites man by man, and Zabdi was selected.",
+   "takes": 1
+  },
+  {
+   "chapter": 15,
+   "verse": 24,
+   "reasons": [
+    "wording differs (5 words)"
+   ],
+   "heard": "Zif, tell him, bail off.",
+   "text": "Ziph, Telem, Bealoth,",
+   "takes": 1
+  },
+  {
+   "chapter": 19,
+   "verse": 21,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Remeth and Ganem, and Hada and Beth Pazez.",
+   "text": "Remeth, Engannim, En Haddah, and Beth Pazzez.",
+   "takes": 1
+  },
+  {
+   "chapter": 19,
+   "verse": 32,
+   "reasons": [
+    "repeated \"the children of naftali\""
+   ],
+   "heard": "The sixth lot came out for the children of Naftali, even for the children of Naftali, according to their families.",
+   "text": "The sixth lot came out for the children of Naphtali, even for the children of Naphtali according to their families.",
+   "takes": 1
+  }
+ ]
+}

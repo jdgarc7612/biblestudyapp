@@ -1,0 +1,8 @@
+Ephesians: 6 chapters, 161 clips, 16417 characters, cost cap $0.77
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/161 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/161 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/161 clips done, about $0.18 so far
+  5:19 take 1 flagged: skipped "speaking to one another in"; re-recording
+  [15 min] 134/161 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Ephesians: done. 19.6 min of audio, 1 re-recordings, 0 verses still flagged, about $0.29

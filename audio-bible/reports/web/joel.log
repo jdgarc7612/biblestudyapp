@@ -1,0 +1,8 @@
+Joel: 3 chapters, 76 clips, 10276 characters, cost cap $0.52
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:3 take 1 flagged: skipped "their children and"; re-recording
+  1:12 take 1 flagged: repeated "the palm tree"; re-recording
+  [5 min] 42/76 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2:23 take 1 flagged: repeated "you the former reign"; re-recording
+  2:23 take 2 flagged: repeated "you the former reign"; re-recording
+Joel: done. 12.4 min of audio, 4 re-recordings, 1 verses still flagged, about $0.19

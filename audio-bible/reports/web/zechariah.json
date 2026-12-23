@@ -1,0 +1,17 @@
+{
+ "book": "zechariah",
+ "name": "Zechariah",
+ "chapters": 14,
+ "clips": 225,
+ "characters": 31329,
+ "retakes": 0,
+ "requests": 225,
+ "billed_audio_seconds": 2094.9,
+ "audio_minutes": 37.1,
+ "estimated_cost_usd": 0.533,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

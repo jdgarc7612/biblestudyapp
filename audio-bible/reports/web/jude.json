@@ -1,0 +1,17 @@
+{
+ "book": "jude",
+ "name": "Jude",
+ "chapters": 1,
+ "clips": 26,
+ "characters": 3472,
+ "retakes": 1,
+ "requests": 27,
+ "billed_audio_seconds": 251.3,
+ "audio_minutes": 4.2,
+ "estimated_cost_usd": 0.064,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

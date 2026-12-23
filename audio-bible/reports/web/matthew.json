@@ -1,0 +1,17 @@
+{
+ "book": "matthew",
+ "name": "Matthew",
+ "chapters": 28,
+ "clips": 1099,
+ "characters": 120468,
+ "retakes": 12,
+ "requests": 1111,
+ "billed_audio_seconds": 8127.6,
+ "audio_minutes": 143.4,
+ "estimated_cost_usd": 2.074,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

@@ -1,0 +1,8 @@
+James: 5 chapters, 113 clips, 11940 characters, cost cap $0.59
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:0 take 1 flagged: too long (4.4s, expected about 1.2s); re-recording
+  [5 min] 43/113 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:2 take 1 flagged: repeated "the same is a"; added "inward the same is a perfect man able to bridle the whole"; re-recording
+  [10 min] 87/113 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/113 clips done, about $0.19 so far
+James: done. 14.9 min of audio, 2 re-recordings, 0 verses still flagged, about $0.22

@@ -1,0 +1,28 @@
+{
+ "book": "ezra",
+ "name": "Ezra",
+ "chapters": 10,
+ "clips": 290,
+ "characters": 38949,
+ "retakes": 7,
+ "requests": 297,
+ "billed_audio_seconds": 2596.1,
+ "audio_minutes": 44.6,
+ "estimated_cost_usd": 0.661,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 8,
+   "verse": 17,
+   "reasons": [
+    "repeated \"at the place cassiphia\""
+   ],
+   "heard": "I sent them out to Ido, the chief at the place Cassiphia, and I told them what they should tell Ido and his brothers the temple servants at the place Cassiphia, that they should bring to us ministers for the house of our God.",
+   "text": "I sent them out to Iddo the chief at the place Casiphia; and I told them what they should tell Iddo, and his brothers the temple servants, at the place Casiphia, that they should bring to us ministers for the house of our God.",
+   "takes": 1
+  }
+ ]
+}

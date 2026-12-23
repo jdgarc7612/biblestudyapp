@@ -1,0 +1,38 @@
+1 Kings: 22 chapters, 838 clips, 119901 characters, cost cap $5.02
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/838 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2:10 take 1 flagged: repeated "and was buried in david city"; added "and was buried in david city"; re-recording
+  [10 min] 89/838 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/838 clips done, about $0.25 so far
+  [15 min] 135/838 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 180/838 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/838 clips done, about $0.46 so far
+  6:28 take 1 flagged: skipped "with gold"; re-recording
+  [25 min] 225/838 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:44 take 1 flagged: wording differs (3 words); re-recording
+  [31 min] 270/838 done; 274 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:23 take 1 flagged: skipped "yahweh the god of israel there is no god like you in heaven above or on earth beneath who keeps covenant and loving kindness with your servants who walk before you with all their heart"; re-recording
+  300/838 clips done, about $0.68 so far
+  [36 min] 314/838 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:43 take 1 flagged: skipped "hear in"; re-recording
+  [41 min] 359/838 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/838 clips done, about $0.94 so far
+  [46 min] 404/838 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 449/838 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 495/838 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/838 clips done, about $1.18 so far
+  [61 min] 540/838 done; 546 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 586/838 done; 592 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/838 clips done, about $1.41 so far
+  16:29 take 1 flagged: repeated "the son of amri"; re-recording
+  16:29 take 2 flagged: repeated "the son of amri"; re-recording
+  [71 min] 629/838 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  18:15 take 1 flagged: skipped "as yahweh of armies lives before whom i stand i will surely show myself to him today"; re-recording
+  [76 min] 674/838 done; 683 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/838 clips done, about $1.66 so far
+  20:7 take 1 flagged: skipped "and for my gold"; re-recording
+  [81 min] 718/838 done; 728 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 764/838 done; 774 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/838 clips done, about $1.92 so far
+  [91 min] 810/838 done; 820 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+1 Kings: done. 137.1 min of audio, 9 re-recordings, 1 verses still flagged, about $2.00

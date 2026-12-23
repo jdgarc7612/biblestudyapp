@@ -1,0 +1,49 @@
+Acts: 28 chapters, 1032 clips, 124517 characters, cost cap $5.21
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/1032 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/1032 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1032 clips done, about $0.20 so far
+  [15 min] 135/1032 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 180/1032 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/1032 clips done, about $0.39 so far
+  [25 min] 225/1032 done; 226 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 271/1032 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/1032 clips done, about $0.58 so far
+  [35 min] 317/1032 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:0 take 1 flagged: repeated "acts chapter ten"; added "acts chapter ten"; too long (4.4s, expected about 1.2s); re-recording
+  [40 min] 361/1032 done; 363 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:22 take 1 flagged: repeated "bible says the"; added "the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says"; re-recording
+  10:28 take 1 flagged: skipped "you yourselves know how it is an unlawful thing for a man who is a jew to join himself or come to one of another nation but god has shown me that i shouldnt call any man unholy or unclean"; re-recording
+  10:36 take 1 flagged: added "lord of all the"; re-recording
+  400/1032 clips done, about $0.78 so far
+  [46 min] 404/1032 done; 409 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 449/1032 done; 454 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 495/1032 done; 500 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1032 clips done, about $0.98 so far
+  [61 min] 541/1032 done; 546 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 586/1032 done; 591 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/1032 clips done, about $1.17 so far
+  17:0 take 1 flagged: too long (4.7s, expected about 1.2s); re-recording
+  [71 min] 631/1032 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 676/1032 done; 682 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/1032 clips done, about $1.37 so far
+  20:0 take 1 flagged: too long (4.4s, expected about 1.2s); re-recording
+  [81 min] 721/1032 done; 728 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 766/1032 done; 773 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  21:28 take 1 flagged: added "crying out reverent warm and sincere at a brisk natural speaking pace"; re-recording
+  21:39 take 1 flagged: skipped "i am a jew from tarsus in cilicia a citizen of no insignificant city i beg you allow me to speak to the people"; re-recording
+  22:0 take 1 flagged: too long (4.5s, expected about 1.2s); re-recording
+  800/1032 clips done, about $1.59 so far
+  [91 min] 809/1032 done; 819 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:2 take 1 flagged: skipped "the high"; re-recording
+  [96 min] 854/1032 done; 865 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  24:0 take 1 flagged: too long (4.3s, expected about 1.2s); re-recording
+  25:0 take 1 flagged: too long (4.4s, expected about 1.2s); re-recording
+  [101 min] 898/1032 done; 911 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1032 clips done, about $1.79 so far
+  26:3 take 1 flagged: added "reverent warm and sincere"; re-recording
+  26:17 take 1 flagged: added "reverand warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (13.0s, expected about 5.3s); re-recording
+  [106 min] 942/1032 done; 957 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [112 min] 988/1032 done; 1003 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1032 clips done, about $2.00 so far
+Acts: done. 142.1 min of audio, 14 re-recordings, 0 verses still flagged, about $2.07

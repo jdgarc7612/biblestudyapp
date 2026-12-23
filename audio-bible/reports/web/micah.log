@@ -1,0 +1,9 @@
+Micah: 7 chapters, 112 clips, 15566 characters, cost cap $0.74
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:7 take 1 flagged: repeated "the higher of a"; re-recording
+  2:0 take 1 flagged: repeated "micah chapter two"; added "micah chapter two"; too long (4.2s, expected about 1.2s); re-recording
+  1:7 take 2 flagged: repeated "the higher of a"; re-recording
+  [5 min] 41/112 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 86/112 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/112 clips done, about $0.25 so far
+Micah: done. 18.8 min of audio, 3 re-recordings, 1 verses still flagged, about $0.28

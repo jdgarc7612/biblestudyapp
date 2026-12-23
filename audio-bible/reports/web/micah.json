@@ -1,0 +1,28 @@
+{
+ "book": "micah",
+ "name": "Micah",
+ "chapters": 7,
+ "clips": 112,
+ "characters": 15566,
+ "retakes": 3,
+ "requests": 115,
+ "billed_audio_seconds": 1090.7,
+ "audio_minutes": 18.8,
+ "estimated_cost_usd": 0.277,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 1,
+   "verse": 7,
+   "reasons": [
+    "repeated \"the higher of a\""
+   ],
+   "heard": "all her idols will be beaten to pieces, and all her temple gifts will be burned with fire, and all her images I will destroy. For of the higher of a prostitute has she gathered them, and to the higher of a prostitute shall they return.",
+   "text": "All her idols will be beaten to pieces, and all her temple gifts will be burned with fire, and all her images I will destroy; for of the hire of a prostitute has she gathered them, and to the hire of a prostitute shall they return.\u201d",
+   "takes": 1
+  }
+ ]
+}

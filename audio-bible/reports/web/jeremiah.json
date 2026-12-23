@@ -1,0 +1,28 @@
+{
+ "book": "jeremiah",
+ "name": "Jeremiah",
+ "chapters": 52,
+ "clips": 1416,
+ "characters": 215395,
+ "retakes": 14,
+ "requests": 1430,
+ "billed_audio_seconds": 14436.4,
+ "audio_minutes": 251.3,
+ "estimated_cost_usd": 3.67,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 33,
+   "verse": 10,
+   "reasons": [
+    "skipped \"yet again there will be heard in this place about which you say it is waste without man and without animal even in the cities of judah and in the streets of jerusalem that are desolate without man and without inhabitant and without animal\""
+   ],
+   "heard": "Yahweh says,",
+   "text": "Yahweh says: \u201cYet again there will be heard in this place, about which you say, \u2018It is waste, without man and without animal, even in the cities of Judah, and in the streets of Jerusalem, that are desolate, without man and without inhabitant and without animal,\u2019",
+   "takes": 1
+  }
+ ]
+}

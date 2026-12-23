@@ -1,0 +1,48 @@
+Proverbs: 31 chapters, 946 clips, 76471 characters, cost cap $3.24
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:0 take 1 flagged: too long (4.4s, expected about 1.4s); re-recording
+  [5 min] 43/946 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:3 take 1 flagged: repeated "write them on the tablet of your heart"; added "write them on the tablet of your heart"; re-recording
+  [10 min] 88/946 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/946 clips done, about $0.14 so far
+  [15 min] 133/946 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 179/946 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:0 take 1 flagged: repeated "proverbs chapter seven"; added "proverbs chapter seven"; too long (4.3s, expected about 1.4s); re-recording
+  200/946 clips done, about $0.28 so far
+  8:0 take 1 flagged: repeated "proverbs chapter eight"; added "proverbs chapter eight"; too long (4.5s, expected about 1.4s); re-recording
+  8:0 take 2 flagged: added "does not wisdom cry out and understanding open her voice on the high places on the borders of the way she stands by the watchtowers where the gates are at the celestial at the entrance of towns she speaks"; too long (16.5s, expected about 1.4s); re-recording
+  [25 min] 221/946 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 267/946 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/946 clips done, about $0.43 so far
+  [35 min] 311/946 done; 317 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  [41 min] 357/946 done; 363 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  13:0 take 1 flagged: repeated "proverbs chapter thirteen"; added "proverbs chapter thirteen"; too long (5.1s, expected about 1.5s); re-recording
+  14:0 take 1 flagged: too long (4.9s, expected about 1.5s); re-recording
+  400/946 clips done, about $0.59 so far
+  [46 min] 400/946 done; 408 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  [51 min] 446/946 done; 454 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  16:0 take 1 flagged: too long (4.9s, expected about 1.5s); re-recording
+  17:0 take 1 flagged: too long (4.6s, expected about 1.5s); re-recording
+  [56 min] 490/946 done; 500 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  500/946 clips done, about $0.74 so far
+  [61 min] 536/946 done; 546 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  [66 min] 581/946 done; 591 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  600/946 clips done, about $0.89 so far
+  21:0 take 1 flagged: too long (4.9s, expected about 1.5s); re-recording
+  [71 min] 624/946 done; 635 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  23:0 take 1 flagged: too long (5.2s, expected about 1.5s); re-recording
+  [76 min] 669/946 done; 681 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  700/946 clips done, about $1.03 so far
+  [81 min] 714/946 done; 726 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  [86 min] 760/946 done; 772 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  800/946 clips done, about $1.18 so far
+  [91 min] 805/946 done; 817 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  [96 min] 851/946 done; 863 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  29:0 take 1 flagged: too long (4.6s, expected about 1.5s); re-recording
+  30:2 take 1 flagged: repeated "and dont have a mans understanding"; added "and dont have a mans understanding"; re-recording
+  [101 min] 894/946 done; 908 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+  900/946 clips done, about $1.34 so far
+  31:2 take 1 flagged: repeated "o son of my"; re-recording
+  31:2 take 2 flagged: repeated "o son of my"; re-recording
+  [106 min] 938/946 done; 954 ok, 0 throttled, 2 timeouts, 0 errors; pace 9.0/min
+Proverbs: done. 98.6 min of audio, 15 re-recordings, 1 verses still flagged, about $1.41

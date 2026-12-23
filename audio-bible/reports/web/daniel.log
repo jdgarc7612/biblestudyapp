@@ -1,0 +1,16 @@
+Daniel: 12 chapters, 369 clips, 60174 characters, cost cap $2.57
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/369 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/369 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/369 clips done, about $0.25 so far
+  [15 min] 134/369 done; 135 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 180/369 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/369 clips done, about $0.53 so far
+  [25 min] 226/369 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 271/369 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/369 clips done, about $0.80 so far
+  [35 min] 316/369 done; 317 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:5 take 1 flagged: repeated "on the riverbank on"; re-recording
+  [41 min] 361/369 done; 363 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:5 take 2 flagged: repeated "on the riverbank on"; re-recording
+Daniel: done. 68.2 min of audio, 2 re-recordings, 1 verses still flagged, about $0.99
