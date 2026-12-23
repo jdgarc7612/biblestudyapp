@@ -1,0 +1,489 @@
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+1chronicles 2:20 take 1: ok
+1chronicles 4:6 take 1: ok
+1chronicles 5:24 take 1: ok
+1chronicles 6:4 take 1: repeated "finahas"
+1chronicles 6:4 take 2: repeated "phineas"
+1chronicles 6:4 take 3: repeated "finhas"
+1chronicles 6:4 take 4: repeated "finahaz"
+1chronicles 6:4 take 5: repeated "phineas"
+1chronicles 6:4 take 6: repeated "finhas"
+1chronicles 6:4 take 7: repeated "finahas"
+1chronicles 6:4 take 8: repeated "phineas"
+1chronicles 6:5 take 1: repeated "buki"
+1chronicles 6:5 take 2: repeated "buki"
+1chronicles 6:5 take 3: repeated "buki"
+1chronicles 6:5 take 4: repeated "buki"
+1chronicles 6:5 take 5: repeated "buki"
+1chronicles 6:5 take 6: repeated "buki"
+1chronicles 6:5 take 7: repeated "buki"
+1chronicles 6:5 take 8: repeated "buki"
+1chronicles 6:7 take 1: repeated "amoriah"
+1chronicles 6:7 take 2: repeated "amoriah"
+1chronicles 6:7 take 3: repeated "amoriah"
+1chronicles 6:7 take 4: repeated "amoriah"
+1chronicles 6:7 take 5: repeated "amariath"
+1chronicles 6:7 take 6: repeated "amaria"
+1chronicles 6:7 take 7: repeated "amaria"
+1chronicles 6:7 take 8: repeated "amoriah"
+1chronicles 6:11 take 1: repeated "amoriah"
+1chronicles 6:11 take 2: repeated "amariya"
+1chronicles 6:11 take 3: repeated "amoriah"
+1chronicles 6:11 take 4: repeated "amoriah"
+1chronicles 6:11 take 5: repeated "amoriah"
+1chronicles 6:11 take 6: repeated "amoriah"
+1chronicles 6:11 take 7: repeated "amoriah"
+1chronicles 6:11 take 8: repeated "amoriah"
+1chronicles 6:14 take 1: repeated "sariah"
+1chronicles 6:14 take 2: repeated "sariah"
+1chronicles 6:14 take 3: repeated "sariah"
+1chronicles 6:14 take 4: repeated "sariah"
+1chronicles 6:14 take 5: repeated "sariah"
+1chronicles 6:14 take 6: repeated "sariah"
+1chronicles 6:14 take 7: repeated "sariah"
+1chronicles 6:14 take 8: repeated "sariah"
+1chronicles 7:8 take 1: repeated "the sons of becker"
+1chronicles 7:8 take 2: repeated "the sons of becker"
+1chronicles 7:8 take 3: repeated "the sons of becker"
+1chronicles 7:8 take 4: repeated "the sons of becker"
+1chronicles 7:8 take 5: repeated "the sons of becker"
+1chronicles 7:8 take 6: repeated "the sons of becker"
+1chronicles 7:8 take 7: repeated "the sons of becker"
+1chronicles 7:8 take 8: repeated "the sons of becker"
+1chronicles 7:20 take 1: repeated "his son tehath his"
+1chronicles 7:20 take 2: repeated "his son tahoth his"
+1chronicles 7:20 take 3: ok
+1chronicles 8:34 take 1: repeated "miribal"
+1chronicles 8:34 take 2: repeated "maribol"
+1chronicles 8:34 take 3: repeated "maribol"
+1chronicles 8:34 take 4: repeated "marib bal"
+1chronicles 8:34 take 5: repeated "mirib baal"
+1chronicles 8:34 take 6: repeated "maribba ball"
+1chronicles 8:34 take 7: repeated "maribba ball"
+1chronicles 8:34 take 8: repeated "maribba ball"
+1chronicles 8:36 take 1: repeated "jehoa daa"
+1chronicles 8:36 take 2: repeated "jehoedah"
+1chronicles 8:36 take 3: repeated "jehoa daa"
+1chronicles 8:36 take 4: repeated "jehuwada"
+1chronicles 8:36 take 5: repeated "jehoedah"
+1chronicles 8:36 take 6: repeated "jehoedah"
+1chronicles 8:36 take 7: repeated "jehoiada"
+1chronicles 8:36 take 8: repeated "jehoedah"
+1chronicles 9:19 take 1: ok
+1chronicles 9:36 take 1: wording differs (5 words)
+1chronicles 9:36 take 2: wording differs (6 words)
+1chronicles 9:36 take 3: wording differs (5 words)
+1chronicles 9:36 take 4: wording differs (4 words)
+1chronicles 9:36 take 5: wording differs (6 words)
+1chronicles 9:36 take 6: wording differs (5 words)
+1chronicles 9:36 take 7: wording differs (6 words)
+1chronicles 9:36 take 8: ok
+1chronicles 9:40 take 1: repeated "merid bal"
+1chronicles 9:40 take 2: repeated "mary ball"
+1chronicles 9:40 take 3: repeated "maribahal"; skipped "merib baal"
+1chronicles 9:40 take 4: repeated "miribah al"
+1chronicles 9:40 take 5: repeated "marib balaal"
+1chronicles 9:40 take 6: repeated "maribba ball"
+1chronicles 9:40 take 7: repeated "miribbaal"; skipped "merib baal"
+1chronicles 9:40 take 8: repeated "maribabaal"; skipped "merib baal"
+1chronicles 9:42 take 1: repeated "jarrah"
+1chronicles 9:42 take 2: repeated "jarrah"
+1chronicles 9:42 take 3: repeated "jerah"
+1chronicles 9:42 take 4: repeated "jarrah"
+1chronicles 9:42 take 5: repeated "jarrah"
+1chronicles 9:42 take 6: repeated "yara"
+1chronicles 9:42 take 7: repeated "jarrah"
+1chronicles 9:42 take 8: repeated "jarrah"
+1chronicles 12:13 take 1: wording differs (3 words)
+1chronicles 12:13 take 2: wording differs (3 words)
+1chronicles 12:13 take 3: wording differs (4 words)
+1chronicles 12:13 take 4: wording differs (3 words)
+1chronicles 12:13 take 5: wording differs (5 words)
+1chronicles 12:13 take 6: wording differs (3 words)
+1chronicles 12:13 take 7: wording differs (5 words)
+1chronicles 12:13 take 8: wording differs (3 words)
+1chronicles 19:6 take 1: ok
+1chronicles 21:21 take 1: ok
+1chronicles 24:17 take 1: wording differs (5 words)
+1chronicles 24:17 take 2: wording differs (4 words)
+1chronicles 24:17 take 3: wording differs (7 words)
+1chronicles 24:17 take 4: wording differs (4 words)
+1chronicles 24:17 take 5: wording differs (5 words)
+1chronicles 24:17 take 6: wording differs (4 words)
+1chronicles 24:17 take 7: wording differs (5 words)
+1chronicles 24:17 take 8: wording differs (7 words)
+1chronicles 26:3 take 1: wording differs (5 words)
+1chronicles 26:3 take 2: wording differs (6 words)
+1chronicles 26:3 take 3: wording differs (7 words)
+1chronicles 26:3 take 4: added "five th j"
+1chronicles 26:3 take 5: ok
+1chronicles 26:5 take 1: ok
+1chronicles 26:11 take 1: wording differs (6 words)
+1chronicles 26:11 take 2: wording differs (6 words)
+1chronicles 26:11 take 3: wording differs (6 words)
+1chronicles 26:11 take 4: wording differs (6 words)
+1chronicles 26:11 take 5: wording differs (6 words)
+1chronicles 26:11 take 6: wording differs (6 words)
+1chronicles 26:11 take 7: wording differs (6 words)
+1chronicles 26:11 take 8: wording differs (6 words)
+1chronicles 28:15 take 1: repeated "for the lampstands of"
+1chronicles 28:15 take 2: repeated "for the lampstands of"
+1chronicles 28:15 take 3: repeated "for the lampstands of"
+1chronicles 28:15 take 4: repeated "for the lampstands of"
+1chronicles 28:15 take 5: repeated "for the lampstands of"
+1chronicles 28:15 take 6: repeated "for the lampstands of"
+1chronicles 28:15 take 7: repeated "for the lampstands of"
+1chronicles 28:15 take 8: repeated "for the lampstands of"
+1kings 16:24 take 1: ok
+1kings 16:29 take 1: repeated "the son of amri"
+1kings 16:29 take 2: repeated "the son of amri"
+1kings 16:29 take 3: repeated "the son of amri"
+1kings 16:29 take 4: repeated "the son of amri"
+1kings 16:29 take 5: repeated "the son of amri"
+1kings 16:29 take 6: repeated "the son of amri"
+1kings 16:29 take 7: repeated "the son of amri"
+1kings 16:29 take 8: repeated "the son of amri"
+1kings 21:21 take 1: ok
+1samuel 1:2 take 1: repeated "panina"
+1samuel 1:2 take 2: repeated "panninna"
+1samuel 1:2 take 3: repeated "panina"
+1samuel 1:2 take 4: repeated "pinninah"
+1samuel 1:2 take 5: repeated "panina"
+1samuel 1:2 take 6: repeated "panina"
+1samuel 1:2 take 7: repeated "peninna"
+1samuel 1:2 take 8: repeated "pinninna"
+1samuel 10:8 take 1: ok
+1samuel 19:23 take 1: ok
+1samuel 23:25 take 1: repeated "the wilderness of mahon"
+1samuel 23:25 take 2: repeated "the wilderness of myon"
+1samuel 23:25 take 3: ok
+1timothy 2:8 take 1: ok
+2chronicles 15:19 take 1: ok
+2chronicles 27:5 take 1: repeated "ten thousand cores of"
+2chronicles 27:5 take 2: repeated "ten thousand cores of"
+2chronicles 27:5 take 3: repeated "ten thousand cores of"
+2chronicles 27:5 take 4: repeated "ten thousand cores of"
+2chronicles 27:5 take 5: repeated "ten thousand cores of"
+2chronicles 27:5 take 6: repeated "ten thousand cores of"
+2chronicles 27:5 take 7: repeated "ten thousand cores of"
+2chronicles 27:5 take 8: repeated "ten thousand cores of"
+2kings 2:23 take 1: ok
+2kings 10:23 take 1: repeated "the worshippers of baal"
+2kings 10:23 take 2: repeated "the worshippers of baal"
+2kings 10:23 take 3: repeated "the worshippers of baal"
+2kings 10:23 take 4: repeated "the worshippers of baal"
+2kings 10:23 take 5: repeated "the worshippers of baal"
+2kings 10:23 take 6: repeated "the worshippers of baal"
+2kings 10:23 take 7: repeated "the worshippers of baal"
+2kings 10:23 take 8: repeated "the worshippers of baal"
+2samuel 20:16 take 1: repeated "here"
+2samuel 20:16 take 2: repeated "here"
+2samuel 20:16 take 3: repeated "here"
+2samuel 20:16 take 4: repeated "here"
+2samuel 20:16 take 5: repeated "here"
+2samuel 20:16 take 6: repeated "here"
+2samuel 20:16 take 7: repeated "here"
+2samuel 20:16 take 8: repeated "here"
+daniel 5:25 take 1: ok
+daniel 9:9 take 1: repeated "for we have rebelled against him"; added "for we have rebelled against him"
+daniel 9:9 take 2: ok
+daniel 10:13 take 1: ok
+daniel 12:5 take 1: repeated "on the riverbank on"
+daniel 12:5 take 2: repeated "on the riverbank on"
+daniel 12:5 take 3: repeated "on the riverbank on"
+daniel 12:5 take 4: repeated "on the riverbank on"
+daniel 12:5 take 5: repeated "on the riverbank on"
+daniel 12:5 take 6: repeated "on the riverbank on"
+daniel 12:5 take 7: repeated "on the riverbank on"
+daniel 12:5 take 8: repeated "on the riverbank on"
+deuteronomy 2:13 take 1: repeated "over the brook zared"
+deuteronomy 2:13 take 2: repeated "over the brook zared"
+deuteronomy 2:13 take 3: repeated "over the brook zared"
+deuteronomy 2:13 take 4: repeated "over the brook zared"
+deuteronomy 2:13 take 5: repeated "over the brook zared"
+deuteronomy 2:13 take 6: repeated "over the brook zared"
+deuteronomy 2:13 take 7: repeated "over the brook zared"
+deuteronomy 2:13 take 8: repeated "over the brook zared"
+deuteronomy 4:35 take 1: repeated "there is no one else besides him"; added "yahweh is god"
+deuteronomy 4:35 take 2: ok
+esther 6:9 take 1: ok
+exodus 11:5 take 1: ok
+exodus 13:15 take 1: ok
+exodus 16:23 take 1: ok
+exodus 20:1 take 1: ok
+exodus 20:15 take 1: ok
+exodus 25:32 take 1: repeated "branches of the lampstand"
+exodus 25:32 take 2: repeated "branches of the lampstand"
+exodus 25:32 take 3: repeated "branches of the lampstand"
+exodus 25:32 take 4: repeated "branches of the lampstand"
+exodus 25:32 take 5: repeated "branches of the lampstand"
+exodus 25:32 take 6: repeated "branches of the lampstand"
+exodus 25:32 take 7: repeated "branches of the lampstand"
+exodus 25:32 take 8: repeated "branches of the lampstand"
+exodus 26:13 take 1: repeated "the qubit on the"
+exodus 26:13 take 2: repeated "the qubit on the"
+exodus 26:13 take 3: repeated "the qubit on the"
+exodus 26:13 take 4: repeated "the qubit on the"
+exodus 26:13 take 5: repeated "the qubit on the"
+exodus 26:13 take 6: repeated "the qubit on the"
+exodus 26:13 take 7: repeated "the qubit on the"
+exodus 26:13 take 8: repeated "the qubit on the"
+exodus 29:40 take 1: repeated "part of a hint"
+exodus 29:40 take 2: repeated "part of a hint"
+exodus 29:40 take 3: repeated "part of a hint"
+exodus 29:40 take 4: repeated "part of a hint"
+exodus 29:40 take 5: repeated "part of a hen"
+exodus 29:40 take 6: repeated "part of a hen"
+exodus 29:40 take 7: repeated "part of a hen"
+exodus 29:40 take 8: repeated "a"
+exodus 30:24 take 1: ok
+exodus 37:17 take 1: repeated "he made the lampstand"
+exodus 37:17 take 2: repeated "he made the lampstand"
+exodus 37:17 take 3: repeated "he made the lampstand"
+exodus 37:17 take 4: repeated "he made the lampstand"
+exodus 37:17 take 5: repeated "he made the lampstand"
+exodus 37:17 take 6: repeated "he made the lampstand"
+exodus 37:17 take 7: repeated "he made the lampstand"
+exodus 37:17 take 8: repeated "he made the lampstand"
+exodus 37:18 take 1: repeated "branches of the lampstand"
+exodus 37:18 take 2: repeated "branches of the lampstand"
+exodus 37:18 take 3: repeated "branches of the lampstand"
+exodus 37:18 take 4: repeated "branches of the lampstand"
+exodus 37:18 take 5: repeated "branches of the lampstand"
+exodus 37:18 take 6: repeated "branches of the lampstand"
+exodus 37:18 take 7: repeated "branches of the lampstand"
+exodus 37:18 take 8: repeated "branches of the lampstand"
+ezekiel 2:2 take 1: ok
+ezekiel 4:16 take 1: ok
+ezekiel 16:37 take 1: ok
+ezekiel 26:19 take 1: ok
+ezekiel 36:15 take 1: wording differs (6 words)
+ezekiel 36:15 take 2: wording differs (6 words)
+ezekiel 36:15 take 3: wording differs (6 words)
+ezekiel 36:15 take 4: wording differs (6 words)
+ezekiel 36:15 take 5: wording differs (6 words)
+ezekiel 36:15 take 6: wording differs (6 words)
+ezekiel 36:15 take 7: wording differs (6 words)
+ezekiel 36:15 take 8: wording differs (6 words)
+ezekiel 41:2 take 1: repeated "five qubits on the"
+ezekiel 41:2 take 2: repeated "five qubits on the"
+ezekiel 41:2 take 3: repeated "five qubits on the"
+ezekiel 41:2 take 4: repeated "five qubits on the"
+ezekiel 41:2 take 5: ok
+ezekiel 46:12 take 1: repeated "a free will offering"
+ezekiel 46:12 take 2: repeated "a free will offering"
+ezekiel 46:12 take 3: repeated "a free will offering"
+ezekiel 46:12 take 4: repeated "a free will offering"
+ezekiel 46:12 take 5: repeated "a free will offering"
+ezekiel 46:12 take 6: repeated "a free will offering"
+ezekiel 46:12 take 7: repeated "a free will offering"
+ezekiel 46:12 take 8: repeated "a free will offering"
+ezekiel 48:16 take 1: repeated "side four thousand five"
+ezekiel 48:16 take 2: repeated "side four thousand five"
+ezekiel 48:16 take 3: repeated "side four thousand five"
+ezekiel 48:16 take 4: repeated "side four thousand five"
+ezekiel 48:16 take 5: repeated "side four thousand five"
+ezekiel 48:16 take 6: repeated "side four thousand five"
+ezekiel 48:16 take 7: repeated "side four thousand five"
+ezekiel 48:16 take 8: repeated "side four thousand five"
+ezra 7:1 take 1: repeated "king of the"; added "king of persia ezra the son of sariah the son of azariah the son of hilkiah and the son of the king of the king of persia ezra the son of sariah the son of azariah the son of hilkiah and the son of hilkiah the son of the king of the king of the king of persia ezra the son of sariah the son of azariah the son of hilkiah and the son of hilkiah the son of the king of the king of the king of the"
+ezra 7:1 take 2: ok
+ezra 8:17 take 1: repeated "at the place kasafiyah"
+ezra 8:17 take 2: repeated "at the place cassifia"
+ezra 8:17 take 3: repeated "at the place cassiphia"
+ezra 8:17 take 4: repeated "at the place cassiphia"
+ezra 8:17 take 5: repeated "at the place cassiphia"
+ezra 8:17 take 6: repeated "at the place cassaphia"
+ezra 8:17 take 7: repeated "at the place cassiphia"
+ezra 8:17 take 8: repeated "at the place cassiphia"
+ezra 10:23 take 1: ok
+genesis 4:18 take 1: repeated "lamech"; added "became the father of lamech lamech"
+genesis 4:18 take 2: repeated "mahujael"
+genesis 4:18 take 3: repeated "methujael"
+genesis 4:18 take 4: repeated "erod"
+genesis 4:18 take 5: repeated "mehugiel"
+genesis 4:18 take 6: repeated "erad"
+genesis 4:18 take 7: repeated "ired"
+genesis 4:18 take 8: repeated "methu shael"
+genesis 8:5 take 1: ok
+genesis 10:24 take 1: repeated "shela"
+genesis 10:24 take 2: repeated "sheyla"
+genesis 10:24 take 3: repeated "shella"
+genesis 10:24 take 4: repeated "shailah"
+genesis 10:24 take 5: repeated "shailah"
+genesis 10:24 take 6: ok
+genesis 10:26 take 1: ok
+genesis 11:27 take 1: repeated "terra"
+genesis 11:27 take 2: repeated "terra"
+genesis 11:27 take 3: repeated "terra"
+genesis 11:27 take 4: repeated "terra"
+genesis 11:27 take 5: ok
+genesis 25:4 take 1: repeated "ephr"
+genesis 25:4 take 2: repeated "ipha"
+genesis 25:4 take 3: repeated "ephr"
+genesis 25:4 take 4: repeated "ephr"
+genesis 25:4 take 5: ok
+habakkuk 2:13 take 1: ok
+hebrews 9:2 take 1: wording differs (4 words)
+hebrews 9:2 take 2: ok
+isaiah 14:22 take 1: ok
+jeremiah 47:1 take 1: ok
+job 16:1 take 1: ok
+joel 2:23 take 1: repeated "you the former reign"
+joel 2:23 take 2: repeated "you the former reign"
+joel 2:23 take 3: repeated "you the former reign"
+joel 2:23 take 4: repeated "you the former reign"
+joel 2:23 take 5: repeated "you the former reign"
+joel 2:23 take 6: repeated "you the former reign"
+joel 2:23 take 7: repeated "you the former reign"
+joel 2:23 take 8: repeated "you the former reign"
+john 8:2 take 1: ok
+joshua 7:17 take 1: repeated "family of the zaraites"
+joshua 7:17 take 2: repeated "family of the zeraites"
+joshua 7:17 take 3: repeated "family of the zeraites"
+joshua 7:17 take 4: repeated "family of the zaraites"
+joshua 7:17 take 5: repeated "family of the zaraheits"
+joshua 7:17 take 6: repeated "family of the zeraites"
+joshua 7:17 take 7: repeated "family of the zaraheits"
+joshua 7:17 take 8: repeated "family of the zaraheits"
+joshua 10:20 take 1: ok
+joshua 13:31 take 1: ok
+joshua 17:1 take 1: ok
+joshua 19:21 take 1: ok
+joshua 19:32 take 1: repeated "the children of naftali"
+joshua 19:32 take 2: repeated "the children of naftali"
+joshua 19:32 take 3: repeated "the children of naftali"
+joshua 19:32 take 4: repeated "the children of naftali"
+joshua 19:32 take 5: repeated "the children of naftali"
+joshua 19:32 take 6: repeated "the children of naftali"
+joshua 19:32 take 7: repeated "the children of naftali"
+joshua 19:32 take 8: repeated "the children of naftali"
+judges 7:24 take 1: repeated "far as beth barrah"
+judges 7:24 take 2: repeated "far as beth bara"
+judges 7:24 take 3: repeated "far as beth barrah"
+judges 7:24 take 4: repeated "far as beth borah"
+judges 7:24 take 5: repeated "far as beth barrah"
+judges 7:24 take 6: repeated "far as beth bara"
+judges 7:24 take 7: repeated "far as beth borah"
+judges 7:24 take 8: repeated "far as beth bara"
+judges 7:25 take 1: repeated "and zeb they killed"
+judges 7:25 take 2: repeated "and zeb they killed"
+judges 7:25 take 3: repeated "and zeb they killed"
+judges 7:25 take 4: repeated "and zeb they killed"
+judges 7:25 take 5: repeated "and zeb they killed"
+judges 7:25 take 6: repeated "and zeb they killed"
+judges 7:25 take 7: repeated "and zeb they killed"
+judges 7:25 take 8: repeated "and zeb they killed"
+judges 15:16 take 1: ok
+judges 16:13 take 1: ok
+judges 20:47 take 1: repeated "the rock of rimmen"
+judges 20:47 take 2: repeated "the rock of rimmen"
+judges 20:47 take 3: repeated "the rock of rimmen"
+judges 20:47 take 4: repeated "the rock of rimmen"
+judges 20:47 take 5: ok
+leviticus 5:15 take 1: ok
+leviticus 16:18 take 1: ok
+leviticus 18:5 take 1: ok
+leviticus 19:14 take 1: ok
+leviticus 22:28 take 1: repeated "you"
+leviticus 22:28 take 2: repeated "you"
+leviticus 22:28 take 3: repeated "you"
+leviticus 22:28 take 4: repeated "you"
+leviticus 22:28 take 5: repeated "you"
+leviticus 22:28 take 6: repeated "you"
+leviticus 22:28 take 7: repeated "you"
+leviticus 22:28 take 8: repeated "you"
+luke 13:23 take 1: ok
+mark 16:2 take 1: repeated "on"
+mark 16:2 take 2: ok
+matthew 1:4 take 1: repeated "amenadab"
+matthew 1:4 take 2: repeated "amenadab"
+matthew 1:4 take 3: repeated "amenadab"
+matthew 1:4 take 4: repeated "amenadab"
+matthew 1:4 take 5: repeated "amenadab"
+matthew 1:4 take 6: repeated "amenadab"
+matthew 1:4 take 7: repeated "amenadab"
+matthew 1:4 take 8: repeated "amenadab"
+matthew 1:10 take 1: repeated "ammon"
+matthew 1:10 take 2: repeated "amun"
+matthew 1:10 take 3: repeated "ammon"
+matthew 1:10 take 4: repeated "ammon"
+matthew 1:10 take 5: repeated "ammon"
+matthew 1:10 take 6: repeated "amen"
+matthew 1:10 take 7: repeated "ammon"
+matthew 1:10 take 8: repeated "ammon"
+matthew 1:12 take 1: repeated "shaltil"
+matthew 1:12 take 2: repeated "shalateel"
+matthew 1:12 take 3: repeated "shaltiel"
+matthew 1:12 take 4: ok
+matthew 1:13 take 1: ok
+matthew 1:14 take 1: repeated "achaem"
+matthew 1:14 take 2: repeated "achaem"
+matthew 1:14 take 3: ok
+matthew 1:15 take 1: repeated "mathan"
+matthew 1:15 take 2: repeated "elazar"
+matthew 1:15 take 3: repeated "mathan"
+matthew 1:15 take 4: repeated "mathan"
+matthew 1:15 take 5: repeated "methan"
+matthew 1:15 take 6: repeated "matan"
+matthew 1:15 take 7: repeated "eliyazar"
+matthew 1:15 take 8: repeated "eliezer"
+matthew 11:22 take 1: ok
+micah 1:7 take 1: repeated "the higher of a"
+micah 1:7 take 2: repeated "the higher of a"
+micah 1:7 take 3: repeated "the higher of a"
+micah 1:7 take 4: repeated "the higher of a"
+micah 1:7 take 5: repeated "the higher of a"
+micah 1:7 take 6: repeated "the higher of a"
+micah 1:7 take 7: repeated "the higher of a"
+micah 1:7 take 8: repeated "the higher of a"
+nehemiah 3:21 take 1: ok
+nehemiah 12:35 take 1: ok
+numbers 7:82 take 1: ok
+numbers 26:19 take 1: repeated "er and onon"
+numbers 26:19 take 2: repeated "er and onon"
+numbers 26:19 take 3: repeated "ur and onan"
+numbers 26:19 take 4: repeated "er and onon"
+numbers 26:19 take 5: repeated "air and onan"
+numbers 26:19 take 6: repeated "eir and onan"
+numbers 26:19 take 7: repeated "ur and onan"
+numbers 26:19 take 8: repeated "er and annan"
+numbers 27:14 take 1: repeated "the wilderness of zinn"
+numbers 27:14 take 2: repeated "the wilderness of zinn"
+numbers 27:14 take 3: repeated "the wilderness of zinn"
+numbers 27:14 take 4: repeated "the wilderness of zinn"
+numbers 27:14 take 5: repeated "the wilderness of zinn"
+numbers 27:14 take 6: repeated "the wilderness of zinn"
+numbers 27:14 take 7: repeated "the wilderness of zinn"
+numbers 27:14 take 8: repeated "the wilderness of zinn"
+numbers 28:14 take 1: repeated "part of a hen"
+numbers 28:14 take 2: repeated "part of a hen"
+numbers 28:14 take 3: repeated "part of a hen"
+numbers 28:14 take 4: repeated "part of a hen"
+numbers 28:14 take 5: repeated "part of a hen"
+numbers 28:14 take 6: repeated "part of a hen"
+numbers 28:14 take 7: repeated "part of a hen"
+numbers 28:14 take 8: repeated "part of a hen"
+proverbs 31:2 take 1: repeated "o son of my"
+proverbs 31:2 take 2: repeated "o son of my"
+proverbs 31:2 take 3: repeated "o son of my"
+proverbs 31:2 take 4: repeated "o son of my"
+proverbs 31:2 take 5: repeated "o son of my"
+proverbs 31:2 take 6: repeated "o son of my"
+proverbs 31:2 take 7: repeated "o son of my"
+proverbs 31:2 take 8: repeated "o son of my"
+psalms 137:7 take 1: repeated "raise it"
+psalms 137:7 take 2: repeated "raise it"
+psalms 137:7 take 3: repeated "raise it"
+psalms 137:7 take 4: repeated "raise it"
+psalms 137:7 take 5: repeated "raise it"
+psalms 137:7 take 6: repeated "raise it"
+psalms 137:7 take 7: repeated "raise it"
+psalms 137:7 take 8: repeated "raise it"
+revelation 18:6 take 1: repeated "mixed"
+revelation 18:6 take 2: repeated "mixed"
+revelation 18:6 take 3: ok
+romans 2:10 take 1: ok
+romans 15:4 take 1: ok
+zechariah 14:13 take 1: ok
+Fixes: 71 fixed, 46 still flagged, about $1.19
