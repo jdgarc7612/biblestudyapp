@@ -1,10 +1,10 @@
-import { BottomTabBar } from "@react-navigation/bottom-tabs";
 import { Label } from "@react-navigation/elements";
 import { Tabs } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Platform } from "react-native";
 
 import { DuoTabRail } from "../../components/duo-tab-rail";
+import { PillTabBar } from "../../components/pill-tab-bar";
 import { AI_PURPLE } from "../../constants/ai";
 import { GROW_TAB } from "../../constants/nav";
 import { markTabPress } from "../../hooks/use-back";
@@ -21,8 +21,8 @@ const COLORS = {
 export default function TabLayout() {
   const colorScheme = useColorScheme();
   const isDark = colorScheme === "dark";
-  // iPhone Duo only: the tabs move into a column down the side (lib/duo.ts). Every other phone
-  // keeps the bottom bar.
+  // The tabs float in a pill at the bottom (components/pill-tab-bar.tsx). On the iPhone Duo, where
+  // the status strip can hold them, the same pill stands upright in the strip (lib/duo.ts).
   const duo = useDuo();
   const rail = duo && duo.tabs !== "bottom" ? duo : null;
   // The tabs between Home and Profile are the ones you picked (app/tab-bar.tsx). A tab you turned
@@ -34,7 +34,9 @@ export default function TabLayout() {
   return (
     <Tabs
       tabBar={(props) =>
-        rail ? <DuoTabRail {...props} layout={rail} dark={isDark} colors={COLORS} hidden={hidden} /> : <BottomTabBar {...props} />
+        rail ? <DuoTabRail {...props} layout={rail} dark={isDark} colors={COLORS} hidden={hidden} /> : (
+          <PillTabBar {...props} dark={isDark} colors={COLORS} hidden={hidden} />
+        )
       }
       // Choosing a tab starts a fresh way back; following a link adds to it (hooks/use-back.ts).
       screenListeners={{ tabPress: markTabPress }}
