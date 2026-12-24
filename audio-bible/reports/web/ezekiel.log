@@ -1,0 +1,74 @@
+Ezekiel: 48 chapters, 1321 clips, 197379 characters, cost cap $8.21
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:9 take 1 flagged: repeated "each one went straight forward"; added "went each one"; re-recording
+  [5 min] 43/1321 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 88/1321 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1321 clips done, about $0.24 so far
+  [15 min] 134/1321 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 180/1321 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/1321 clips done, about $0.50 so far
+  [25 min] 226/1321 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:17 take 1 flagged: too long (7.5s, expected about 3.0s); re-recording
+  12:21 take 1 flagged: repeated "yahwehs word came to me saying"; added "yahwehs word came to me saying"; too long (5.8s, expected about 2.4s); re-recording
+  [30 min] 269/1321 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:12 take 1 flagged: repeated "yahwehs word came to me saying"; added "yahwehs word came to me saying"; too long (6.2s, expected about 2.4s); re-recording
+  300/1321 clips done, about $0.75 so far
+  [35 min] 314/1321 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:37 take 1 flagged: repeated "all those whom you"; re-recording
+  [41 min] 358/1321 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:37 take 2 flagged: repeated "all those whom you"; re-recording
+  17:3 take 1 flagged: skipped "and say"; re-recording
+  400/1321 clips done, about $1.00 so far
+  [46 min] 402/1321 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  18:0 take 1 flagged: too long (5.7s, expected about 1.4s); re-recording
+  [51 min] 446/1321 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 492/1321 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1321 clips done, about $1.26 so far
+  21:1 take 1 flagged: repeated "yahwehs word came to"; added "yahwehs word came to me"; re-recording
+  [61 min] 537/1321 done; 547 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 583/1321 done; 593 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/1321 clips done, about $1.49 so far
+  23:44 take 1 flagged: wording differs (6 words); re-recording
+  23:44 take 2 flagged: wording differs (4 words); re-recording
+  [71 min] 627/1321 done; 639 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 672/1321 done; 684 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  27:1 take 1 flagged: repeated "yahwehs word came again to me saying"; added "yahwehs word came again to me saying"; too long (6.6s, expected about 2.8s); re-recording
+  700/1321 clips done, about $1.74 so far
+  [81 min] 717/1321 done; 730 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  28:22 take 1 flagged: skipped "and say"; re-recording
+  [86 min] 761/1321 done; 775 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1321 clips done, about $1.99 so far
+  [91 min] 806/1321 done; 820 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  32:19 take 1 flagged: repeated "whom do you pass"; added "whom do you pass in beauty go down and be laid with the uncircumcised"; too long (11.0s, expected about 5.1s); re-recording
+  [96 min] 851/1321 done; 866 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  33:25 take 1 flagged: skipped "your eyes to"; re-recording
+  34:1 take 1 flagged: repeated "yahwehs word came to"; added "yahwehs word came to me"; re-recording
+  [101 min] 894/1321 done; 911 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1321 clips done, about $2.26 so far
+  36:1 take 1 flagged: skipped "hear yahwehs word"; re-recording
+  [106 min] 939/1321 done; 957 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  36:15 take 1 flagged: wording differs (6 words); re-recording
+  36:15 take 2 flagged: wording differs (6 words); re-recording
+  [112 min] 983/1321 done; 1003 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1321 clips done, about $2.52 so far
+  38:3 take 1 flagged: skipped "and say"; re-recording
+  [117 min] 1028/1321 done; 1049 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [122 min] 1073/1321 done; 1094 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  40:42 take 1 flagged: skipped "and a half"; re-recording
+  1100/1321 clips done, about $2.77 so far
+  [127 min] 1118/1321 done; 1140 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  42:16 take 1 flagged: repeated "with the measuring read"; re-recording
+  42:16 take 2 flagged: repeated "with the measuring read"; re-recording
+  [132 min] 1162/1321 done; 1186 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1200/1321 clips done, about $3.02 so far
+  44:25 take 1 flagged: repeated "or for son"; re-recording
+  [137 min] 1207/1321 done; 1232 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  46:12 take 1 flagged: repeated "a free will offering"; re-recording
+  [142 min] 1251/1321 done; 1277 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  46:12 take 2 flagged: repeated "a free will offering"; re-recording
+  [147 min] 1295/1321 done; 1322 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1300/1321 clips done, about $3.30 so far
+  48:16 take 1 flagged: repeated "side four thousand five"; re-recording
+  48:16 take 2 flagged: repeated "side four thousand five"; re-recording
+  48:32 take 1 flagged: repeated "won the gate of"; re-recording
+Ezekiel: done. 227.1 min of audio, 29 re-recordings, 5 verses still flagged, about $3.36

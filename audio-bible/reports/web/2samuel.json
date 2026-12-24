@@ -1,0 +1,38 @@
+{
+ "book": "2samuel",
+ "name": "2 Samuel",
+ "chapters": 24,
+ "clips": 719,
+ "characters": 101201,
+ "retakes": 16,
+ "requests": 735,
+ "billed_audio_seconds": 6806.8,
+ "audio_minutes": 117.0,
+ "estimated_cost_usd": 1.732,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 6,
+   "verse": 12,
+   "reasons": [
+    "repeated \"house of obed edim\""
+   ],
+   "heard": "King David was told, Yahweh has blessed the house of Obed-edim and all that belongs to him because of God's ark. So David went and brought up God's ark from the house of Obed-edim into David's city with joy.",
+   "text": "King David was told, \u201cYahweh has blessed the house of Obed-Edom, and all that belongs to him, because of God\u2019s ark.\u201d So David went and brought up God\u2019s ark from the house of Obed-Edom into David\u2019s city with joy.",
+   "takes": 1
+  },
+  {
+   "chapter": 12,
+   "verse": 11,
+   "reasons": [
+    "skipped \"behold i will raise up evil against you out of your own house and i will take your wives before your eyes and give them to your neighbor and he will lie with your wives in the sight of this sun\""
+   ],
+   "heard": "This is what Yahweh says,",
+   "text": "\u201cThis is what Yahweh says: \u2018Behold, I will raise up evil against you out of your own house; and I will take your wives before your eyes, and give them to your neighbor, and he will lie with your wives in the sight of this sun.",
+   "takes": 1
+  }
+ ]
+}

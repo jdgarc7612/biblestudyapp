@@ -100,6 +100,7 @@ import {
   verseAtScroll,
 } from "../../../../lib/reading-prefs";
 import { AI_PURPLE } from "../../../../constants/ai";
+import { audioVersionFor } from "../../../../constants/audio";
 import { READ_ENGAGEMENT_SECONDS } from "../../../../lib/rewards";
 import { NudgeButton, NudgeTip } from "../../../../components/nudge-button";
 import { useNudgeTip } from "../../../../hooks/use-nudge-tip";
@@ -454,10 +455,14 @@ function ChapterReader({
   useEffect(() => {
     void prefetchTimings(bookId);
     const audio = useAudioBible.getState();
-    if (!audio.open || (audio.book === bookId && audio.chapter === chapterNum)) return;
-    if (audio.playing || audio.loading) playChapter(bookId, chapterNum);
-    else cueChapter(bookId, chapterNum);
-  }, [bookId, chapterNum]);
+    // Paging chapters, or switching between the BSB and the WEB, moves the player along.
+    const same = audio.book === bookId && audio.chapter === chapterNum && audio.version === audioVersionFor(translation);
+    if (!audio.open || same) return;
+    const sameChapter = audio.book === bookId && audio.chapter === chapterNum;
+    const atVerse = sameChapter ? (audio.verse ?? undefined) : undefined;
+    if (audio.playing || audio.loading) playChapter(bookId, chapterNum, atVerse);
+    else cueChapter(bookId, chapterNum, atVerse);
+  }, [bookId, chapterNum, translation]);
   const seenAdvanceRef = useRef(audioAdvanced?.seq ?? 0);
   useEffect(() => {
     if (!audioAdvanced || audioAdvanced.seq === seenAdvanceRef.current) return;

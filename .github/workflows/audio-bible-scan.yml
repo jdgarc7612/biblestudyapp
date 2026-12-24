@@ -1,0 +1,137 @@
+name: Audio Bible re-check
+# Re-checks finished books already in R2 (audio-bible/scan.json lists the
+# translation and books): every verse is transcribed again and run through the
+# recorder's verse check. Free (no text-to-speech); the list of flagged verses
+# is committed to audio-bible/reports/<translation>/scan.md. The
+# flagged verses then go to audio-bible/fixes.json and the fix workflow starts.
+on:
+  push:
+    branches: [claude/project-thread-paj95p]
+    paths: [audio-bible/scan.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: audio-bible-scan
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.p.outputs.jobs }}
+      tr: ${{ steps.p.outputs.tr }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          tr=$(jq -r '.translation // "bsb"' audio-bible/scan.json)
+          echo "tr=$tr" >> "$GITHUB_OUTPUT"
+          # Split long books into chapter ranges of about 45 minutes of audio, so
+          # each job (two Whisper models on CPU) stays well inside its time limit.
+          python3 - "$tr" >> "$GITHUB_OUTPUT" <<'PY'
+          import json, math, pathlib, sys
+          tr = sys.argv[1]
+          req = json.load(open('audio-bible/scan.json'))
+          books = {b['id']: b for b in json.load(open('data/bible/books.json'))}
+          want = list(books) if req['books'] == 'all' else req['books']
+          rd = pathlib.Path('audio-bible/reports' + ('' if tr == 'bsb' else f'/{tr}'))
+          jobs = []
+          for b in want:
+              rp = rd / f'{b}.json'
+              mins = json.loads(rp.read_text())['audio_minutes'] if rp.exists() else 60
+              n = books[b]['chapters']
+              parts = min(n, max(1, math.ceil(mins / 45)))
+              step = math.ceil(n / parts)
+              for lo in range(1, n + 1, step):
+                  hi = min(n, lo + step - 1)
+                  jobs.append({'book': b, 'chapters': '' if parts == 1 else f'{lo}-{hi}'})
+          print('jobs=' + json.dumps(jobs, separators=(',', ':')))
+          print(len(jobs), 'jobs', file=sys.stderr)
+          PY
+  scan:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    env:
+      BUCKET: omeora-audio
+      TR: ${{ needs.plan.outputs.tr }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      AWS_DEFAULT_REGION: auto
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-medium-en-v1
+      - run: |
+          pip install -q faster-whisper num2words google-auth requests numpy
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - name: Download the book
+        run: |
+          aws --endpoint-url "https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" s3 cp \
+            "s3://$BUCKET/$TR/${{ matrix.book }}/" "dl/${{ matrix.book }}/" --recursive --only-show-errors
+      - name: Re-check every verse
+        run: python -u scripts/audio-bible/scan.py --book "${{ matrix.book }}" --audio "dl/${{ matrix.book }}" --translation "$TR" --out out --chapters "${{ matrix.chapters }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scan-${{ needs.plan.outputs.tr }}-${{ matrix.book }}-${{ strategy.job-index }}
+          path: out/scan
+          retention-days: 30
+  report:
+    needs: [plan, scan]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scan-${{ needs.plan.outputs.tr }}-*
+          path: scan
+          merge-multiple: true
+      - name: Write the list
+        run: |
+          tr=${{ needs.plan.outputs.tr }}
+          d=audio-bible/reports/$tr; [ "$tr" = bsb ] && d=audio-bible/reports
+          python3 - "$d" <<'PY'
+          import json, pathlib, sys
+          d = pathlib.Path(sys.argv[1]); d.mkdir(parents=True, exist_ok=True)
+          order = [b['id'] for b in json.load(open('data/bible/books.json'))]
+          rows = []
+          for b in order:
+              for p in sorted(pathlib.Path('scan').glob(f'{b}*.json'), key=lambda p: int((p.stem.split('@') + ['0-'])[1].split('-')[0])):
+                  if p.stem.split('@')[0] == b:
+                      rows += json.loads(p.read_text())
+          rows.sort(key=lambda r: (order.index(r['book']), r['chapter'], r['verse']))
+          (d / 'scan.json').write_text(json.dumps(rows, indent=1))
+          md = [f'# Re-check: {len(rows)} verses flagged', '']
+          md += [f"- **{r['book']} {r['chapter']}:{r['verse']}**: {'; '.join(r['reasons'])}. Heard: \"{r['heard']}\"" for r in rows]
+          (d / 'scan.md').write_text('\n'.join(md) + '\n')
+          print('\n'.join(md[:80]))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add "$d/scan.json" "$d/scan.md"
+          n=$(jq length "$d/scan.json")
+          if [ "$n" -gt 0 ]; then
+            jq -c --arg tr "$tr" '{translation: $tr, fixes: [.[] | [.book, .chapter, .verse]] | unique}' "$d/scan.json" > audio-bible/fixes.json
+            git add audio-bible/fixes.json
+          fi
+          git commit -m "Audio Bible: re-check list [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push && break; sleep 5; done
+          # A push made by this workflow starts no other workflow, so start the fixes here.
+          if git diff --quiet HEAD~1 HEAD -- audio-bible/fixes.json; then exit 0; fi
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/audio-bible-fix.yml/dispatches" -f ref="$GITHUB_REF_NAME"
+        env:
+          GH_TOKEN: ${{ github.token }}

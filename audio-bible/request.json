@@ -7,7 +7,6 @@
   "deuteronomy",
   "joshua",
   "judges",
-  "ruth",
   "1samuel",
   "2samuel",
   "1kings",
@@ -69,5 +68,6 @@
  ],
  "parallel": 1,
  "rpm": 9,
- "commit_audio": false
+ "commit_audio": false,
+ "translation": "web"
 }

@@ -1,0 +1,28 @@
+{
+ "book": "1samuel",
+ "name": "1 Samuel",
+ "chapters": 31,
+ "clips": 841,
+ "characters": 122816,
+ "retakes": 9,
+ "requests": 850,
+ "billed_audio_seconds": 8033.0,
+ "audio_minutes": 140.4,
+ "estimated_cost_usd": 2.044,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 19,
+   "verse": 23,
+   "reasons": [
+    "repeated \"to nyoth in rama\""
+   ],
+   "heard": "He went there to Nyoth in Rama. Then God's Spirit came on him also, and he went on and prophesied until he came to Nyoth in Rama.",
+   "text": "He went there to Naioth in Ramah. Then God\u2019s Spirit came on him also, and he went on, and prophesied, until he came to Naioth in Ramah.",
+   "takes": 1
+  }
+ ]
+}

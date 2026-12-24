@@ -1,0 +1,88 @@
+{
+ "book": "psalms",
+ "name": "Psalms",
+ "chapters": 150,
+ "clips": 2611,
+ "characters": 219017,
+ "retakes": 42,
+ "requests": 2653,
+ "billed_audio_seconds": 16543.0,
+ "audio_minutes": 295.4,
+ "estimated_cost_usd": 4.227,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 1,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 52,
+   "verse": 0,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "Psalm chapter 52. For the chief musician, a contemplation by David, when Dogue the Edomite came and told Saul, David has come to a Himmelek's house.",
+   "text": "Psalm 52. For the Chief Musician. A contemplation by David, when Doeg the Edomite came and told Saul, \u201cDavid has come to Ahimelech\u2019s house.\u201d",
+   "takes": 1
+  },
+  {
+   "chapter": 88,
+   "verse": 0,
+   "reasons": [
+    "repeated \"a psalm\""
+   ],
+   "heard": "Psalm 88. A Psalm, A Psalm by the Sons of Korah, For the Chief Musician, to the tune of The Suffering of Affliction, A Contemplation by Heman the Esrihite.",
+   "text": "Psalm 88. A Song. A Psalm by the sons of Korah. For the Chief Musician. To the tune of \u201cThe Suffering of Affliction.\u201d A contemplation by Heman, the Ezrahite.",
+   "takes": 1
+  },
+  {
+   "chapter": 122,
+   "verse": 0,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Psalm chapter 122, A Song of a Sense by David.",
+   "text": "Psalm 122. A Song of Ascents. By David.",
+   "takes": 2
+  },
+  {
+   "chapter": 126,
+   "verse": 0,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Psalm, Chapter 126, A Song of a Sense.",
+   "text": "Psalm 126. A Song of Ascents.",
+   "takes": 1
+  },
+  {
+   "chapter": 129,
+   "verse": 0,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Psalm, Chapter 129, A Song of a Sense.",
+   "text": "Psalm 129. A Song of Ascents.",
+   "takes": 1
+  },
+  {
+   "chapter": 132,
+   "verse": 0,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Psalm, Chapter 132, A Song of a Sense.",
+   "text": "Psalm 132. A Song of Ascents.",
+   "takes": 1
+  },
+  {
+   "chapter": 137,
+   "verse": 7,
+   "reasons": [
+    "repeated \"raise it\""
+   ],
+   "heard": "Remember Yahweh against the children of Edom the day of Jerusalem, who said, raise it, raise it even to its foundation.",
+   "text": "Remember, Yahweh, against the children of Edom, the day of Jerusalem; who said, \u201cRaze it! Raze it even to its foundation!\u201d",
+   "takes": 1
+  }
+ ]
+}

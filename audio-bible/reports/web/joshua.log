@@ -1,0 +1,43 @@
+Joshua: 24 chapters, 682 clips, 94464 characters, cost cap $3.98
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/682 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:0 take 1 flagged: too long (4.4s, expected about 1.3s); re-recording
+  [10 min] 88/682 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/682 clips done, about $0.24 so far
+  [15 min] 134/682 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:17 take 1 flagged: repeated "family of the zeraites"; re-recording
+  7:17 take 2 flagged: repeated "family of the zaraheits"; re-recording
+  [20 min] 178/682 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/682 clips done, about $0.51 so far
+  [25 min] 223/682 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 269/682 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/682 clips done, about $0.75 so far
+  [35 min] 315/682 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  13:0 take 1 flagged: skipped "joshua chapter"; re-recording
+  13:26 take 1 flagged: wording differs (3 words); re-recording
+  13:31 take 1 flagged: repeated "the children of makar"; re-recording
+  14:0 take 1 flagged: too long (4.9s, expected about 1.4s); re-recording
+  13:31 take 2 flagged: repeated "the children of makir"; re-recording
+  [41 min] 355/682 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  15:24 take 1 flagged: wording differs (5 words); re-recording
+  15:28 take 1 flagged: wording differs (3 words); re-recording
+  [46 min] 399/682 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  15:24 take 2 flagged: wording differs (5 words); re-recording
+  400/682 clips done, about $0.96 so far
+  [51 min] 443/682 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  17:14 take 1 flagged: skipped "why have you given me just one lot and one part for an inheritance since we are a numerous people because yahweh has blessed us so far"; re-recording
+  [56 min] 488/682 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  19:0 take 1 flagged: too long (5.4s, expected about 1.4s); re-recording
+  500/682 clips done, about $1.16 so far
+  19:21 take 1 flagged: wording differs (3 words); re-recording
+  19:32 take 1 flagged: repeated "the children of naftali"; re-recording
+  19:21 take 2 flagged: wording differs (3 words); re-recording
+  [61 min] 529/682 done; 546 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  19:32 take 2 flagged: repeated "the children of naftali"; re-recording
+  21:15 take 1 flagged: wording differs (3 words); re-recording
+  [66 min] 573/682 done; 592 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  21:25 take 1 flagged: wording differs (4 words); re-recording
+  600/682 clips done, about $1.36 so far
+  [71 min] 617/682 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 662/682 done; 682 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Joshua: done. 107.5 min of audio, 19 re-recordings, 4 verses still flagged, about $1.59

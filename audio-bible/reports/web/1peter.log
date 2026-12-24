@@ -1,0 +1,7 @@
+1 Peter: 5 chapters, 110 clips, 13267 characters, cost cap $0.64
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:13 take 1 flagged: repeated "to the king as"; added "to the king as supreme or"; re-recording
+  [5 min] 43/110 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 88/110 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/110 clips done, about $0.21 so far
+1 Peter: done. 16.0 min of audio, 1 re-recordings, 0 verses still flagged, about $0.23

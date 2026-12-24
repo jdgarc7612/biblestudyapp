@@ -1,0 +1,28 @@
+{
+ "book": "numbers",
+ "name": "Numbers",
+ "chapters": 36,
+ "clips": 1324,
+ "characters": 165805,
+ "retakes": 19,
+ "requests": 1343,
+ "billed_audio_seconds": 10877.8,
+ "audio_minutes": 189.5,
+ "estimated_cost_usd": 2.772,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 27,
+   "verse": 14,
+   "reasons": [
+    "repeated \"the wilderness of zinn\""
+   ],
+   "heard": "Because in the strife of the congregation you rebelled against my word in the wilderness of Zinn, to honor me as holy at the waters before their eyes. These are the waters of Meribah of Kadesh in the wilderness of Zinn.",
+   "text": "because in the strife of the congregation, you rebelled against my word in the wilderness of Zin, to honor me as holy at the waters before their eyes.\u201d (These are the waters of Meribah of Kadesh in the wilderness of Zin.)",
+   "takes": 1
+  }
+ ]
+}

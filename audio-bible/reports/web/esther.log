@@ -1,0 +1,11 @@
+Esther: 10 chapters, 177 clips, 29136 characters, cost cap $1.30
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/177 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/177 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/177 clips done, about $0.26 so far
+  6:9 take 1 flagged: repeated "king delights to honour"; re-recording
+  6:9 take 2 flagged: repeated "king delights to honour"; re-recording
+  8:0 take 1 flagged: too long (4.3s, expected about 1.3s); re-recording
+  [15 min] 133/177 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:10 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; re-recording
+Esther: done. 31.6 min of audio, 4 re-recordings, 1 verses still flagged, about $0.47

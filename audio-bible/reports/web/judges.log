@@ -1,0 +1,43 @@
+Judges: 21 chapters, 639 clips, 93603 characters, cost cap $3.94
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:11 take 1 flagged: wording differs (4 words); re-recording
+  1:12 take 1 flagged: wording differs (3 words); re-recording
+  1:27 take 1 flagged: skipped "and its towns nor the inhabitants of megiddo"; re-recording
+  1:29 take 1 flagged: repeated "the canaanites were the"; added "the canaanites were the first to live in the gethsemane and the canaanites were the first to live in the gethsemane the canaanites were the first to live in the gethsemane and the canaanites were the first to live in the gethsemane the canaanites were the first to live in the gethsemane and the canaanites were the first to live in the gethsemane the canaanites were the first to live in the gethsemane the canaanites were the first to live in the gethsemane the canaanites were the first to live in the gethsemane the canaanites were the first to live in the gethsemane"; re-recording
+  [5 min] 40/639 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 85/639 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/639 clips done, about $0.23 so far
+  5:5 take 1 flagged: added "reverent warm and sincere"; re-recording
+  [15 min] 130/639 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  6:10 take 1 flagged: repeated "i said to you"; added "i said to you"; re-recording
+  [20 min] 174/639 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/639 clips done, about $0.48 so far
+  7:24 take 1 flagged: repeated "far as beth barrah"; re-recording
+  7:25 take 1 flagged: repeated "and zeb they killed"; re-recording
+  8:0 take 1 flagged: too long (4.6s, expected about 1.3s); re-recording
+  [25 min] 217/639 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:7 take 1 flagged: skipped "therefore when yahweh has delivered zebah and zalmunna into my hand then i will tear your flesh with the thorns of the wilderness and with briers"; re-recording
+  7:24 take 2 flagged: repeated "far as beth bera"; re-recording
+  7:25 take 2 flagged: repeated "and zeb they killed"; re-recording
+  [30 min] 259/639 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/639 clips done, about $0.74 so far
+  [35 min] 305/639 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:12 take 1 flagged: repeated "and the m alikites"; added "and the amalekites"; re-recording
+  [40 min] 349/639 done; 363 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:5 take 1 flagged: repeated "gilead the men of gilead were the"; added "the men of gilead were the gilead the men of gilead were the gilead the men of gilead were the gilead the men of gilead were the gilead the men of gilead were the gilead the men of gilead were the gilead the men of gilead were the gilead the men of gilead were the gilead the men of gilead were the gilead the men of gilead were the gilead the men of gilead were the gilead"; re-recording
+  [45 min] 393/639 done; 408 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/639 clips done, about $0.98 so far
+  [51 min] 439/639 done; 454 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:0 take 1 flagged: repeated "judges chapter sixteen"; added "judges chapter sixteen"; too long (4.6s, expected about 1.4s); re-recording
+  [56 min] 484/639 done; 500 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/639 clips done, about $1.22 so far
+  [61 min] 529/639 done; 545 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  20:0 take 1 flagged: repeated "judges chapter twenty"; added "judges chapter twenty"; too long (4.6s, expected about 1.4s); re-recording
+  [66 min] 573/639 done; 590 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/639 clips done, about $1.47 so far
+  20:46 take 1 flagged: added "the lord is the son of god"; re-recording
+  20:47 take 1 flagged: repeated "the rock of rimmen"; re-recording
+  [71 min] 617/639 done; 636 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  20:46 take 2 flagged: repeated "of the rings"; added "the lord of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the rings of the"; re-recording
+  20:47 take 2 flagged: repeated "the rock of rimmen"; re-recording
+Judges: done. 105.6 min of audio, 20 re-recordings, 3 verses still flagged, about $1.57

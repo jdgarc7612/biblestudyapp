@@ -1,0 +1,58 @@
+{
+ "book": "exodus",
+ "name": "Exodus",
+ "chapters": 40,
+ "clips": 1253,
+ "characters": 159910,
+ "retakes": 20,
+ "requests": 1273,
+ "billed_audio_seconds": 10482.8,
+ "audio_minutes": 182.8,
+ "estimated_cost_usd": 2.671,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 25,
+   "verse": 32,
+   "reasons": [
+    "repeated \"branches of the lampstand\""
+   ],
+   "heard": "There shall be six branches going out of its sides, three branches of the lampstand out of its one side, and three branches of the lampstand out of its other side.",
+   "text": "There shall be six branches going out of its sides: three branches of the lamp stand out of its one side, and three branches of the lamp stand out of its other side;",
+   "takes": 1
+  },
+  {
+   "chapter": 26,
+   "verse": 13,
+   "reasons": [
+    "repeated \"the qubit on the\""
+   ],
+   "heard": "The qubit on the one side, and the qubit on the other side, of that which remains in the length of the curtains of the tent, shall hang over the sides of the tabernacle on this side and on that side to cover it.",
+   "text": "The cubit on the one side, and the cubit on the other side, of that which remains in the length of the curtains of the tent, shall hang over the sides of the tabernacle on this side and on that side, to cover it.",
+   "takes": 2
+  },
+  {
+   "chapter": 37,
+   "verse": 17,
+   "reasons": [
+    "repeated \"he made the lampstand\""
+   ],
+   "heard": "He made the lampstand of pure gold. He made the lampstand of beaten work. Its base, its shaft, its cups, its buds, and its flowers were of one piece with it.",
+   "text": "He made the lamp stand of pure gold. He made the lamp stand of beaten work. Its base, its shaft, its cups, its buds, and its flowers were of one piece with it.",
+   "takes": 1
+  },
+  {
+   "chapter": 37,
+   "verse": 18,
+   "reasons": [
+    "repeated \"branches of the lampstand\""
+   ],
+   "heard": "there were six branches going out of its sides. Three branches of the lampstand out of its one side, and three branches of the lampstand out of its other side.",
+   "text": "There were six branches going out of its sides: three branches of the lamp stand out of its one side, and three branches of the lamp stand out of its other side:",
+   "takes": 1
+  }
+ ]
+}

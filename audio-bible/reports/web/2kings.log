@@ -1,0 +1,37 @@
+2 Kings: 25 chapters, 744 clips, 115315 characters, cost cap $4.84
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:8 take 1 flagged: repeated "they answered him"; added "they answered him"; re-recording
+  1:18 take 1 flagged: skipped "of the chronicles of the kings"; re-recording
+  [5 min] 42/744 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 88/744 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/744 clips done, about $0.25 so far
+  4:44 take 1 flagged: wording differs (3 words); re-recording
+  [15 min] 132/744 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  6:11 take 1 flagged: added "reverand warm and sincere at a brisk natural speaking pace"; re-recording
+  [20 min] 177/744 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/744 clips done, about $0.52 so far
+  [25 min] 222/744 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 267/744 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:13 take 1 flagged: repeated "the brothers of eheziah"; re-recording
+  10:23 take 1 flagged: repeated "the worshippers of baal"; re-recording
+  300/744 clips done, about $0.78 so far
+  10:23 take 2 flagged: repeated "the worshippers of baal"; re-recording
+  10:35 take 1 flagged: repeated "jehoahaz his son reigned in his place"; added "jehoahaz his son reigned in his place"; re-recording
+  [35 min] 308/744 done; 317 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:0 take 1 flagged: too long (5.0s, expected about 1.8s); re-recording
+  [40 min] 353/744 done; 363 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [46 min] 399/744 done; 409 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/744 clips done, about $1.03 so far
+  [51 min] 445/744 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 490/744 done; 500 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/744 clips done, about $1.27 so far
+  [61 min] 535/744 done; 545 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 581/744 done; 591 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/744 clips done, about $1.53 so far
+  [71 min] 627/744 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 672/744 done; 682 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:18 take 1 flagged: repeated "he said let him"; added "he said let him be let no one move his bones so they let his bones alone with the bones of the prophet who came out of samaria"; re-recording
+  700/744 clips done, about $1.79 so far
+  [81 min] 717/744 done; 728 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  25:24 take 1 flagged: added "get a lie"; re-recording
+2 Kings: done. 129.8 min of audio, 11 re-recordings, 1 verses still flagged, about $1.90

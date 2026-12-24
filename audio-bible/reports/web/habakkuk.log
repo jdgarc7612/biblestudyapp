@@ -1,0 +1,5 @@
+Habakkuk: 3 chapters, 59 clips, 7376 characters, cost cap $0.40
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:3 take 1 flagged: added "reverant warm and sincere"; re-recording
+  [5 min] 43/59 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Habakkuk: done. 9.1 min of audio, 1 re-recordings, 0 verses still flagged, about $0.13

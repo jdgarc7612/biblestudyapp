@@ -1,0 +1,18 @@
+Hebrews: 13 chapters, 316 clips, 37337 characters, cost cap $1.63
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:0 take 1 flagged: added "god whose son dwelled in men time and sons speech gave in sons past by fathers men and prophets but now in these last days dwelt in sons own son whom he made all things"; too long (14.2s, expected about 1.4s); re-recording
+  [5 min] 43/316 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:2 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; re-recording
+  [10 min] 87/316 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/316 clips done, about $0.20 so far
+  [15 min] 132/316 done; 135 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:0 take 1 flagged: added "hebrews chapter eight reverend warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (11.7s, expected about 1.4s); re-recording
+  9:2 take 1 flagged: wording differs (4 words); re-recording
+  9:2 take 2 flagged: wording differs (4 words); re-recording
+  [20 min] 175/316 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/316 clips done, about $0.41 so far
+  [25 min] 220/316 done; 226 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 265/316 done; 271 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/316 clips done, about $0.62 so far
+  [35 min] 311/316 done; 317 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Hebrews: done. 44.1 min of audio, 5 re-recordings, 1 verses still flagged, about $0.65

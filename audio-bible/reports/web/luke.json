@@ -1,0 +1,28 @@
+{
+ "book": "luke",
+ "name": "Luke",
+ "chapters": 24,
+ "clips": 1174,
+ "characters": 127550,
+ "retakes": 12,
+ "requests": 1186,
+ "billed_audio_seconds": 8533.0,
+ "audio_minutes": 150.5,
+ "estimated_cost_usd": 2.178,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 3,
+   "verse": 28,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "The son of Melchih, the son of Adi, the son of Kosum, the son of Elmodem, the son of Eir.",
+   "text": "the son of Melchi, the son of Addi, the son of Cosam, the son of Elmodam, the son of Er,",
+   "takes": 1
+  }
+ ]
+}

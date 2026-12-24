@@ -1,0 +1,5 @@
+Zephaniah: 3 chapters, 56 clips, 8227 characters, cost cap $0.44
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  3:0 take 1 flagged: repeated "zephaniah chapter three"; added "zephaniah chapter three"; too long (4.4s, expected about 1.5s); re-recording
+  [5 min] 42/56 done; 44 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Zephaniah: done. 9.8 min of audio, 1 re-recordings, 0 verses still flagged, about $0.14

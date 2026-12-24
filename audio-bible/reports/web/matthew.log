@@ -1,0 +1,49 @@
+Matthew: 28 chapters, 1099 clips, 120468 characters, cost cap $5.05
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:0 take 1 flagged: too long (4.7s, expected about 1.4s); re-recording
+  [5 min] 42/1099 done; 44 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:4 take 1 flagged: repeated "it is written"; added "it is written"; re-recording
+  [10 min] 87/1099 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1099 clips done, about $0.20 so far
+  [15 min] 133/1099 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  6:0 take 1 flagged: skipped "matthew chapter"; re-recording
+  [20 min] 177/1099 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/1099 clips done, about $0.39 so far
+  [25 min] 223/1099 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:0 take 1 flagged: added "nine and reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (11.1s, expected about 1.4s); re-recording
+  [30 min] 267/1099 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:0 take 1 flagged: added "ten reverand warm and sincere at a brisk natural speaking pace like a modern"; too long (9.2s, expected about 1.4s); re-recording
+  300/1099 clips done, about $0.58 so far
+  [35 min] 311/1099 done; 317 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [40 min] 357/1099 done; 363 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1099 clips done, about $0.77 so far
+  [46 min] 403/1099 done; 409 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 448/1099 done; 454 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 494/1099 done; 500 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1099 clips done, about $0.96 so far
+  15:0 take 1 flagged: too long (4.6s, expected about 1.4s); re-recording
+  [61 min] 539/1099 done; 546 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:13 take 1 flagged: skipped "who do men say that i the son of man am"; re-recording
+  [66 min] 584/1099 done; 592 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/1099 clips done, about $1.15 so far
+  [71 min] 630/1099 done; 638 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  19:0 take 1 flagged: too long (4.2s, expected about 1.4s); re-recording
+  20:0 take 1 flagged: too long (4.1s, expected about 1.4s); re-recording
+  [76 min] 673/1099 done; 683 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/1099 clips done, about $1.34 so far
+  21:16 take 1 flagged: repeated "and said to him"; added "and said to him"; re-recording
+  [81 min] 718/1099 done; 729 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 764/1099 done; 775 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1099 clips done, about $1.52 so far
+  [91 min] 809/1099 done; 820 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [96 min] 855/1099 done; 866 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1099 clips done, about $1.70 so far
+  [101 min] 900/1099 done; 911 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [106 min] 945/1099 done; 956 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  26:24 take 1 flagged: added "reverand warm and sincere at a brisk natural speaking pace like a modern audiobook narrator keep it flowing do not slow down linger or draw out words"; re-recording
+  [111 min] 990/1099 done; 1002 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1099 clips done, about $1.90 so far
+  27:7 take 1 flagged: repeated "to bury strangers in"; added "to bury strangers in"; re-recording
+  [117 min] 1035/1099 done; 1048 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [122 min] 1081/1099 done; 1094 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Matthew: done. 143.4 min of audio, 12 re-recordings, 0 verses still flagged, about $2.07

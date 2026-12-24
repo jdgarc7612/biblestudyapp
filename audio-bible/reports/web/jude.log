@@ -1,0 +1,4 @@
+Jude: 1 chapters, 26 clips, 3472 characters, cost cap $0.24
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:0 take 1 flagged: added "jude reverand warm and sincere at a brisk natural speaking pace like a modern audiobook narrator keep it flowing do not slow down linger or draw out words"; too long (14.1s, expected about 0.4s); re-recording
+Jude: done. 4.2 min of audio, 1 re-recordings, 0 verses still flagged, about $0.06

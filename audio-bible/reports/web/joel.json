@@ -1,0 +1,28 @@
+{
+ "book": "joel",
+ "name": "Joel",
+ "chapters": 3,
+ "clips": 76,
+ "characters": 10276,
+ "retakes": 4,
+ "requests": 80,
+ "billed_audio_seconds": 747.9,
+ "audio_minutes": 12.4,
+ "estimated_cost_usd": 0.19,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 2,
+   "verse": 23,
+   "reasons": [
+    "repeated \"you the former reign\""
+   ],
+   "heard": "Be glad then, you children of Zion, and rejoice in Yahweh your God. For He gives you the former reign in just measure, and He causes the reign to come down for you, the former reign and the latter reign as before.",
+   "text": "\u201cBe glad then, you children of Zion, and rejoice in Yahweh, your God; for he gives you the former rain in just measure, and he causes the rain to come down for you, the former rain and the latter rain, as before.",
+   "takes": 1
+  }
+ ]
+}

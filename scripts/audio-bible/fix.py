@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Re-record single verses of the finished BSB audio Bible and splice them into
+"""Re-record single verses of a finished audio Bible (BSB or WEB) and splice them into
 their chapter MP3s, shifting the verse timings that follow.
 
 Usage: fix.py --list audio-bible/fixes.json --audio out/audio/bsb --out out
-fixes.json: {"fixes": [["numbers", 29, 5], ["psalms", 117, 0], ...]}  (verse 0 = heading)
+fixes.json: {"translation": "bsb", "fixes": [["numbers", 29, 5], ["psalms", 117, 0], ...]}  (verse 0 = heading)
 The chapter MP3s and timings.json for each book must already be in --audio/<book>/.
 Writes the changed MP3s and timings.json in place, the new clips to out/fix-clips/,
 and a report to out/report/fixes.md.
@@ -56,7 +56,8 @@ def main():
     ap.add_argument('--rpm', type=float, default=9)
     args = ap.parse_args()
 
-    fixes = json.loads(Path(args.list).read_text())['fixes']
+    req = json.loads(Path(args.list).read_text())
+    fixes, tr = req['fixes'], req.get('translation', 'bsb')
     audio = Path(args.audio)
     out = Path(args.out)
     clips = out / 'fix-clips'
@@ -65,20 +66,22 @@ def main():
 
     from faster_whisper import WhisperModel
     whisper = WhisperModel('small.en', device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
+    # medium.en hears repeated phrases that small.en smooths over (BSB Hebrews 3:15).
+    big = WhisperModel('medium.en', device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
     tts = R.TTS(os.environ['GOOGLE_APPLICATION_CREDENTIALS'])
     tts.gap = tts.min_gap = 60.0 / args.rpm
     tts.probe()
 
     books = json.loads((R.ROOT / 'data/bible/books.json').read_text())
     meta = {b['id']: b for b in books}
-    lines = ['# BSB audio Bible: verse fixes', '', '| Verse | Result | Takes | Heard |', '|---|---|---|---|']
+    lines = [f'# {tr.upper()} audio Bible: verse fixes', '', '| Verse | Result | Takes | Heard |', '|---|---|---|---|']
     changed, still = 0, 0
     by_book = {}
     for b, c, v in fixes:
         by_book.setdefault(b, []).append((c, v))
 
     for book, items in by_book.items():
-        data = json.loads((R.ROOT / f'data/bible/bsb/{book}.json').read_text())
+        data = json.loads((R.ROOT / f'data/bible/{tr}/{book}.json').read_text())
         n_ch = len(data['c'])
         tfile = audio / book / 'timings.json'
         timings = json.loads(tfile.read_text())
@@ -102,6 +105,13 @@ def main():
                                              condition_on_previous_text=False, without_timestamps=False)
                 heard = ' '.join(s.text.strip() for s in segs)
                 reasons, score = R.check(text, heard, len(a) / R.RATE)
+                if not reasons:
+                    segs, _ = big.transcribe(str(path), language='en', beam_size=5, temperature=0.0,
+                                             condition_on_previous_text=False, without_timestamps=False)
+                    heard2 = ' '.join(s.text.strip() for s in segs)
+                    reasons = [r for r in R.check(text, heard2, len(a) / R.RATE)[0] if r.startswith('repeated')]
+                    if reasons:
+                        heard, score = heard2, score + 10
                 print(f'{book} {ch}:{v} take {take}: {"ok" if not reasons else "; ".join(reasons)}', flush=True)
                 if best is None or score < best[0]:
                     best = (score, reasons, heard, a, take)

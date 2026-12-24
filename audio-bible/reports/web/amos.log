@@ -1,0 +1,13 @@
+Amos: 9 chapters, 155 clips, 21082 characters, cost cap $0.97
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:3 take 1 flagged: skipped "for three transgressions of damascus yes for four i will not turn away its punishment because they have threshed gilead with threshing instruments of iron"; re-recording
+  1:13 take 1 flagged: skipped "for three transgressions of the children of ammon yes for four i will not turn away its punishment because they have ripped open the pregnant women of gilead that they may enlarge their border"; re-recording
+  1:3 take 2 flagged: skipped "for three transgressions of damascus yes for four i will not turn away its punishment because they have threshed gilead with threshing instruments of iron"; re-recording
+  2:6 take 1 flagged: skipped "for three transgressions of israel yes for four i will not turn away its punishment because they have sold the righteous for silver and the needy for a pair of shoes"; re-recording
+  [5 min] 40/155 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:12 take 1 flagged: skipped "as the shepherd rescues out of the mouth of the lion two legs or a piece of an ear so shall the children of israel be rescued who sit in samaria on the corner of a couch and on the silken cushions of a bed"; re-recording
+  3:12 take 2 flagged: skipped "as the shepherd rescues out of the mouth of the lion two legs or a piece of an ear so shall the children of israel be rescued who sit in samaria on the corner of a couch and on the silken cushions of a bed"; re-recording
+  [10 min] 84/155 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/155 clips done, about $0.25 so far
+  [15 min] 129/155 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Amos: done. 25.0 min of audio, 6 re-recordings, 0 verses still flagged, about $0.38

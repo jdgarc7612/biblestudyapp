@@ -1,0 +1,14 @@
+Hosea: 14 chapters, 211 clips, 26761 characters, cost cap $1.20
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:19 take 1 flagged: repeated "i will betrothe you"; re-recording
+  4:0 take 1 flagged: repeated "hosea chapter four"; added "hosea chapter four"; too long (4.4s, expected about 1.2s); re-recording
+  [5 min] 42/211 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:6 take 1 flagged: repeated "he has withdrawn himself from them"; added "he has withdrawn himself from them"; re-recording
+  6:0 take 1 flagged: too long (4.1s, expected about 1.2s); re-recording
+  [10 min] 86/211 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/211 clips done, about $0.23 so far
+  [15 min] 131/211 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  11:11 take 1 flagged: added "reverent warm and sincere at a"; re-recording
+  [20 min] 176/211 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/211 clips done, about $0.45 so far
+Hosea: done. 32.9 min of audio, 5 re-recordings, 0 verses still flagged, about $0.48

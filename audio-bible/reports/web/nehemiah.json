@@ -1,0 +1,38 @@
+{
+ "book": "nehemiah",
+ "name": "Nehemiah",
+ "chapters": 13,
+ "clips": 419,
+ "characters": 55001,
+ "retakes": 13,
+ "requests": 432,
+ "billed_audio_seconds": 3753.2,
+ "audio_minutes": 64.0,
+ "estimated_cost_usd": 0.956,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 3,
+   "verse": 21,
+   "reasons": [
+    "repeated \"the house of eliasib\""
+   ],
+   "heard": "After him, Marimoth, the son of Uriah, the son of Hakoz, repaired another portion, from the door of the house of Eliasib, even to the end of the house of Eliasib.",
+   "text": "After him, Meremoth the son of Uriah the son of Hakkoz repaired another portion, from the door of the house of Eliashib even to the end of the house of Eliashib.",
+   "takes": 1
+  },
+  {
+   "chapter": 12,
+   "verse": 35,
+   "reasons": [
+    "repeated \"zechariah the son of\""
+   ],
+   "heard": "and some of the priests' sons with trumpets, Zechariah, the son of Jonathan, the son of Shemaiah, the son of Matania, the son of Micaiah, the son of Zechariah, the son of Asaph.",
+   "text": "and some of the priests\u2019 sons with trumpets: Zechariah the son of Jonathan, the son of Shemaiah, the son of Mattaniah, the son of Micaiah, the son of Zaccur, the son of Asaph;",
+   "takes": 3
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "book": "daniel",
+ "name": "Daniel",
+ "chapters": 12,
+ "clips": 369,
+ "characters": 60174,
+ "retakes": 2,
+ "requests": 371,
+ "billed_audio_seconds": 3899.0,
+ "audio_minutes": 68.2,
+ "estimated_cost_usd": 0.991,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 12,
+   "verse": 5,
+   "reasons": [
+    "repeated \"on the riverbank on\""
+   ],
+   "heard": "Then I, Daniel, looked, and behold, two others stood, one on the riverbank on this side, and the other on the riverbank on that side.",
+   "text": "Then I, Daniel, looked, and behold, two others stood, one on the river bank on this side, and the other on the river bank on that side.",
+   "takes": 1
+  }
+ ]
+}

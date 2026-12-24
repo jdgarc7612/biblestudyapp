@@ -1,0 +1,18 @@
+Ezra: 10 chapters, 290 clips, 38949 characters, cost cap $1.70
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 45/290 done; 46 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2:53 take 1 flagged: repeated "children of sisera the"; added "the children of sisera"; re-recording
+  [10 min] 89/290 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/290 clips done, about $0.18 so far
+  [15 min] 134/290 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 180/290 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:4 take 1 flagged: wording differs (3 words); re-recording
+  200/290 clips done, about $0.43 so far
+  8:17 take 1 flagged: repeated "at the place cassiphia"; re-recording
+  8:17 take 2 flagged: repeated "at the place cassiphia"; re-recording
+  [25 min] 222/290 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 268/290 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:23 take 1 flagged: skipped "jozabad and shimei and kelaiah also called kelita pethahiah judah and eliezer"; re-recording
+  10:25 take 1 flagged: repeated "and malchiyya jah and"; re-recording
+  10:33 take 1 flagged: wording differs (3 words); re-recording
+Ezra: done. 44.6 min of audio, 7 re-recordings, 1 verses still flagged, about $0.66

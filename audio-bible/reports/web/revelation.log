@@ -1,0 +1,25 @@
+Revelation: 22 chapters, 426 clips, 59349 characters, cost cap $2.54
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:20 take 1 flagged: skipped "the mystery of the seven stars which you saw"; re-recording
+  [5 min] 43/426 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:10 take 1 flagged: repeated "ever and"; re-recording
+  [10 min] 88/426 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:10 take 2 flagged: repeated "ever and"; re-recording
+  100/426 clips done, about $0.25 so far
+  [15 min] 132/426 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:16 take 1 flagged: repeated "i heard the number of them"; added "i heard the number of them"; re-recording
+  10:0 take 1 flagged: too long (4.5s, expected about 1.6s); re-recording
+  [20 min] 175/426 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/426 clips done, about $0.48 so far
+  12:0 take 1 flagged: repeated "revelation chapter twelve"; added "revelation chapter twelve"; too long (5.3s, expected about 1.6s); re-recording
+  [25 min] 219/426 done; 226 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 265/426 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:0 take 1 flagged: repeated "revelation chapter sixteen"; added "revelation chapter sixteen"; too long (5.1s, expected about 1.6s); re-recording
+  300/426 clips done, about $0.72 so far
+  [35 min] 310/426 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [40 min] 355/426 done; 363 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  20:1 take 1 flagged: skipped "the key of the abyss and a great chain in his hand"; re-recording
+  21:20 take 1 flagged: added "reverand warm and sincere"; re-recording
+  [46 min] 399/426 done; 409 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/426 clips done, about $0.97 so far
+Revelation: done. 70.2 min of audio, 9 re-recordings, 0 verses still flagged, about $1.03

@@ -1,0 +1,30 @@
+Mark: 16 chapters, 694 clips, 75390 characters, cost cap $3.20
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/694 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/694 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/694 clips done, about $0.17 so far
+  [15 min] 135/694 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:33 take 1 flagged: repeated "as they were able to hear it"; added "were able to hear it"; re-recording
+  [20 min] 180/694 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/694 clips done, about $0.35 so far
+  [25 min] 225/694 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:9 take 1 flagged: skipped "full well do you reject the commandment of god that you may keep your tradition"; re-recording
+  [30 min] 270/694 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:28 take 1 flagged: repeated "but she answered him"; added "but she answered him"; re-recording
+  300/694 clips done, about $0.54 so far
+  [36 min] 315/694 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:0 take 1 flagged: repeated "mark chapter nine"; added "mark chapter nine"; too long (4.1s, expected about 1.1s); re-recording
+  [41 min] 360/694 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/694 clips done, about $0.72 so far
+  [46 min] 405/694 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  11:10 take 1 flagged: skipped "in the highest"; re-recording
+  [51 min] 449/694 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 495/694 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/694 clips done, about $0.92 so far
+  [61 min] 541/694 done; 547 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:4 take 1 flagged: repeated "saying why has this ointment been wasted"; added "saying why has this ointment been wasted"; re-recording
+  [66 min] 586/694 done; 593 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/694 clips done, about $1.11 so far
+  [71 min] 632/694 done; 639 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 678/694 done; 685 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Mark: done. 88.5 min of audio, 6 re-recordings, 0 verses still flagged, about $1.27

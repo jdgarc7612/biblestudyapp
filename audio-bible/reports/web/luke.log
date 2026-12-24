@@ -1,0 +1,52 @@
+Luke: 24 chapters, 1174 clips, 127550 characters, cost cap $5.34
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:0 take 1 flagged: added "for a time in pious time while there was a certain priest named zacharias of the priesthood of abijah and his wife was of the daughters of aaron and her name was elizabeth"; too long (12.7s, expected about 1.1s); re-recording
+  [5 min] 43/1174 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1:52 take 1 flagged: repeated "and has exalted the lowly"; added "and has exalted the lowly"; re-recording
+  1:59 take 1 flagged: repeated "after the name of his father"; added "after the name of his father"; re-recording
+  [10 min] 86/1174 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1174 clips done, about $0.17 so far
+  [15 min] 132/1174 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:0 take 1 flagged: too long (3.6s, expected about 1.1s); re-recording
+  3:28 take 1 flagged: wording differs (3 words); re-recording
+  3:28 take 2 flagged: wording differs (3 words); re-recording
+  [20 min] 174/1174 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:21 take 1 flagged: repeated "he began to tell them"; added "he began to tell them"; re-recording
+  200/1174 clips done, about $0.36 so far
+  [25 min] 219/1174 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 264/1174 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/1174 clips done, about $0.55 so far
+  [35 min] 310/1174 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [40 min] 355/1174 done; 363 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1174 clips done, about $0.76 so far
+  [45 min] 400/1174 done; 408 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 446/1174 done; 454 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 491/1174 done; 499 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1174 clips done, about $0.95 so far
+  [61 min] 536/1174 done; 544 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  11:39 take 1 flagged: repeated "the lord said to him"; added "the lord said to him"; re-recording
+  [66 min] 580/1174 done; 589 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/1174 clips done, about $1.15 so far
+  [71 min] 625/1174 done; 634 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 671/1174 done; 680 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:7 take 1 flagged: repeated "the best seats"; added "the best seats were the best seats the best seats were the best seats the best seats were the best seats the best seats were the best seats the best seats were the best seats the best seats were the best seats the best seats were the best seats the best seats were the best seats the best seats were the best seats the best seats were the best seats the best seats were the best seats the best seats were the best seats the best seats were the best seats the best seats were the best seats the best seats were the best seats the best seats were the best seats the best seats were the best seats the best seats were the best seats the best seats were the best seats"; re-recording
+  700/1174 clips done, about $1.35 so far
+  [81 min] 716/1174 done; 726 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 762/1174 done; 772 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1174 clips done, about $1.54 so far
+  [91 min] 807/1174 done; 817 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [96 min] 852/1174 done; 862 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  18:41 take 1 flagged: repeated "he said lord that i may see again"; added "he said lord that i may see again"; re-recording
+  [101 min] 897/1174 done; 908 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1174 clips done, about $1.72 so far
+  [106 min] 943/1174 done; 954 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [111 min] 988/1174 done; 999 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1174 clips done, about $1.88 so far
+  [116 min] 1034/1174 done; 1045 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [121 min] 1080/1174 done; 1091 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1100/1174 clips done, about $2.05 so far
+  23:51 take 1 flagged: skipped "he had not consented to"; re-recording
+  [126 min] 1124/1174 done; 1136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  24:31 take 1 flagged: repeated "and he vanished out of their sight"; added "and he vanished out of their sight"; re-recording
+  [131 min] 1169/1174 done; 1182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Luke: done. 150.5 min of audio, 12 re-recordings, 1 verses still flagged, about $2.18

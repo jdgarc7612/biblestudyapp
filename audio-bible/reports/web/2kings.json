@@ -1,0 +1,28 @@
+{
+ "book": "2kings",
+ "name": "2 Kings",
+ "chapters": 25,
+ "clips": 744,
+ "characters": 115315,
+ "retakes": 11,
+ "requests": 755,
+ "billed_audio_seconds": 7480.7,
+ "audio_minutes": 129.8,
+ "estimated_cost_usd": 1.903,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 10,
+   "verse": 23,
+   "reasons": [
+    "repeated \"the worshippers of baal\""
+   ],
+   "heard": "Jehu went with Jehonadab, the son of Rekab, into the house of Baal. Then he said to the worshippers of Baal, Search and see that none of the servants of Yahweh are here with you, but only the worshippers of Baal.",
+   "text": "Jehu went with Jehonadab the son of Rechab into the house of Baal. Then he said to the worshipers of Baal, \u201cSearch, and see that none of the servants of Yahweh are here with you, but only the worshipers of Baal.\u201d",
+   "takes": 1
+  }
+ ]
+}

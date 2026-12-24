@@ -1,0 +1,48 @@
+{
+ "book": "judges",
+ "name": "Judges",
+ "chapters": 21,
+ "clips": 639,
+ "characters": 93603,
+ "retakes": 20,
+ "requests": 659,
+ "billed_audio_seconds": 6168.3,
+ "audio_minutes": 105.6,
+ "estimated_cost_usd": 1.57,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 7,
+   "verse": 24,
+   "reasons": [
+    "repeated \"far as beth barrah\""
+   ],
+   "heard": "Gideon sent messengers throughout all the hill country of Ephraim saying, Come down against Midian and take before them the waters, as far as Beth-Barrah, even the Jordan. So all the men of Ephraim were gathered together, and took the waters as far as Beth-Barrah, even the Jordan.",
+   "text": "Gideon sent messengers throughout all the hill country of Ephraim, saying, \u201cCome down against Midian, and take before them the waters, as far as Beth Barah, even the Jordan!\u201d So all the men of Ephraim were gathered together, and took the waters as far as Beth Barah, even the Jordan.",
+   "takes": 1
+  },
+  {
+   "chapter": 7,
+   "verse": 25,
+   "reasons": [
+    "repeated \"and zeb they killed\""
+   ],
+   "heard": "They took the two princes of Midian, Oreb and Zeb. They killed Oreb at Oreb's rock, and Zeb they killed at Zeb's wine press, and pursued Midian. Then they brought the heads of Oreb and Zeb to Gideon beyond the Jordan.",
+   "text": "They took the two princes of Midian, Oreb and Zeeb. They killed Oreb at Oreb\u2019s rock, and Zeeb they killed at Zeeb\u2019s wine press; and pursued Midian. Then they brought the heads of Oreb and Zeeb to Gideon beyond the Jordan.",
+   "takes": 1
+  },
+  {
+   "chapter": 20,
+   "verse": 47,
+   "reasons": [
+    "repeated \"the rock of rimmen\""
+   ],
+   "heard": "But six hundred men turned and fled toward the wilderness to the Rock of Rimmen, and stayed in the Rock of Rimmen for months.",
+   "text": "But six hundred men turned and fled toward the wilderness to the rock of Rimmon, and stayed in the rock of Rimmon four months.",
+   "takes": 1
+  }
+ ]
+}

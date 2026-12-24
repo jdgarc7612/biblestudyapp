@@ -1,0 +1,6 @@
+2 Timothy: 4 chapters, 87 clips, 8941 characters, cost cap $0.47
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/87 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:16 take 1 flagged: repeated "may it not be held against them"; added "may it not be held against them"; re-recording
+  4:16 take 2 flagged: repeated "may it not be held against them"; added "may it not be held against them"; re-recording
+2 Timothy: done. 11.0 min of audio, 2 re-recordings, 0 verses still flagged, about $0.16

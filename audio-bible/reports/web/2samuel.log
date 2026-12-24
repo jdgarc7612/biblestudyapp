@@ -1,0 +1,42 @@
+2 Samuel: 24 chapters, 719 clips, 101201 characters, cost cap $4.26
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:24 take 1 flagged: skipped "you daughters of israel"; re-recording
+  2:8 take 1 flagged: wording differs (5 words); re-recording
+  [5 min] 42/719 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:14 take 1 flagged: skipped "deliver me my wife michal whom i was given to marry for one hundred foreskins of the philistines"; re-recording
+  [10 min] 86/719 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/719 clips done, about $0.23 so far
+  4:8 take 1 flagged: repeated "the head of ishbusheth"; re-recording
+  4:8 take 2 flagged: repeated "the head of ishbusheth"; re-recording
+  [15 min] 130/719 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  6:12 take 1 flagged: repeated "house of obed edim"; re-recording
+  6:12 take 2 flagged: repeated "house of obed edim"; re-recording
+  [20 min] 174/719 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/719 clips done, about $0.48 so far
+  [25 min] 220/719 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [31 min] 266/719 done; 274 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:0 take 1 flagged: too long (5.1s, expected about 1.9s); re-recording
+  12:11 take 1 flagged: skipped "behold i will raise up evil against you out of your own house and i will take your wives before your eyes and give them to your neighbor and he will lie with your wives in the sight of this sun"; re-recording
+  12:11 take 2 flagged: skipped "behold i will raise up evil against you out of your own house and i will take your wives before your eyes and give them to your neighbor and he will lie with your wives in the sight of this sun"; re-recording
+  300/719 clips done, about $0.72 so far
+  [36 min] 308/719 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 353/719 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [46 min] 399/719 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/719 clips done, about $0.96 so far
+  15:35 take 1 flagged: repeated "zadok and abi yathar"; re-recording
+  16:23 take 1 flagged: repeated "the council of ahithophel"; re-recording
+  [51 min] 443/719 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:23 take 2 flagged: repeated "the council of ahithophel"; re-recording
+  18:0 take 1 flagged: too long (5.3s, expected about 1.9s); re-recording
+  [56 min] 487/719 done; 502 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/719 clips done, about $1.23 so far
+  19:22 take 1 flagged: skipped "what have i to do with you you sons of zeruiah that you should be adversaries to me today shall any man be put to death today in israel for dont i know that i am king over israel today"; re-recording
+  [61 min] 532/719 done; 548 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 578/719 done; 594 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/719 clips done, about $1.50 so far
+  [71 min] 623/719 done; 639 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 668/719 done; 684 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:29 take 1 flagged: wording differs (3 words); re-recording
+  700/719 clips done, about $1.68 so far
+  [81 min] 713/719 done; 730 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+2 Samuel: done. 117.0 min of audio, 16 re-recordings, 2 verses still flagged, about $1.73

@@ -1,0 +1,17 @@
+{
+ "book": "mark",
+ "name": "Mark",
+ "chapters": 16,
+ "clips": 694,
+ "characters": 75390,
+ "retakes": 6,
+ "requests": 700,
+ "billed_audio_seconds": 4982.9,
+ "audio_minutes": 88.5,
+ "estimated_cost_usd": 1.272,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

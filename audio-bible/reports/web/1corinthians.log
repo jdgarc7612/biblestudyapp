@@ -1,0 +1,18 @@
+1 Corinthians: 16 chapters, 453 clips, 48782 characters, cost cap $2.10
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/453 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/453 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/453 clips done, about $0.19 so far
+  5:13 take 1 flagged: repeated "put away the wicked man from among yourselves"; added "put away the wicked man from among yourselves"; re-recording
+  [15 min] 135/453 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 181/453 done; 183 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/453 clips done, about $0.39 so far
+  [25 min] 226/453 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [31 min] 272/453 done; 274 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/453 clips done, about $0.57 so far
+  [36 min] 318/453 done; 320 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 363/453 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/453 clips done, about $0.75 so far
+  [46 min] 408/453 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  15:46 take 1 flagged: repeated "however that which is"; added "however that which is spiritual isnt first but that which is natural then that which is spiritual"; re-recording
+1 Corinthians: done. 59.2 min of audio, 2 re-recordings, 0 verses still flagged, about $0.85
