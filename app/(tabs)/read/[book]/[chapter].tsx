@@ -29,9 +29,10 @@ import { SettingCard } from "../../../../components/read/setting-card";
 import { DeepDiveSheet, type DeepDiveTab } from "../../../../components/read/deep-dive-sheet";
 import { AskAIChat, type AskAIParams } from "../../../../components/ai/ask-ai-chat";
 import { hasDeepDive } from "../../../../data/study/deep-dive";
-import { ListenFab } from "../../../../components/read/listen-fab";
+import { RingPlayer, useLift } from "../../../../components/read/ring-player";
+import { AudioSheet } from "../../../../components/read/audio-sheet";
+import { pillAreaHeight, setReaderChrome } from "../../../../lib/reader-chrome";
 import { ReaderTitlePill } from "../../../../components/read/reader-title-pill";
-import { AudioPlayerBar } from "../../../../components/read/audio-player-bar";
 import {
   closePlayer,
   cueChapter,
@@ -254,9 +255,16 @@ function ChapterReader({
   const engagementLoggedRef = useRef(false);
   const scrollYRef = useRef(0);
   const lastScrollYRef = useRef(0);
-  const playShownRef = useRef(true);
-  const playIdle = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [playShown, setPlayShown] = useState(true);
+  // Scrolling down to read hides the top bar's buttons, the chapter arrows and the tab pill;
+  // scrolling up brings them back (lib/reader-bar.ts, nextPlayVisibility).
+  const chromeHiddenRef = useRef(false);
+  const [chromeHidden, setChromeHiddenState] = useState(false);
+  const setChromeHidden = (next: boolean) => {
+    if (chromeHiddenRef.current === next) return;
+    chromeHiddenRef.current = next;
+    setChromeHiddenState(next);
+  };
+  const [audioSheetOpen, setAudioSheetOpen] = useState(false);
   const [pillSlot, setPillSlot] = useState(0);
   const [titleClipped, setTitleClipped] = useState(false);
   useEffect(() => {
@@ -271,7 +279,6 @@ function ChapterReader({
   const verseSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
     if (verseSaveTimer.current) clearTimeout(verseSaveTimer.current);
-    if (playIdle.current) clearTimeout(playIdle.current);
   }, []);
   const rememberVerse = () => {
     if (verseSaveTimer.current) clearTimeout(verseSaveTimer.current);
@@ -290,11 +297,6 @@ function ChapterReader({
     }, 1200);
   };
 
-  const revealPlay = (show: boolean) => {
-    if (playShownRef.current === show) return;
-    playShownRef.current = show;
-    setPlayShown(show);
-  };
   const handleScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const { contentOffset, contentSize, layoutMeasurement } = e.nativeEvent;
     scrollYRef.current = contentOffset.y;
@@ -304,10 +306,8 @@ function ChapterReader({
       engagementLoggedRef.current = true;
       logReadEngagement({ book: bookId, chapter: chapterNum });
     }
-    revealPlay(nextPlayVisibility({ shown: playShownRef.current, y: contentOffset.y, previousY: lastScrollYRef.current, atEnd }));
+    setChromeHidden(!nextPlayVisibility({ shown: !chromeHiddenRef.current, y: contentOffset.y, previousY: lastScrollYRef.current, atEnd }));
     lastScrollYRef.current = contentOffset.y;
-    if (playIdle.current) clearTimeout(playIdle.current);
-    playIdle.current = setTimeout(() => revealPlay(true), 240);
   };
 
   // `anchor` is the first verse tapped; `focus` is the most recently tapped verse.
@@ -334,7 +334,6 @@ function ChapterReader({
   const insets = useSafeAreaInsets();
   const [paneHeight, setPaneHeight] = useState(0);
   const [columnHeight, setColumnHeight] = useState(0);
-  const [playerHeight, setPlayerHeight] = useState(0);
   // Open and sideways: a second translation of the chapter shown beside the reader.
   const [parallel, setParallel] = useState<TranslationId | null>(null);
   // Open and sideways, Ask Ora and Go Deeper open in the side panel beside the chapter, and the
@@ -443,9 +442,12 @@ function ChapterReader({
     useCallback(() => {
       focusedRef.current = true;
       readerFocused();
+      // The tab pill floats over the chapter while the reader is open (lib/reader-chrome.ts).
+      setReaderChrome({ overlay: true, hidden: false });
       return () => {
         focusedRef.current = false;
         readerBlurred();
+        setReaderChrome({ overlay: false, hidden: false });
       };
     }, [])
   );
@@ -870,16 +872,30 @@ function ChapterReader({
     (inRow && (paneHidden || (!studyBeside && (!!parallel || !!aiParams || deepDiveOpen))));
   // The compact bar (pull up for more), under the chapter or under the study beside it.
   const barCompact = barInMain || studyBeside;
-  // The bottom tab bar already pads the home indicator. A Duo side rail does not.
+  // The tab pill floats over the reader, so the reader pads the home indicator itself.
   const tabBarAtBottom = !duo || duo.tabs === "bottom";
-  const bottomInset = readBottomInset(tabBarAtBottom, insets.bottom);
+  const bottomInset = readBottomInset(false, insets.bottom);
+  // The pill slides away while scrolling down, and while a verse is selected, so it never covers
+  // the verse menu or the study tools.
+  const pillAway = chromeHidden || !!selection;
+  useEffect(() => {
+    if (focusedRef.current) setReaderChrome({ hidden: pillAway });
+  }, [pillAway]);
+  useEffect(() => {
+    // Each chapter opens with everything showing.
+    setChromeHidden(false);
+  }, [bookId, chapterNum]);
+  useEffect(() => {
+    if (!audioHere) setAudioSheetOpen(false);
+  }, [audioHere]);
+  // How high the floating play button and arrows sit: above the pill when it shows.
+  const liftTarget = tabBarAtBottom && !pillAway ? pillAreaHeight(insets.bottom) - 4 : barInMain && selection ? 0 : bottomInset;
+  const lift = useLift(liftTarget);
   const HEADER_HEIGHT = 56;
   const estimatedColumn =
     split === "column"
       ? Math.round(windowHeight / 2 - insets.top)
-      : tabBarAtBottom
-        ? windowHeight - (Platform.OS === "web" ? 72 : 84)
-        : windowHeight;
+      : windowHeight;
   const columnH = columnHeight || estimatedColumn;
   const showPlayFromHere = audioHere && !highlightOpen;
   const menuChrome = menuChromeHeight({ audioOpen: showPlayFromHere, hint: !(actionsOpen && barCompact) });
@@ -887,10 +903,10 @@ function ChapterReader({
     columnHeight: columnH,
     columnWidth: split === "row" ? Math.round(windowWidth / 2) : windowWidth,
     headerHeight: HEADER_HEIGHT,
-    playerHeight: audioHere ? playerHeight || 96 : 0,
+    playerHeight: 0,
     menuChrome: menuChromeHeight({ audioOpen: true, hint: true }),
     bottomInset,
-    playerOpen: audioHere,
+    playerOpen: false,
     menuOpen: barInMain && !!selection,
   });
   const sheetMax = playerBesideMenu
@@ -903,7 +919,7 @@ function ChapterReader({
     : verseMenuSheetMaxHeight({
         columnHeight: columnH,
         headerHeight: HEADER_HEIGHT,
-        playerHeight: audioHere ? playerHeight || 96 : 0,
+        playerHeight: 0,
         menuChrome,
         bottomInset,
         cap: Math.round(windowHeight * 0.45),
@@ -912,41 +928,36 @@ function ChapterReader({
   // panel some room above the menu.
   const paneSheetMax = Math.max(0, Math.min(Math.round(paneHeight * 0.45), paneHeight - menuChrome - bottomInset - 120));
 
-  const chapterNav = (
-      <View
-        className="flex-row items-center px-5 py-3 border-t border-gray-100 dark:border-gray-800"
-        style={themeColors ? { borderTopColor: `${themeColors.accent}33` } : undefined}
-      >
-        <View className="flex-1 items-start">
-        <Pressable
-          disabled={!prev}
+  // The chapter arrows float over the text beside the play button, as in YouVersion, so the reader
+  // keeps the whole screen. They slide away while scrolling down, and while a verse menu is open.
+  const floatNav = !(barInMain && selection);
+  const floatingNav = floatNav ? (
+    <Animated.View
+      pointerEvents={chromeHidden ? "none" : "box-none"}
+      accessibilityElementsHidden={chromeHidden}
+      importantForAccessibility={chromeHidden ? "no-hide-descendants" : "auto"}
+      style={[StyleSheet.absoluteFill, { opacity: chromeHidden ? 0 : 1, transform: [{ translateY: Animated.multiply(lift, -1) }] }]}
+    >
+      {prev ? (
+        <FloatArrow
+          side="left"
           onPress={() => goToChapter("prev")}
-          accessibilityLabel={prev ? `Previous chapter, ${chapterTitle(prev.book.name, prev.chapter)}. Or swipe right.` : undefined}
-          className="flex-row items-center px-4 py-2 rounded-xl active:opacity-60"
-          style={{ opacity: prev ? 1 : 0.3 }}
-        >
-          <Ionicons name="chevron-back" size={16} color="#4A6FA5" />
-          <Text className="text-sm font-semibold text-brand-blue ml-1">
-            {prev ? `${prev.book.short} ${prev.chapter}` : "Previous"}
-          </Text>
-        </Pressable>
-        </View>
-        <View className="flex-1 items-end">
-        <Pressable
-          disabled={!next}
+          label={`Previous chapter, ${chapterTitle(prev.book.name, prev.chapter)}. Or swipe right.`}
+          color={themeColors?.accent ?? BLUE}
+          background={themeColors ? `${themeColors.background}EB` : dark ? "rgba(28,36,51,0.9)" : "rgba(255,255,255,0.92)"}
+        />
+      ) : null}
+      {next ? (
+        <FloatArrow
+          side="right"
           onPress={() => goToChapter("next")}
-          accessibilityLabel={next ? `Next chapter, ${chapterTitle(next.book.name, next.chapter)}. Or swipe left.` : undefined}
-          className="flex-row items-center px-4 py-2 rounded-xl active:opacity-60"
-          style={{ opacity: next ? 1 : 0.3 }}
-        >
-          <Text className="text-sm font-semibold text-brand-blue mr-1">
-            {next ? `${next.book.short} ${next.chapter}` : "Next"}
-          </Text>
-          <Ionicons name="chevron-forward" size={16} color="#4A6FA5" />
-        </Pressable>
-        </View>
-      </View>
-  );
+          label={`Next chapter, ${chapterTitle(next.book.name, next.chapter)}. Or swipe left.`}
+          color={themeColors?.accent ?? BLUE}
+          background={themeColors ? `${themeColors.background}EB` : dark ? "rgba(28,36,51,0.9)" : "rgba(255,255,255,0.92)"}
+        />
+      ) : null}
+    </Animated.View>
+  ) : null;
 
   const selectionBar = selection ? (
       <View
@@ -1408,7 +1419,7 @@ function ChapterReader({
     </>
   );
 
-  const iconCount = 2 + (inRow ? 1 : 0);
+  const iconCount = 3 + (inRow ? 1 : 0);
   const barGuess = inRow ? Math.round(windowWidth / 2 - (duo?.tabs === "left" ? duo.railWidth : 0)) : windowWidth;
   const slot = pillSlot || readerPillSlot(barGuess, iconCount);
   const fullTitle = chapterTitle(book.name, chapterNum);
@@ -1436,8 +1447,26 @@ function ChapterReader({
           setColumnHeight((prev) => (prev === h ? prev : h));
         }}
       >
+      {chromeHidden && !selection ? (
+        <Pressable
+          onPress={() => setChromeHidden(false)}
+          accessibilityRole="button"
+          accessibilityLabel={`${fullTitle}, ${translation}. Show the reader's buttons.`}
+          className="items-center justify-center border-b border-gray-100 dark:border-gray-800"
+          style={[{ height: 34 }, themeColors ? { borderBottomColor: `${themeColors.accent}33` } : null]}
+        >
+          <Text
+            className="text-[13px] font-semibold text-gray-800 dark:text-gray-100"
+            style={themeColors ? { color: themeColors.text } : undefined}
+          >
+            {visibleTitle}
+            <Text className="text-gray-400"> · </Text>
+            {translation}
+          </Text>
+        </Pressable>
+      ) : (
       <View
-        className="flex-row items-center py-2.5 border-b border-gray-100 dark:border-gray-800"
+        className={`flex-row items-center ${inRow ? "py-1.5" : "py-2.5"} border-b border-gray-100 dark:border-gray-800`}
         style={[
           { paddingHorizontal: READER_BAR_PAD, gap: READER_CLUSTER_GAP },
           themeColors ? { borderBottomColor: `${themeColors.accent}33` } : null,
@@ -1481,6 +1510,19 @@ function ChapterReader({
             </Pressable>
           ) : null}
           <Pressable
+            onPress={() => {
+              if (!audioHere) listen();
+              setAudioSheetOpen(true);
+            }}
+            hitSlop={6}
+            accessibilityRole="button"
+            accessibilityLabel={audioHere ? "Audio controls: speed, verses and stop" : "Listen to this chapter, with audio controls"}
+            className={`w-9 h-9 rounded-full items-center justify-center active:opacity-60 ${themeColors ? "" : "bg-gray-100 dark:bg-gray-800"}`}
+            style={themeColors ? { backgroundColor: `${themeColors.accent}${audioHere ? "40" : "1F"}` } : audioHere ? { backgroundColor: dark ? "#4A6FA540" : "#4A6FA526" } : undefined}
+          >
+            <Ionicons name={audioHere ? "volume-high" : "volume-high-outline"} size={18} color={themeColors?.accent ?? BLUE} />
+          </Pressable>
+          <Pressable
             onPress={() => setReadingOpen(true)}
             hitSlop={6}
             accessibilityRole="button"
@@ -1492,8 +1534,9 @@ function ChapterReader({
           </Pressable>
         </View>
       </View>
+      )}
       {nudgeTip.open ? (
-        <View style={{ alignItems: "flex-end", paddingRight: READER_BAR_PAD + READER_ICON + (inRow ? READER_ICON + READER_ICON_GAP : 0) + READER_ICON_GAP, zIndex: 30 }}>
+        <View style={{ alignItems: "flex-end", paddingRight: READER_BAR_PAD + 2 * READER_ICON + READER_ICON_GAP + (inRow ? READER_ICON + READER_ICON_GAP : 0) + READER_ICON_GAP, zIndex: 30 }}>
           <NudgeTip
             align="end"
             onDismiss={nudgeTip.dismiss}
@@ -1518,13 +1561,15 @@ function ChapterReader({
       <Animated.View style={{ flex: 1, opacity: fade, transform: [{ translateX: slideX }] }}>
       <ScrollView
         ref={scrollRef}
-        // A comfortable line for Scripture on wide screens (about 65 characters), centered.
+        // A comfortable line for Scripture on wide screens (about 65 characters), centered. On the
+        // Duo open sideways the text uses the whole column, as in YouVersion, with room at the end
+        // for the floating arrows.
         contentContainerStyle={{
-          paddingHorizontal: 24,
-          paddingTop: 24,
-          paddingBottom: 24,
+          paddingHorizontal: inRow ? 20 : 24,
+          paddingTop: inRow ? 14 : 24,
+          paddingBottom: floatNav ? liftTarget + 90 : 24,
           width: "100%",
-          maxWidth: 680,
+          maxWidth: inRow ? undefined : 680,
           alignSelf: "center",
         }}
         showsVerticalScrollIndicator={false}
@@ -1533,7 +1578,6 @@ function ChapterReader({
           userScrolledAtRef.current = Date.now();
           if (nudgeTip.open) nudgeTip.dismiss();
         }}
-        onMomentumScrollEnd={() => revealPlay(true)}
         onLayout={(ev) => (viewportHeightRef.current = ev.nativeEvent.layout.height)}
         scrollEventThrottle={32}
       >
@@ -1698,51 +1742,30 @@ function ChapterReader({
           accessibilityLabel={`Hide extra actions for ${verseReference}`}
         />
       ) : null}
-      {audioHere ? null : (
-        <ListenFab
-          visible={playShown}
-          label={listenLabel}
-          onPress={listen}
-          color={themeColors?.accent ?? BLUE}
-          background={themeColors ? `${themeColors.background}EB` : dark ? "rgba(28,36,51,0.9)" : "rgba(255,255,255,0.92)"}
-        />
-      )}
+      {floatingNav}
+      <RingPlayer
+        playing={audioHere}
+        label={listenLabel}
+        onStart={listen}
+        lift={lift}
+        color={themeColors?.accent ?? BLUE}
+        track={themeColors ? `${themeColors.accent}33` : dark ? "#2D3748" : "#E5E7EB"}
+        background={themeColors ? `${themeColors.background}F2` : dark ? "rgba(31,41,55,0.96)" : "rgba(255,255,255,0.97)"}
+      />
       </View>
 
-      {playerBesideMenu ? (
-        <View style={{ flexDirection: "row", alignItems: "flex-end", paddingBottom: bottomInset }}>
-          <View
-            style={{ flex: 1, minWidth: 200 }}
-            onLayout={(e) => {
-              const h = Math.round(e.nativeEvent.layout.height);
-              setPlayerHeight((prev) => (prev === h ? prev : h));
-            }}
-          >
-            <AudioPlayerBar title={chapterTitle(book.name, chapterNum)} themeColors={themeColors} />
-          </View>
-          <View style={{ flex: 1.3, minWidth: 0, maxHeight: Math.max(0, columnH - HEADER_HEIGHT) }}>
-            {barInMain && selection ? selectionBar : chapterNav}
-          </View>
-        </View>
-      ) : (
-        <View style={{ paddingBottom: bottomInset }}>
-          {audioHere ? (
-            <View
-              onLayout={(e) => {
-                const h = Math.round(e.nativeEvent.layout.height);
-                setPlayerHeight((prev) => (prev === h ? prev : h));
-              }}
-            >
-              <AudioPlayerBar title={chapterTitle(book.name, chapterNum)} themeColors={themeColors} />
-            </View>
-          ) : null}
-          {barInMain && selection ? selectionBar : chapterNav}
-        </View>
-      )}
+      {barInMain && selection ? <View style={{ paddingBottom: bottomInset }}>{selectionBar}</View> : null}
       </View>
       {pane}
       </View>
 
+      <AudioSheet
+        visible={audioSheetOpen && audioHere}
+        onClose={() => setAudioSheetOpen(false)}
+        title={chapterTitle(book.name, chapterNum)}
+        themeColors={themeColors}
+        dark={dark}
+      />
       <ReadingSettingsSheet visible={readingOpen} onClose={() => setReadingOpen(false)} dark={dark} />
       <BookPickerSheet
         visible={pickerOpen}
@@ -1939,6 +1962,37 @@ function PaneAction({
         <Text className="text-xs text-gray-500 dark:text-gray-400">{detail}</Text>
       </View>
       <Ionicons name="chevron-forward" size={16} color={color} />
+    </Pressable>
+  );
+}
+
+/** A round chapter arrow floating at the bottom corner of the reader (iPhone Duo, open sideways). */
+function FloatArrow({
+  side,
+  onPress,
+  label,
+  color,
+  background,
+}: {
+  side: "left" | "right";
+  onPress: () => void;
+  label: string;
+  color: string;
+  background: string;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      hitSlop={6}
+      className="items-center justify-center rounded-full active:opacity-70"
+      style={[
+        { position: "absolute", bottom: 14, [side]: 16, width: 44, height: 44, backgroundColor: background },
+        styles.sheetShadow,
+      ]}
+    >
+      <Ionicons name={side === "left" ? "chevron-back" : "chevron-forward"} size={20} color={color} />
     </Pressable>
   );
 }

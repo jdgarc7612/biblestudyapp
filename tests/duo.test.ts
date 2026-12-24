@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { duoLayout, isDuoScreen } from "../lib/duo";
+import { duoInsets, duoLayout, isDuoScreen } from "../lib/duo";
 
 const DUO = { width: 466, height: 678, scale: 3 };
 const none = { top: 0, right: 0, bottom: 0, left: 0 };
@@ -48,4 +48,17 @@ test("open sideways with no strip keeps the split but puts the tabs at the botto
   const l = duoLayout(DUO, { width: 951, height: 537 }, none);
   assert.equal(l?.tabs, "bottom");
   assert.equal(l?.split, "row");
+});
+
+test("duoInsets drops the top inset only when open sideways with the tabs in the strip", () => {
+  const raw = { top: 60, right: 84, bottom: 0, left: 0 };
+  const sideways = duoLayout(DUO, { width: 951, height: 537 }, raw);
+  assert.deepEqual(duoInsets(sideways, raw), { ...raw, top: 0 });
+  const upright = duoLayout(DUO, { width: 669, height: 951 }, raw);
+  assert.equal(duoInsets(upright, raw), raw);
+  const noStrip = { top: 60, right: 0, bottom: 0, left: 0 };
+  assert.equal(duoInsets(duoLayout(DUO, { width: 951, height: 537 }, noStrip), noStrip), noStrip);
+  const front = { top: 20, right: 84, bottom: 0, left: 0 };
+  assert.equal(duoInsets(duoLayout(DUO, { width: 466, height: 678 }, front), front), front);
+  assert.equal(duoInsets(null, raw), raw);
 });
