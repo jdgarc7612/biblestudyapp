@@ -1,12 +1,12 @@
 import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, Text, View, useWindowDimensions } from "react-native";
 
 import type { DuoLayout } from "../lib/duo";
 
 /**
- * The tab bar as a column down the side, for the iPhone Duo (lib/duo.ts). It fills the strip
- * beside the front screen (below the time and Wi-Fi), and the same strip when the Duo is open
- * and sideways. Same tabs, icons and colors as the bottom bar.
+ * The tabs for the iPhone Duo's status strip (lib/duo.ts): the same floating pill as the bottom
+ * bar (components/pill-tab-bar.tsx), stood upright at the foot of the strip, below the time and
+ * Wi-Fi. Where the strip is too short for labels, the pill shows icons only.
  */
 export function DuoTabRail({
   state,
@@ -23,57 +23,78 @@ export function DuoTabRail({
   /** Tabs turned off in the tab bar settings (lib/tab-bar.ts). */
   hidden?: string[];
 }) {
-  const edge = layout.tabs === "left" ? { borderRightWidth: 1 } : { borderLeftWidth: 1 };
+  const { height } = useWindowDimensions();
+  const routes = state.routes.filter((r) => !hidden.includes(r.name));
+  const pillWidth = Math.min(68, layout.railWidth - 12);
+  const room = height - layout.railTop - 28;
+  const labels = room >= routes.length * 60 + 12;
+  const gap = labels ? 4 : 2;
+  const itemHeight = labels ? 58 : Math.max(30, Math.min(52, Math.floor((room - 12 - gap * (routes.length - 1)) / routes.length)));
   return (
     <View
-      accessibilityRole="tablist"
       style={{
         width: layout.railWidth,
         backgroundColor: dark ? "#111827" : "#FFFFFF",
-        borderColor: dark ? "#1F2937" : "#E5E7EB",
-        ...edge,
         paddingTop: layout.railTop,
-        paddingBottom: 12,
-        justifyContent: "space-evenly",
+        paddingBottom: 16,
+        justifyContent: "flex-end",
         alignItems: "center",
       }}
     >
-      {state.routes.map((route, index) => {
-        if (hidden.includes(route.name)) return null;
-        const { options } = descriptors[route.key];
-        const focused = state.index === index;
-        const color = focused ? colors.active : colors.inactive;
-        const label = typeof options.title === "string" ? options.title : route.name;
-        const onPress = () => {
-          const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
-          if (!focused && !event.defaultPrevented) navigation.navigate(route.name, route.params);
-        };
-        return (
-          <Pressable
-            key={route.key}
-            onPress={onPress}
-            onLongPress={() => navigation.emit({ type: "tabLongPress", target: route.key })}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: focused }}
-            accessibilityLabel={options.tabBarAccessibilityLabel ?? label}
-            hitSlop={4}
-            style={({ pressed }) => ({
-              alignItems: "center",
-              justifyContent: "center",
-              width: layout.railWidth - 8,
-              paddingVertical: 8,
-              borderRadius: 16,
-              opacity: pressed ? 0.6 : 1,
-              backgroundColor: focused ? (dark ? "#4A6FA526" : "#4A6FA514") : "transparent",
-            })}
-          >
-            {options.tabBarIcon?.({ focused, color, size: 24 })}
-            <Text numberOfLines={1} maxFontSizeMultiplier={1.3} style={{ color, fontSize: 11, fontWeight: "600", marginTop: 4 }}>
-              {label}
-            </Text>
-          </Pressable>
-        );
-      })}
+      <View
+        accessibilityRole="tablist"
+        style={{
+          width: pillWidth,
+          borderRadius: pillWidth / 2,
+          padding: 5,
+          gap,
+          backgroundColor: dark ? "rgba(31,41,55,0.96)" : "rgba(255,255,255,0.97)",
+          borderWidth: 1,
+          borderColor: dark ? "#2D3748" : "#E5E7EB",
+          shadowColor: "#000",
+          shadowOpacity: dark ? 0.4 : 0.12,
+          shadowRadius: 14,
+          shadowOffset: { width: 0, height: 6 },
+          elevation: 8,
+        }}
+      >
+        {routes.map((route) => {
+          const index = state.routes.indexOf(route);
+          const { options } = descriptors[route.key];
+          const focused = state.index === index;
+          const color = focused ? colors.active : colors.inactive;
+          const label = typeof options.title === "string" ? options.title : route.name;
+          const onPress = () => {
+            const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
+            if (!focused && !event.defaultPrevented) navigation.navigate(route.name, route.params);
+          };
+          return (
+            <Pressable
+              key={route.key}
+              onPress={onPress}
+              onLongPress={() => navigation.emit({ type: "tabLongPress", target: route.key })}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: focused }}
+              accessibilityLabel={options.tabBarAccessibilityLabel ?? label}
+              style={({ pressed }) => ({
+                height: itemHeight,
+                alignItems: "center",
+                justifyContent: "center",
+                borderRadius: (pillWidth - 10) / 2,
+                opacity: pressed ? 0.6 : 1,
+                backgroundColor: focused ? (dark ? "#4A6FA533" : "#4A6FA51A") : "transparent",
+              })}
+            >
+              {options.tabBarIcon?.({ focused, color, size: 22 })}
+              {labels ? (
+                <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ color, fontSize: 10, fontWeight: "600", marginTop: 3 }}>
+                  {label}
+                </Text>
+              ) : null}
+            </Pressable>
+          );
+        })}
+      </View>
     </View>
   );
 }
