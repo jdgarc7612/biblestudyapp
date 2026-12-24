@@ -1,4 +1,5 @@
 import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
+import { useState } from "react";
 import { Pressable, Text, View, useWindowDimensions } from "react-native";
 
 import type { DuoLayout } from "../lib/duo";
@@ -6,7 +7,8 @@ import type { DuoLayout } from "../lib/duo";
 /**
  * The tabs for the iPhone Duo's status strip (lib/duo.ts): the same floating pill as the bottom
  * bar (components/pill-tab-bar.tsx), stood upright at the foot of the strip, below the time and
- * Wi-Fi. Where the strip is too short for labels, the pill shows icons only.
+ * Wi-Fi. It looks the same on every screen: icons with their labels, a little tighter where the
+ * strip is short.
  */
 export function DuoTabRail({
   state,
@@ -23,15 +25,21 @@ export function DuoTabRail({
   /** Tabs turned off in the tab bar settings (lib/tab-bar.ts). */
   hidden?: string[];
 }) {
-  const { height } = useWindowDimensions();
+  const { height: windowHeight } = useWindowDimensions();
+  // The rail's own height, once laid out: the window can read short on the Duo's inner screen.
+  const [measured, setMeasured] = useState(0);
+  const height = measured || windowHeight;
   const routes = state.routes.filter((r) => !hidden.includes(r.name));
   const pillWidth = Math.min(68, layout.railWidth - 12);
   const room = height - layout.railTop - 28;
-  const labels = room >= routes.length * 60 + 12;
-  const gap = labels ? 4 : 2;
-  const itemHeight = labels ? 58 : Math.max(30, Math.min(52, Math.floor((room - 12 - gap * (routes.length - 1)) / routes.length)));
+  const gap = 4;
+  const itemHeight = Math.max(48, Math.min(58, Math.floor((room - 12 - gap * (routes.length - 1)) / routes.length)));
   return (
     <View
+      onLayout={(e) => {
+        const h = Math.round(e.nativeEvent.layout.height);
+        setMeasured((prev) => (prev === h ? prev : h));
+      }}
       style={{
         width: layout.railWidth,
         backgroundColor: dark ? "#111827" : "#FFFFFF",
@@ -86,11 +94,9 @@ export function DuoTabRail({
               })}
             >
               {options.tabBarIcon?.({ focused, color, size: 22 })}
-              {labels ? (
-                <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ color, fontSize: 10, fontWeight: "600", marginTop: 3 }}>
-                  {label}
-                </Text>
-              ) : null}
+              <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ color, fontSize: 10, fontWeight: "600", marginTop: 3 }}>
+                {label}
+              </Text>
             </Pressable>
           );
         })}
