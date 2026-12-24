@@ -948,6 +948,32 @@ function ChapterReader({
       </View>
   );
 
+  // iPhone Duo, open sideways: the chapter arrows float over the text, beside Listen, as in
+  // YouVersion, so the reader keeps the whole column. Elsewhere they sit in a row under it.
+  const floatNav = inRow && !playerBesideMenu && !(barInMain && selection);
+  const floatingNav = floatNav ? (
+    <>
+      {prev ? (
+        <FloatArrow
+          side="left"
+          onPress={() => goToChapter("prev")}
+          label={`Previous chapter, ${chapterTitle(prev.book.name, prev.chapter)}. Or swipe right.`}
+          color={themeColors?.accent ?? BLUE}
+          background={themeColors ? `${themeColors.background}EB` : dark ? "rgba(28,36,51,0.9)" : "rgba(255,255,255,0.92)"}
+        />
+      ) : null}
+      {next ? (
+        <FloatArrow
+          side="right"
+          onPress={() => goToChapter("next")}
+          label={`Next chapter, ${chapterTitle(next.book.name, next.chapter)}. Or swipe left.`}
+          color={themeColors?.accent ?? BLUE}
+          background={themeColors ? `${themeColors.background}EB` : dark ? "rgba(28,36,51,0.9)" : "rgba(255,255,255,0.92)"}
+        />
+      ) : null}
+    </>
+  ) : null;
+
   const selectionBar = selection ? (
       <View
         className={`border-t border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 ${actionsOpen ? "rounded-t-3xl" : ""}`}
@@ -1437,7 +1463,7 @@ function ChapterReader({
         }}
       >
       <View
-        className="flex-row items-center py-2.5 border-b border-gray-100 dark:border-gray-800"
+        className={`flex-row items-center ${inRow ? "py-1.5" : "py-2.5"} border-b border-gray-100 dark:border-gray-800`}
         style={[
           { paddingHorizontal: READER_BAR_PAD, gap: READER_CLUSTER_GAP },
           themeColors ? { borderBottomColor: `${themeColors.accent}33` } : null,
@@ -1518,13 +1544,15 @@ function ChapterReader({
       <Animated.View style={{ flex: 1, opacity: fade, transform: [{ translateX: slideX }] }}>
       <ScrollView
         ref={scrollRef}
-        // A comfortable line for Scripture on wide screens (about 65 characters), centered.
+        // A comfortable line for Scripture on wide screens (about 65 characters), centered. On the
+        // Duo open sideways the text uses the whole column, as in YouVersion, with room at the end
+        // for the floating arrows.
         contentContainerStyle={{
-          paddingHorizontal: 24,
-          paddingTop: 24,
-          paddingBottom: 24,
+          paddingHorizontal: inRow ? 20 : 24,
+          paddingTop: inRow ? 14 : 24,
+          paddingBottom: floatNav ? 84 : 24,
           width: "100%",
-          maxWidth: 680,
+          maxWidth: inRow ? undefined : 680,
           alignSelf: "center",
         }}
         showsVerticalScrollIndicator={false}
@@ -1698,6 +1726,7 @@ function ChapterReader({
           accessibilityLabel={`Hide extra actions for ${verseReference}`}
         />
       ) : null}
+      {floatingNav}
       {audioHere ? null : (
         <ListenFab
           visible={playShown}
@@ -1736,7 +1765,7 @@ function ChapterReader({
               <AudioPlayerBar title={chapterTitle(book.name, chapterNum)} themeColors={themeColors} />
             </View>
           ) : null}
-          {barInMain && selection ? selectionBar : chapterNav}
+          {barInMain && selection ? selectionBar : floatNav ? null : chapterNav}
         </View>
       )}
       </View>
@@ -1939,6 +1968,37 @@ function PaneAction({
         <Text className="text-xs text-gray-500 dark:text-gray-400">{detail}</Text>
       </View>
       <Ionicons name="chevron-forward" size={16} color={color} />
+    </Pressable>
+  );
+}
+
+/** A round chapter arrow floating at the bottom corner of the reader (iPhone Duo, open sideways). */
+function FloatArrow({
+  side,
+  onPress,
+  label,
+  color,
+  background,
+}: {
+  side: "left" | "right";
+  onPress: () => void;
+  label: string;
+  color: string;
+  background: string;
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      hitSlop={6}
+      className="items-center justify-center rounded-full active:opacity-70"
+      style={[
+        { position: "absolute", bottom: 14, [side]: 16, width: 44, height: 44, backgroundColor: background },
+        styles.sheetShadow,
+      ]}
+    >
+      <Ionicons name={side === "left" ? "chevron-back" : "chevron-forward"} size={20} color={color} />
     </Pressable>
   );
 }
