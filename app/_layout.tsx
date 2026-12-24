@@ -9,6 +9,7 @@ import "../global.css";
 import { AiConsentSheet } from "../components/ai-consent-sheet";
 import { NudgeLockScreenSheet } from "../components/nudge-lock-screen";
 import { SafeAreaView } from "../components/safe-area-view";
+import { DuoSafeArea } from "../components/duo-safe-area";
 import { ConsentBanner } from "../components/consent-banner";
 import { WhatsNewPopup } from "../components/whats-new/whats-new-popup";
 import { useAppearanceSync } from "../hooks/use-appearance-sync";
@@ -149,7 +150,7 @@ export default function RootLayout() {
   }
 
   return (
-    <>
+    <DuoSafeArea>
       <Head>
         <title>Omeora</title>
         <meta name="description" content="Omeora: Bible study companion" />
@@ -214,6 +215,6 @@ export default function RootLayout() {
       <NudgeLockScreenSheet />
       <WhatsNewPopup appOpen={open} />
       {open ? <BadgeCelebrations /> : null}
-    </>
+    </DuoSafeArea>
   );
 }

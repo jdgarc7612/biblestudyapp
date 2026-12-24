@@ -98,6 +98,18 @@ export function isKeyboardResize(
 }
 
 /**
+ * The insets screens should pad by. Open and sideways with the tabs in the status strip, the time
+ * and Wi-Fi live in the strip beside the page, so the top inset iOS still reports is only an empty
+ * band above the page: drop it. Every other case keeps the insets as they are.
+ */
+export function duoInsets(layout: DuoLayout | null, insets: Insets): Insets {
+  if (layout?.screen === "open" && layout.landscape && layout.tabs !== "bottom" && insets.top > 0) {
+    return { ...insets, top: 0 };
+  }
+  return insets;
+}
+
+/**
  * Runs in the page's <head> before the app loads (see app/+html.tsx): on the Duo, asks to draw
  * into the status strip (viewport-fit=cover) and marks the page so CSS can keep sheets clear of the
  * strip. A see-through status bar (black-translucent) was tried in PR 76: it never reached the strip
