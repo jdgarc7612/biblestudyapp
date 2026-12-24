@@ -459,8 +459,9 @@ function ChapterReader({
     const same = audio.book === bookId && audio.chapter === chapterNum && audio.version === audioVersionFor(translation);
     if (!audio.open || same) return;
     const sameChapter = audio.book === bookId && audio.chapter === chapterNum;
-    if (audio.playing || audio.loading) playChapter(bookId, chapterNum, sameChapter ? (audio.verse ?? undefined) : undefined);
-    else cueChapter(bookId, chapterNum);
+    const atVerse = sameChapter ? (audio.verse ?? undefined) : undefined;
+    if (audio.playing || audio.loading) playChapter(bookId, chapterNum, atVerse);
+    else cueChapter(bookId, chapterNum, atVerse);
   }, [bookId, chapterNum, translation]);
   const seenAdvanceRef = useRef(audioAdvanced?.seq ?? 0);
   useEffect(() => {

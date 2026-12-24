@@ -234,11 +234,19 @@ export function playChapter(bookId: string, chapter: number, fromVerse?: number)
   start(bookId, chapter, fromVerse);
 }
 
-/** Shows the player on a chapter without playing it (after paging to another chapter while paused). */
-export function cueChapter(bookId: string, chapter: number) {
+/**
+ * Shows the player on a chapter without playing it: after paging to another chapter while paused,
+ * or at the same verse after switching between the BSB and the WEB while paused.
+ */
+export function cueChapter(bookId: string, chapter: number, atVerse?: number) {
   const version = readingVersion();
   engine.stop();
   loadedKey = null;
+  const cue = (timings: ChapterAudioTimings | null) => {
+    const at = atVerse ? verseStart(timings, atVerse) : null;
+    return at === null ? { time: 0, verse: null } : { time: at, verse: atVerse ?? null };
+  };
+  const timings = chapterTimings(version, bookId, chapter);
   set({
     version,
     book: bookId,
@@ -246,14 +254,14 @@ export function cueChapter(bookId: string, chapter: number) {
     playing: false,
     loading: false,
     failed: false,
-    time: 0,
-    verse: null,
-    timings: chapterTimings(version, bookId, chapter),
+    ...cue(timings),
+    timings,
   });
   void prefetchTimings(bookId, version).then(() => {
     const state = get();
-    if (state.book === bookId && state.chapter === chapter && state.version === version)
-      set({ timings: chapterTimings(version, bookId, chapter) });
+    if (state.book !== bookId || state.chapter !== chapter || state.version !== version || state.playing) return;
+    const loaded = chapterTimings(version, bookId, chapter);
+    set({ timings: loaded, ...(state.time === 0 ? cue(loaded) : {}) });
   });
 }
 
