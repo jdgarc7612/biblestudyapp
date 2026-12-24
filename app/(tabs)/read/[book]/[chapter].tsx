@@ -490,6 +490,11 @@ function ChapterReader({
   };
   useEffect(() => {
     if (!audioVerse || Date.now() - userScrolledAtRef.current < 4000) return;
+    // While a verse is selected its menu is open: hold the chapter still. Following the audio
+    // scrolled the selected verse away, and on iPhone Safari a tap on the menu (More) that landed
+    // while the chapter was gliding to the next verse could be dropped. Following resumes on the next
+    // verse once the selection is cleared.
+    if (selection) return;
     const top = verseTop(audioVerse);
     const viewport = viewportHeightRef.current;
     if (top === null || !viewport) return;
