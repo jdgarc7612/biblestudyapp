@@ -26,6 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      # Apple's API currently refuses EAS's automatic capability sync, so capabilities are set by hand on the app ID.
+      EXPO_NO_CAPABILITY_SYNC: "1"
       # The same settings the website is built with (Settings > Secrets and variables > Actions).
       EXPO_PUBLIC_AI_ENDPOINT: ${{ vars.EXPO_PUBLIC_AI_ENDPOINT }}
       EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
@@ -75,11 +77,15 @@ jobs:
       # iPhone build answers its setup prompts with the defaults (create the distribution
       # certificate and provisioning profile through the App Store Connect key). Once they
       # exist on Expo, this step just confirms them.
+      # The first prompt asks for the Apple team type; one arrow-down picks
+      # Company/Organization. Capabilities (Sign in with Apple, Push) are ticked by hand on
+      # the app ID in the Apple developer site, because EAS's automatic sync is refused by
+      # Apple's API right now.
       - name: Set up iPhone signing
         if: inputs.platform != 'android'
         run: |
           npm i -g eas-cli@latest >/dev/null 2>&1
-          (for i in $(seq 1 60); do sleep 4; echo; done) | timeout 300 script -qefc "eas credentials:configure-build -p ios -e ${{ inputs.profile }}" /dev/null || true
+          (sleep 20; printf '\033[B'; sleep 1; echo; for i in $(seq 1 60); do sleep 4; echo; done) | timeout 300 script -qefc "eas credentials:configure-build -p ios -e ${{ inputs.profile }}" /dev/null || true
       - name: Build
         run: |
           SUBMIT=""
