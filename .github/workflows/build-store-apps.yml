@@ -78,7 +78,8 @@ jobs:
       - name: Set up iPhone signing
         if: inputs.platform != 'android'
         run: |
-          yes "" | timeout 600 script -qefc "npx eas-cli@latest credentials:configure-build -p ios -e ${{ inputs.profile }}" /dev/null || true
+          npm i -g eas-cli@latest >/dev/null 2>&1
+          (for i in $(seq 1 60); do sleep 4; echo; done) | timeout 300 script -qefc "eas credentials:configure-build -p ios -e ${{ inputs.profile }}" /dev/null || true
       - name: Build
         run: |
           SUBMIT=""
