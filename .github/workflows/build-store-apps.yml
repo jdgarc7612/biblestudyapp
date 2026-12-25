@@ -71,6 +71,14 @@ jobs:
           if [ -z "$EXPO_PUBLIC_SUPABASE_URL" ]; then
             echo "::warning::EXPO_PUBLIC_SUPABASE_URL is empty, so sign-in won't work in this build."
           fi
+      # EAS won't create Apple signing certificates in non-interactive mode, so the first
+      # iPhone build answers its setup prompts with the defaults (create the distribution
+      # certificate and provisioning profile through the App Store Connect key). Once they
+      # exist on Expo, this step just confirms them.
+      - name: Set up iPhone signing
+        if: inputs.platform != 'android'
+        run: |
+          yes "" | timeout 600 script -qefc "npx eas-cli@latest credentials:configure-build -p ios -e ${{ inputs.profile }}" /dev/null || true
       - name: Build
         run: |
           SUBMIT=""
