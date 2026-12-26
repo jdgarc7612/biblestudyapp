@@ -1,8 +1,9 @@
 import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import { useState } from "react";
-import { Pressable, Text, View, useWindowDimensions } from "react-native";
+import { Text, View, useWindowDimensions } from "react-native";
 
 import type { DuoLayout } from "../lib/duo";
+import { TabButton } from "./tab-button";
 
 /**
  * The tabs for the iPhone Duo's status strip (lib/duo.ts): the same floating pill as the bottom
@@ -77,27 +78,25 @@ export function DuoTabRail({
             if (!focused && !event.defaultPrevented) navigation.navigate(route.name, route.params);
           };
           return (
-            <Pressable
+            <TabButton
               key={route.key}
               onPress={onPress}
               onLongPress={() => navigation.emit({ type: "tabLongPress", target: route.key })}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: focused }}
-              accessibilityLabel={options.tabBarAccessibilityLabel ?? label}
-              style={({ pressed }) => ({
+              selected={focused}
+              label={options.tabBarAccessibilityLabel ?? label}
+              style={{
                 height: itemHeight,
                 alignItems: "center",
                 justifyContent: "center",
                 borderRadius: (pillWidth - 10) / 2,
-                opacity: pressed ? 0.6 : 1,
                 backgroundColor: focused ? (dark ? "#4A6FA533" : "#4A6FA51A") : "transparent",
-              })}
+              }}
             >
               {options.tabBarIcon?.({ focused, color, size: 22 })}
               <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ color, fontSize: 10, fontWeight: "600", marginTop: 3 }}>
                 {label}
               </Text>
-            </Pressable>
+            </TabButton>
           );
         })}
       </View>

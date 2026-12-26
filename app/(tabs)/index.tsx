@@ -700,7 +700,10 @@ function AskBar({ onAsk }: { onAsk: (question: string) => void }) {
           placeholderTextColor="#9CA3AF"
           returnKeyType="send"
           accessibilityLabel="Ask a question about the Bible"
-          className="flex-1 py-3 ml-2.5 text-base text-gray-900 dark:text-gray-100"
+          className="flex-1 py-3 ml-2.5 text-gray-900 dark:text-gray-100"
+          // Size set here, not with text-base: in the iPhone app the placeholder came out with wide
+          // gaps between letters. A plain size with no line height and zero letter spacing reads normally.
+          style={{ fontSize: 16, letterSpacing: 0 }}
         />
         <Pressable
           onPress={submit}
