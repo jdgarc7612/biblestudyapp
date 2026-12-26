@@ -13,6 +13,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import type { ScrollViewInstance } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "../components/safe-area-view";
 
@@ -358,7 +359,7 @@ function usePassageVerses(passage: Passage, translation: TranslationId) {
 function ReadTwice({ passage, translation, onDone }: { passage: Passage; translation: TranslationId; onDone: () => void }) {
   const [round, setRound] = useState(1);
   const { verses, loading, error, retry } = usePassageVerses(passage, translation);
-  const scroll = useRef<ScrollView>(null);
+  const scroll = useRef<ScrollViewInstance>(null);
 
   return (
     <ScrollView

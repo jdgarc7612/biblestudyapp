@@ -1,6 +1,7 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import type { ScrollViewInstance } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "../../components/safe-area-view";
 
@@ -252,7 +253,7 @@ function MemorySession({ params }: { params: SessionParams }) {
           ? `Practice · ${getPack(params.collection)?.title ?? memoryLists[params.collection]?.name ?? "Collection"}`
           : "Practice";
   // Typing recall: once the keyboard is up, scroll so the Check button sits above it.
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const keyboardScroll = useRef<ReturnType<typeof setTimeout> | null>(null);
   const clearKeyboardScroll = () => {
     if (keyboardScroll.current) clearTimeout(keyboardScroll.current);
