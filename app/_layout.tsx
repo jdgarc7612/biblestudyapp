@@ -2,7 +2,7 @@ import { BadgeCelebrations } from "../components/badges/badge-celebrations";
 import { type ErrorBoundaryProps, Stack, useNavigationContainerRef, usePathname, useRouter } from "expo-router";
 import Head from "expo-router/head";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Image, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Image, Platform, Pressable, Text, View } from "react-native";
 import * as SplashScreen from "expo-splash-screen";
 import "../global.css";
 
@@ -151,11 +151,15 @@ export default function RootLayout() {
 
   return (
     <DuoSafeArea>
-      <Head>
-        <title>Omeora</title>
-        <meta name="description" content="Omeora: Bible study companion" />
-        <meta name="apple-mobile-web-app-title" content="Omeora" />
-      </Head>
+      {/* Page title and meta tags are for the web app only. On iPhone, expo-router's Head
+          turns on Handoff and shows an alert asking for an origin, so it stays off there. */}
+      {Platform.OS === "web" ? (
+        <Head>
+          <title>Omeora</title>
+          <meta name="description" content="Omeora: Bible study companion" />
+          <meta name="apple-mobile-web-app-title" content="Omeora" />
+        </Head>
+      ) : null}
       {/* Invite-only test: until the gate says this person may come in, the only screens are
           the welcome, sign-in, privacy and terms. The database enforces the same rule. */}
       <Stack screenOptions={{ headerShown: false }}>
