@@ -4,7 +4,7 @@
     "slug": "omeora",
     "owner": "omeora",
     "version": "1.0.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "biblestudyapp",
     "userInterfaceStyle": "automatic",
@@ -72,6 +72,12 @@
         }
       ],
       "expo-apple-authentication",
+      [
+        "expo-screen-orientation",
+        {
+          "initialOrientation": "PORTRAIT_UP"
+        }
+      ],
       [
         "expo-notifications",
         {

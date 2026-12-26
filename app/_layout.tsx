@@ -10,6 +10,7 @@ import { AiConsentSheet } from "../components/ai-consent-sheet";
 import { NudgeLockScreenSheet } from "../components/nudge-lock-screen";
 import { SafeAreaView } from "../components/safe-area-view";
 import { DuoSafeArea } from "../components/duo-safe-area";
+import { useDuoRotation } from "../hooks/use-duo-rotation";
 import { ConsentBanner } from "../components/consent-banner";
 import { WhatsNewPopup } from "../components/whats-new/whats-new-popup";
 import { useAppearanceSync } from "../hooks/use-appearance-sync";
@@ -102,6 +103,7 @@ export default function RootLayout() {
   const [gateChecked, setGateChecked] = useState(false);
   useReminders(open && fontsReady);
   useAppearanceSync();
+  useDuoRotation();
 
   useEffect(() => {
     initAnalytics();

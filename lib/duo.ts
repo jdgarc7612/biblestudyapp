@@ -10,12 +10,22 @@
  */
 
 export const DUO_SCREEN = { width: 466, height: 678, scale: 3 } as const;
+/**
+ * The inner screen, open. Safari keeps reporting the front screen's size when the Duo is open,
+ * but the iPhone app sees the inner screen itself: 669 x 951 points, the size of Josh's open
+ * screenshots (Dec 4, 2026).
+ */
+export const DUO_OPEN_SCREEN = { width: 669, height: 951, scale: 3 } as const;
 
-/** True for the Duo's screen, in either orientation. */
+/** True for the Duo's front or inner screen, in either orientation. */
 export function isDuoScreen(screenWidth: number, screenHeight: number, scale: number): boolean {
   const short = Math.min(screenWidth, screenHeight);
   const long = Math.max(screenWidth, screenHeight);
-  return short === DUO_SCREEN.width && long === DUO_SCREEN.height && Math.round(scale) === DUO_SCREEN.scale;
+  if (Math.round(scale) !== DUO_SCREEN.scale) return false;
+  return (
+    (short === DUO_SCREEN.width && long === DUO_SCREEN.height) ||
+    (short === DUO_OPEN_SCREEN.width && long === DUO_OPEN_SCREEN.height)
+  );
 }
 
 export interface Insets {
