@@ -93,6 +93,13 @@ jobs:
       - name: Send an existing build to the store
         if: inputs.submit_build_id != ''
         run: |
+          # eas submit reads the App Store Connect key from the submit profile, not the env,
+          # so write it in for this run only (nothing secret is committed).
+          if [ -n "$EXPO_ASC_API_KEY_PATH" ]; then
+            jq --arg p "$EXPO_ASC_API_KEY_PATH" --arg k "$EXPO_ASC_KEY_ID" --arg i "$EXPO_ASC_ISSUER_ID" \
+              '.submit.production.ios += {ascApiKeyPath: $p, ascApiKeyId: $k, ascApiKeyIssuerId: $i}' \
+              eas.json > "$RUNNER_TEMP/eas.json" && cp "$RUNNER_TEMP/eas.json" eas.json
+          fi
           npx eas-cli@latest submit --platform "${{ inputs.platform }}" --profile production \
             --id "${{ inputs.submit_build_id }}" --non-interactive
       - name: Build
