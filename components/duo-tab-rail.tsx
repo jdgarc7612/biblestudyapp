@@ -82,15 +82,11 @@ export function DuoTabRail({
               key={route.key}
               onPress={onPress}
               onLongPress={() => navigation.emit({ type: "tabLongPress", target: route.key })}
-              selected={focused}
+              focused={focused}
+              dark={dark}
               label={options.tabBarAccessibilityLabel ?? label}
-              style={{
-                height: itemHeight,
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: (pillWidth - 10) / 2,
-                backgroundColor: focused ? (dark ? "#4A6FA533" : "#4A6FA51A") : "transparent",
-              }}
+              // The rail stacks the tabs, so each takes a set height instead of sharing the width.
+              style={{ flex: 0, height: itemHeight }}
             >
               {options.tabBarIcon?.({ focused, color, size: 22 })}
               <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ color, fontSize: 10, fontWeight: "600", marginTop: 3 }}>

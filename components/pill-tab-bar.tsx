@@ -95,15 +95,9 @@ export function PillTabBar({
               key={route.key}
               onPress={onPress}
               onLongPress={() => navigation.emit({ type: "tabLongPress", target: route.key })}
-              selected={focused}
+              focused={focused}
+              dark={dark}
               label={options.tabBarAccessibilityLabel ?? label}
-              style={{
-                flex: 1,
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: (PILL_HEIGHT - 10) / 2,
-                backgroundColor: focused ? (dark ? "#4A6FA533" : "#4A6FA51A") : "transparent",
-              }}
             >
               {options.tabBarIcon?.({ focused, color, size: 22 })}
               <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ color, fontSize: 11, fontWeight: "600", marginTop: 3 }}>
