@@ -20,6 +20,10 @@ on:
         description: Send the finished production build to TestFlight / Google Play internal testing
         type: boolean
         default: false
+      submit_build_id:
+        description: Optional. An existing Expo build ID to send to the store instead of making a new build
+        type: string
+        default: ""
 
 jobs:
   build:
@@ -82,11 +86,17 @@ jobs:
       # the app ID in the Apple developer site, because EAS's automatic sync is refused by
       # Apple's API right now.
       - name: Set up iPhone signing
-        if: inputs.platform != 'android'
+        if: inputs.platform != 'android' && inputs.submit_build_id == ''
         run: |
           npm i -g eas-cli@latest >/dev/null 2>&1
           (sleep 20; printf '\033[B'; sleep 1; echo; for i in $(seq 1 60); do sleep 4; echo; done) | timeout 300 script -qefc "eas credentials:configure-build -p ios -e ${{ inputs.profile }}" /dev/null || true
+      - name: Send an existing build to the store
+        if: inputs.submit_build_id != ''
+        run: |
+          npx eas-cli@latest submit --platform "${{ inputs.platform }}" --profile production \
+            --id "${{ inputs.submit_build_id }}" --non-interactive
       - name: Build
+        if: inputs.submit_build_id == ''
         run: |
           SUBMIT=""
           if [ "${{ inputs.submit }}" = "true" ] && [ "${{ inputs.profile }}" = "production" ]; then
