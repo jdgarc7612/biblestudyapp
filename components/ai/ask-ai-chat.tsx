@@ -514,8 +514,10 @@ export function AskAIChat({
               {...(Platform.OS === "web" ? ({ rows: 1 } as object) : {})}
               editable={questionsLeft > 0}
               accessibilityLabel="Ask Ora a question"
-              className="flex-1 text-base text-gray-900 dark:text-gray-100 ml-2.5 py-3"
-              style={{ maxHeight: 100 }}
+              className="flex-1 text-gray-900 dark:text-gray-100 ml-2.5 py-3"
+              // Same as the Home ask box: a plain size, no line height, zero letter spacing, so the
+              // iPhone app doesn't spread the letters out.
+              style={{ maxHeight: 100, fontSize: 16, letterSpacing: 0 }}
             />
             <Pressable
               onPress={() => sendMessage(input)}
