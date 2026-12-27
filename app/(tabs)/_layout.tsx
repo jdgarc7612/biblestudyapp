@@ -1,7 +1,7 @@
-import { Label } from "@react-navigation/elements";
+import { Label } from "expo-router/react-navigation";
 import { Tabs } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Platform } from "react-native";
+import { Platform, type ColorValue } from "react-native";
 
 import { DuoTabRail } from "../../components/duo-tab-rail";
 import { PillTabBar } from "../../components/pill-tab-bar";
@@ -62,8 +62,8 @@ export default function TabLayout() {
         // viewer on a long press; on Android they grow, so cap them before they break the bar.
         ...(Platform.OS === "android"
           ? {
-              tabBarLabel: ({ color, children }: { color: string; children: string }) => (
-                <Label tintColor={color} maxFontSizeMultiplier={1.3} style={{ fontSize: 12, fontWeight: "600" }}>
+              tabBarLabel: ({ color, children }: { color: ColorValue; children: string }) => (
+                <Label tintColor={color as string} maxFontSizeMultiplier={1.3} style={{ fontSize: 12, fontWeight: "600" }}>
                   {children}
                 </Label>
               ),
@@ -76,7 +76,7 @@ export default function TabLayout() {
         options={{
           title: "Home",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home" size={size} color={color} />
+            <Ionicons name="home" size={size} color={color as string} />
           ),
         }}
       />
@@ -86,7 +86,7 @@ export default function TabLayout() {
           ...shown("read"),
           title: "Read",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="book" size={size} color={color} />
+            <Ionicons name="book" size={size} color={color as string} />
           ),
         }}
       />
@@ -96,7 +96,7 @@ export default function TabLayout() {
           ...shown("study"),
           title: GROW_TAB,
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="leaf" size={size} color={color} />
+            <Ionicons name="leaf" size={size} color={color as string} />
           ),
         }}
       />
@@ -107,7 +107,7 @@ export default function TabLayout() {
           title: "Ask Ora",
           // Gray like the other tabs until selected, then AI purple.
           tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons name="sparkles" size={size} color={focused ? AI_PURPLE : color} />
+            <Ionicons name="sparkles" size={size} color={focused ? AI_PURPLE : (color as string)} />
           ),
         }}
       />
@@ -117,7 +117,7 @@ export default function TabLayout() {
           ...shown("circles"),
           title: "Circles",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="people" size={size} color={color} />
+            <Ionicons name="people" size={size} color={color as string} />
           ),
         }}
       />
@@ -126,7 +126,7 @@ export default function TabLayout() {
         options={{
           title: "Profile",
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="person" size={size} color={color} />
+            <Ionicons name="person" size={size} color={color as string} />
           ),
         }}
       />

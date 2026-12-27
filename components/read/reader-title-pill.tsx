@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable, Text, View, type NativeSyntheticEvent, type TextLayoutEventData } from "react-native";
+import { Pressable, Text, View, type TextLayoutEvent } from "react-native";
 
 import type { ThemeColors } from "../../lib/reading-prefs";
 import { useAppStore } from "../../store/useAppStore";
@@ -47,7 +47,7 @@ export function ReaderTitlePill({
             maxFontSizeMultiplier={1.3}
             onTextLayout={
               onClip
-                ? (e: NativeSyntheticEvent<TextLayoutEventData>) => {
+                ? (e: TextLayoutEvent) => {
                     const shown = e.nativeEvent.lines[0]?.text ?? "";
                     if (shown && shown !== title && (shown.includes("…") || shown.length < title.length)) onClip();
                   }

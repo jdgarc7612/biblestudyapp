@@ -6,6 +6,7 @@
  */
 import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Animated, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import type { ScrollViewInstance } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
@@ -63,7 +64,7 @@ export function VerseActionSheet({
   onCompare?: () => void;
 }) {
   const [mode, setMode] = useState<"actions" | "compare">("actions");
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const scrolledFor = useRef<string | null>(null);
   useEffect(() => {
     if (!focus) scrolledFor.current = null;

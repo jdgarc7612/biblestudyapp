@@ -1,6 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useEffect, useRef, useState } from "react";
 import { LayoutAnimation, Modal, Pressable, ScrollView, Text, View } from "react-native";
+import type { ScrollViewInstance } from "react-native";
 
 import { serifFont } from "../../constants/fonts";
 import { BOOKS, type BookMeta } from "../../lib/bible";
@@ -26,7 +27,7 @@ export function BookPickerSheet({
 }) {
   const [testament, setTestament] = useState<Testament>(current.book.testament);
   const [expanded, setExpanded] = useState<string | null>(current.book.id);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const scrolled = useRef(false);
 
   // Each time it opens: back to the book you're reading, chapters showing.

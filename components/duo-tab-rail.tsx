@@ -1,4 +1,4 @@
-import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
+import type { BottomTabBarProps } from "expo-router/js-tabs";
 import { useState } from "react";
 import { Text, View, useWindowDimensions } from "react-native";
 
@@ -14,7 +14,8 @@ import { TabButton } from "./tab-button";
 export function DuoTabRail({
   state,
   descriptors,
-  navigation,
+  emitter,
+  navigateToTab,
   layout,
   dark,
   colors,
@@ -74,14 +75,14 @@ export function DuoTabRail({
           const color = focused ? colors.active : colors.inactive;
           const label = typeof options.title === "string" ? options.title : route.name;
           const onPress = () => {
-            const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
-            if (!focused && !event.defaultPrevented) navigation.navigate(route.name, route.params);
+            const event = emitter.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
+            if (!focused && !event.defaultPrevented) navigateToTab(route.key);
           };
           return (
             <TabButton
               key={route.key}
               onPress={onPress}
-              onLongPress={() => navigation.emit({ type: "tabLongPress", target: route.key })}
+              onLongPress={() => emitter.emit({ type: "tabLongPress", target: route.key })}
               selected={focused}
               label={options.tabBarAccessibilityLabel ?? label}
               style={{

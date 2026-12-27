@@ -1,4 +1,4 @@
-import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
+import type { BottomTabBarProps } from "expo-router/js-tabs";
 import { useEffect, useRef } from "react";
 import { Animated, Platform, Text, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -16,7 +16,8 @@ const NATIVE = Platform.OS !== "web";
 export function PillTabBar({
   state,
   descriptors,
-  navigation,
+  emitter,
+  navigateToTab,
   dark,
   colors,
   hidden = [],
@@ -87,14 +88,14 @@ export function PillTabBar({
           const color = focused ? colors.active : colors.inactive;
           const label = typeof options.title === "string" ? options.title : route.name;
           const onPress = () => {
-            const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
-            if (!focused && !event.defaultPrevented) navigation.navigate(route.name, route.params);
+            const event = emitter.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
+            if (!focused && !event.defaultPrevented) navigateToTab(route.key);
           };
           return (
             <TabButton
               key={route.key}
               onPress={onPress}
-              onLongPress={() => navigation.emit({ type: "tabLongPress", target: route.key })}
+              onLongPress={() => emitter.emit({ type: "tabLongPress", target: route.key })}
               selected={focused}
               label={options.tabBarAccessibilityLabel ?? label}
               style={{

@@ -9,6 +9,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import type { ScrollViewInstance, TextInputInstance } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "../../components/safe-area-view";
 
@@ -103,7 +104,7 @@ export function AskAIChat({
     context: VerseContext | null;
   } | null>(null);
   const handledParamsKey = useRef<string | null>(null);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
 
   const today = localDateString();
   const freeAskedToday =
@@ -211,7 +212,7 @@ export function AskAIChat({
   };
 
   const handledDraft = useRef<string | null>(null);
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
   useEffect(() => {
     if (!params.draft || handledDraft.current === params.draft) return;
     handledDraft.current = params.draft;

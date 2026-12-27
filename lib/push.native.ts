@@ -37,6 +37,8 @@ async function ensureChannel() {
   if (Platform.OS !== "android") return;
   await Notifications.setNotificationChannelAsync(CHANNEL, {
     name: "Reminders",
+    // eslint-plugin-import can't read this enum from the package build; it is exported.
+    // eslint-disable-next-line import/namespace
     importance: Notifications.AndroidImportance.DEFAULT,
   });
 }

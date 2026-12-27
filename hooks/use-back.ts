@@ -1,4 +1,4 @@
-import { useNavigation, useRoute } from "@react-navigation/native";
+import { useNavigation, useRoute } from "expo-router";
 import { useNavigationContainerRef, useRouter, type Href } from "expo-router";
 import { useCallback } from "react";
 import { create } from "zustand";
@@ -90,7 +90,7 @@ export function useBack(fallback?: Href) {
       }
       const next = focusKey(state, prev.key);
       if (next) {
-        navRef.resetRoot(next as never);
+        navRef.reset(next as never);
         return;
       }
       // The screen was closed since (for example the app reloaded); open it again.
@@ -132,7 +132,7 @@ export function useForward() {
     if (state && hasKey(state, next.key)) {
       const focused = focusKey(state, next.key);
       if (focused) {
-        navRef.resetRoot(focused as never);
+        navRef.reset(focused as never);
         return;
       }
     }

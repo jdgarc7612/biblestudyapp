@@ -5,6 +5,7 @@
  */
 import { useEffect, useRef } from "react";
 import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
+import type { ScrollViewInstance } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
@@ -45,7 +46,7 @@ export function ParallelChapter({
 }) {
   const state = useChapter(translation, bookId, chapter);
   const info = TRANSLATIONS.find((t) => t.id === translation);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const verseY = useRef<Record<number, number>>({});
 
   // Bring the selected verses into view (again whenever the selection or translation changes).

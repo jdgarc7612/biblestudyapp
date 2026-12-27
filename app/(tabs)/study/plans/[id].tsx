@@ -1,6 +1,7 @@
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { LayoutAnimation, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
+import type { ScrollViewInstance } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "../../../../components/safe-area-view";
 
@@ -53,7 +54,7 @@ export default function PlanScreen() {
   const leavePlan = useAppStore((s) => s.leavePlan);
   const isSaved = useAppStore((s) => (id ? !!s.savedPlans[id]?.saved : false));
   const toggleSavedPlan = useAppStore((s) => s.toggleSavedPlan);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   // iPhone Duo, open and sideways: the day's reading on the left screen, its questions on the right.
   const duo = useDuo();
   const split = duo?.split === "row";
