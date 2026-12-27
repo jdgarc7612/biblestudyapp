@@ -1300,7 +1300,7 @@ function ChapterReader({
           onClose={() => setParallel(null)}
         />
       ) : (
-        <ScrollView contentContainerStyle={{ padding: 24 }}>
+        <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={{ padding: 24 }}>
           <Text className="text-xs font-semibold tracking-wide uppercase text-brand-earth mb-1">Study</Text>
           <Text style={{ fontFamily: serifFont }} className="text-2xl text-gray-900 dark:text-white mb-2">
             {chapterTitle(book.name, chapterNum)}
@@ -1565,7 +1565,7 @@ function ChapterReader({
         {...swipeResponder.panHandlers}
       >
       <Animated.View style={{ flex: 1, opacity: fade, transform: [{ translateX: slideX }] }}>
-      <ScrollView
+      <ScrollView automaticallyAdjustKeyboardInsets
         ref={scrollRef}
         // A comfortable line for Scripture on wide screens (about 65 characters), centered. On the
         // Duo open sideways the text uses the whole column, as in YouVersion, with room at the end
@@ -1831,7 +1831,7 @@ function BarAction({
     >
       <View
         className={`w-full items-center justify-center rounded-xl ${filled ? "" : "bg-[#F4F5F7] dark:bg-[#1C2433]"}`}
-        style={{ height: 40, maxWidth: 56, backgroundColor: filled ? color : undefined }}
+        style={{ height: 40, maxWidth: 56, ...(filled ? { backgroundColor: color } : null) }}
       >
         <Ionicons name={icon} size={19} color={filled ? "#FFFFFF" : color} />
         {dot || swatch ? (

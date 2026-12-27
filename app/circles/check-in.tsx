@@ -78,7 +78,7 @@ export default function CheckInScreen() {
       {!ready ? (
         <ActivityIndicator color={BLUE} style={{ marginTop: 32 }} />
       ) : (
-        <ScrollView
+        <ScrollView automaticallyAdjustKeyboardInsets
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }}
         >

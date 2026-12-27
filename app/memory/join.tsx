@@ -60,7 +60,7 @@ export default function JoinChallengeScreen() {
       <View className="flex-row items-center px-4 py-2" style={{ maxWidth: 720, width: "100%", alignSelf: "center" }}>
         <BackButton fallback={{ pathname: "/study", params: { section: "memory" } }} label="Memory" className="p-1" />
       </View>
-      <ScrollView
+      <ScrollView automaticallyAdjustKeyboardInsets
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }}
       >

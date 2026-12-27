@@ -160,7 +160,7 @@ export default function PlanScreen() {
   const pane = split ? (
     <View className="flex-1 bg-gray-50 dark:bg-gray-800/40 border-l border-gray-100 dark:border-gray-800">
       {paneDay !== null ? (
-        <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
+        <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={{ padding: 20, paddingBottom: 48 }} keyboardShouldPersistTaps="handled">
           <Text className="text-xs font-semibold tracking-wide uppercase text-brand-earth mb-1">Day {paneDay}</Text>
           <Text style={{ fontFamily: serifFont }} className="text-2xl text-gray-900 dark:text-white mb-4">
             {plan.days[paneDay - 1].title}
@@ -194,7 +194,7 @@ export default function PlanScreen() {
         </Text>
       </View>
 
-      <ScrollView
+      <ScrollView automaticallyAdjustKeyboardInsets
         ref={scrollRef}
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 20, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }}
         keyboardShouldPersistTaps="handled"

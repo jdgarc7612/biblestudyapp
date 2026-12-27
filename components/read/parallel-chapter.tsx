@@ -4,7 +4,7 @@
  * to line up; the verses you selected on the left are marked and brought into view here.
  */
 import { useEffect, useRef } from "react";
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from "react-native";
+import { ActivityIndicator, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import type { ScrollViewInstance } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
@@ -117,7 +117,7 @@ export function ParallelChapter({
                 className={`rounded-lg px-1.5 py-1 -mx-1.5 ${marked ? "bg-brand-blue/15 dark:bg-blue-300/15" : ""}`}
               >
                 <Text style={{ fontFamily: serifFont }} className="text-[16px] leading-7 text-gray-800 dark:text-gray-100">
-                  <Text className="text-[11px] font-bold text-brand-earth">{v.verse} </Text>
+                  <Text className="text-[11px] font-bold text-brand-earth" style={Platform.OS === "web" ? undefined : { lineHeight: 28 }}>{v.verse} </Text>
                   {v.text}
                 </Text>
               </Pressable>

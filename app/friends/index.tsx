@@ -57,7 +57,7 @@ export default function FriendsScreen() {
   const shell = (body: React.ReactNode) => (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
       {header}
-      <ScrollView
+      <ScrollView automaticallyAdjustKeyboardInsets
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }}
       >

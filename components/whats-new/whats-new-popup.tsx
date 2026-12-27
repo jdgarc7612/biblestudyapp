@@ -1,7 +1,8 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { usePathname, useRouter, type Href } from "expo-router";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { Modal, Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
+import { Modal } from "../duo-modal";
 
 import { getAiConsentState, subscribeAiConsent } from "../../lib/ai-consent";
 import { homeScreenTipKind } from "../../lib/push";

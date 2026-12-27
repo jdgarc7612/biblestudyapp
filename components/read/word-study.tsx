@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Platform, Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
@@ -98,7 +98,13 @@ export function WordStudy(props: Props) {
         <Text style={{ fontFamily: serifFont }} className="text-[17px] leading-8 text-gray-800 dark:text-gray-200">
           {verses.map((v) => (
             <Text key={v.verse}>
-              {multi ? <Text className="text-xs font-bold text-brand-earth">{v.verse} </Text> : null}
+              {/* On native the number's lineHeight matches the passage: iOS takes the whole paragraph's line height from its first
+                  run, so a smaller one on verse 1's number squeezed every line of a long passage. */}
+              {multi ? (
+                <Text className="text-xs font-bold text-brand-earth" style={Platform.OS === "web" ? undefined : { lineHeight: 32 }}>
+                  {v.verse}{" "}
+                </Text>
+              ) : null}
               {v.words.map((w, i) => {
                 const active = selected?.word === w;
                 const tappable = w.strongs > 0;

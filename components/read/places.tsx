@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
-import { ActivityIndicator, LayoutAnimation, Modal, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { ActivityIndicator, LayoutAnimation, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { Modal } from "../duo-modal";
 import { Image } from "expo-image";
+import { SvgXml } from "react-native-svg";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
 
@@ -187,7 +189,10 @@ function MapFrame({
 }) {
   const [width, setWidth] = useState(0);
   const height = width / aspect;
-  const uri = useMemo(() => svgDataUri(basemapSvg(base, view, dark)), [base, view, dark]);
+  const svg = useMemo(() => basemapSvg(base, view, dark), [base, view, dark]);
+  // The web draws the map as an image. iOS can't load an SVG data URI (its URL parser rejects the
+  // spaces in the path data), which left only the labels, so native draws the same SVG directly.
+  const uri = useMemo(() => (Platform.OS === "web" ? svgDataUri(svg) : null), [svg]);
   const colors = dark ? MAP_COLORS.dark : MAP_COLORS.light;
   return (
     <View
@@ -199,7 +204,11 @@ function MapFrame({
       style={{ width: "100%", aspectRatio: aspect, backgroundColor: colors.sea, borderWidth: 1, borderColor: `${EARTH}33` }}
       key={map}
     >
-      <Image source={{ uri }} style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }} contentFit="fill" />
+      {uri ? (
+        <Image source={{ uri }} style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0 }} contentFit="fill" />
+      ) : width > 0 ? (
+        <SvgXml xml={svg} width={width} height={height} style={{ position: "absolute", left: 0, top: 0 }} />
+      ) : null}
       <View style={{ position: "absolute", left: 0, top: 0, right: 0, bottom: 0, pointerEvents: "none" }}>
         {width > 0
           ? lay.dots.map((d, i) => (

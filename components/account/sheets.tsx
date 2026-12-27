@@ -1,4 +1,5 @@
-import { ActivityIndicator, Modal, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { Modal } from "../duo-modal";
 
 /** Asked before an account is deleted for good. */
 export function ConfirmDeleteSheet({

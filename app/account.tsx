@@ -167,7 +167,7 @@ export default function AccountScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
       <ScreenTitle title="Account and privacy" back={<BackButton fallback="/profile" className="p-1 mr-1" />} />
-      <ScrollView
+      <ScrollView automaticallyAdjustKeyboardInsets
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 20, paddingBottom: 56, maxWidth: 720, width: "100%", alignSelf: "center" }}
         keyboardShouldPersistTaps="handled"
       >
