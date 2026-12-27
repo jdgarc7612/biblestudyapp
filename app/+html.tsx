@@ -1,4 +1,4 @@
-import { ScrollViewStyleReset } from "expo-router/html";
+import { ScrollViewStyleReset, useServerDocumentContext } from "expo-router/html";
 import type { PropsWithChildren } from "react";
 
 import { DUO_HEAD_SCRIPT, DUO_HEAD_STYLE } from "../lib/duo";
@@ -10,8 +10,11 @@ import { DUO_HEAD_SCRIPT, DUO_HEAD_STYLE } from "../lib/duo";
 const pickLook = `(function(){try{var a="dark";var s=JSON.parse(localStorage.getItem("biblestudyapp-storage")||"null");if(s&&s.state&&s.state.appearance)a=s.state.appearance;if(a==="system")a=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";var d=a==="dark";var r=document.documentElement;if(d)r.classList.add("dark");r.style.colorScheme=d?"dark":"light";r.style.backgroundColor=d?"#111827":"#FFFFFF";var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#111827":"#FFFFFF");}catch(e){}})();`;
 
 export default function Root({ children }: PropsWithChildren) {
+  // Expo Router 58 passes the page's styles, fonts and JavaScript in these. Without them the
+  // exported page never loads its code and stays on the loading spinner.
+  const { htmlAttributes, bodyAttributes, headNodes, bodyNodes } = useServerDocumentContext();
   return (
-    <html lang="en">
+    <html lang="en" {...htmlAttributes}>
       <head>
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
@@ -29,8 +32,12 @@ export default function Root({ children }: PropsWithChildren) {
         <script dangerouslySetInnerHTML={{ __html: DUO_HEAD_SCRIPT }} />
         <style dangerouslySetInnerHTML={{ __html: DUO_HEAD_STYLE }} />
         <ScrollViewStyleReset />
+        {headNodes}
       </head>
-      <body>{children}</body>
+      <body {...bodyAttributes}>
+        {children}
+        {bodyNodes}
+      </body>
     </html>
   );
 }
