@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Modal, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { Modal } from "../duo-modal";
 import type { ScrollViewInstance } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 

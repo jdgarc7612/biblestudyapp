@@ -1831,7 +1831,7 @@ function BarAction({
     >
       <View
         className={`w-full items-center justify-center rounded-xl ${filled ? "" : "bg-[#F4F5F7] dark:bg-[#1C2433]"}`}
-        style={{ height: 40, maxWidth: 56, backgroundColor: filled ? color : undefined }}
+        style={{ height: 40, maxWidth: 56, ...(filled ? { backgroundColor: color } : null) }}
       >
         <Ionicons name={icon} size={19} color={filled ? "#FFFFFF" : color} />
         {dot || swatch ? (

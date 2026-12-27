@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { ActivityIndicator, LayoutAnimation, Modal, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { ActivityIndicator, LayoutAnimation, Platform, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { Modal } from "../duo-modal";
 import { Image } from "expo-image";
 import { SvgXml } from "react-native-svg";
 import Ionicons from "@expo/vector-icons/Ionicons";

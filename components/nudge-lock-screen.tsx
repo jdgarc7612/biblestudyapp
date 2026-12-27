@@ -1,5 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Modal, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
+import { Modal } from "./duo-modal";
 
 import { answerNudgeLockScreen, useNudgeLockScreenOpen } from "../lib/nudge-lock-screen";
 

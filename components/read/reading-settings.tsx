@@ -1,4 +1,5 @@
-import { ActivityIndicator, Modal, Pressable, ScrollView, Switch, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, Switch, Text, View } from "react-native";
+import { Modal } from "../duo-modal";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
 
@@ -59,7 +60,7 @@ export function ReadingSettingsSheet({
           >
             <Text
               numberOfLines={3}
-              style={{ fontFamily: readingFont.fontFamily, fontSize: size.fontSize, lineHeight: size.lineHeight, color: colors?.text }}
+              style={{ fontFamily: readingFont.fontFamily, fontSize: size.fontSize, lineHeight: size.lineHeight, ...(colors ? { color: colors.text } : null) }}
               className={colors ? "" : "text-gray-900 dark:text-gray-100"}
             >
               <Text style={{ fontSize: Math.round(size.fontSize * 0.67), fontWeight: "700", color: colors?.accent ?? EARTH }}>
@@ -195,7 +196,7 @@ export function ReadingSettingsSheet({
                     style={swatch ? { backgroundColor: swatch.background, borderWidth: 1, borderColor: `${swatch.accent}55` } : undefined}
                   >
                     {isOwned ? (
-                      <Text style={{ fontFamily: serifFont, fontSize: 15, color: swatch?.text }} className={swatch ? "" : "text-gray-900 dark:text-gray-100"}>
+                      <Text style={{ fontFamily: serifFont, fontSize: 15, ...(swatch ? { color: swatch.text } : null) }} className={swatch ? "" : "text-gray-900 dark:text-gray-100"}>
                         Aa
                       </Text>
                     ) : (
