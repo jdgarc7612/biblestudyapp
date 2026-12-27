@@ -1,8 +1,9 @@
 import { Image } from "expo-image";
 import { useMemo } from "react";
-import { View } from "react-native";
+import { Platform, View } from "react-native";
+import { SvgXml } from "react-native-svg";
 
-import { badgeDataUri, MEDALLION } from "../../lib/badge-art";
+import { badgeDataUri, badgeSvg, MEDALLION } from "../../lib/badge-art";
 import { AREA_COLOR, tierMetal, type BadgeState } from "../../lib/badges";
 import { planCover } from "../../lib/plan-covers";
 
@@ -14,9 +15,8 @@ import { planCover } from "../../lib/plan-covers";
 export function BadgeArt({ badge, size }: { badge: BadgeState; size: number }) {
   const { def, tier, label } = badge;
   const cover = def.id.startsWith("study-") ? planCover(def.id.slice("study-".length)) : null;
-  const uri = useMemo(
-    () =>
-      badgeDataUri({
+  const opts = useMemo(
+    () => ({
         id: def.id,
         glyph: def.glyph,
         color: AREA_COLOR[def.area],
@@ -28,10 +28,19 @@ export function BadgeArt({ badge, size }: { badge: BadgeState; size: number }) {
       }),
     [def, tier, label, cover]
   );
+  // The web shows the SVG as an image; the iPhone app draws it directly, as with the Places map,
+  // since iOS's image loader can't be relied on for SVG (gradients, text) from a data URI.
+  const web = Platform.OS === "web";
+  const uri = useMemo(() => (web ? badgeDataUri(opts) : null), [web, opts]);
+  const xml = useMemo(() => (web ? null : badgeSvg(opts)), [web, opts]);
   const unit = size / 120;
   return (
     <View style={{ width: size, height: size * (140 / 120), opacity: tier === 0 ? 0.55 : 1 }}>
-      <Image source={{ uri }} style={{ width: size, height: (size * 140) / 120 }} contentFit="contain" accessible={false} />
+      {uri ? (
+        <Image source={{ uri }} style={{ width: size, height: (size * 140) / 120 }} contentFit="contain" accessible={false} />
+      ) : xml ? (
+        <SvgXml xml={xml} width={size} height={(size * 140) / 120} accessible={false} />
+      ) : null}
       {cover && tier > 0 ? (
         <Image
           source={cover}

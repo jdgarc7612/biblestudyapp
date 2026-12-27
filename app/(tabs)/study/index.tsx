@@ -65,7 +65,7 @@ export default function GrowScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
-      <ScrollView
+      <ScrollView automaticallyAdjustKeyboardInsets
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 40, maxWidth: 720, width: "100%", alignSelf: "center" }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"

@@ -232,7 +232,7 @@ export function PersonSheet({
       )}
 
       {step === "report" && (
-        <ScrollView keyboardShouldPersistTaps="handled">
+        <ScrollView automaticallyAdjustKeyboardInsets keyboardShouldPersistTaps="handled">
           <Text className="text-lg font-bold text-gray-900 dark:text-white mb-1">
             {report ? `Report this ${report.context === "checkin" ? "check-in" : report.context}` : `Report ${name}`}
           </Text>
