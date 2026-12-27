@@ -17,7 +17,14 @@ import { SafeAreaView } from "../components/safe-area-view";
 import { AppleButton } from "../components/account/apple-button";
 import { useColorScheme } from "../hooks/use-color-scheme";
 import { useGateView } from "../hooks/use-gate-view";
-import { rememberGivenName, sendEmailCode, useAccount, verifyEmailCode } from "../lib/auth/account";
+import {
+  REVIEW_EMAIL,
+  rememberGivenName,
+  sendEmailCode,
+  signInWithReviewPassword,
+  useAccount,
+  verifyEmailCode,
+} from "../lib/auth/account";
 import { isNativeAppleSignInAvailable, signInWithApple } from "../lib/auth/apple";
 import { signInWithProvider, SignInResult } from "../lib/auth/oauth";
 import { appleSignInEnabled, googleSignInEnabled, isAccountsConfigured } from "../lib/supabase";
@@ -32,7 +39,8 @@ export default function SignInScreen() {
   const dark = useColorScheme() === "dark";
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
-  const [step, setStep] = useState<"email" | "code">("email");
+  const [step, setStep] = useState<"email" | "code" | "password">("email");
+  const [password, setPassword] = useState("");
   const [busy, setBusy] = useState<null | "email" | "code" | "apple" | "google">(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -74,6 +82,13 @@ export default function SignInScreen() {
       return;
     }
     setError(null);
+    // App Review's account signs in with a password instead of an emailed code.
+    if (address === REVIEW_EMAIL) {
+      setEmail(address);
+      setPassword("");
+      setStep("password");
+      return;
+    }
     setBusy("email");
     const problem = await sendEmailCode(address);
     setBusy(null);
@@ -96,6 +111,18 @@ export default function SignInScreen() {
     setError(null);
     setBusy("code");
     const problem = await verifyEmailCode(email, token);
+    setBusy(null);
+    if (problem) setError(problem);
+  };
+
+  const signInWithPassword = async () => {
+    if (!password) {
+      setError("Enter the password.");
+      return;
+    }
+    setError(null);
+    setBusy("code");
+    const problem = await signInWithReviewPassword(email, password);
     setBusy(null);
     if (problem) setError(problem);
   };
@@ -197,6 +224,28 @@ export default function SignInScreen() {
                       ? "No password needed. This test is invite-only, so use the email you were invited at."
                       : "No password needed. We'll email you a short code, and a new account is made the first time."}
                   </Text>
+                </>
+              ) : step === "password" ? (
+                <>
+                  <TextInput
+                    value={password}
+                    onChangeText={setPassword}
+                    placeholder="Password"
+                    placeholderTextColor="#9CA3AF"
+                    secureTextEntry
+                    autoCapitalize="none"
+                    autoComplete="password"
+                    textContentType="password"
+                    returnKeyType="done"
+                    onSubmitEditing={signInWithPassword}
+                    className={inputClass}
+                  />
+                  <PrimaryButton label="Sign in" onPress={signInWithPassword} busy={busy === "code"} />
+                  <View className="flex-row mt-4">
+                    <Pressable onPress={() => setStep("email")} hitSlop={8}>
+                      <Text className="text-sm text-gray-500 dark:text-gray-400">Use a different email</Text>
+                    </Pressable>
+                  </View>
                 </>
               ) : (
                 <>
