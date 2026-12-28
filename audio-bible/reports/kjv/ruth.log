@@ -1,0 +1,12 @@
+Ruth: 4 chapters, 89 clips, 12982 characters, cost cap $0.63
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:0 take 1 flagged: too long (3.7s, expected about 1.1s); re-recording
+  1:3 take 1 flagged: wording differs (3 words); re-recording
+  1:21 take 1 flagged: repeated "been the one who has"; added "the lord has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has been the one who has"; re-recording
+  2:0 take 1 flagged: too long (4.1s, expected about 1.1s); re-recording
+  [5 min] 40/89 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:12 take 1 flagged: repeated "howbeit there is a kinsman nearer than i"; added "kinsman howbeit there is a"; re-recording
+  4:18 take 1 flagged: repeated "feres"; re-recording
+  [10 min] 84/89 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:18 take 2 flagged: repeated "feres"; re-recording
+Ruth: done. 15.0 min of audio, 7 re-recordings, 1 verses still flagged, about $0.23
