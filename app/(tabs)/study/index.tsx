@@ -11,6 +11,7 @@ import { MemoryPanel } from "../../../components/study/memory-panel";
 import { nextCheckIn } from "../../../lib/journal";
 import { dueStep } from "../../../lib/nudges";
 import { reviewNudgeCount } from "../../../lib/memory";
+import { useEffectiveStudyProgress } from "../../../lib/couple-study";
 import { useAppStore } from "../../../store/useAppStore";
 import { BackButton } from "../../../components/back-button";
 import { serifTitle } from "../../../constants/fonts";
@@ -48,8 +49,7 @@ export default function GrowScreen() {
     router.setParams({ section: next });
   };
 
-  const activePlanId = useAppStore((s) => s.activePlanId);
-  const planProgress = useAppStore((s) => s.planProgress);
+  const { activePlanId, progress: planProgress } = useEffectiveStudyProgress();
   const prayers = useAppStore((s) => s.prayerRequests);
   const walkSteps = useAppStore((s) => s.walkSteps);
   const liveItSteps = useAppStore((s) => s.liveItSteps);

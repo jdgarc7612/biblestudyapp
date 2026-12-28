@@ -31,7 +31,7 @@ import { liveStreak } from "../../lib/journey";
 import { listPrayers } from "../../lib/journal";
 import { PrayerCheckIn } from "../../components/home/prayer-check-in";
 import { buildReviewQueue, closestToForgetting, deckSummary } from "../../lib/memory";
-import { finishedADayOn, getPlan, nextDay, readingsLabel, type StudyPlan } from "../../lib/plans";
+import { finishedADayOn, getPlan, isWeeklyPlan, nextDay, planLengthLabel, planUnitTitle, readingsLabel, weeklyConnectionSuggestion, type StudyPlan } from "../../lib/plans";
 import { getVerseOfTheDay } from "../../lib/verse-of-the-day";
 import { useAppStore } from "../../store/useAppStore";
 import { WhyNote } from "../../components/ui/why-note";
@@ -41,6 +41,8 @@ import { HomeNudges } from "../../components/home/home-nudges";
 import { HomeStudyArt } from "../../components/home/study-art";
 import { TodayVerseRow } from "../../components/home/today-verse";
 import { useAccount } from "../../lib/auth/account";
+import { useEffectiveStudyProgress, useCoupleStudy } from "../../lib/couple-study";
+import { COUPLE_PLAN_ID } from "../../lib/couple-weekly";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -89,8 +91,9 @@ function HomeContent({ dateKey }: { dateKey: string }) {
   const memoryDeck = useAppStore((s) => s.memoryDeck);
   const prayerRequests = useAppStore((s) => s.prayerRequests);
   const journalEntries = useAppStore((s) => s.journalEntries);
-  const activePlanId = useAppStore((s) => s.activePlanId);
-  const planProgress = useAppStore((s) => s.planProgress);
+  const { activePlanId, progress: planProgress } = useEffectiveStudyProgress();
+  const coupleState = useCoupleStudy();
+  const coupled = coupleState.pair;
   const homeGoal = useAppStore((s) => s.homeGoal);
   const goal: HomeGoal | null = isHomeGoal(homeGoal) ? homeGoal : null;
 
@@ -144,8 +147,8 @@ function HomeContent({ dateKey }: { dateKey: string }) {
       params: { book, chapter: String(chapter), ...(verse && verse > 1 ? { at: String(verse) } : {}) },
     });
   };
-  const openPlan = (plan: StudyPlan, day?: number | null) =>
-    router.push({ pathname: "/study/plans/[id]", params: { id: plan.id, ...(day ? { day: String(day) } : {}) } });
+  const openPlan = (plan: StudyPlan, day?: number | null, connection?: number) =>
+    router.push({ pathname: "/study/plans/[id]", params: { id: plan.id, ...(day ? { day: String(day) } : {}), ...(connection ? { connection: String(connection) } : {}) } });
 
   // The main card: the goal decides it. Read and memorize keep to their goal; the study goals
   // follow a guided study. Without a goal, a study you're following, else your reading.
@@ -174,7 +177,32 @@ function HomeContent({ dateKey }: { dateKey: string }) {
     const next = nextDay(plan, progress) ?? plan.days.length;
     const doneToday = finishedADayOn(progress, dateKey);
     const bar = done / plan.days.length;
-    if (doneToday) {
+    if (isWeeklyPlan(plan)) {
+      const week = plan.days[next - 1];
+      const connection = weeklyConnectionSuggestion(plan, progress, dateKey)!;
+      const betweenStudies = connection.week !== next && !!progress?.done[connection.week];
+      const openConnection = () => openPlan(plan, connection.week, connection.day);
+      card = (
+        <MainCard
+          heading={heading}
+          studyId={plan.id}
+          onChange={() => router.push("/goal")}
+          goalSet={!!goal}
+          title={betweenStudies ? plan.days[connection.week - 1].daily[connection.day - 1].title : week.title}
+          what={betweenStudies
+            ? `You've completed Week ${connection.week}. If you have five minutes together, try an optional daily conversation.`
+            : `Read ${readingsLabel(week.readings)}, reflect together, and make time for one another.`}
+          progress={betweenStudies ? `Week ${connection.week} · Day ${connection.day} · ${plan.title}` : `Week ${next} of ${plan.days.length} · ${plan.title}`}
+          bar={bar}
+          cta={betweenStudies ? "Daily connection · optional" : `Open Week ${next}`}
+          onCta={betweenStudies ? openConnection : () => openPlan(plan, next)}
+          secondary={betweenStudies
+            ? { label: `Open Week ${next} whenever ready`, onPress: () => openPlan(plan, next), icon: "book-outline" }
+            : { label: "Daily connection · optional", onPress: openConnection }}
+          why="Grow closer through a weekly Scripture study and a brief, optional daily conversation."
+        />
+      );
+    } else if (doneToday) {
       // Today's day is done: the next step is writing about it, until tomorrow's day opens.
       const doneDayNumber = Math.max(
         ...Object.entries(progress!.done).filter(([, d]) => d === dateKey).map(([n]) => Number(n)),
@@ -342,8 +370,8 @@ function HomeContent({ dateKey }: { dateKey: string }) {
       icon: "map",
       color: "blue",
       title: "Guided study",
-      sub: activePlan && activeNext ? `Day ${activeNext} of ${activePlan.days.length}` : "Pick a study",
-      onPress: () => (activePlan ? openPlan(activePlan, activeNext) : router.push(growHref("studies"))),
+      sub: activePlan && activeNext ? `${planUnitTitle(activePlan)} ${activeNext} of ${activePlan.days.length}` : "Pick a study",
+      onPress: () => (activePlan ? openPlan(activePlan, isWeeklyPlan(activePlan) ? null : activeNext) : router.push(growHref("studies"))),
     },
     memory: {
       icon: "albums",
@@ -422,6 +450,26 @@ function HomeContent({ dateKey }: { dateKey: string }) {
           <RestoreStreakCard today={dateKey} />
 
           {card}
+          {coupleState.hadLinked && !coupled && getPlan(COUPLE_PLAN_ID) && (
+            <Pressable accessibilityRole="button" onPress={() => openPlan(getPlan(COUPLE_PLAN_ID)!)} className="mt-4 rounded-3xl border border-brand-earth/30 bg-brand-earth/10 px-4 py-4 active:opacity-70 flex-row items-center">
+              <Ionicons name="heart-outline" size={20} color="#C19A6B" />
+              <View className="flex-1 ml-3">
+                <Text className="text-[15px] font-semibold text-gray-900 dark:text-gray-100">Rooted Together</Text>
+                <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300">Reconnect to view your shared study progress.</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color="#C19A6B" />
+            </Pressable>
+          )}
+          {coupled?.status === "pending" && !coupled.is_inviter && getPlan(COUPLE_PLAN_ID) && (
+            <Pressable accessibilityRole="button" onPress={() => openPlan(getPlan(COUPLE_PLAN_ID)!)} className="mt-4 rounded-3xl border border-brand-earth/30 bg-brand-earth/10 px-4 py-4 active:opacity-70 flex-row items-center">
+              <Ionicons name="heart-outline" size={20} color="#C19A6B" />
+              <View className="flex-1 ml-3">
+                <Text className="text-[15px] font-semibold text-gray-900 dark:text-gray-100">Rooted Together invitation</Text>
+                <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300">Open the study to review and respond privately.</Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color="#C19A6B" />
+            </Pressable>
+          )}
 
           <HomeCircleCard />
 
@@ -587,6 +635,7 @@ function MainCard(props: {
   cta: string;
   onCta: () => void;
   why: string;
+  secondary?: { label: string; onPress: () => void; icon?: keyof typeof Ionicons.glyphMap };
 }) {
   const pct = `${Math.round(Math.min(1, Math.max(0.04, props.bar)) * 100)}%` as const;
   return (
@@ -607,11 +656,17 @@ function MainCard(props: {
       <Pressable
         onPress={props.onCta}
         accessibilityRole="button"
-        className="mt-3.5 h-12 rounded-xl items-center justify-center active:opacity-80"
+        className={`mt-3.5 ${props.secondary ? "min-h-[48px] py-3 px-2" : "h-12"} rounded-xl items-center justify-center active:opacity-80`}
         style={{ backgroundColor: BLUE }}
       >
         <Text className="text-[15px] font-semibold text-white">{props.cta}</Text>
       </Pressable>
+      {props.secondary && (
+        <Pressable onPress={props.secondary.onPress} accessibilityRole="button" className="min-h-[44px] mt-2 flex-row items-center justify-center rounded-xl border border-brand-earth/30 active:opacity-70">
+          <Ionicons name={props.secondary.icon ?? "chatbubbles-outline"} size={16} color={EARTH} />
+          <Text className="text-[14px] font-semibold text-gray-800 dark:text-gray-200 ml-2">{props.secondary.label}</Text>
+        </Pressable>
+      )}
       <WhyNote divider>{props.why}</WhyNote>
     </CardShell>
   );
@@ -641,15 +696,15 @@ function FinishedCard({
       </Text>
       <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300 mt-1.5">
         {next.length
-          ? `${plural(plan.days.length, "day")} done. Here's what fits your goal next.`
-          : `${plural(plan.days.length, "day")} done. You've finished every guided study for this goal.`}
+          ? `${planLengthLabel(plan)} done. Here's what fits your goal next.`
+          : `${planLengthLabel(plan)} done. You've finished every guided study for this goal.`}
       </Text>
       {next.map((p, i) => (
         <Pressable
           key={p.id}
           onPress={() => onOpen(p)}
           accessibilityRole="button"
-          accessibilityLabel={`${p.title}, ${plural(p.days.length, "day")}`}
+          accessibilityLabel={`${p.title}, ${planLengthLabel(p)}`}
           className={`flex-row items-center rounded-2xl px-3.5 py-3 active:opacity-80 ${
             i === 0 ? "mt-3.5 bg-white dark:bg-[#263043]" : "mt-2 bg-white/60 dark:bg-[#263043]/60"
           }`}
@@ -658,7 +713,7 @@ function FinishedCard({
           <View className="flex-1">
             <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">{p.title}</Text>
             <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5" numberOfLines={1}>
-              {plural(p.days.length, "day")} · {p.tag}
+              {planLengthLabel(p)} · {p.tag}
             </Text>
           </View>
           <Ionicons name="chevron-forward" size={16} color="#9CA3AF" />

@@ -11,6 +11,7 @@ import { removeAllMyPhotos } from "../avatar";
 import { getSupabase } from "../supabase";
 import { flushSync, setSyncUser, startSync } from "../sync";
 import { scopeLiveItAccount } from "../nudges";
+import { scopeWeeklyCommitments } from "../couple-weekly";
 
 export interface AccountUser {
   id: string;
@@ -91,8 +92,9 @@ export function initAccount() {
     const scopeProgress = () => {
       if (revision !== authRevision) return;
       useAppStore.getState().scopeStreakCelebrations(u?.id ?? null);
-      const reScope = scopeLiveItAccount(useAppStore.getState(), u?.id ?? null);
-      if (reScope) useAppStore.setState(reScope);
+      const state = useAppStore.getState();
+      const reScope = scopeLiveItAccount(state, u?.id ?? null);
+      if (reScope) useAppStore.setState({ ...reScope, planAnswers: scopeWeeklyCommitments(state.planAnswers, state.liveItOwnerId, u?.id ?? null) });
     };
     if (useAppStore.persist.hasHydrated()) scopeProgress();
     else {

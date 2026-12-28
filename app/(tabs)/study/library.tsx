@@ -8,14 +8,15 @@ import { GrowList, GrowRow } from "../../../components/grow/ui";
 import { PlanCover } from "../../../components/plans/plan-cover";
 import { SafeAreaView } from "../../../components/safe-area-view";
 import { serifTitle } from "../../../constants/fonts";
+import { planLengthLabel } from "../../../lib/plans";
 import { catalogStudyStatus, findStudies } from "../../../lib/study-library";
+import { useEffectiveStudyProgress } from "../../../lib/couple-study";
 import { useAppStore } from "../../../store/useAppStore";
 
 export default function StudyLibraryScreen() {
   const router = useRouter();
   const [query, setQuery] = useState("");
-  const activePlanId = useAppStore((s) => s.activePlanId);
-  const progress = useAppStore((s) => s.planProgress);
+  const { activePlanId, progress } = useEffectiveStudyProgress();
   const saved = useAppStore((s) => s.savedPlans);
   const plans = findStudies(query);
 
@@ -66,7 +67,7 @@ export default function StudyLibraryScreen() {
                   key={plan.id}
                   art={<PlanCover plan={plan} rounded={9} style={{ width: 54, height: 54, marginRight: 12 }} />}
                   title={plan.title}
-                  sub={`${plan.days.length} days · ${status ?? plan.tag}`}
+                  sub={`${planLengthLabel(plan)} · ${status ?? plan.tag}`}
                   onPress={() => router.push({ pathname: "/study/plans/[id]", params: { id: plan.id } })}
                 />
               );

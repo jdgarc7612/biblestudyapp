@@ -1,9 +1,9 @@
 /**
- * Illustrated cover art for each guided study, keyed by plan id. The pictures are drawn in code
+ * Illustrated cover art for each guided study, keyed by plan id. Most pictures are drawn in code
  * by scripts/study-covers/scenes.py and saved as JPGs, so they need no network or new package.
  *
  * To add one for a new study: add a scene to SCENES in scenes.py, render it (see that file's
- * notes), then add a line here. A study without a line falls back to its icon.
+ * notes), then add a line here. Original editorial artwork can also be bundled here. A study without a line falls back to its icon.
  */
 // Each value is a bundled image (require returns its asset number).
 const COVERS: Record<string, number> = {
@@ -20,6 +20,7 @@ const COVERS: Record<string, number> = {
   "peace-anxious-hearts": require("../assets/study-covers/peace-anxious-hearts.jpg"),
   "forgiven-forgiving": require("../assets/study-covers/forgiven-forgiving.jpg"),
   "who-god-says": require("../assets/study-covers/who-god-says.jpg"),
+  "rooted-together": require("../assets/study-covers/rooted-together.jpg"),
   "big-questions": require("../assets/study-covers/big-questions.jpg"),
 };
 
@@ -38,6 +39,7 @@ const COVER_LABELS: Record<string, string> = {
   "peace-anxious-hearts": "A small boat on a stormy sea",
   "forgiven-forgiving": "A house with a lit window at dusk",
   "who-god-says": "Stars over desert dunes",
+  "rooted-together": "Two sculptural olive trees with intertwined roots on dark slate",
   "big-questions": "A traveler with a lamp where a path divides at dusk",
 };
 

@@ -3,7 +3,7 @@
  * when memory verses next fall due, the last day read, and the current guided study. Dates are
  * the person's local calendar dates. Counts and dates only: no verses, answers, notes or journal.
  */
-import { getPlan, nextDay } from "./plans";
+import { getPlan, isWeeklyPlan, nextDay } from "./plans";
 import { dueDateOf, isNewSrs } from "./srs";
 import type { MemoryCard } from "./memory";
 import type { PlanProgress } from "../store/useAppStore";
@@ -53,7 +53,9 @@ export function reminderFacts(s: FactsSource, timeZone: string = deviceTimeZone(
     const due = dueDateOf(card.srs);
     if (!memoryDue || due < memoryDue) memoryDue = due;
   }
-  const plan = getPlan(s.activePlanId);
+  // Existing server reminders are daily. Do not publish the weekly plan title or schedule.
+  const activePlan = getPlan(s.activePlanId);
+  const plan = isWeeklyPlan(activePlan) ? undefined : activePlan;
   const progress = plan ? s.planProgress[plan.id] : undefined;
   const next = plan ? nextDay(plan, progress) : null;
   const doneDates = progress ? Object.values(progress.done).sort() : [];

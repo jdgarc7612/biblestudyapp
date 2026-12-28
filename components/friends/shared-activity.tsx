@@ -6,7 +6,7 @@ import { Pressable, Text, View } from "react-native";
 import { serifFont } from "../../constants/fonts";
 import { formatReference, getBook, loadBook, parseVerseRangeId } from "../../lib/bible";
 import type { FeedItem } from "../../lib/friends";
-import { getPlan } from "../../lib/plans";
+import { getPlan, planUnitTitle } from "../../lib/plans";
 import { timeAgo } from "../../lib/together";
 import { highlightSwatch } from "../../lib/verse-marks";
 import { useAppStore } from "../../store/useAppStore";
@@ -26,8 +26,9 @@ export function describe(item: Item): string {
   if (item.kind === "highlight") return `highlighted ${referenceOf(item.ref)?.label ?? "a verse"}`;
   if (item.kind === "memory_verse") return `is memorizing ${referenceOf(item.ref)?.label ?? "a verse"}`;
   const [planId, day] = item.ref.split("/");
-  const title = getPlan(planId)?.title ?? "a guided study";
-  return item.kind === "plan_done" ? `finished ${title}` : `finished Day ${day} of ${title}`;
+  const plan = getPlan(planId);
+  const title = plan?.title ?? "a guided study";
+  return item.kind === "plan_done" ? `finished ${title}` : `finished ${planUnitTitle(plan)} ${day} of ${title}`;
 }
 
 /** The same on its own line: "Highlighted John 3:16". */

@@ -25,7 +25,7 @@ import {
   type GroupDetail,
   type GroupMember,
 } from "../../lib/friends";
-import type { StudyPlan } from "../../lib/plans";
+import { planUnit, isWeeklyPlan, type StudyPlan } from "../../lib/plans";
 import { shareText, webAppUrl } from "../../lib/share";
 import { isAccountsConfigured } from "../../lib/supabase";
 import { groupInviteMessage, groupJoinPath, memberProgressLabel, NUDGE_KINDS, NUDGES, personShort, timeAgo, type NudgeKind, type Person } from "../../lib/together";
@@ -65,7 +65,7 @@ export function TogetherCard({ plan }: { plan: StudyPlan }) {
           className="flex-row items-center justify-center rounded-2xl py-3 mt-2.5 border border-brand-blue/25 active:opacity-70"
         >
           <Ionicons name="people-outline" size={16} color={BLUE} />
-          <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">Do this with a friend</Text>
+          <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">{isWeeklyPlan(plan) ? "Invite someone (optional)" : "Do this with a friend"}</Text>
         </Pressable>
         <InviteSheet plan={plan} visible={inviting} onClose={() => setInviting(false)} signedIn={!!user} />
       </>
@@ -85,7 +85,7 @@ export function TogetherCard({ plan }: { plan: StudyPlan }) {
         <ActivityIndicator color={BLUE} style={{ paddingVertical: 16 }} />
       ) : (
         <>
-          <Members detail={detail} total={plan.days.length} />
+          <Members detail={detail} total={plan.days.length} unit={planUnit(plan)} />
           <Prayers detail={detail} />
           <LeaveGroup groupId={detail.id} />
         </>
@@ -95,7 +95,7 @@ export function TogetherCard({ plan }: { plan: StudyPlan }) {
   );
 }
 
-function Members({ detail, total }: { detail: GroupDetail; total: number }) {
+function Members({ detail, total, unit }: { detail: GroupDetail; total: number; unit: "day" | "week" }) {
   const [nudgeFor, setNudgeFor] = useState<GroupMember | null>(null);
   const [menuFor, setMenuFor] = useState<GroupMember | null>(null);
   const ordered = [...detail.members].sort((a, b) => Number(b.is_me) - Number(a.is_me) || b.done_days.length - a.done_days.length);
@@ -112,7 +112,7 @@ function Members({ detail, total }: { detail: GroupDetail; total: number }) {
                 {m.is_me ? "You" : personShort(m)}
               </Text>
               <Text className="text-xs text-gray-500 dark:text-gray-400">
-                {m.status === "invited" ? "Invited" : memberProgressLabel(m.done_days, m.total_days ?? total)}
+                {m.status === "invited" ? "Invited" : memberProgressLabel(m.done_days, m.total_days ?? total, unit)}
               </Text>
               {m.status === "joined" && (
                 <View className="h-1 rounded-full bg-gray-100 dark:bg-gray-800 mt-1.5 overflow-hidden">
@@ -394,7 +394,7 @@ function InviteSheet({ plan, visible, onClose, signedIn }: { plan: StudyPlan; vi
       setError(g.error);
       return;
     }
-    const result = await shareText(groupInviteMessage(plan.title, webAppUrl(groupJoinPath(g.data.invite_code))));
+    const result = await shareText(groupInviteMessage(plan.title, webAppUrl(groupJoinPath(g.data.invite_code)), planUnit(plan)));
     setBusy(null);
     if (result === "copied") setDone("Link copied. Paste it in a text to anyone.");
     else if (result === "failed") setError("Couldn't share the link just now.");
@@ -425,7 +425,7 @@ function InviteSheet({ plan, visible, onClose, signedIn }: { plan: StudyPlan; vi
     body = (
       <>
         <Text className="text-[15px] leading-6 text-gray-600 dark:text-gray-300 mt-1 mb-3">
-          Read the same passage each day, see each other&apos;s progress, and share answers and prayer requests if you want to.
+          Read the same passage each {planUnit(plan)}, see each other&apos;s progress, and share answers and prayer requests if you want to.
         </Text>
         {friends.length === 0 ? (
           <View className="rounded-2xl bg-gray-50 dark:bg-gray-800 px-4 py-4">
@@ -514,7 +514,7 @@ function Primary({ label, onPress, disabled, busy }: { label: string; onPress: (
  * Under one question, when you're studying with others: a switch to share your answer with the
  * group, and what others shared. Answers stay private unless you share them.
  */
-export function GroupAnswers({ planId, day, question, answerId }: { planId: string; day: number; question: number; answerId: string }) {
+export function GroupAnswers({ planId, day, question, answerId, snapshotOnly = false }: { planId: string; day: number; question: number; answerId: string; snapshotOnly?: boolean }) {
   const { detail } = useGroup(planId);
   const saved = useAppStore((s) => s.planAnswers[answerId]?.text ?? "");
   const [busy, setBusy] = useState(false);
@@ -527,27 +527,28 @@ export function GroupAnswers({ planId, day, question, answerId }: { planId: stri
   const theirs = here.filter((a) => a.user_id !== me?.user_id);
   const othersJoined = !!detail?.members.some((m) => !m.is_me && m.status === "joined");
 
-  // Once shared, edits follow a moment after you stop typing; clearing the answer un-shares it.
+  // Daily-plan sharing follows edits as before. Sensitive weekly notes require an explicit
+  // share/update or stop-sharing action; never publish edits or clear a shared copy on hydration.
   useEffect(() => {
-    if (!detail || !mine || saved.trim() === mine.text) return;
+    if (snapshotOnly || !detail || !mine || saved.trim() === mine.text) return;
     const timer = setTimeout(() => void shareAnswer(detail.id, day, question, saved.trim()), 1500);
     return () => clearTimeout(timer);
-  }, [detail, mine, saved, day, question]);
+  }, [detail, mine, saved, day, question, snapshotOnly]);
 
   if (!detail || !me || (!othersJoined && !mine)) return null;
 
-  const toggle = async () => {
+  const publish = async (text: string) => {
     setBusy(true);
     setError(null);
-    const r = await shareAnswer(detail.id, day, question, mine ? "" : saved.trim());
+    const r = await shareAnswer(detail.id, day, question, text);
     setBusy(false);
     if (r.error) setError(r.error);
   };
 
   return (
     <View className="mt-2">
-      {!!saved.trim() && (
-        <Pressable onPress={toggle} disabled={busy} accessibilityRole="switch" accessibilityState={{ checked: !!mine }} className="flex-row items-center self-start active:opacity-60">
+      {(!!saved.trim() || !!mine) && (
+        <Pressable onPress={() => void publish(mine ? "" : saved.trim())} disabled={busy} accessibilityRole="switch" accessibilityState={{ checked: !!mine }} className="flex-row items-center self-start active:opacity-60">
           {busy ? (
             <ActivityIndicator size="small" color={BLUE} />
           ) : (
@@ -556,6 +557,11 @@ export function GroupAnswers({ planId, day, question, answerId }: { planId: stri
           <Text className={`text-xs font-semibold ml-1 ${mine ? "text-brand-earth" : "text-gray-500 dark:text-gray-400"}`}>
             {mine ? "Shared with your group · Stop sharing" : "Share with your group"}
           </Text>
+        </Pressable>
+      )}
+      {snapshotOnly && mine && !!saved.trim() && mine.text !== saved.trim() && (
+        <Pressable onPress={() => void publish(saved.trim())} disabled={busy} accessibilityRole="button" className="min-h-[44px] self-start justify-center active:opacity-60">
+          <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">Update shared answer</Text>
         </Pressable>
       )}
       <Notice text={error} />

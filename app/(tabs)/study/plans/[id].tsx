@@ -1,11 +1,13 @@
 import { Redirect, useLocalSearchParams, useRouter } from "expo-router";
-import { useEffect, useRef, useState } from "react";
-import { LayoutAnimation, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from "react-native";
+import { useRef, useState } from "react";
+import { LayoutAnimation, Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 import type { ScrollViewInstance } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "../../../../components/safe-area-view";
 
 import { GroupAnswers, TogetherCard, useStudyingTogether } from "../../../../components/friends/together";
+import { AnswerBox } from "../../../../components/plans/answer-box";
+import { WeeklyPlanScreen } from "../../../../components/plans/weekly-plan-screen";
 import { PlanHero } from "../../../../components/plans/plan-cover";
 import { PlanProgressBar } from "../../../../components/plans/progress-bar";
 import { ReadingText } from "../../../../components/plans/reading-text";
@@ -16,6 +18,7 @@ import {
   doneDays,
   getPlan,
   isDayOpen,
+  isWeeklyPlan,
   nextDay,
   planAnswerId,
   readingsLabel,
@@ -42,6 +45,14 @@ export async function generateStaticParams(): Promise<{ id: string }[]> {
  * later, preview day 1); after, it's the day list with today's reading and questions.
  */
 export default function PlanScreen() {
+  const { id, day, connection } = useLocalSearchParams<{ id: string; day?: string; connection?: string }>();
+  const plan = getPlan(id);
+  if (!plan) return <Redirect href="/study" />;
+  if (isWeeklyPlan(plan)) return <WeeklyPlanScreen key={`${plan.id}:${day ?? ""}:${connection ?? ""}`} plan={plan} weekParam={day} connectionParam={connection} />;
+  return <DailyPlanScreen key={plan.id} />;
+}
+
+function DailyPlanScreen() {
   const router = useRouter();
   /** `day` opens that day (from My notes). */
   const { id, day: dayParam } = useLocalSearchParams<{ id: string; day?: string }>();
@@ -429,42 +440,6 @@ export default function PlanScreen() {
       {pane}
       </View>
     </SafeAreaView>
-  );
-}
-
-/** A private answer to one question. Saves as you type; it also shows in My notes. */
-function AnswerBox({ id }: { id: string }) {
-  const saved = useAppStore((s) => s.planAnswers[id]?.text ?? "");
-  const savePlanAnswer = useAppStore((s) => s.savePlanAnswer);
-  const [text, setText] = useState(saved);
-  const [height, setHeight] = useState(44);
-  const latest = useRef(text);
-  latest.current = text;
-
-  // Save a moment after typing stops, and whatever is left when the day closes.
-  useEffect(() => {
-    if (text === saved) return;
-    const timer = setTimeout(() => savePlanAnswer(id, text), 600);
-    return () => clearTimeout(timer);
-  }, [id, text, saved, savePlanAnswer]);
-  useEffect(() => () => savePlanAnswer(id, latest.current), [id, savePlanAnswer]);
-
-  return (
-    <View className="flex-row items-start rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 mt-2.5">
-      <TextInput
-        value={text}
-        onChangeText={setText}
-        onBlur={() => savePlanAnswer(id, text)}
-        placeholder="Write your answer"
-        placeholderTextColor="#9CA3AF"
-        multiline
-        onContentSizeChange={(e) => setHeight(e.nativeEvent.contentSize.height)}
-        style={{ fontFamily: serifFont, height: Math.max(44, height) }}
-        className="flex-1 py-2.5 text-[15px] leading-6 text-gray-900 dark:text-gray-100"
-        accessibilityLabel="Your answer, only you can see it"
-      />
-      <Ionicons name="lock-closed-outline" size={13} color="#9CA3AF" style={{ marginTop: 14, marginLeft: 6 }} />
-    </View>
   );
 }
 

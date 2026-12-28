@@ -5,9 +5,10 @@ import { Pressable, Text, View } from "react-native";
 import { serifTitle } from "../../constants/fonts";
 import { PlanCover } from "../plans/plan-cover";
 import { localDateString } from "../../lib/date";
-import { doneDays, getPlan, isDayOpen, nextDay, readingsLabel, type StudyPlan } from "../../lib/plans";
+import { doneDays, getPlan, isDayOpen, isWeeklyPlan, nextDay, planLengthLabel, planUnitTitle, readingsLabel, weeklyConnectionSuggestion, type StudyPlan } from "../../lib/plans";
 import { listStudies, methodInfo } from "../../lib/study-journal";
 import { STUDY_CATEGORIES, studyShelves, type StudyCategory } from "../../lib/study-library";
+import { useEffectiveStudyProgress } from "../../lib/couple-study";
 import { useAppStore } from "../../store/useAppStore";
 import { CARD, GrowChips, GrowList, GrowRow, RowPill, UpNextCard } from "./ui";
 
@@ -17,6 +18,7 @@ export function studyDayWaiting(activePlanId: string | null, planProgress: Recor
   if (!plan) return false;
   const progress = planProgress[plan.id];
   const next = nextDay(plan, progress);
+  if (isWeeklyPlan(plan)) return next !== null && weeklyConnectionSuggestion(plan, progress, localDateString())?.week === next;
   return next !== null && isDayOpen(plan, progress, next, localDateString());
 }
 
@@ -25,14 +27,13 @@ export function studyDayWaiting(activePlanId: string | null, planProgress: Recor
  */
 export function StudiesSection({ onYourStudies }: { onYourStudies: () => void }) {
   const router = useRouter();
-  const activePlanId = useAppStore((s) => s.activePlanId);
-  const planProgress = useAppStore((s) => s.planProgress);
+  const { activePlanId, progress: planProgress } = useEffectiveStudyProgress();
   const savedPlans = useAppStore((s) => s.savedPlans);
   const studyEntries = useAppStore((s) => s.studyEntries);
   const { active, inProgress, completed, saved, library } = studyShelves(activePlanId, planProgress, savedPlans);
 
-  const openPlan = (plan: StudyPlan, day?: number | null) =>
-    router.push({ pathname: "/study/plans/[id]", params: { id: plan.id, ...(day ? { day: String(day) } : {}) } });
+  const openPlan = (plan: StudyPlan, day?: number | null, connection?: number) =>
+    router.push({ pathname: "/study/plans/[id]", params: { id: plan.id, ...(day ? { day: String(day) } : {}), ...(connection ? { connection: String(connection) } : {}) } });
   const studyAny = () => router.push("/journal/entry");
 
   const studies = listStudies(studyEntries);
@@ -106,14 +107,14 @@ function StudyLibrary({
             <View key={plan.id} style={{ width: "50%", paddingHorizontal: 6, paddingBottom: 12 }}>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={`${plan.title}, ${plan.days.length} days, ${plan.tag}`}
+                accessibilityLabel={`${plan.title}, ${planLengthLabel(plan)}, ${plan.tag}`}
                 onPress={() => onOpen(plan)}
                 className={`${CARD} flex-1 overflow-hidden active:opacity-70`}
               >
                 <PlanCover plan={plan} rounded={0} style={{ aspectRatio: 16 / 9 }} />
                 <View className="px-3 py-3" style={{ gap: 4 }}>
                   <Text className="text-[14px] leading-5 font-semibold text-gray-900 dark:text-white">{plan.title}</Text>
-                  <Text className="text-[12px] leading-4 text-gray-600 dark:text-gray-300">{plan.days.length} days · {plan.tag}</Text>
+                  <Text className="text-[12px] leading-4 text-gray-600 dark:text-gray-300">{planLengthLabel(plan)} · {plan.tag}</Text>
                 </View>
               </Pressable>
             </View>
@@ -170,9 +171,10 @@ function PlanUpNext({
   onOpen,
 }: {
   plan: StudyPlan;
-  onOpen: (plan: StudyPlan, day?: number | null) => void;
+  onOpen: (plan: StudyPlan, day?: number | null, connection?: number) => void;
 }) {
-  const progress = useAppStore((s) => s.planProgress[plan.id]);
+  const { progress: planProgress } = useEffectiveStudyProgress();
+  const progress = planProgress[plan.id];
   const total = plan.days.length;
   const done = doneDays(progress).length;
   const next = nextDay(plan, progress);
@@ -180,6 +182,24 @@ function PlanUpNext({
   if (next === null) return null;
 
   const day = plan.days[next - 1];
+  if (isWeeklyPlan(plan)) {
+    const connection = weeklyConnectionSuggestion(plan, progress, localDateString())!;
+    const betweenStudies = connection.week !== next && !!progress?.done[connection.week];
+    const openConnection = () => onOpen(plan, connection.week, connection.day);
+    return (
+      <UpNextCard
+        stackActions
+        context={plan.title}
+        title={betweenStudies ? plan.days[connection.week - 1].daily[connection.day - 1].title : day.title}
+        line={betweenStudies ? `Week ${connection.week} complete · Day ${connection.day} connection` : `Week ${next} of ${total} · ${readingsLabel(day.readings)}`}
+        progress={done > 0 ? done / total : undefined}
+        action={betweenStudies ? "Daily connection · optional" : `Open Week ${next}`}
+        onAction={betweenStudies ? openConnection : () => onOpen(plan, next)}
+        link={betweenStudies ? `Open Week ${next} whenever ready` : "Daily connection · optional"}
+        onLink={betweenStudies ? () => onOpen(plan, next) : openConnection}
+      />
+    );
+  }
   const open = isDayOpen(plan, progress, next, localDateString());
   if (!open) {
     const last = next - 1;
@@ -227,7 +247,7 @@ function PlanList({
       {plans.map((p) => {
         const total = p.days.length;
         const next = nextDay(p, planProgress[p.id]);
-        const status = next === null ? "Finished" : label === "In progress" ? `Day ${next} of ${total}` : `${total} days`;
+        const status = next === null ? "Finished" : label === "In progress" ? `${planUnitTitle(p)} ${next} of ${total}` : planLengthLabel(p);
         return (
           <GrowRow
             key={p.id}

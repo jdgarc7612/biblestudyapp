@@ -62,6 +62,12 @@ test("shares study days finished today, and a finished study", () => {
   assert.deepEqual(planChanges(before as never, undone as never, () => 3, today), [{ kind: "plan_day", ref: "sotm/2", remove: true }]);
 });
 
+test("a study excluded from the public feed shares no completion or progress event", () => {
+  const today = "2026-12-02";
+  const after = { "rooted-together": { startedOn: today, done: { 1: today }, updatedAt: 1 } };
+  assert.deepEqual(planChanges({}, after, () => 1, today, (id) => id !== "rooted-together"), []);
+});
+
 test("shares memory verses added today only", () => {
   const cards = [
     { id: "john-3-16-16", dateAdded: "2026-12-02" },

@@ -1,3 +1,4 @@
+import { ROOTED_TOGETHER_PLAN } from "./rooted-together";
 import { BIG_QUESTIONS_PLAN } from "./plan-big-questions";
 
 /**
@@ -33,7 +34,11 @@ export interface StudyPlan {
   /** Who it suits, shown as a small tag. */
   tag: string;
   summary: string;
+  /** Additional discovery terms (public editorial metadata only). */
+  searchTerms?: string[];
   icon: "heart" | "flame" | "leaf" | "footsteps" | "sunny";
+  /** Existing plans default to daily. Weekly plans reuse the persisted session ordinals. */
+  cadence?: "daily" | "weekly";
   days: PlanDay[];
 }
 
@@ -874,4 +879,5 @@ export const STUDY_PLANS: StudyPlan[] = [
       },
     ],
   },
+  ...(ROOTED_TOGETHER_PLAN ? [ROOTED_TOGETHER_PLAN] : []),
 ];
