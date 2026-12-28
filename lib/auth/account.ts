@@ -127,6 +127,20 @@ export async function sendEmailCode(email: string): Promise<string | null> {
   return error ? friendly(error.message) : null;
 }
 
+/**
+ * Apple's App Review team signs in with a password, because they can't receive the emailed
+ * code. Only this one account has a password (set by Josh in the Supabase dashboard; it's never
+ * in the code), and it's on the invite list. Everyone else keeps signing in with a code.
+ */
+export const REVIEW_EMAIL = "appreview@omeora.com";
+
+export async function signInWithReviewPassword(email: string, password: string): Promise<string | null> {
+  const supabase = getSupabase();
+  if (!supabase) return "Sign-in isn't switched on yet.";
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  return error ? "That password didn't work." : null;
+}
+
 export async function verifyEmailCode(email: string, code: string): Promise<string | null> {
   const supabase = getSupabase();
   if (!supabase) return "Sign-in isn't switched on yet.";

@@ -1,4 +1,5 @@
-import { Modal, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
+import { Modal } from "../duo-modal";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import type { ThemeColors } from "../../lib/reading-prefs";

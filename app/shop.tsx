@@ -72,7 +72,7 @@ function ThemeSwatch({ theme, dark }: { theme: ReadingTheme; dark: boolean }) {
       style={colors ? { backgroundColor: colors.background } : undefined}
     >
       <Text
-        style={{ fontFamily: serifFont, color: colors?.text, fontSize: 20 }}
+        style={{ fontFamily: serifFont, fontSize: 20, ...(colors ? { color: colors.text } : null) }}
         className={colors ? "" : "text-gray-900 dark:text-gray-100"}
       >
         Aa

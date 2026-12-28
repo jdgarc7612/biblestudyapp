@@ -49,7 +49,7 @@ export default function AnswersScreen() {
         <Text className="text-sm text-gray-400 dark:text-gray-400">{all.length}</Text>
       </View>
 
-      <ScrollView
+      <ScrollView automaticallyAdjustKeyboardInsets
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 40 }}
         keyboardShouldPersistTaps="handled"
       >

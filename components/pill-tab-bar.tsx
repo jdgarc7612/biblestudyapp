@@ -1,9 +1,10 @@
-import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
+import type { BottomTabBarProps } from "expo-router/js-tabs";
 import { useEffect, useRef } from "react";
-import { Animated, Platform, Pressable, Text, View, useWindowDimensions } from "react-native";
+import { Animated, Platform, Text, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { PILL_HEIGHT, PILL_TOP_GAP, pillAreaHeight, pillBottomGap, useReaderChrome } from "../lib/reader-chrome";
+import { TabButton } from "./tab-button";
 
 const NATIVE = Platform.OS !== "web";
 
@@ -15,7 +16,8 @@ const NATIVE = Platform.OS !== "web";
 export function PillTabBar({
   state,
   descriptors,
-  navigation,
+  emitter,
+  navigateToTab,
   dark,
   colors,
   hidden = [],
@@ -86,31 +88,29 @@ export function PillTabBar({
           const color = focused ? colors.active : colors.inactive;
           const label = typeof options.title === "string" ? options.title : route.name;
           const onPress = () => {
-            const event = navigation.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
-            if (!focused && !event.defaultPrevented) navigation.navigate(route.name, route.params);
+            const event = emitter.emit({ type: "tabPress", target: route.key, canPreventDefault: true });
+            if (!focused && !event.defaultPrevented) navigateToTab(route.key);
           };
           return (
-            <Pressable
+            <TabButton
               key={route.key}
               onPress={onPress}
-              onLongPress={() => navigation.emit({ type: "tabLongPress", target: route.key })}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: focused }}
-              accessibilityLabel={options.tabBarAccessibilityLabel ?? label}
-              style={({ pressed }) => ({
+              onLongPress={() => emitter.emit({ type: "tabLongPress", target: route.key })}
+              selected={focused}
+              label={options.tabBarAccessibilityLabel ?? label}
+              style={{
                 flex: 1,
                 alignItems: "center",
                 justifyContent: "center",
                 borderRadius: (PILL_HEIGHT - 10) / 2,
-                opacity: pressed ? 0.6 : 1,
                 backgroundColor: focused ? (dark ? "#4A6FA533" : "#4A6FA51A") : "transparent",
-              })}
+              }}
             >
               {options.tabBarIcon?.({ focused, color, size: 22 })}
               <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ color, fontSize: 11, fontWeight: "600", marginTop: 3 }}>
                 {label}
               </Text>
-            </Pressable>
+            </TabButton>
           );
         })}
       </Animated.View>

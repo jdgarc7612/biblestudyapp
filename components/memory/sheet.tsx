@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Modal, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
+import { Modal } from "../duo-modal";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 export interface SheetOption {

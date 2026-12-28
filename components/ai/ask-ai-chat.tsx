@@ -9,6 +9,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import type { ScrollViewInstance, TextInputInstance } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { SafeAreaView } from "../../components/safe-area-view";
 
@@ -103,7 +104,7 @@ export function AskAIChat({
     context: VerseContext | null;
   } | null>(null);
   const handledParamsKey = useRef<string | null>(null);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
 
   const today = localDateString();
   const freeAskedToday =
@@ -211,7 +212,7 @@ export function AskAIChat({
   };
 
   const handledDraft = useRef<string | null>(null);
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
   useEffect(() => {
     if (!params.draft || handledDraft.current === params.draft) return;
     handledDraft.current = params.draft;
@@ -514,8 +515,10 @@ export function AskAIChat({
               {...(Platform.OS === "web" ? ({ rows: 1 } as object) : {})}
               editable={questionsLeft > 0}
               accessibilityLabel="Ask Ora a question"
-              className="flex-1 text-base text-gray-900 dark:text-gray-100 ml-2.5 py-3"
-              style={{ maxHeight: 100 }}
+              className="flex-1 text-gray-900 dark:text-gray-100 ml-2.5 py-3"
+              // Same as the Home ask box: a plain size, no line height, zero letter spacing, so the
+              // iPhone app doesn't spread the letters out.
+              style={{ maxHeight: 100, fontSize: 16, letterSpacing: 0 }}
             />
             <Pressable
               onPress={() => sendMessage(input)}

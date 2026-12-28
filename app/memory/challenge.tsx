@@ -129,7 +129,7 @@ function StartView({ from }: { from: string }) {
   }
 
   return (
-    <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }}>
+    <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }}>
       <View className="w-12 h-12 rounded-full bg-brand-earth/15 items-center justify-center mb-3">
         <Ionicons name="people" size={22} color={EARTH} />
       </View>
@@ -241,7 +241,7 @@ function ChallengeView({ challenge }: { challenge: MemoryChallenge }) {
   };
 
   return (
-    <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }}>
+    <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }}>
       <Text className="text-xs font-semibold uppercase tracking-wide text-brand-earth">Memorizing together</Text>
       <Text className="text-3xl font-bold text-gray-900 dark:text-white mt-1" accessibilityRole="header">
         {challenge.name}

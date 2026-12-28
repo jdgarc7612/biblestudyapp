@@ -14,6 +14,7 @@ import {
   Text,
   View,
 } from "react-native";
+import type { ScrollViewInstance, ViewInstance } from "react-native";
 import { WHOLE_CHAPTER } from "../../../../lib/study-journal";
 import { JournalNudge } from "../../../../components/journal/journal-card";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -396,7 +397,7 @@ function ChapterReader({
   // Bring a linked verse into view. Verses flow as one paragraph, so this estimates its position
   // from how far through the chapter it is, then leaves a little room above it.
   // Picking up where you left off scrolls the same way, without selecting the verse.
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const quickCheckTop = useRef<number | null>(null);
   const keepQuickCheckInView = () => {
     const target = quickCheckScrollTarget(quickCheckTop.current, scrollYRef.current);
@@ -607,7 +608,7 @@ function ChapterReader({
 
   // Where the last tapped verse sits, so opening the sheet can keep it in view.
   const tapRef = useRef<{ pageY: number; scrollY: number } | null>(null);
-  const readerRef = useRef<View>(null);
+  const readerRef = useRef<ViewInstance>(null);
   const keepSelectionInView = () => {
     const tap = tapRef.current;
     if (!actionsOpen || !tap || !readerRef.current) return;
@@ -1299,7 +1300,7 @@ function ChapterReader({
           onClose={() => setParallel(null)}
         />
       ) : (
-        <ScrollView contentContainerStyle={{ padding: 24 }}>
+        <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={{ padding: 24 }}>
           <Text className="text-xs font-semibold tracking-wide uppercase text-brand-earth mb-1">Study</Text>
           <Text style={{ fontFamily: serifFont }} className="text-2xl text-gray-900 dark:text-white mb-2">
             {chapterTitle(book.name, chapterNum)}
@@ -1564,7 +1565,7 @@ function ChapterReader({
         {...swipeResponder.panHandlers}
       >
       <Animated.View style={{ flex: 1, opacity: fade, transform: [{ translateX: slideX }] }}>
-      <ScrollView
+      <ScrollView automaticallyAdjustKeyboardInsets
         ref={scrollRef}
         // A comfortable line for Scripture on wide screens (about 65 characters), centered. On the
         // Duo open sideways the text uses the whole column, as in YouVersion, with room at the end
@@ -1830,7 +1831,7 @@ function BarAction({
     >
       <View
         className={`w-full items-center justify-center rounded-xl ${filled ? "" : "bg-[#F4F5F7] dark:bg-[#1C2433]"}`}
-        style={{ height: 40, maxWidth: 56, backgroundColor: filled ? color : undefined }}
+        style={{ height: 40, maxWidth: 56, ...(filled ? { backgroundColor: color } : null) }}
       >
         <Ionicons name={icon} size={19} color={filled ? "#FFFFFF" : color} />
         {dot || swatch ? (

@@ -75,7 +75,7 @@ export default function CircleScreen() {
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
       <ScreenTitle title={summary?.status === "joined" ? "Your circle" : "Circle"} back={<BackButton fallback="/circles" className="p-1 mr-1" />} />
-      <ScrollView
+      <ScrollView automaticallyAdjustKeyboardInsets
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 16, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }}
       >
@@ -629,7 +629,7 @@ function InviteSheet({ circle, room, onClose }: { circle: CircleDetail; room: nu
       <Text className="text-[14px] text-gray-500 dark:text-gray-400 mb-3">
         {room === 1 ? "One more person can join." : `Up to ${room} more people can join.`}
       </Text>
-      <ScrollView style={{ maxHeight: 360 }}>
+      <ScrollView automaticallyAdjustKeyboardInsets style={{ maxHeight: 360 }}>
         {people.length === 0 ? (
           <Text className="text-[14px] text-gray-500 dark:text-gray-400 py-3">
             {circle.kind === "led" ? "Everyone from your church page and your friends are already in or invited." : "All your friends are already in or invited."}

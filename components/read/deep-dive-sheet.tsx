@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Modal, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { Modal } from "../duo-modal";
+import type { ScrollViewInstance } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
@@ -57,7 +59,7 @@ export function DeepDiveSheet({
   const { height } = useWindowDimensions();
   const [tab, setTab] = useState<DeepDiveTab>(initialTab);
   const study = useDeepDive(bookId, chapter, visible);
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
 
   useEffect(() => {
     if (visible) setTab(initialTab);

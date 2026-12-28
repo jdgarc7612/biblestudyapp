@@ -1,7 +1,8 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Link } from "expo-router";
 import { useSyncExternalStore } from "react";
-import { Modal, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
+import { Modal } from "./duo-modal";
 
 import { answerAiConsent, getAiConsentState, subscribeAiConsent } from "../lib/ai-consent";
 

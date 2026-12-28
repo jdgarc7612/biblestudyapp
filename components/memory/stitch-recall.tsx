@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ActivityIndicator, Pressable, Text, View } from "react-native";
+import { ActivityIndicator, Platform, Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
@@ -158,7 +158,7 @@ export function StitchRecall({
                 style={{ fontFamily: serifFont, opacity: earlier === "dim" ? 0.4 : 0.85 }}
                 className="text-[15px] leading-6 text-gray-700 dark:text-gray-300"
               >
-                <Text className="text-[11px] font-bold text-brand-earth">{v.verse} </Text>
+                <Text className="text-[11px] font-bold text-brand-earth" style={Platform.OS === "web" ? undefined : { lineHeight: 24 }}>{v.verse} </Text>
                 {v.text}
               </Text>
             )
@@ -187,7 +187,7 @@ export function StitchRecall({
         )}
         {shown && (
           <Text style={{ fontFamily: serifFont }} className="text-xl leading-8 text-gray-900 dark:text-gray-100 mt-4" accessibilityLiveRegion="polite">
-            <Text className="text-xs font-bold text-brand-earth">{current.verse} </Text>
+            <Text className="text-xs font-bold text-brand-earth" style={Platform.OS === "web" ? undefined : { lineHeight: 32 }}>{current.verse} </Text>
             {current.text}
           </Text>
         )}

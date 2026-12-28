@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Animated, Platform, Pressable, Text, TextInput, View } from "react-native";
+import type { TextInputInstance } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
@@ -62,7 +63,7 @@ export function FirstLetterRecall({
   const [flashAt, setFlashAt] = useState<number | null>(null);
   const flashTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [focused, setFocused] = useState(false);
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
   const shake = useRef(new Animated.Value(0)).current;
   const reduceMotion = useReduceMotion();
   const colors = COLORS[useColorScheme()];

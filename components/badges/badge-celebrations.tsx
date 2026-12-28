@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { AccessibilityInfo, Animated, Easing, Modal, Pressable, ScrollView, Text, View } from "react-native";
+import { AccessibilityInfo, Animated, Easing, Pressable, ScrollView, Text, View } from "react-native";
+import { Modal } from "../duo-modal";
 
 import { serifFont } from "../../constants/fonts";
 import { useBadges } from "../../hooks/use-badges";

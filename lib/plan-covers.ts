@@ -1,5 +1,3 @@
-import type { ImageSourcePropType } from "react-native";
-
 /**
  * Illustrated cover art for each guided study, keyed by plan id. The pictures are drawn in code
  * by scripts/study-covers/scenes.py and saved as JPGs, so they need no network or new package.
@@ -7,7 +5,8 @@ import type { ImageSourcePropType } from "react-native";
  * To add one for a new study: add a scene to SCENES in scenes.py, render it (see that file's
  * notes), then add a line here. A study without a line falls back to its icon.
  */
-const COVERS: Record<string, ImageSourcePropType> = {
+// Each value is a bundled image (require returns its asset number).
+const COVERS: Record<string, number> = {
   "meet-jesus-john": require("../assets/study-covers/meet-jesus-john.jpg"),
   "first-steps": require("../assets/study-covers/first-steps.jpg"),
   "psalms-of-comfort": require("../assets/study-covers/psalms-of-comfort.jpg"),
@@ -42,7 +41,7 @@ const COVER_LABELS: Record<string, string> = {
   "big-questions": "A traveler with a lamp where a path divides at dusk",
 };
 
-export function planCover(id: string): ImageSourcePropType | null {
+export function planCover(id: string): number | null {
   return COVERS[id] ?? null;
 }
 
