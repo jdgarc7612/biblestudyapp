@@ -20,6 +20,10 @@ on:
         description: Send the finished production build to TestFlight / Google Play internal testing
         type: boolean
         default: false
+      register_iphone:
+        description: Only make a link that registers an iPhone for staging (ad hoc) test builds; builds nothing
+        type: boolean
+        default: false
       submit_build_id:
         description: Optional. An existing Expo build ID to send to the store instead of making a new build
         type: string
@@ -81,7 +85,7 @@ jobs:
       # Staging only: run the checks, then prove the build really is the separate staging app on the
       # staging Supabase project with Rooted Together on, before anything is sent to Expo.
       - name: Check and verify the staging build
-        if: inputs.profile == 'staging'
+        if: inputs.profile == 'staging' && !inputs.register_iphone
         run: |
           npx tsc --noEmit
           npm test
@@ -99,6 +103,24 @@ jobs:
           PROD=$(npx expo config --type public --json)
           test "$(jq -r .ios.bundleIdentifier <<<"$PROD")" = "com.omeora.app"
           echo "Staging build verified."
+      # Staging iPhone builds are ad hoc, so each test iPhone is registered with Apple first. This
+      # prints a link to open on the iPhone (Website method, the first choice) and builds nothing.
+      - name: Make an iPhone registration link
+        if: inputs.register_iphone
+        env:
+          EXPO_APPLE_TEAM_TYPE: COMPANY_OR_ORGANIZATION
+        run: |
+          npm i -g eas-cli@latest >/dev/null 2>&1
+          (sleep 25; for i in $(seq 1 20); do echo; sleep 4; done) | timeout 150 script -qefc "eas device:create" /dev/null || true
+      # Staging iPhone signing: a separate ad hoc profile for com.omeora.app.staging that reuses the
+      # team's distribution certificate and includes every registered iPhone (the defaults).
+      - name: Set up staging iPhone signing
+        if: inputs.profile == 'staging' && inputs.platform != 'android' && !inputs.register_iphone
+        env:
+          EXPO_APPLE_TEAM_TYPE: COMPANY_OR_ORGANIZATION
+        run: |
+          npm i -g eas-cli@latest >/dev/null 2>&1
+          (sleep 25; for i in $(seq 1 60); do echo; sleep 4; done) | timeout 330 script -qefc "eas credentials:configure-build -p ios -e staging" /dev/null || true
       # EAS won't create Apple signing certificates in non-interactive mode, so the first
       # iPhone build answers its setup prompts with the defaults (create the distribution
       # certificate and provisioning profile through the App Store Connect key). Once they
@@ -108,7 +130,7 @@ jobs:
       # the app ID in the Apple developer site, because EAS's automatic sync is refused by
       # Apple's API right now.
       - name: Set up iPhone signing
-        if: inputs.platform != 'android' && inputs.submit_build_id == ''
+        if: inputs.platform != 'android' && inputs.submit_build_id == '' && inputs.profile != 'staging'
         run: |
           npm i -g eas-cli@latest >/dev/null 2>&1
           (sleep 20; printf '\033[B'; sleep 1; echo; for i in $(seq 1 60); do sleep 4; echo; done) | timeout 300 script -qefc "eas credentials:configure-build -p ios -e ${{ inputs.profile }}" /dev/null || true
@@ -129,7 +151,7 @@ jobs:
           npx eas-cli@latest submit --platform "${{ inputs.platform }}" --profile production \
             --id "${{ inputs.submit_build_id }}" --non-interactive
       - name: Build
-        if: inputs.submit_build_id == ''
+        if: inputs.submit_build_id == '' && !inputs.register_iphone
         run: |
           SUBMIT=""
           if [ "${{ inputs.submit }}" = "true" ] && [ "${{ inputs.profile }}" = "production" ]; then
