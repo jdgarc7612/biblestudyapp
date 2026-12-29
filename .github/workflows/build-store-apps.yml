@@ -12,9 +12,9 @@ on:
         options: [all, ios, android]
         default: all
       profile:
-        description: production for the stores, preview for a test build you install directly
+        description: production for the stores, preview for a test build you install directly, staging for the separate "Omeora Staging" test app (staging Supabase, never submitted)
         type: choice
-        options: [production, preview]
+        options: [production, preview, staging]
         default: production
       submit:
         description: Send the finished production build to TestFlight / Google Play internal testing
@@ -65,18 +65,40 @@ jobs:
       # The build itself runs on Expo's servers, which don't see this job's env, so the
       # app's public settings (Supabase, AI endpoint, sign-in options) go into eas.json.
       - name: Pass the app's public settings to the Expo build
+        if: inputs.profile != 'staging'
         run: |
           jq --arg ai "$EXPO_PUBLIC_AI_ENDPOINT" --arg url "$EXPO_PUBLIC_SUPABASE_URL" \
              --arg key "$EXPO_PUBLIC_SUPABASE_KEY" --arg auth "$EXPO_PUBLIC_AUTH_PROVIDERS" \
             '({ EXPO_PUBLIC_AI_ENDPOINT: $ai, EXPO_PUBLIC_SUPABASE_URL: $url,
                EXPO_PUBLIC_SUPABASE_KEY: $key, EXPO_PUBLIC_AUTH_PROVIDERS: $auth }
               | with_entries(select(.value != ""))) as $env
-             | .build |= with_entries(.value.env = ((.value.env // {}) + $env))' \
+             | .build |= with_entries(if .key == "staging" then . else .value.env = ((.value.env // {}) + $env) end)' \
             eas.json > "$RUNNER_TEMP/eas.json"
           cp "$RUNNER_TEMP/eas.json" eas.json
           if [ -z "$EXPO_PUBLIC_SUPABASE_URL" ]; then
             echo "::warning::EXPO_PUBLIC_SUPABASE_URL is empty, so sign-in won't work in this build."
           fi
+      # Staging only: run the checks, then prove the build really is the separate staging app on the
+      # staging Supabase project with Rooted Together on, before anything is sent to Expo.
+      - name: Check and verify the staging build
+        if: inputs.profile == 'staging'
+        run: |
+          npx tsc --noEmit
+          npm test
+          npm run lint
+          ENV_JSON=$(jq -c '.build.staging.env' eas.json)
+          echo "staging env: $ENV_JSON"
+          test "$(jq -r '.EXPO_PUBLIC_SUPABASE_URL' <<<"$ENV_JSON")" = "https://bjdxmduhvnmdvnewwhxt.supabase.co"
+          test "$(jq -r '.EXPO_PUBLIC_ROOTED_COUPLE_ENABLED' <<<"$ENV_JSON")" = "true"
+          test "$(jq -r '.EXPO_PUBLIC_SUPABASE_KEY' <<<"$ENV_JSON" | cut -c1-15)" = "sb_publishable_"
+          test "$(jq -r '.production.env.EXPO_PUBLIC_ROOTED_COUPLE_ENABLED // "unset"' <<<"$(jq -c .build eas.json)")" = "unset"
+          CFG=$(APP_VARIANT=staging npx expo config --type public --json)
+          echo "$CFG" | jq '{name, scheme, ios: {bundleIdentifier: .ios.bundleIdentifier, usesAppleSignIn: .ios.usesAppleSignIn}, android: {package: .android.package}}'
+          test "$(jq -r .ios.bundleIdentifier <<<"$CFG")" = "com.omeora.app.staging"
+          test "$(jq -r .android.package <<<"$CFG")" = "com.omeora.app.staging"
+          PROD=$(npx expo config --type public --json)
+          test "$(jq -r .ios.bundleIdentifier <<<"$PROD")" = "com.omeora.app"
+          echo "Staging build verified."
       # EAS won't create Apple signing certificates in non-interactive mode, so the first
       # iPhone build answers its setup prompts with the defaults (create the distribution
       # certificate and provisioning profile through the App Store Connect key). Once they

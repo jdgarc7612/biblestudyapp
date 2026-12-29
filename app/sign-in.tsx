@@ -28,6 +28,7 @@ import {
 import { isNativeAppleSignInAvailable, signInWithApple } from "../lib/auth/apple";
 import { signInWithProvider, SignInResult } from "../lib/auth/oauth";
 import { appleSignInEnabled, googleSignInEnabled, isAccountsConfigured } from "../lib/supabase";
+import { isStagingBuild, STAGING_PROJECT_REF } from "../lib/staging";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -82,8 +83,9 @@ export default function SignInScreen() {
       return;
     }
     setError(null);
-    // App Review's account signs in with a password instead of an emailed code.
-    if (address === REVIEW_EMAIL) {
+    // App Review's account signs in with a password instead of an emailed code, and so does
+    // every account in a staging test build (synthetic accounts can't receive codes).
+    if (address === REVIEW_EMAIL || isStagingBuild) {
       setEmail(address);
       setPassword("");
       setStep("password");
@@ -218,9 +220,15 @@ export default function SignInScreen() {
                     onSubmitEditing={sendCode}
                     className={inputClass}
                   />
-                  <PrimaryButton label="Email me a code" onPress={sendCode} busy={busy === "email"} />
+                  <PrimaryButton
+                    label={isStagingBuild ? "Continue with password" : "Email me a code"}
+                    onPress={sendCode}
+                    busy={busy === "email"}
+                  />
                   <Text className="text-xs text-gray-400 dark:text-gray-400 mt-3 leading-5">
-                    {inviteOnly
+                    {isStagingBuild
+                      ? `Staging test build (${STAGING_PROJECT_REF}). Sign in with a staging account's password.`
+                      : inviteOnly
                       ? "No password needed. This test is invite-only, so use the email you were invited at."
                       : "No password needed. We'll email you a short code, and a new account is made the first time."}
                   </Text>

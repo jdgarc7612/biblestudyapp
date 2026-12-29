@@ -16,6 +16,19 @@
     },
     "production": {
       "autoIncrement": true
+    },
+    "staging": {
+      "distribution": "internal",
+      "env": {
+        "APP_VARIANT": "staging",
+        "EXPO_PUBLIC_APP_VARIANT": "staging",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://bjdxmduhvnmdvnewwhxt.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_KEY": "sb_publishable_PNH2TAzeekkpgss3mYLi2g_FAfkqYdB",
+        "EXPO_PUBLIC_ROOTED_COUPLE_ENABLED": "true"
+      },
+      "android": {
+        "buildType": "apk"
+      }
     }
   },
   "submit": {
