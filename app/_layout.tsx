@@ -164,11 +164,14 @@ export default function RootLayout() {
       ) : null}
       {/* Invite-only test: until the gate says this person may come in, the only screens are
           the welcome, sign-in, privacy and terms. The database enforces the same rule. */}
+      {/* redirectTo matters on a cold start: without it, Expo Router falls back to the first
+          screen outside every guard (privacy, terms) and a signed-out phone opens on a page
+          with no way to sign in. */}
       <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Protected guard={!open}>
+        <Stack.Protected guard={!open} redirectTo="/">
           <Stack.Screen name="welcome" />
         </Stack.Protected>
-        <Stack.Protected guard={open}>
+        <Stack.Protected guard={open} redirectTo="/welcome">
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="goal" />
           <Stack.Screen name="feedback" options={{ presentation: "modal" }} />
