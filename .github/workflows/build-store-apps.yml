@@ -24,6 +24,10 @@ on:
         description: Only make a link that registers an iPhone for staging (ad hoc) test builds; builds nothing
         type: boolean
         default: false
+      staging_web:
+        description: Only put the staging website online (staging Supabase, Rooted Together on) on Expo Hosting; builds no app
+        type: boolean
+        default: false
       submit_build_id:
         description: Optional. An existing Expo build ID to send to the store instead of making a new build
         type: string
@@ -82,10 +86,24 @@ jobs:
           if [ -z "$EXPO_PUBLIC_SUPABASE_URL" ]; then
             echo "::warning::EXPO_PUBLIC_SUPABASE_URL is empty, so sign-in won't work in this build."
           fi
+      # Staging website: the same staging settings as the "Omeora Staging" app, exported for the web
+      # and put on Expo Hosting under the "staging" alias. Never touches app.omeora.com.
+      - name: Put the staging website online
+        if: inputs.staging_web
+        run: |
+          export APP_VARIANT=staging
+          for k in $(jq -r '.build.staging.env | keys[]' eas.json); do export "$k=$(jq -r --arg k "$k" '.build.staging.env[$k]' eas.json)"; done
+          unset EXPO_PUBLIC_AI_ENDPOINT EXPO_PUBLIC_AUTH_PROVIDERS
+          test "$EXPO_PUBLIC_SUPABASE_URL" = "https://bjdxmduhvnmdvnewwhxt.supabase.co"
+          test "$EXPO_PUBLIC_ROOTED_COUPLE_ENABLED" = "true"
+          npx expo export --platform web
+          grep -rl "bjdxmduhvnmdvnewwhxt" dist >/dev/null
+          ! grep -rl "vhdgzetrzcypkanpqzrz" dist
+          npx eas-cli@latest deploy --non-interactive --dev-domain omeora --alias staging
       # Staging only: run the checks, then prove the build really is the separate staging app on the
       # staging Supabase project with Rooted Together on, before anything is sent to Expo.
       - name: Check and verify the staging build
-        if: inputs.profile == 'staging' && !inputs.register_iphone
+        if: inputs.profile == 'staging' && !inputs.register_iphone && !inputs.staging_web
         run: |
           npx tsc --noEmit
           npm test
@@ -115,7 +133,7 @@ jobs:
       # Staging iPhone signing: a separate ad hoc profile for com.omeora.app.staging that reuses the
       # team's distribution certificate and includes every registered iPhone (the defaults).
       - name: Set up staging iPhone signing
-        if: inputs.profile == 'staging' && inputs.platform != 'android' && !inputs.register_iphone
+        if: inputs.profile == 'staging' && inputs.platform != 'android' && !inputs.register_iphone && !inputs.staging_web
         env:
           EXPO_APPLE_TEAM_TYPE: COMPANY_OR_ORGANIZATION
         run: |
@@ -130,7 +148,7 @@ jobs:
       # the app ID in the Apple developer site, because EAS's automatic sync is refused by
       # Apple's API right now.
       - name: Set up iPhone signing
-        if: inputs.platform != 'android' && inputs.submit_build_id == '' && inputs.profile != 'staging'
+        if: inputs.platform != 'android' && inputs.submit_build_id == '' && inputs.profile != 'staging' && !inputs.staging_web
         run: |
           npm i -g eas-cli@latest >/dev/null 2>&1
           (sleep 20; printf '\033[B'; sleep 1; echo; for i in $(seq 1 60); do sleep 4; echo; done) | timeout 300 script -qefc "eas credentials:configure-build -p ios -e ${{ inputs.profile }}" /dev/null || true
@@ -151,7 +169,7 @@ jobs:
           npx eas-cli@latest submit --platform "${{ inputs.platform }}" --profile production \
             --id "${{ inputs.submit_build_id }}" --non-interactive
       - name: Build
-        if: inputs.submit_build_id == '' && !inputs.register_iphone
+        if: inputs.submit_build_id == '' && !inputs.register_iphone && !inputs.staging_web
         run: |
           SUBMIT=""
           if [ "${{ inputs.submit }}" = "true" ] && [ "${{ inputs.profile }}" = "production" ]; then
