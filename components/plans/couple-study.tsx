@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, Text, TextInput, useWindowDimensions, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
 import { useAccount } from "../../lib/auth/account";
@@ -7,6 +7,7 @@ import { useSocial, refreshSocial } from "../../lib/friends";
 import { personShort } from "../../lib/together";
 import { COUPLE_STUDY_ENABLED, invitePartner, respondPartner, leavePartner, refreshCouple, saveTogetherCommitment } from "../../lib/couple-study";
 import { pairWeek, weeklyCommitmentId, updatePrivateCommitment, type PairState } from "../../lib/couple-weekly";
+import { StudyText, useStudyTextStyle } from "./study-text";
 import { useAppStore } from "../../store/useAppStore";
 
 const card = "rounded-3xl border border-brand-earth/30 bg-brand-earth/10 px-4 py-4";
@@ -31,7 +32,7 @@ export function CoupleCard({ pair, phase, busy, message }: { pair: PairState | n
   if (!COUPLE_STUDY_ENABLED) return null;
   return <View className={card} style={{ gap: 9 }}>
     <View className="flex-row items-center" style={{ gap: 8 }}>
-      <Ionicons name="heart-outline" size={20} color="#C19A6B" />
+      <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="heart-outline" size={20} color="#C19A6B" />
       <Text className={heading}>Study with your spouse</Text>
     </View>
     <Text className={body}>Use one device or link two accounts by mutual invitation. In linked mode, either of you can complete a week for both. Your private notes and personal Nudges never transfer. Only a commitment you explicitly save as shared is visible to your spouse.</Text>
@@ -63,8 +64,8 @@ export function CoupleCard({ pair, phase, busy, message }: { pair: PairState | n
       ) : !choose ? <Action label="Invite my spouse" onPress={() => { setChoose(true); void refreshSocial(); }} />
       : <>
         <Text className={body}>Select your spouse from your accepted Omeora friends. They must accept the invitation before anything is shared.</Text>
-        {social?.friends.map((f) => <Pressable key={f.user_id} accessibilityRole="radio" accessibilityState={{ checked: selected === f.user_id }} onPress={() => setSelected(f.user_id)} className="flex-row items-center min-h-[48px] border-b border-gray-200 dark:border-gray-700">
-          <Ionicons name={selected === f.user_id ? "radio-button-on" : "radio-button-off"} color="#4A6FA5" size={19} />
+        {social?.friends.map((f) => <Pressable key={f.user_id} accessibilityRole="radio" accessibilityLabel={`${personShort(f)} (@${f.username})`} accessibilityState={{ checked: selected === f.user_id }} aria-checked={selected === f.user_id} onPress={() => setSelected(f.user_id)} className="flex-row items-center min-h-[48px] border-b border-gray-200 dark:border-gray-700">
+          <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={selected === f.user_id ? "radio-button-on" : "radio-button-off"} color="#4A6FA5" size={19} />
           <Text className={`${heading} ml-2 flex-1`}>{personShort(f)} (@{f.username})</Text>
         </Pressable>)}
         {!social?.friends.length && <Text className={body}>Add your spouse as a friend first, then return here.</Text>}
@@ -97,6 +98,11 @@ export function WeeklyCommitment({ planId, week, pair, busy }: { planId: string;
 }
 
 function CommitmentEditor({ initial, revision, linked, busy, onSave }: { initial: string; revision: number; linked: boolean; busy: boolean; onSave: (text: string, revision: number) => Promise<boolean> }) {
+  const readingStyle = useStudyTextStyle();
+  const { height, fontScale } = useWindowDimensions();
+  const minEditorHeight = Math.max(90, Math.ceil(readingStyle.lineHeight * fontScale * 2 + 24));
+  const maxEditorHeight = Math.max(minEditorHeight, Math.min(280, height * 0.45));
+  const [contentHeight, setContentHeight] = useState(0);
   const [editing, setEditing] = useState<{ draft: string; base: string; revision: number } | null>(null);
   const [notice, setNotice] = useState("");
   const draft = editing?.draft ?? initial;
@@ -117,11 +123,13 @@ function CommitmentEditor({ initial, revision, linked, busy, onSave }: { initial
     <Text className={heading}>Our commitment this week <Text className="text-sm text-gray-500 dark:text-gray-400">(optional)</Text></Text>
     <Text className={body}>{linked ? "Only words you explicitly save here are shared with your linked spouse. Your private notes remain private." : "Write one concrete way to live out what you read, if you like. Saved privately to this account or device."}</Text>
     <TextInput value={draft} onChangeText={change} placeholder="This week, we want to…" placeholderTextColor="#9CA3AF" multiline maxLength={500}
+      onContentSizeChange={(e) => setContentHeight(e.nativeEvent.contentSize.height)}
+      style={{ ...readingStyle, textAlignVertical: "top", height: Math.min(maxEditorHeight, Math.max(minEditorHeight, contentHeight)) }}
       accessibilityLabel={linked ? "Your shared commitment" : "Your private commitment"}
-      className="min-h-[90px] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-3 text-[16px] leading-6 text-gray-900 dark:text-white" />
+      className="min-h-[90px] rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 px-3 py-3 text-gray-900 dark:text-white" />
     {stale && <View style={{ gap: 6 }}>
       <Text className={body}>This shared commitment changed on your partner&apos;s device. Review their latest words before making another change.</Text>
-      <Text className={body}>{initial || "No commitment saved."}</Text>
+      <StudyText className="text-gray-700 dark:text-gray-200">{initial || "No commitment saved."}</StudyText>
       <Action label="Load latest commitment" outline onPress={() => { setEditing(null); setNotice(""); }} />
     </View>}
     <Action label={linked ? "Save shared commitment" : "Save private commitment"} disabled={!dirty || stale || busy} onPress={() => void save(draft)} />
@@ -141,7 +149,7 @@ export function CommitmentCheckIn({ planId, week, pair, unavailable }: { planId:
   if (!accountReady || owner !== userId || unavailable || !previous || week <= 1) return null;
   return <View className={card} style={{ gap: 7 }}>
     <Text className={heading}>Looking back at last week</Text>
-    <Text className={body}>{previous}</Text>
+    <StudyText className="text-gray-700 dark:text-gray-200">{previous}</StudyText>
     <Text className={body}>How did it go? If you like, take a moment to encourage each other. There is nothing to submit, score or make up.</Text>
   </View>;
 }

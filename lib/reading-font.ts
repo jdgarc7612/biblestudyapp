@@ -49,25 +49,32 @@ export function useReadingFont(): { fontFamily: string; boldStyle: TextStyle; lo
   const boldStart = useAppStore((s) => s.readerBoldStart);
   const needed = [font.regular, boldStart ? font.bold : null].filter((f): f is string => !!f);
   const key = needed.join("|");
-  const [, rerender] = useState(0);
+  // Readiness must be React state, not a forced redraw followed by an imperative
+  // Font.isLoaded call in render. The React Compiler can memoize that external read
+  // and leave already-mounted passages in the fallback even after the font loads.
+  const [ready, setReady] = useState<{ key: string; families: string[] }>(() => ({
+    key: "",
+    families: [],
+  }));
 
   useEffect(() => {
     let live = true;
     const families = key ? key.split("|") : [];
-    if (families.every((f) => Font.isLoaded(f))) return;
-    Promise.all(families.map(load)).then(() => live && rerender((n) => n + 1));
+    Promise.all(families.map(load)).then(() => {
+      if (live) setReady({ key, families: families.filter((f) => Font.isLoaded(f)) });
+    });
     return () => {
       live = false;
     };
   }, [key]);
 
-  const regularReady = !!font.regular && Font.isLoaded(font.regular);
-  const boldReady = !!font.bold && Font.isLoaded(font.bold);
+  const regularReady = !!font.regular && ready.families.includes(font.regular);
+  const boldReady = !!font.bold && ready.families.includes(font.bold);
   return {
     // Georgia is on the device; any other font shows in the app's serif until it has loaded.
     fontFamily: !font.regular ? georgiaFont : regularReady ? font.regular : serifFont,
     // A separate SemiBold face, so the browser doesn't fake a heavier bold on top of it.
     boldStyle: regularReady && boldReady ? { fontFamily: font.bold!, fontWeight: "normal" } : GEORGIA_BOLD,
-    loading: needed.some((f) => !Font.isLoaded(f)),
+    loading: needed.length > 0 && ready.key !== key,
   };
 }
