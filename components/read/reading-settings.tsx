@@ -119,6 +119,7 @@ export function ReadingSettingsSheet({
                   accessibilityRole="radio"
                   accessibilityLabel={`${s.label} text`}
                   accessibilityState={{ checked: i === textSize }}
+                  aria-checked={i === textSize}
                   className="items-center justify-center"
                   style={{ width: 28, height: 28 }}
                 >
@@ -160,6 +161,7 @@ export function ReadingSettingsSheet({
                   accessibilityRole="radio"
                   accessibilityLabel={`${font.name} font, ${font.note}`}
                   accessibilityState={{ checked: active }}
+                  aria-checked={active}
                   className="min-h-[44px] rounded-2xl bg-gray-50 dark:bg-gray-800 px-3.5 py-2.5 active:opacity-70"
                   style={{ flexBasis: stackFonts ? "100%" : "47%", flexGrow: 1, minWidth: 0, borderWidth: 1.5, borderColor: active ? BLUE : "transparent" }}
                 >

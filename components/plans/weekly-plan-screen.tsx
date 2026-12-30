@@ -374,7 +374,7 @@ function Secondary({ label, icon, onPress, disabled = false }: { label: string; 
   </Pressable>;
 }
 function SwitchButton({ label, active, onPress, stacked }: { label: string; active: boolean; onPress: () => void; stacked: boolean }) {
-  return <Pressable onPress={onPress} accessibilityRole="tab" accessibilityState={{ selected: active }} className={`min-h-[44px] items-center justify-center px-2 py-2 rounded-xl ${active ? "bg-white dark:bg-gray-700" : ""}`} style={{ flex: stacked ? undefined : 1, minWidth: 0 }}>
+  return <Pressable onPress={onPress} accessibilityRole="tab" accessibilityState={{ selected: active }} aria-selected={active} className={`min-h-[44px] items-center justify-center px-2 py-2 rounded-xl ${active ? "bg-white dark:bg-gray-700" : ""}`} style={{ flex: stacked ? undefined : 1, minWidth: 0 }}>
     <Text className={`text-sm text-center font-semibold ${active ? "text-brand-blue dark:text-blue-300" : "text-gray-600 dark:text-gray-300"}`}>{label}</Text>
   </Pressable>;
 }

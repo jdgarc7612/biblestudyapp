@@ -64,7 +64,7 @@ export function CoupleCard({ pair, phase, busy, message }: { pair: PairState | n
       ) : !choose ? <Action label="Invite my spouse" onPress={() => { setChoose(true); void refreshSocial(); }} />
       : <>
         <Text className={body}>Select your spouse from your accepted Omeora friends. They must accept the invitation before anything is shared.</Text>
-        {social?.friends.map((f) => <Pressable key={f.user_id} accessibilityRole="radio" accessibilityLabel={`${personShort(f)} (@${f.username})`} accessibilityState={{ checked: selected === f.user_id }} onPress={() => setSelected(f.user_id)} className="flex-row items-center min-h-[48px] border-b border-gray-200 dark:border-gray-700">
+        {social?.friends.map((f) => <Pressable key={f.user_id} accessibilityRole="radio" accessibilityLabel={`${personShort(f)} (@${f.username})`} accessibilityState={{ checked: selected === f.user_id }} aria-checked={selected === f.user_id} onPress={() => setSelected(f.user_id)} className="flex-row items-center min-h-[48px] border-b border-gray-200 dark:border-gray-700">
           <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={selected === f.user_id ? "radio-button-on" : "radio-button-off"} color="#4A6FA5" size={19} />
           <Text className={`${heading} ml-2 flex-1`}>{personShort(f)} (@{f.username})</Text>
         </Pressable>)}
