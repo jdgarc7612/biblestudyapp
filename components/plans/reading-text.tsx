@@ -54,10 +54,11 @@ export function ReadingText({ reading }: { reading: PlanReading }) {
           onPress={openInBible}
           hitSlop={8}
           accessibilityRole="link"
+          accessibilityLabel={`Open ${readingLabel(reading)} in Bible`}
           className="flex-row items-center ml-3 active:opacity-60"
         >
           <Text className="text-xs font-semibold text-brand-blue dark:text-blue-300 mr-0.5">Open in Bible</Text>
-          <Ionicons name="arrow-forward" size={12} color={BLUE} />
+          <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="arrow-forward" size={12} color={BLUE} />
         </Pressable>
       </View>
 

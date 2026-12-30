@@ -35,7 +35,7 @@ export function AnswerBox({ id }: { id: string }) {
         className="flex-1 py-2.5 text-[15px] leading-6 text-gray-900 dark:text-gray-100"
         accessibilityLabel="Your answer, only you can see it"
       />
-      <Ionicons name="lock-closed-outline" size={13} color="#9CA3AF" style={{ marginTop: 14, marginLeft: 6 }} />
+      <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="lock-closed-outline" size={13} color="#9CA3AF" style={{ marginTop: 14, marginLeft: 6 }} />
     </View>
   );
 }

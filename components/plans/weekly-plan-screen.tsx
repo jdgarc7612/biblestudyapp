@@ -114,13 +114,13 @@ export function WeeklyPlanScreen({ plan, weekParam, connectionParam }: { plan: W
             <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300 mt-1">Return to any week, or begin again whenever you want.</Text>
           </View>
         )}
-        <Pressable onPress={openConnection} accessibilityRole="button" className="rounded-2xl border border-brand-earth/30 bg-brand-earth/10 px-4 py-3.5 active:opacity-70 flex-row items-center">
-          <Ionicons name="chatbubbles-outline" size={21} color={EARTH} />
+        <Pressable onPress={openConnection} accessibilityRole="button" accessibilityLabel={`Daily connection, Week ${suggestion.week}, Day ${suggestion.day}, optional, 5 to 10 minutes`} className="rounded-2xl border border-brand-earth/30 bg-brand-earth/10 px-4 py-3.5 active:opacity-70 flex-row items-center">
+          <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="chatbubbles-outline" size={21} color={EARTH} />
           <View className="flex-1 ml-3">
             <Text className="font-semibold text-gray-900 dark:text-gray-100">Daily connection</Text>
             <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300">Week {suggestion.week} · Day {suggestion.day} · Optional, 5–10 min</Text>
           </View>
-          <Ionicons name="chevron-forward" size={18} color={EARTH} />
+          <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="chevron-forward" size={18} color={EARTH} />
         </Pressable>
         <View className="flex-row flex-wrap" style={{ gap: 8 }}>
           <Secondary label={saved ? "Saved" : "Save for later"} icon={saved ? "bookmark" : "bookmark-outline"} onPress={() => toggleSaved(plan.id)} />
@@ -148,26 +148,26 @@ export function WeeklyPlanScreen({ plan, weekParam, connectionParam }: { plan: W
           const expanded = seasonIndex === i;
           return (
             <View key={season.title} className="rounded-3xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-              <Pressable accessibilityRole="button" accessibilityState={{ expanded }} onPress={() => setSeasonIndex(expanded ? -1 : i)} className="flex-row items-center px-4 py-4 active:opacity-70">
+              <Pressable accessibilityRole="button" accessibilityState={{ expanded }} accessibilityLabel={`Season ${i + 1}, Weeks ${season.firstWeek} to ${season.lastWeek}, ${season.title}${count > 0 ? `, ${count} of ${season.lastWeek - season.firstWeek + 1} complete` : ""}`} onPress={() => setSeasonIndex(expanded ? -1 : i)} className="flex-row items-center px-4 py-4 active:opacity-70">
                 <View className="flex-1">
                   <Label>Season {i + 1} · Weeks {season.firstWeek}–{season.lastWeek}</Label>
                   <Text style={serifTitle} className="text-[18px] leading-6 text-gray-900 dark:text-white mt-1">{season.title}</Text>
                   {count > 0 && <Text className="text-xs text-gray-500 dark:text-gray-400 mt-1">{count} of {season.lastWeek - season.firstWeek + 1} complete</Text>}
                 </View>
-                <Ionicons name={expanded ? "chevron-up" : "chevron-down"} size={19} color={BLUE} />
+                <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={expanded ? "chevron-up" : "chevron-down"} size={19} color={BLUE} />
               </Pressable>
               {expanded && visible && plan.days.slice(visible.firstWeek - 1, visible.lastWeek).map((w, idx) => {
                 const n = visible.firstWeek + idx;
                 return (
                   <Pressable key={n} onPress={() => open(n)} accessibilityRole="button" className="flex-row items-center px-4 py-3 border-t border-gray-100 dark:border-gray-800 active:opacity-70" accessibilityLabel={`Week ${n}, ${w.title}${progress?.done[n] ? ", complete" : ""}`}>
                     <View className={`w-9 h-9 rounded-full items-center justify-center mr-3 ${progress?.done[n] ? "bg-brand-blue" : "bg-brand-blue/10"}`}>
-                      {progress?.done[n] ? <Ionicons name="checkmark" size={18} color="white" /> : <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">{n}</Text>}
+                      {progress?.done[n] ? <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="checkmark" size={18} color="white" /> : <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">{n}</Text>}
                     </View>
                     <View className="flex-1">
                       <Text className="text-[15px] leading-5 font-semibold text-gray-900 dark:text-gray-100">{w.title}</Text>
                       <Text className="text-xs text-gray-500 dark:text-gray-400 mt-1">{readingsLabel(w.readings)}{next === n ? " · Up next" : ""}</Text>
                     </View>
-                    <Ionicons name="chevron-forward" size={15} color="#9CA3AF" />
+                    <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="chevron-forward" size={15} color="#9CA3AF" />
                   </Pressable>
                 );
               })}
@@ -223,7 +223,7 @@ export function WeeklyPlanScreen({ plan, weekParam, connectionParam }: { plan: W
       <View className="flex-row items-center px-5 py-3 border-b border-gray-100 dark:border-gray-800">
         {week === null ? <BackButton fallback="/study" className="p-1 mr-2" /> : (
           <Pressable onPress={goOverview} accessibilityRole="button" accessibilityLabel="Back to all weeks" className="min-h-[44px] flex-row items-center justify-center mr-2 active:opacity-60">
-            <Ionicons name="chevron-back" size={23} color={BLUE} />
+            <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="chevron-back" size={23} color={BLUE} />
             <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">All weeks</Text>
           </Pressable>
         )}
@@ -271,8 +271,8 @@ function ReflectAndLive({ plan, week, session, doneOn, mark, pair, checkingPair,
             {!plan.coupleMode && <GroupAnswers planId={plan.id} day={week} question={i + 1} answerId={planAnswerId(plan.id, week, i + 1)} snapshotOnly />}
           </View>
         ))}
-        <Pressable accessibilityRole="button" accessibilityState={{ expanded: noteOpen }} onPress={() => setNoteOpen(!noteOpen)} className="flex-row items-center min-h-[44px] self-start active:opacity-60">
-          <Ionicons name="lock-closed-outline" size={16} color={BLUE} />
+        <Pressable accessibilityRole="button" accessibilityState={{ expanded: noteOpen }} accessibilityLabel={noteOpen ? "Hide private notes" : "Write privately (optional)"} onPress={() => setNoteOpen(!noteOpen)} className="flex-row items-center min-h-[44px] self-start active:opacity-60">
+          <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="lock-closed-outline" size={16} color={BLUE} />
           <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-2">{noteOpen ? "Hide private notes" : "Write privately (optional)"}</Text>
         </Pressable>
         {noteOpen && <Text className="text-xs leading-5 text-gray-600 dark:text-gray-300">Saved answers appear in My notes, visible to anyone using this account. {plan.coupleMode ? "They are never shared with your spouse." : "Sharing in Study Together is optional. Edits or clearing a private note do not change a shared copy; choose Update shared answer or Stop sharing."}</Text>}
@@ -314,8 +314,8 @@ function ReflectAndLive({ plan, week, session, doneOn, mark, pair, checkingPair,
           {confirmUndo && <Secondary label="Cancel" icon="close-outline" onPress={() => setConfirmUndo(false)} />}
         </View>
       ) : <Primary label={`Mark Week ${week} complete${pair ? " together" : ""}`} disabled={busy} icon="checkmark-circle-outline" onPress={() => mark(week, true)} />}
-      <Pressable onPress={onConnect} accessibilityRole="button" className="min-h-[44px] flex-row items-center justify-center rounded-2xl border border-brand-earth/30 px-4 py-3 active:opacity-70">
-        <Ionicons name="chatbubbles-outline" size={18} color={EARTH} />
+      <Pressable onPress={onConnect} accessibilityRole="button" accessibilityLabel="Open this week's daily connections" className="min-h-[44px] flex-row items-center justify-center rounded-2xl border border-brand-earth/30 px-4 py-3 active:opacity-70">
+        <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="chatbubbles-outline" size={18} color={EARTH} />
         <Text className="text-sm font-semibold text-gray-900 dark:text-gray-100 ml-2">Open this week&apos;s daily connections</Text>
       </Pressable>
     </View>
@@ -355,13 +355,13 @@ function DailyConnection({ week, session, selected, choose }: { week: number; se
 }
 
 function Primary({ label, icon, onPress, disabled = false }: { label: string; icon: keyof typeof Ionicons.glyphMap; onPress: () => void; disabled?: boolean }) {
-  return <Pressable disabled={disabled} accessibilityState={{ disabled }} onPress={onPress} accessibilityRole="button" className="min-h-[48px] flex-row items-center justify-center rounded-2xl px-4 py-3 active:opacity-80" style={{ backgroundColor: BLUE }}>
-    <Ionicons name={icon} size={18} color="white" /><Text className="text-[15px] font-semibold text-white ml-2">{label}</Text>
+  return <Pressable disabled={disabled} accessibilityState={{ disabled }} onPress={onPress} accessibilityRole="button" accessibilityLabel={label} className="min-h-[48px] flex-row items-center justify-center rounded-2xl px-4 py-3 active:opacity-80" style={{ backgroundColor: BLUE }}>
+    <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={icon} size={18} color="white" /><Text className="text-[15px] font-semibold text-white ml-2">{label}</Text>
   </Pressable>;
 }
 function Secondary({ label, icon, onPress, disabled = false }: { label: string; icon: keyof typeof Ionicons.glyphMap; onPress: () => void; disabled?: boolean }) {
-  return <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityState={{ disabled }} className={`min-h-[44px] flex-grow flex-row items-center justify-center rounded-2xl bg-gray-100 dark:bg-gray-800 px-3 py-2 ${disabled ? "opacity-40" : "active:opacity-70"}`}>
-    <Ionicons name={icon} size={16} color={BLUE} /><Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">{label}</Text>
+  return <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} className={`min-h-[44px] flex-grow flex-row items-center justify-center rounded-2xl bg-gray-100 dark:bg-gray-800 px-3 py-2 ${disabled ? "opacity-40" : "active:opacity-70"}`}>
+    <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={icon} size={16} color={BLUE} /><Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">{label}</Text>
   </Pressable>;
 }
 function SwitchButton({ label, active, onPress }: { label: string; active: boolean; onPress: () => void }) {
@@ -371,7 +371,7 @@ function SwitchButton({ label, active, onPress }: { label: string; active: boole
 }
 function Section({ title, icon, children }: { title: string; icon: keyof typeof Ionicons.glyphMap; children: ReactNode }) {
   return <View style={{ gap: 10 }}>
-    <View className="flex-row items-center" style={{ gap: 10 }}><Ionicons name={icon} size={20} color={EARTH} /><Heading>{title}</Heading></View>
+    <View className="flex-row items-center" style={{ gap: 10 }}><Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={icon} size={20} color={EARTH} /><Heading>{title}</Heading></View>
     {children}
   </View>;
 }

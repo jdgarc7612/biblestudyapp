@@ -103,3 +103,23 @@ test("weekly plans don't expose their title or ordinal to the existing daily rem
   assert.equal(facts.study_next_day, null);
   assert.equal(facts.last_study_on, "2026-12-28");
 });
+
+test("weekly study action labels exclude decorative icon glyphs", () => {
+  const weekly = readFileSync("components/plans/weekly-plan-screen.tsx", "utf8");
+  assert.equal((weekly.match(/accessibilityLabel=\{label\}/g) ?? []).length, 2, "Primary and Secondary use their action label");
+  assert.match(weekly, /accessibilityLabel=\{noteOpen \? "Hide private notes" : "Write privately \(optional\)"\}/);
+  assert.match(weekly, /accessibilityLabel="Open this week's daily connections"/);
+  assert.ok(weekly.includes("accessibilityLabel={`Daily connection, Week ${suggestion.week}, Day ${suggestion.day}"));
+  assert.ok(weekly.includes("accessibilityLabel={`Season ${i + 1}, Weeks"));
+  for (const path of ["weekly-plan-screen", "couple-study", "reading-text", "answer-box"]) {
+    const source = readFileSync(`components/plans/${path}.tsx`, "utf8");
+    const icons = source.match(/<Ionicons\s+[^>]*\/>/g) ?? [];
+    assert.ok(icons.length > 0, `${path}: expected icons`);
+    for (const icon of icons) {
+      assert.match(icon, /accessible=\{false\}/, path);
+      assert.match(icon, /accessibilityElementsHidden/, path);
+      assert.match(icon, /importantForAccessibility="no-hide-descendants"/, path);
+      assert.match(icon, /aria-hidden=\{true\}/, path);
+    }
+  }
+});

@@ -31,7 +31,7 @@ export function CoupleCard({ pair, phase, busy, message }: { pair: PairState | n
   if (!COUPLE_STUDY_ENABLED) return null;
   return <View className={card} style={{ gap: 9 }}>
     <View className="flex-row items-center" style={{ gap: 8 }}>
-      <Ionicons name="heart-outline" size={20} color="#C19A6B" />
+      <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="heart-outline" size={20} color="#C19A6B" />
       <Text className={heading}>Study with your spouse</Text>
     </View>
     <Text className={body}>Use one device or link two accounts by mutual invitation. In linked mode, either of you can complete a week for both. Your private notes and personal Nudges never transfer. Only a commitment you explicitly save as shared is visible to your spouse.</Text>
@@ -63,8 +63,8 @@ export function CoupleCard({ pair, phase, busy, message }: { pair: PairState | n
       ) : !choose ? <Action label="Invite my spouse" onPress={() => { setChoose(true); void refreshSocial(); }} />
       : <>
         <Text className={body}>Select your spouse from your accepted Omeora friends. They must accept the invitation before anything is shared.</Text>
-        {social?.friends.map((f) => <Pressable key={f.user_id} accessibilityRole="radio" accessibilityState={{ checked: selected === f.user_id }} onPress={() => setSelected(f.user_id)} className="flex-row items-center min-h-[48px] border-b border-gray-200 dark:border-gray-700">
-          <Ionicons name={selected === f.user_id ? "radio-button-on" : "radio-button-off"} color="#4A6FA5" size={19} />
+        {social?.friends.map((f) => <Pressable key={f.user_id} accessibilityRole="radio" accessibilityLabel={`${personShort(f)} (@${f.username})`} accessibilityState={{ checked: selected === f.user_id }} onPress={() => setSelected(f.user_id)} className="flex-row items-center min-h-[48px] border-b border-gray-200 dark:border-gray-700">
+          <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={selected === f.user_id ? "radio-button-on" : "radio-button-off"} color="#4A6FA5" size={19} />
           <Text className={`${heading} ml-2 flex-1`}>{personShort(f)} (@{f.username})</Text>
         </Pressable>)}
         {!social?.friends.length && <Text className={body}>Add your spouse as a friend first, then return here.</Text>}
