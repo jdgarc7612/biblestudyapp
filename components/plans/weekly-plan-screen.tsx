@@ -3,7 +3,7 @@ import { useRouter } from "expo-router";
 import { useState, type ReactNode } from "react";
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
 
-import { serifFont, serifTitle } from "../../constants/fonts";
+import { serifTitle } from "../../constants/fonts";
 import { useDuo } from "../../hooks/use-duo";
 import { useLocalDay } from "../../hooks/use-local-day";
 import { doneDays, nextDay, planAnswerId, readingsLabel, weeklyConnectionSuggestion, type WeeklyStudyPlan, type WeeklyStudyWeek } from "../../lib/plans";
@@ -12,6 +12,7 @@ import { useAccount } from "../../lib/auth/account";
 import { COUPLE_STUDY_ENABLED, markTogether, refreshCouple, useCoupleStudy } from "../../lib/couple-study";
 import { pairProgress, pairWeek, type PairState } from "../../lib/couple-weekly";
 import { localDateString } from "../../lib/date";
+import { studyLayout } from "../../lib/study-layout";
 import { CommitmentCheckIn, CoupleCard, WeeklyCommitment } from "./couple-study";
 import { BackButton } from "../back-button";
 import { GroupAnswers, TogetherCard } from "../friends/together";
@@ -20,6 +21,8 @@ import { AnswerBox } from "./answer-box";
 import { PlanHero } from "./plan-cover";
 import { PlanProgressBar } from "./progress-bar";
 import { ReadingText } from "./reading-text";
+import { StudyText } from "./study-text";
+import { StudyReadingSettings } from "./study-reading-settings";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -35,7 +38,11 @@ function indexParam(value: string | undefined, max: number): number | null {
 export function WeeklyPlanScreen({ plan, weekParam, connectionParam }: { plan: WeeklyStudyPlan; weekParam?: string; connectionParam?: string }) {
   const router = useRouter();
   const duo = useDuo();
-  const split = duo?.split === "row";
+  const { width, fontScale } = useWindowDimensions();
+  const usableWidth = Math.max(0, width - (duo?.railWidth ?? 0));
+  const layout = studyLayout(usableWidth, fontScale);
+  const split = duo?.split === "row" && layout.splitReadable;
+  const compactContent = studyLayout(split ? usableWidth / 2 : usableWidth, fontScale).compact;
   const localDay = useLocalDay();
   const personalProgress = useAppStore((s) => s.planProgress[plan.id]);
   const userId = useAccount((s) => s.user?.id ?? null);
@@ -81,10 +88,10 @@ export function WeeklyPlanScreen({ plan, weekParam, connectionParam }: { plan: W
 
   const overview = (
     <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={PAD} keyboardShouldPersistTaps="handled">
-      <PlanHero plan={plan} eyebrow={`${total}-WEEK STUDY${plan.edition ? ` · ${plan.edition.toUpperCase()}` : ""}`} />
+      <PlanHero studyScreen plan={plan} eyebrow={`${total}-WEEK STUDY${plan.edition ? ` · ${plan.edition.toUpperCase()}` : ""}`} />
       <Text className="text-[13px] font-semibold text-brand-earth mt-4">{plan.tag} · At your own pace</Text>
       {plan.headline && <Text style={serifTitle} className="text-[20px] leading-7 text-gray-900 dark:text-gray-100 mt-2">{plan.headline}</Text>}
-      <Text className="text-[15px] leading-6 text-gray-600 dark:text-gray-300 mt-2">{plan.summary}</Text>
+      <StudyText className="text-gray-600 dark:text-gray-300 mt-2">{plan.summary}</StudyText>
 
       {pair && <Text className="mt-3 text-sm font-semibold text-brand-earth">Linked study · completion shared with your spouse</Text>}
       {checkingPair && <View className="mt-3 rounded-xl border border-brand-earth/30 p-3" style={{ gap: 8 }}>
@@ -116,13 +123,13 @@ export function WeeklyPlanScreen({ plan, weekParam, connectionParam }: { plan: W
         )}
         <Pressable onPress={openConnection} accessibilityRole="button" accessibilityLabel={`Daily connection, Week ${suggestion.week}, Day ${suggestion.day}, optional, 5 to 10 minutes`} className="rounded-2xl border border-brand-earth/30 bg-brand-earth/10 px-4 py-3.5 active:opacity-70 flex-row items-center">
           <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="chatbubbles-outline" size={21} color={EARTH} />
-          <View className="flex-1 ml-3">
+          <View className="flex-1 ml-3 min-w-0">
             <Text className="font-semibold text-gray-900 dark:text-gray-100">Daily connection</Text>
             <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300">Week {suggestion.week} · Day {suggestion.day} · Optional, 5–10 min</Text>
           </View>
           <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="chevron-forward" size={18} color={EARTH} />
         </Pressable>
-        <View className="flex-row flex-wrap" style={{ gap: 8 }}>
+        <View style={{ flexDirection: layout.compact ? "column" : "row", flexWrap: "wrap", gap: 8 }}>
           <Secondary label={saved ? "Saved" : "Save for later"} icon={saved ? "bookmark" : "bookmark-outline"} onPress={() => toggleSaved(plan.id)} />
           <Secondary label={next === null ? "Review Week 1" : "Preview Week 1"} icon="eye-outline" onPress={() => open(1)} />
         </View>
@@ -149,7 +156,7 @@ export function WeeklyPlanScreen({ plan, weekParam, connectionParam }: { plan: W
           return (
             <View key={season.title} className="rounded-3xl border border-gray-200 dark:border-gray-700 overflow-hidden">
               <Pressable accessibilityRole="button" accessibilityState={{ expanded }} accessibilityLabel={`Season ${i + 1}, Weeks ${season.firstWeek} to ${season.lastWeek}, ${season.title}${count > 0 ? `, ${count} of ${season.lastWeek - season.firstWeek + 1} complete` : ""}`} onPress={() => setSeasonIndex(expanded ? -1 : i)} className="flex-row items-center px-4 py-4 active:opacity-70">
-                <View className="flex-1">
+                <View className="flex-1 min-w-0">
                   <Label>Season {i + 1} · Weeks {season.firstWeek}–{season.lastWeek}</Label>
                   <Text style={serifTitle} className="text-[18px] leading-6 text-gray-900 dark:text-white mt-1">{season.title}</Text>
                   {count > 0 && <Text className="text-xs text-gray-500 dark:text-gray-400 mt-1">{count} of {season.lastWeek - season.firstWeek + 1} complete</Text>}
@@ -160,10 +167,10 @@ export function WeeklyPlanScreen({ plan, weekParam, connectionParam }: { plan: W
                 const n = visible.firstWeek + idx;
                 return (
                   <Pressable key={n} onPress={() => open(n)} accessibilityRole="button" className="flex-row items-center px-4 py-3 border-t border-gray-100 dark:border-gray-800 active:opacity-70" accessibilityLabel={`Week ${n}, ${w.title}${progress?.done[n] ? ", complete" : ""}`}>
-                    <View className={`w-9 h-9 rounded-full items-center justify-center mr-3 ${progress?.done[n] ? "bg-brand-blue" : "bg-brand-blue/10"}`}>
+                    <View className={`min-w-[36px] min-h-[36px] px-2 py-1 rounded-full items-center justify-center mr-3 ${progress?.done[n] ? "bg-brand-blue" : "bg-brand-blue/10"}`}>
                       {progress?.done[n] ? <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="checkmark" size={18} color="white" /> : <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">{n}</Text>}
                     </View>
-                    <View className="flex-1">
+                    <View className="flex-1 min-w-0">
                       <Text className="text-[15px] leading-5 font-semibold text-gray-900 dark:text-gray-100">{w.title}</Text>
                       <Text className="text-xs text-gray-500 dark:text-gray-400 mt-1">{readingsLabel(w.readings)}{next === n ? " · Up next" : ""}</Text>
                     </View>
@@ -187,9 +194,9 @@ export function WeeklyPlanScreen({ plan, weekParam, connectionParam }: { plan: W
     <View className="mb-6">
       <Label>Week {week} · {plan.seasons.find((s) => week >= s.firstWeek && week <= s.lastWeek)?.title}</Label>
       <Text style={serifTitle} accessibilityRole="header" className="text-[27px] leading-9 text-gray-900 dark:text-white mt-2 mb-3">{session.title}</Text>
-      <View className="flex-row rounded-2xl bg-gray-100 dark:bg-gray-800 p-1" style={{ gap: 4 }}>
-        <SwitchButton label="Weekly study" active={connection === null} onPress={() => setConnection(null)} />
-        <SwitchButton label="Daily connection" active={connection !== null} onPress={() => setConnection(suggestion.week === week ? suggestion.day : 1)} />
+      <View className="rounded-2xl bg-gray-100 dark:bg-gray-800 p-1" style={{ flexDirection: compactContent ? "column" : "row", gap: 4 }}>
+        <SwitchButton stacked={compactContent} label="Weekly study" active={connection === null} onPress={() => setConnection(null)} />
+        <SwitchButton stacked={compactContent} label="Daily connection" active={connection !== null} onPress={() => setConnection(suggestion.week === week ? suggestion.day : 1)} />
       </View>
     </View>
   );
@@ -221,13 +228,14 @@ export function WeeklyPlanScreen({ plan, weekParam, connectionParam }: { plan: W
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
       <View className="flex-row items-center px-5 py-3 border-b border-gray-100 dark:border-gray-800">
-        {week === null ? <BackButton fallback="/study" className="p-1 mr-2" /> : (
-          <Pressable onPress={goOverview} accessibilityRole="button" accessibilityLabel="Back to all weeks" className="min-h-[44px] flex-row items-center justify-center mr-2 active:opacity-60">
+        {week === null ? <BackButton fallback="/study" pills={layout.compact} className="p-1 mr-2" /> : (
+          <Pressable onPress={goOverview} accessibilityRole="button" accessibilityLabel="Back to all weeks" className="min-h-[44px] min-w-[44px] flex-row items-center justify-center mr-2 active:opacity-60">
             <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="chevron-back" size={23} color={BLUE} />
-            <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">All weeks</Text>
+            {!layout.compact && <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">All weeks</Text>}
           </Pressable>
         )}
-        <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1" numberOfLines={1}>{plan.title}</Text>
+        <Text accessibilityRole="header" className="text-lg font-bold text-gray-900 dark:text-white flex-1 min-w-0 mr-2">{plan.title}</Text>
+        <StudyReadingSettings />
       </View>
       {week === null || !session ? overview : current}
     </SafeAreaView>
@@ -237,7 +245,7 @@ export function WeeklyPlanScreen({ plan, weekParam, connectionParam }: { plan: W
 function ReadAndConsider({ session, planId, week, pair, checkingPair }: { session: WeeklyStudyWeek; planId: string; week: number; pair: PairState | null; checkingPair: boolean }) {
   return (
     <View style={{ gap: 24 }} className="mb-6">
-      <Section title="Begin" icon="sunny-outline"><Body>{session.intro}</Body></Section>
+      <Section title="Begin" icon="sunny-outline"><Body serif>{session.intro}</Body></Section>
       <CommitmentCheckIn planId={planId} week={week} pair={pair} unavailable={checkingPair} />
       <Section title="Read together" icon="book-outline">
         <View className="rounded-3xl bg-gray-50 dark:bg-gray-800/60 px-1 py-1" style={{ gap: 8 }}>
@@ -266,14 +274,14 @@ function ReflectAndLive({ plan, week, session, doneOn, mark, pair, checkingPair,
         {session.questions.map((q, i) => (
           <View key={i} className="rounded-2xl bg-gray-50 dark:bg-gray-800/60 px-4 py-4">
             <Label>Question {i + 1}</Label>
-            <Text className="text-[16px] leading-7 text-gray-900 dark:text-gray-100">{q}</Text>
+            <StudyText className="text-gray-900 dark:text-gray-100">{q}</StudyText>
             {noteOpen && <AnswerBox id={planAnswerId(plan.id, week, i + 1)} />}
             {!plan.coupleMode && <GroupAnswers planId={plan.id} day={week} question={i + 1} answerId={planAnswerId(plan.id, week, i + 1)} snapshotOnly />}
           </View>
         ))}
         <Pressable accessibilityRole="button" accessibilityState={{ expanded: noteOpen }} accessibilityLabel={noteOpen ? "Hide private notes" : "Write privately (optional)"} onPress={() => setNoteOpen(!noteOpen)} className="flex-row items-center min-h-[44px] self-start active:opacity-60">
           <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="lock-closed-outline" size={16} color={BLUE} />
-          <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-2">{noteOpen ? "Hide private notes" : "Write privately (optional)"}</Text>
+          <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-2 shrink">{noteOpen ? "Hide private notes" : "Write privately (optional)"}</Text>
         </Pressable>
         {noteOpen && <Text className="text-xs leading-5 text-gray-600 dark:text-gray-300">Saved answers appear in My notes, visible to anyone using this account. {plan.coupleMode ? "They are never shared with your spouse." : "Sharing in Study Together is optional. Edits or clearing a private note do not change a shared copy; choose Update shared answer or Stop sharing."}</Text>}
       </Section>
@@ -284,7 +292,7 @@ function ReflectAndLive({ plan, week, session, doneOn, mark, pair, checkingPair,
         </View>
       </Section>
       <Section title="Live it this week" icon="footsteps-outline">
-        <Body>{session.practice}</Body>
+        <Body serif>{session.practice}</Body>
         <Text className="text-[13px] leading-5 text-gray-600 dark:text-gray-300">If you sense a personal prompting, you can save it as your own Nudge. You don&apos;t need to save anything to finish.</Text>
         {!checkingPair && <WeeklyCommitment planId={plan.id} week={week} pair={pair} busy={busy} />}
         <Secondary label="Save a personal Nudge" icon="footsteps-outline" onPress={onNudge} />
@@ -294,9 +302,9 @@ function ReflectAndLive({ plan, week, session, doneOn, mark, pair, checkingPair,
         {session.activities.map((activity, i) => (
           <View key={i} className={CARD} style={{ gap: 8 }}>
             <Text style={serifTitle} className="text-[19px] leading-7 text-gray-900 dark:text-gray-100">{activity.title}</Text>
-            <Body>{activity.description}</Body>
+            <Body serif>{activity.description}</Body>
             <Label>Another way to try it</Label>
-            <Body>{activity.alternative}</Body>
+            <Body serif>{activity.alternative}</Body>
           </View>
         ))}
       </Section>
@@ -316,14 +324,15 @@ function ReflectAndLive({ plan, week, session, doneOn, mark, pair, checkingPair,
       ) : <Primary label={`Mark Week ${week} complete${pair ? " together" : ""}`} disabled={busy} icon="checkmark-circle-outline" onPress={() => mark(week, true)} />}
       <Pressable onPress={onConnect} accessibilityRole="button" accessibilityLabel="Open this week's daily connections" className="min-h-[44px] flex-row items-center justify-center rounded-2xl border border-brand-earth/30 px-4 py-3 active:opacity-70">
         <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="chatbubbles-outline" size={18} color={EARTH} />
-        <Text className="text-sm font-semibold text-gray-900 dark:text-gray-100 ml-2">Open this week&apos;s daily connections</Text>
+        <Text className="text-sm font-semibold text-gray-900 dark:text-gray-100 ml-2 shrink text-center">Open this week&apos;s daily connections</Text>
       </Pressable>
     </View>
   );
 }
 
 function DailyConnection({ week, session, selected, choose }: { week: number; session: WeeklyStudyWeek; selected: number; choose: (n: number) => void }) {
-  const compact = useWindowDimensions().width < 350;
+  const { width, fontScale } = useWindowDimensions();
+  const { compact } = studyLayout(width, fontScale);
   const item = session.daily[selected - 1];
   if (!item) return null;
   return (
@@ -331,7 +340,7 @@ function DailyConnection({ week, session, selected, choose }: { week: number; se
       <Text className="text-sm leading-6 text-gray-600 dark:text-gray-300">Six optional conversations to know your spouse better. Choose any in any order; no need to make up a missed day.</Text>
       <View className="flex-row flex-wrap" style={{ gap: 4, justifyContent: compact ? "flex-start" : "space-between" }}>
         {session.daily.map((d, i) => (
-          <Pressable key={i} onPress={() => choose(i + 1)} accessibilityRole="button" accessibilityState={{ selected: i + 1 === selected }} accessibilityLabel={`Day ${i + 1}: ${d.title}`} className={`min-h-[44px] min-w-[44px] px-2 items-center justify-center rounded-full ${i + 1 === selected ? "bg-brand-blue" : "bg-gray-100 dark:bg-gray-800"} active:opacity-70`} style={compact ? { width: "31%" } : { flex: 1, maxWidth: 56 }}>
+          <Pressable key={i} onPress={() => choose(i + 1)} accessibilityRole="button" accessibilityState={{ selected: i + 1 === selected }} accessibilityLabel={`Day ${i + 1}: ${d.title}`} className={`min-h-[44px] min-w-[44px] px-2 items-center justify-center rounded-full ${i + 1 === selected ? "bg-brand-blue" : "bg-gray-100 dark:bg-gray-800"} active:opacity-70`} style={compact ? { flexBasis: "30%", flexGrow: 1 } : { flex: 1, maxWidth: 56 }}>
             <Text className={`text-sm font-semibold ${i + 1 === selected ? "text-white" : "text-gray-700 dark:text-gray-200"}`}>{i + 1}</Text>
           </Pressable>
         ))}
@@ -341,12 +350,12 @@ function DailyConnection({ week, session, selected, choose }: { week: number; se
         <Text style={serifTitle} className="text-[23px] leading-8 text-gray-900 dark:text-gray-100">{item.title}</Text>
         {item.questions.map((q, i) => (
           <View key={i} className="rounded-2xl bg-white/80 dark:bg-gray-900/50 px-4 py-4">
-            <Text style={{ fontFamily: serifFont }} className="text-[17px] leading-7 text-gray-900 dark:text-gray-100">{q}</Text>
+            <StudyText className="text-gray-900 dark:text-gray-100">{q}</StudyText>
           </View>
         ))}
         <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300">Listen with curiosity. No typing, scoring or sharing is required.</Text>
       </View>
-      <View className="flex-row" style={{ gap: 10 }}>
+      <View style={{ flexDirection: compact ? "column" : "row", gap: 10 }}>
         <Secondary label="Previous day" icon="chevron-back" onPress={() => choose(selected - 1)} disabled={selected === 1} />
         <Secondary label="Next day" icon="chevron-forward" onPress={() => choose(selected + 1)} disabled={selected === session.daily.length} />
       </View>
@@ -355,23 +364,23 @@ function DailyConnection({ week, session, selected, choose }: { week: number; se
 }
 
 function Primary({ label, icon, onPress, disabled = false }: { label: string; icon: keyof typeof Ionicons.glyphMap; onPress: () => void; disabled?: boolean }) {
-  return <Pressable disabled={disabled} accessibilityState={{ disabled }} onPress={onPress} accessibilityRole="button" accessibilityLabel={label} className="min-h-[48px] flex-row items-center justify-center rounded-2xl px-4 py-3 active:opacity-80" style={{ backgroundColor: BLUE }}>
-    <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={icon} size={18} color="white" /><Text className="text-[15px] font-semibold text-white ml-2">{label}</Text>
+  return <Pressable disabled={disabled} accessibilityState={{ disabled }} onPress={onPress} accessibilityRole="button" accessibilityLabel={label} className="min-h-[48px] flex-row items-center justify-center rounded-2xl px-4 py-3 active:opacity-80" style={{ backgroundColor: BLUE, maxWidth: "100%" }}>
+    <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={icon} size={18} color="white" /><Text className="text-[15px] font-semibold text-white ml-2 shrink text-center">{label}</Text>
   </Pressable>;
 }
 function Secondary({ label, icon, onPress, disabled = false }: { label: string; icon: keyof typeof Ionicons.glyphMap; onPress: () => void; disabled?: boolean }) {
-  return <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} className={`min-h-[44px] flex-grow flex-row items-center justify-center rounded-2xl bg-gray-100 dark:bg-gray-800 px-3 py-2 ${disabled ? "opacity-40" : "active:opacity-70"}`}>
-    <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={icon} size={16} color={BLUE} /><Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5">{label}</Text>
+  return <Pressable onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }} className={`min-h-[44px] flex-grow flex-row items-center justify-center rounded-2xl bg-gray-100 dark:bg-gray-800 px-3 py-2 ${disabled ? "opacity-40" : "active:opacity-70"}`} style={{ minWidth: 0, maxWidth: "100%", flexShrink: 1 }}>
+    <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={icon} size={16} color={BLUE} /><Text className="text-sm font-semibold text-brand-blue dark:text-blue-300 ml-1.5 shrink text-center">{label}</Text>
   </Pressable>;
 }
-function SwitchButton({ label, active, onPress }: { label: string; active: boolean; onPress: () => void }) {
-  return <Pressable onPress={onPress} accessibilityRole="tab" accessibilityState={{ selected: active }} className={`flex-1 min-h-[44px] items-center justify-center px-2 rounded-xl ${active ? "bg-white dark:bg-gray-700" : ""}`}>
+function SwitchButton({ label, active, onPress, stacked }: { label: string; active: boolean; onPress: () => void; stacked: boolean }) {
+  return <Pressable onPress={onPress} accessibilityRole="tab" accessibilityState={{ selected: active }} className={`min-h-[44px] items-center justify-center px-2 py-2 rounded-xl ${active ? "bg-white dark:bg-gray-700" : ""}`} style={{ flex: stacked ? undefined : 1, minWidth: 0 }}>
     <Text className={`text-sm text-center font-semibold ${active ? "text-brand-blue dark:text-blue-300" : "text-gray-600 dark:text-gray-300"}`}>{label}</Text>
   </Pressable>;
 }
 function Section({ title, icon, children }: { title: string; icon: keyof typeof Ionicons.glyphMap; children: ReactNode }) {
   return <View style={{ gap: 10 }}>
-    <View className="flex-row items-center" style={{ gap: 10 }}><Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={icon} size={20} color={EARTH} /><Heading>{title}</Heading></View>
+    <View className="flex-row items-center" style={{ gap: 10 }}><Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={icon} size={20} color={EARTH} /><View className="flex-1 min-w-0"><Heading>{title}</Heading></View></View>
     {children}
   </View>;
 }
@@ -382,5 +391,7 @@ function Label({ children }: { children: ReactNode }) {
   return <Text className="text-xs font-semibold uppercase tracking-wide text-gray-600 dark:text-gray-400">{children}</Text>;
 }
 function Body({ children, serif = false }: { children: ReactNode; serif?: boolean }) {
-  return <Text style={serif ? { fontFamily: serifFont } : undefined} className="text-[16px] leading-7 text-gray-700 dark:text-gray-200">{children}</Text>;
+  return serif
+    ? <StudyText className="text-gray-700 dark:text-gray-200">{children}</StudyText>
+    : <Text className="text-[16px] leading-7 text-gray-700 dark:text-gray-200">{children}</Text>;
 }

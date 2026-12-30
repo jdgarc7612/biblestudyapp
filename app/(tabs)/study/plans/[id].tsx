@@ -11,6 +11,9 @@ import { WeeklyPlanScreen } from "../../../../components/plans/weekly-plan-scree
 import { PlanHero } from "../../../../components/plans/plan-cover";
 import { PlanProgressBar } from "../../../../components/plans/progress-bar";
 import { ReadingText } from "../../../../components/plans/reading-text";
+import { StudyText } from "../../../../components/plans/study-text";
+import { StudyReadingSettings } from "../../../../components/plans/study-reading-settings";
+import { studyLayout } from "../../../../lib/study-layout";
 import { loadPassageText, ReflectBox } from "../../../../components/study/reflect-box";
 import { serifFont } from "../../../../constants/fonts";
 import { localDateString } from "../../../../lib/date";
@@ -68,8 +71,11 @@ function DailyPlanScreen() {
   const scrollRef = useRef<ScrollViewInstance>(null);
   // iPhone Duo, open and sideways: the day's reading on the left screen, its questions on the right.
   const duo = useDuo();
-  const split = duo?.split === "row";
-  const { width: windowWidth } = useWindowDimensions();
+  const { width: windowWidth, fontScale } = useWindowDimensions();
+  const usableWidth = Math.max(0, windowWidth - (duo?.railWidth ?? 0));
+  const layout = studyLayout(usableWidth, fontScale);
+  const split = duo?.split === "row" && layout.splitReadable;
+  const compact = studyLayout(split ? usableWidth / 2 : usableWidth, fontScale).compact;
   const daysY = useRef(0);
 
   const next = plan ? nextDay(plan, progress) : null;
@@ -126,15 +132,17 @@ function DailyPlanScreen() {
     <View style={{ gap: 6 }} className="mb-4">
       {day.questions.map((q, qi) => (
         <View key={q} className="rounded-xl bg-white/80 dark:bg-gray-900/40 px-3 py-3">
-          <Text className="text-[15px] leading-6 text-gray-800 dark:text-gray-100">{q}</Text>
+          <StudyText className="text-gray-800 dark:text-gray-100">{q}</StudyText>
           <AnswerBox id={planAnswerId(plan.id, n, qi + 1)} />
           <GroupAnswers planId={plan.id} day={n} question={qi + 1} answerId={planAnswerId(plan.id, n, qi + 1)} />
           <Pressable
             onPress={() => ask(label, q)}
+            accessibilityRole="button"
+            accessibilityLabel="Talk it through"
             hitSlop={6}
             className="flex-row items-center self-start mt-1.5 active:opacity-60"
           >
-            <Ionicons name="sparkles" size={12} color={AI_PURPLE} />
+            <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="sparkles" size={12} color={AI_PURPLE} />
             <Text className="text-xs font-semibold text-brand-blue dark:text-blue-300 ml-1">
               Talk it through
             </Text>
@@ -146,7 +154,7 @@ function DailyPlanScreen() {
     <DayReflect planId={plan.id} day={n} dayInfo={day} label={label} />
 
     {doneOn ? (
-      <View className="flex-row items-center justify-between">
+      <View className="justify-between" style={{ flexDirection: compact ? "column" : "row", gap: 8 }}>
         <Text className="text-sm text-gray-500 dark:text-gray-400">
           {doneOn === today ? "Done today" : `Done ${formatDay(doneOn)}`}
         </Text>
@@ -157,11 +165,12 @@ function DailyPlanScreen() {
     ) : (
       <Pressable
         onPress={() => markDone(n, true)}
+        accessibilityRole="button" accessibilityLabel={`Mark day ${n} done`}
         className="flex-row items-center justify-center rounded-2xl py-3 active:opacity-80"
         style={{ backgroundColor: BLUE }}
       >
-        <Ionicons name="checkmark-circle-outline" size={17} color="#FFFFFF" />
-        <Text className="text-[15px] font-semibold text-white ml-2">Mark day {n} done</Text>
+        <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="checkmark-circle-outline" size={17} color="#FFFFFF" />
+        <Text className="text-[15px] font-semibold text-white ml-2 shrink text-center">Mark day {n} done</Text>
       </Pressable>
     )}
     </>
@@ -185,7 +194,7 @@ function DailyPlanScreen() {
         </ScrollView>
       ) : (
         <View className="flex-1 items-center justify-center px-8">
-          <Ionicons name="chatbubbles-outline" size={28} color="#C19A6B" />
+          <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="chatbubbles-outline" size={28} color="#C19A6B" />
           <Text className="text-[15px] text-center text-gray-500 dark:text-gray-400 mt-3">
             Open a day to read on the left and reflect here.
           </Text>
@@ -199,10 +208,11 @@ function DailyPlanScreen() {
       <View style={{ flex: 1, flexDirection: "row" }}>
       <View style={split ? { width: Math.round(windowWidth / 2 - (duo?.tabs === "left" ? duo.railWidth : 0)) } : { flex: 1 }}>
       <View className="flex-row items-center px-5 py-3 border-b border-gray-100 dark:border-gray-800">
-        <BackButton fallback="/study" className="p-1 mr-2" />
-        <Text className="text-lg font-bold text-gray-900 dark:text-white flex-1" numberOfLines={1}>
+        <BackButton fallback="/study" pills={compact} className="p-1 mr-2" />
+        <Text accessibilityRole="header" className="text-lg font-bold text-gray-900 dark:text-white flex-1 min-w-0 mr-2">
           Guided study
         </Text>
+        <StudyReadingSettings />
       </View>
 
       <ScrollView automaticallyAdjustKeyboardInsets
@@ -210,13 +220,13 @@ function DailyPlanScreen() {
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 20, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }}
         keyboardShouldPersistTaps="handled"
       >
-        <PlanHero plan={plan} eyebrow={`${total}-DAY STUDY`} />
-        <View className="flex-row items-center mt-3">
+        <PlanHero studyScreen plan={plan} eyebrow={`${total}-DAY STUDY`} />
+        <View className="flex-row flex-wrap items-center mt-3">
           <Text className="text-sm text-gray-500 dark:text-gray-400">{total} days</Text>
           <Text className="text-sm text-gray-400 dark:text-gray-400 mx-2">·</Text>
           <Text className="text-sm font-medium text-brand-earth">{plan.tag}</Text>
         </View>
-        {!fresh && <Text className="text-[15px] leading-6 text-gray-600 dark:text-gray-300 mt-3">{plan.summary}</Text>}
+        {!fresh && <StudyText className="text-gray-600 dark:text-gray-300 mt-3">{plan.summary}</StudyText>}
 
         {doneCount > 0 && (
           <View className="mt-5">
@@ -230,19 +240,19 @@ function DailyPlanScreen() {
         {finished ? (
           <View className="rounded-3xl bg-brand-earth/10 border border-brand-earth/25 px-5 py-4 mt-5">
             <View className="flex-row items-center mb-1">
-              <Ionicons name="checkmark-circle" size={18} color={EARTH} />
+              <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="checkmark-circle" size={18} color={EARTH} />
               <Text className="text-[15px] font-bold text-gray-900 dark:text-white ml-2">You finished this plan</Text>
             </View>
             <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300 mb-3">
               Well done. Pick another plan, or go through this one again.
             </Text>
-            <View className="flex-row" style={{ gap: 8 }}>
+            <View style={{ flexDirection: compact ? "column" : "row", gap: 8 }}>
               <Pressable
                 onPress={() => router.replace("/study")}
-                className="flex-1 items-center rounded-2xl py-3 active:opacity-80"
-                style={{ backgroundColor: BLUE }}
+                className="items-center rounded-2xl px-3 py-3 active:opacity-80"
+                style={{ backgroundColor: BLUE, flex: compact ? undefined : 1 }}
               >
-                <Text className="text-[15px] font-semibold text-white">Find another plan</Text>
+                <Text className="text-[15px] font-semibold text-white text-center">Find another plan</Text>
               </Pressable>
               <Pressable
                 onPress={() => {
@@ -262,11 +272,12 @@ function DailyPlanScreen() {
                 startPlan(plan.id, total);
                 setOpenDay(next);
               }}
+              accessibilityRole="button" accessibilityLabel={doneCount > 0 ? `Continue at day ${next}` : "Start this study"}
               className="flex-row items-center justify-center rounded-2xl py-3.5 mt-5 active:opacity-80"
               style={{ backgroundColor: BLUE }}
             >
-              <Ionicons name="play" size={15} color="#FFFFFF" />
-              <Text className="text-[15px] font-semibold text-white ml-2">
+              <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="play" size={15} color="#FFFFFF" />
+              <Text className="text-[15px] font-semibold text-white ml-2 shrink text-center">
                 {doneCount > 0 ? `Continue at day ${next}` : "Start this study"}
               </Text>
             </Pressable>
@@ -277,25 +288,25 @@ function DailyPlanScreen() {
 
         {fresh && (
           <>
-            <View className="flex-row mt-2.5" style={{ gap: 10 }}>
+            <View className="mt-2.5" style={{ flexDirection: compact ? "column" : "row", gap: 10 }}>
               <Pressable
                 onPress={() => toggleSavedPlan(plan.id)}
-                accessibilityRole="button"
+                accessibilityRole="button" accessibilityLabel={isSaved ? "Saved" : "Save for later"}
                 accessibilityState={{ selected: isSaved }}
-                className="flex-1 flex-row items-center justify-center rounded-2xl py-3 bg-gray-100 dark:bg-gray-800 active:opacity-70"
+                className="flex-row items-center justify-center rounded-2xl px-2 py-3 bg-gray-100 dark:bg-gray-800 active:opacity-70" style={{ flex: compact ? undefined : 1 }}
               >
-                <Ionicons name={isSaved ? "bookmark" : "bookmark-outline"} size={15} color={isSaved ? EARTH : "#6B7280"} />
-                <Text className="text-sm font-semibold text-gray-800 dark:text-gray-100 ml-1.5">
+                <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={isSaved ? "bookmark" : "bookmark-outline"} size={15} color={isSaved ? EARTH : "#6B7280"} />
+                <Text className="text-sm font-semibold text-gray-800 dark:text-gray-100 ml-1.5 shrink text-center">
                   {isSaved ? "Saved" : "Save for later"}
                 </Text>
               </Pressable>
               <Pressable
                 onPress={preview}
-                accessibilityRole="button"
-                className="flex-1 flex-row items-center justify-center rounded-2xl py-3 bg-gray-100 dark:bg-gray-800 active:opacity-70"
+                accessibilityRole="button" accessibilityLabel="Preview Day 1"
+                className="flex-row items-center justify-center rounded-2xl px-2 py-3 bg-gray-100 dark:bg-gray-800 active:opacity-70" style={{ flex: compact ? undefined : 1 }}
               >
-                <Ionicons name="eye-outline" size={15} color="#6B7280" />
-                <Text className="text-sm font-semibold text-gray-800 dark:text-gray-100 ml-1.5">Preview Day 1</Text>
+                <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="eye-outline" size={15} color="#6B7280" />
+                <Text className="text-sm font-semibold text-gray-800 dark:text-gray-100 ml-1.5 shrink text-center">Preview Day 1</Text>
               </Pressable>
             </View>
             <TogetherCard plan={plan} />
@@ -303,9 +314,7 @@ function DailyPlanScreen() {
             <Text className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-2">What to expect</Text>
             <View style={{ gap: 10 }}>
               {about.map((para) => (
-                <Text key={para} style={{ fontFamily: serifFont }} className="text-[16px] leading-7 text-gray-700 dark:text-gray-300">
-                  {para}
-                </Text>
+                <StudyText key={para} className="text-gray-700 dark:text-gray-300">{para}</StudyText>
               ))}
             </View>
 
@@ -350,32 +359,33 @@ function DailyPlanScreen() {
                   disabled={locked}
                   accessibilityRole="button"
                   accessibilityState={{ expanded: isOpen, disabled: locked }}
+                  accessibilityLabel={`Day ${n}, ${day.title}, ${label}${doneOn ? ", complete" : locked ? ", locked" : isNext && following ? ", up next" : ""}`}
                   className={`flex-row items-center px-4 py-3.5 active:opacity-70 ${locked ? "opacity-60" : ""}`}
                 >
                   <View
-                    className={`w-8 h-8 rounded-full items-center justify-center mr-3 ${
+                    className={`min-w-[32px] min-h-[32px] px-2 py-1 rounded-full items-center justify-center mr-3 ${
                       doneOn ? "" : isNext && !locked ? "bg-white dark:bg-gray-900 border border-brand-blue/40" : "bg-gray-100 dark:bg-gray-800"
                     }`}
                     style={doneOn ? { backgroundColor: BLUE } : undefined}
                   >
                     {doneOn ? (
-                      <Ionicons name="checkmark" size={16} color="#FFFFFF" />
+                      <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="checkmark" size={16} color="#FFFFFF" />
                     ) : locked ? (
-                      <Ionicons name="lock-closed" size={13} color="#9CA3AF" />
+                      <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="lock-closed" size={13} color="#9CA3AF" />
                     ) : (
                       <Text className={`text-sm font-bold ${isNext ? "text-brand-blue" : "text-gray-500 dark:text-gray-400"}`}>
                         {n}
                       </Text>
                     )}
                   </View>
-                  <View className="flex-1">
+                  <View className="flex-1 min-w-0">
                     <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">{day.title}</Text>
                     <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                       Day {n} · {label}
                       {isNext && locked ? " · Unlocks tomorrow" : isNext && following ? " · Up next" : ""}
                     </Text>
                   </View>
-                  {!locked && <Ionicons name={isOpen ? "chevron-up" : "chevron-down"} size={16} color="#9CA3AF" />}
+                  {!locked && <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={isOpen ? "chevron-up" : "chevron-down"} size={16} color="#9CA3AF" />}
                 </Pressable>
 
                 {isOpen && (
@@ -385,13 +395,7 @@ function DailyPlanScreen() {
                         <DayLabel>What the Bible says</DayLabel>
                         <View style={{ gap: 10 }}>
                           {day.answer.map((para) => (
-                            <Text
-                              key={para}
-                              style={{ fontFamily: serifFont }}
-                              className="text-[16px] leading-7 text-gray-800 dark:text-gray-100"
-                            >
-                              {para}
-                            </Text>
+                            <StudyText key={para} className="text-gray-800 dark:text-gray-100">{para}</StudyText>
                           ))}
                         </View>
                         <Pressable
@@ -403,7 +407,7 @@ function DailyPlanScreen() {
                           accessibilityLabel={`Ask Omeora about ${day.title}`}
                           className="flex-row items-center self-start mt-3 active:opacity-60"
                         >
-                          <Ionicons name="sparkles" size={13} color={AI_PURPLE} />
+                          <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="sparkles" size={13} color={AI_PURPLE} />
                           <Text className="text-[13px] font-semibold ml-1" style={{ color: AI_PURPLE }}>
                             Ask about this question
                           </Text>
@@ -475,7 +479,7 @@ function EachDayRow({ icon, text, ai }: { icon: keyof typeof Ionicons.glyphMap; 
         className={`w-10 h-10 rounded-xl items-center justify-center mr-3.5 ${ai ? "" : "bg-brand-earth/15"}`}
         style={ai ? { backgroundColor: `${AI_PURPLE}22` } : undefined}
       >
-        <Ionicons name={icon} size={18} color={ai ? AI_PURPLE : EARTH} />
+        <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={icon} size={18} color={ai ? AI_PURPLE : EARTH} />
       </View>
       <Text className="flex-1 text-[15px] leading-5 text-gray-800 dark:text-gray-100">{text}</Text>
     </View>

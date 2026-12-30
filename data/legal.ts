@@ -65,6 +65,15 @@ export const PRIVACY: LegalSection[] = [
     ],
   },
   {
+    heading: "Rooted Together: private and linked studies",
+    body: [
+      "You can use Rooted Together without linking accounts. Your own study progress, private weekly commitments and answers are stored like other guided study data: on your device, and synced to your account if you sign in.",
+      "If linked study is available and you both choose to use it, we store the two accounts' identifiers, the invitation and link status and dates, shared weekly completion and its date, and any commitment either of you explicitly saves as shared. We also store revision numbers to prevent conflicting changes. Only the two linked accounts can see and change this shared study in the app. Either person can complete or reopen a week for both, or change or clear the shared commitment. We do not import or share your earlier private progress, notes, private commitments or personal nudges.",
+      "You can unlink at any time. Unlinking, blocking, removing each other as friends, or deleting either account removes the shared study and its commitments from the active database; both people lose access to them in the app. Each person's separate private study data stays with their own account unless that account is deleted. A new link starts a fresh study and needs consent again. We cannot remove copies someone has independently made outside Omeora.",
+      "Shared commitments are not sent to Ask Ora, included in activity analytics or added to the friends feed. Daily connection questions and date ideas do not record separate completion or require written responses.",
+    ],
+  },
+  {
     heading: "Your church",
     body: [
       "If you pick your church, we keep which church it is. If you choose to show yourself on its page, other members can see your username and name there and send you a friend request. You can hide yourself or leave the church anytime.",
@@ -189,7 +198,7 @@ export const TERMS: LegalSection[] = [
     heading: "Your account and your content",
     body: [
       "Keep your sign-in secure and use an email you control. You're responsible for what happens under your account.",
-      "Your notes and answers belong to you. You let us store and sync them only so Omeora can show them back to you. What you write stays private to you unless you choose to share an answer or prayer request with a study group.",
+      "Your notes and answers belong to you. You let us store and sync them only so Omeora can show them back to you. What you write stays private to you unless you choose to share an answer or prayer request with a study group, or explicitly save a shared commitment in a linked Rooted Together study. You let Omeora store and show that shared commitment to your linked spouse; either of you can edit or clear it or unlink.",
     ],
   },
   {

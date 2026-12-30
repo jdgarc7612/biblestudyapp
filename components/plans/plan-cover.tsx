@@ -5,6 +5,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { serifFont } from "../../constants/fonts";
 import { planCover, planCoverLabel } from "../../lib/plan-covers";
+import { studyLayout } from "../../lib/study-layout";
 import type { StudyPlan } from "../../lib/plans";
 
 const EARTH = "#C19A6B";
@@ -46,6 +47,7 @@ export function PlanHero({
   eyebrow,
   children,
   titleSize = 27,
+  studyScreen = false,
 }: {
   plan: StudyPlan;
   /** Small caps line over the title, like "7-DAY STUDY". */
@@ -53,10 +55,20 @@ export function PlanHero({
   /** Anything to show under the title inside the cover, like a progress bar. */
   children?: ReactNode;
   titleSize?: number;
+  /** Study screens keep the title readable outside the artwork at large system text sizes. */
+  studyScreen?: boolean;
 }) {
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
   const editorial = plan.id === "rooted-together" && !children;
   const editorialSize = width < 360 ? 25 : 30;
+  if (studyScreen && studyLayout(width, fontScale).coverTitleBelow) {
+    return <View style={{ gap: 10 }}>
+      <PlanCover plan={plan} style={{ aspectRatio: 16 / 9, width: "100%" }} rounded={18} />
+      <Text className="text-xs font-semibold tracking-wide text-brand-earth">{eyebrow}</Text>
+      <Text accessibilityRole="header" style={{ fontFamily: serifFont, fontSize: titleSize, lineHeight: titleSize * 1.3 }} className="text-gray-900 dark:text-white">{plan.title}</Text>
+      {children}
+    </View>;
+  }
   return (
     <View style={{ aspectRatio: 16 / 9, borderRadius: 18, overflow: "hidden" }}>
       <PlanCover plan={plan} rounded={0} style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }} />
