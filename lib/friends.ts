@@ -10,6 +10,7 @@ import { localDateString } from "./date";
 import { journeyCounts, sharedJourney, type SharedJourney } from "./journey";
 import { getPlan } from "./plans";
 import { getSupabase } from "./supabase";
+import { blockedWordError } from "./word-filter";
 import {
   highlightChanges,
   memoryChanges,
@@ -143,6 +144,8 @@ export function friendlyError(error: { code?: string; message?: string } | null 
 export type Result<T> = { data: T; error: null } | { data: null; error: string };
 
 export async function call<T>(fn: string, args?: Record<string, unknown>): Promise<Result<T>> {
+  const blocked = blockedWordError(fn, args);
+  if (blocked) return { data: null, error: blocked };
   const supabase = getSupabase();
   if (!supabase) return { data: null, error: "Sign in to use friends." };
   const { data, error } = await supabase.rpc(fn, args);
