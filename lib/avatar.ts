@@ -94,10 +94,17 @@ export async function removeAvatar(oldPath: string): Promise<string> {
   return "ok";
 }
 
-/** Deletes every photo in your folder, before your account goes. Best effort. */
+/**
+ * Deletes every photo in your folder, before your account goes. The bucket is public, so a photo
+ * left behind would stay reachable after deletion: this throws if listing or removing fails.
+ */
 export async function removeAllMyPhotos(userId: string): Promise<void> {
   const supabase = getSupabase();
   if (!supabase) return;
-  const { data } = await supabase.storage.from(BUCKET).list(userId);
-  if (data?.length) await supabase.storage.from(BUCKET).remove(data.map((f) => `${userId}/${f.name}`));
+  const listed = await supabase.storage.from(BUCKET).list(userId, { limit: 1000 });
+  if (listed.error) throw listed.error;
+  const paths = (listed.data ?? []).map((f) => `${userId}/${f.name}`);
+  if (!paths.length) return;
+  const { error } = await supabase.storage.from(BUCKET).remove(paths);
+  if (error) throw error;
 }

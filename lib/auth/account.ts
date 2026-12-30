@@ -176,7 +176,14 @@ export async function deleteAccount(): Promise<string | null> {
   const supabase = getSupabase();
   if (!supabase) return "Sign-in isn't switched on yet.";
   const userId = (await supabase.auth.getSession()).data.session?.user.id;
-  if (userId) await removeAllMyPhotos(userId).catch(() => undefined);
+  // Remove profile photos first. If that fails, stop, so no photo outlives the account.
+  if (userId) {
+    try {
+      await removeAllMyPhotos(userId);
+    } catch {
+      return "Your profile photo couldn't be removed just now, so your account wasn't deleted yet. Please try again.";
+    }
+  }
   const { error } = await supabase.rpc("delete_my_account");
   if (error) return "Your account couldn't be deleted just now. Please try again.";
   await clearNudgeReminderQueue();
