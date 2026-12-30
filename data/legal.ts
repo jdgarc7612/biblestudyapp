@@ -69,7 +69,7 @@ export const PRIVACY: LegalSection[] = [
     body: [
       "You can use Rooted Together without linking accounts. Your own study progress, private weekly commitments and answers are stored like other guided study data: on your device, and synced to your account if you sign in.",
       "If linked study is available and you both choose to use it, we store the two accounts' identifiers, the invitation and link status and dates, shared weekly completion and its date, and any commitment either of you explicitly saves as shared. We also store revision numbers to prevent conflicting changes. Only the two linked accounts can see and change this shared study in the app. Either person can complete or reopen a week for both, or change or clear the shared commitment. We do not import or share your earlier private progress, notes, private commitments or personal nudges.",
-      "You can unlink at any time. Unlinking, blocking, removing each other as friends, or deleting either account removes the shared study and its commitments from the active database; both people lose access to them in the app. Each person's separate private study data stays with their own account unless that account is deleted. A new link starts a fresh study and needs consent again. We cannot remove copies someone has independently made outside Omeora.",
+      "You can unlink at any time. Unlinking, blocking, removing each other as friends, or deleting either account removes the shared study and its commitments from the active database. Neither account can retrieve them afterward; a screen already open may show its last loaded copy until it refreshes or reconnects. Each person's separate private study data stays with their own account unless that account is deleted. A new link starts a fresh study and needs consent again. We cannot remove copies someone has independently made outside Omeora. Information separately submitted in a report may be retained for review, as described above.",
       "Shared commitments are not sent to Ask Ora, included in activity analytics or added to the friends feed. Daily connection questions and date ideas do not record separate completion or require written responses.",
     ],
   },
@@ -156,7 +156,7 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "Deleting your data",
     body: [
-      "You can delete your account anytime in Profile → Account and privacy → Delete account. That permanently deletes your email, everything synced to your account, your username, birthday, friends, church connection and anything you shared with friends, study groups or circles, your recorded activity and any feedback linked to it, and clears it from that device. It can't be undone.",
+      "You can delete your account anytime in Profile → Account and privacy → Delete account. A successful deletion removes your account and associated data from the active app database, including linked Rooted Together records, and clears your study data from the device where you delete it. It can't be undone. Reports and material separately submitted in a report may be retained for review, as described above. If you cannot access Omeora, contact us using the address below to request account deletion.",
     ],
   },
   {
@@ -204,7 +204,7 @@ export const TERMS: LegalSection[] = [
   {
     heading: "Friends, study groups and circles",
     body: [
-      "Be kind. Usernames, names, About lines, church pages, check-ins, shared answers and prayer requests must not be offensive, hateful, sexual, threatening or meant to impersonate someone. You can block or report anyone from their name, and we review every report within 24 hours.",
+      "Be kind. Usernames, names, About lines, church pages, check-ins, shared answers, shared commitments and prayer requests must not be offensive, hateful, sexual, threatening or meant to impersonate someone. You can block or report anyone from their name, and we review every report within 24 hours.",
       "We may remove content, change a username, or suspend accounts that break these rules.",
     ],
   },
