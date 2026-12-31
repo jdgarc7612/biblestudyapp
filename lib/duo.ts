@@ -45,6 +45,9 @@ export interface DuoLayout {
   railWidth: number;
   /** Space at the top of the rail kept clear for the time and Wi-Fi. */
   railTop: number;
+  /** Space at the foot of the rail kept clear. Sideways on the front screen the selfie camera can
+   * sit at the bottom of the strip, so the tabs stop above it. */
+  railBottom: number;
   /** Open only: the two halves either side of the fold, side by side (row) or stacked (column). */
   split: "row" | "column" | null;
 }
@@ -67,7 +70,7 @@ export function duoLayout(
 
   // Open and upright: the strip is at the top, so the tabs stay along the bottom.
   if (open && !landscape) {
-    return { screen: "open", landscape, tabs: "bottom", railWidth: 0, railTop: 0, split: "column" };
+    return { screen: "open", landscape, tabs: "bottom", railWidth: 0, railTop: 0, railBottom: 0, split: "column" };
   }
   const side: "left" | "right" = insets.left > insets.right + 10 ? "left" : "right";
   const strip = side === "left" ? insets.left : insets.right;
@@ -76,7 +79,7 @@ export function duoLayout(
   // strip is outside the window), a rail would squeeze the content, so the tabs stay along the
   // bottom as on other phones.
   if (!inStrip) {
-    return { screen: open ? "open" : "cover", landscape, tabs: "bottom", railWidth: 0, railTop: 0, split: open ? "row" : null };
+    return { screen: open ? "open" : "cover", landscape, tabs: "bottom", railWidth: 0, railTop: 0, railBottom: 0, split: open ? "row" : null };
   }
   return {
     screen: open ? "open" : "cover",
@@ -86,6 +89,8 @@ export function duoLayout(
     // The time and Wi-Fi sit at the top of the strip: about 160 points on the front screen,
     // 110 open (from Josh's screenshots).
     railTop: inStrip ? (open ? 124 : landscape ? 96 : 176) : 12,
+    // Josh, Dec 31: turned with the camera at the bottom right, it covered Profile.
+    railBottom: !open && landscape ? 84 : 16,
     split: open ? "row" : null,
   };
 }

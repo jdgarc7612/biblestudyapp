@@ -125,9 +125,9 @@ function HomeContent({ dateKey }: { dateKey: string }) {
   const daily = getVerseOfTheDay(new Date(`${dateKey}T12:00:00`));
   const now = new Date();
   const today = now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
-  // The Duo's narrow front screen: "Wednesday," over "December 30", so the date, nudge button and
-  // stats pill fit on one row (Josh, Dec 30). Every other phone keeps one line.
-  const todayTwoLines = `${now.toLocaleDateString(undefined, { weekday: "long" })},\n${now.toLocaleDateString(undefined, { month: "long", day: "numeric" })}`;
+  // The Duo's narrow front screen, upright: the date and nudge button share the top row, the
+  // greeting sits right under the date, and the stats pill gets its own row below (Josh, Dec 31).
+  const duoStackStats = duo?.screen === "cover" && !duo.landscape && stackGreeting;
 
   const activePlan = getPlan(activePlanId);
   const memoryNow = useMemoryReviewClock(memoryDeck);
@@ -374,6 +374,13 @@ function HomeContent({ dateKey }: { dateKey: string }) {
     },
   };
 
+  const statsPill = (
+    <HomeStatsPill key={account} day={dateKey} read={readStreak} memory={memoryStreak}
+      tokens={tokenBalance} inView={statsVisible} expanded={statsKey} onPress={() => setStatsKey((v) => !v)} />
+  );
+  const statsDetails = statsKey ? (
+    <StatsDetails readStreak={readStreak} memoryStreak={memoryStreak} tokens={tokenBalance} onClose={() => setStatsKey(false)} alignLeft={duoStackStats} />
+  ) : null;
   return (
     <SafeAreaView className="flex-1 bg-white dark:bg-gray-900" edges={["top"]}>
       <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : undefined}>
@@ -400,28 +407,36 @@ function HomeContent({ dateKey }: { dateKey: string }) {
               syncStatsVisibility();
             }}
           >
-            <View className="flex-row items-start justify-between" style={{ gap: 12, zIndex: 10 }}>
-              <View className="flex-1">
-                <Text className="text-sm font-medium text-gray-500 dark:text-gray-400">{duo && stackGreeting ? todayTwoLines : today}</Text>
-                {!stackGreeting ? greeting : null}
-              </View>
-              <View className="items-end" style={{ zIndex: 10 }}>
-                <View className="flex-row items-center mt-0.5" style={{ gap: 8 }}>
+            {duoStackStats ? (
+              <>
+                <View className="flex-row items-center justify-between" style={{ gap: 12 }}>
+                  <Text className="flex-1 text-sm font-medium text-gray-500 dark:text-gray-400" numberOfLines={1}>{today}</Text>
                   <NudgeButton />
-                  <HomeStatsPill key={account} day={dateKey} read={readStreak} memory={memoryStreak}
-                    tokens={tokenBalance} inView={statsVisible} expanded={statsKey} onPress={() => setStatsKey((v) => !v)} />
                 </View>
-                {statsKey ? (
-                  <StatsDetails
-                    readStreak={readStreak}
-                    memoryStreak={memoryStreak}
-                    tokens={tokenBalance}
-                    onClose={() => setStatsKey(false)}
-                  />
-                ) : null}
-              </View>
-            </View>
-            {stackGreeting ? greeting : null}
+                {greeting}
+                <View className="items-start mt-3" style={{ zIndex: 10 }}>
+                  {statsPill}
+                  {statsDetails}
+                </View>
+              </>
+            ) : (
+              <>
+                <View className="flex-row items-start justify-between" style={{ gap: 12, zIndex: 10 }}>
+                  <View className="flex-1">
+                    <Text className="text-sm font-medium text-gray-500 dark:text-gray-400">{today}</Text>
+                    {!stackGreeting ? greeting : null}
+                  </View>
+                  <View className="items-end" style={{ zIndex: 10 }}>
+                    <View className="flex-row items-center mt-0.5" style={{ gap: 8 }}>
+                      <NudgeButton />
+                      {statsPill}
+                    </View>
+                    {statsDetails}
+                  </View>
+                </View>
+                {stackGreeting ? greeting : null}
+              </>
+            )}
           </View>
 
           <StorageNotice />
@@ -518,11 +533,14 @@ function StatsDetails({
   memoryStreak,
   tokens,
   onClose,
+  alignLeft = false,
 }: {
   readStreak: number;
   memoryStreak: number;
   tokens: number;
   onClose: () => void;
+  /** Under a left-aligned pill (the Duo's front screen), open from the left edge. */
+  alignLeft?: boolean;
 }) {
   const rows: { icon: keyof typeof Ionicons.glyphMap; color: string; title: string; sub: string }[] = [
     { icon: "book", color: BLUE, title: `${readStreak}-day reading streak`, sub: "Days in a row you've read a chapter" },
@@ -534,7 +552,7 @@ function StatsDetails({
       onPress={onClose}
       accessibilityRole="button"
       accessibilityLabel="Close what these numbers mean"
-      className="absolute right-0 top-11 w-[272px] rounded-2xl bg-white dark:bg-[#1C2433] px-4 py-2"
+      className={`absolute ${alignLeft ? "left-0" : "right-0"} top-11 w-[272px] rounded-2xl bg-white dark:bg-[#1C2433] px-4 py-2`}
       style={{ shadowColor: "#0F172A", shadowOpacity: 0.14, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 8 }}
     >
       {rows.map((r, i) => (
