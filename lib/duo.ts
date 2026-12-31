@@ -45,8 +45,7 @@ export interface DuoLayout {
   railWidth: number;
   /** Space at the top of the rail kept clear for the time and Wi-Fi. */
   railTop: number;
-  /** Space at the foot of the rail kept clear. Sideways on the front screen the selfie camera can
-   * sit at the bottom of the strip, so the tabs stop above it. */
+  /** Space at the foot of the rail kept clear. */
   railBottom: number;
   /** Open only: the two halves either side of the fold, side by side (row) or stacked (column). */
   split: "row" | "column" | null;
@@ -75,6 +74,11 @@ export function duoLayout(
   const side: "left" | "right" = insets.left > insets.right + 10 ? "left" : "right";
   const strip = side === "left" ? insets.left : insets.right;
   const inStrip = strip >= STRIP_MIN;
+  // The front screen turned sideways: the tabs float along the bottom like YouVersion and TikTok
+  // on the Duo (Josh, Dec 31), centered, which also keeps them clear of the selfie camera.
+  if (!open && landscape) {
+    return { screen: "cover", landscape, tabs: "bottom", railWidth: 0, railTop: 0, railBottom: 0, split: null };
+  }
   // The rail only earns its place inside the status strip. Where the page can't draw there (the
   // strip is outside the window), a rail would squeeze the content, so the tabs stay along the
   // bottom as on other phones.
@@ -88,9 +92,8 @@ export function duoLayout(
     railWidth: Math.max(strip, RAIL_MIN),
     // The time and Wi-Fi sit at the top of the strip: about 160 points on the front screen,
     // 110 open (from Josh's screenshots).
-    railTop: inStrip ? (open ? 124 : landscape ? 96 : 176) : 12,
-    // Josh, Dec 31: turned with the camera at the bottom right, it covered Profile.
-    railBottom: !open && landscape ? 84 : 16,
+    railTop: inStrip ? (open ? 124 : 176) : 12,
+    railBottom: 16,
     split: open ? "row" : null,
   };
 }

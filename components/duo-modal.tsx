@@ -22,8 +22,11 @@ export function Modal({ children, ...props }: ModalProps & { children?: ReactNod
 function DuoFrame({ children }: { children?: ReactNode }) {
   const duo = useDuo();
   const insets = useSafeAreaInsets();
-  const right = duo?.tabs === "right" ? insets.right : 0;
-  const left = duo?.tabs === "left" ? insets.left : 0;
+  // The strip is the side inset wide enough to hold the time and camera, whether the tabs sit in
+  // it or float along the bottom (the front screen turned sideways).
+  const strip = (inset: number) => (duo && inset >= 40 ? inset : 0);
+  const right = strip(insets.right);
+  const left = strip(insets.left);
   // Always the same View, so turning the phone never remounts an open sheet.
   return <View style={{ flex: 1, paddingRight: right, paddingLeft: left }}>{children}</View>;
 }
