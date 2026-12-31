@@ -1,0 +1,48 @@
+{
+ "book": "isaiah",
+ "name": "Isaiah",
+ "chapters": 66,
+ "clips": 1358,
+ "characters": 193941,
+ "retakes": 21,
+ "requests": 1379,
+ "billed_audio_seconds": 13368.7,
+ "audio_minutes": 231.9,
+ "estimated_cost_usd": 3.4,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 8,
+   "verse": 6,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "for as much as this people refuseth the waters of Shilohah that go softly and rejoice in Rezin and Ramalaya's son.",
+   "text": "Forasmuch as this people refuseth the waters of Shiloah that go softly, and rejoice in Rezin and Remaliah\u2019s son;",
+   "takes": 1
+  },
+  {
+   "chapter": 21,
+   "verse": 12,
+   "reasons": [
+    "repeated \"inquire\""
+   ],
+   "heard": "The watchman said, The morning cometh, and also the night. If ye will inquire, inquire ye. Return, come.",
+   "text": "The watchman said, The morning cometh, and also the night: if ye will enquire, enquire ye: return, come.",
+   "takes": 1
+  },
+  {
+   "chapter": 54,
+   "verse": 1,
+   "reasons": [
+    "repeated \"thou that dits not\""
+   ],
+   "heard": "Sing, O barren, thou that dits not bear. Break forth into singing, and cry aloud, thou that dits not travail with child. For more are the children of the desolate than the children of the married wife saith the Lord.",
+   "text": "Sing, O barren, thou that didst not bear; break forth into singing, and cry aloud, thou that didst not travail with child: for more are the children of the desolate than the children of the married wife, saith the Lord.",
+   "takes": 1
+  }
+ ]
+}

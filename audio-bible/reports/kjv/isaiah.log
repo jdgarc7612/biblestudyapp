@@ -1,0 +1,67 @@
+Isaiah: 66 chapters, 1358 clips, 193941 characters, cost cap $8.07
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/1358 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2:12 take 1 flagged: repeated "upon everyone that is"; re-recording
+  3:0 take 1 flagged: too long (4.3s, expected about 1.3s); re-recording
+  2:12 take 2 flagged: repeated "upon everyone that is"; re-recording
+  [10 min] 86/1358 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1358 clips done, about $0.22 so far
+  [15 min] 132/1358 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:0 take 1 flagged: too long (4.0s, expected about 1.3s); re-recording
+  8:6 take 1 flagged: wording differs (3 words); re-recording
+  [20 min] 175/1358 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:6 take 2 flagged: wording differs (3 words); re-recording
+  200/1358 clips done, about $0.46 so far
+  [25 min] 219/1358 done; 226 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 265/1358 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/1358 clips done, about $0.70 so far
+  [35 min] 310/1358 done; 317 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [40 min] 355/1358 done; 362 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1358 clips done, about $0.94 so far
+  [45 min] 401/1358 done; 408 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  21:12 take 1 flagged: repeated "inquire"; re-recording
+  21:15 take 1 flagged: skipped "and from the bent bow"; re-recording
+  21:12 take 2 flagged: repeated "inquire"; re-recording
+  [50 min] 443/1358 done; 453 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  24:14 take 1 flagged: added "reverent warm and sincere"; re-recording
+  [56 min] 488/1358 done; 499 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1358 clips done, about $1.18 so far
+  [61 min] 534/1358 done; 545 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  29:8 take 1 flagged: repeated "but he awake and"; re-recording
+  [66 min] 579/1358 done; 591 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/1358 clips done, about $1.42 so far
+  [71 min] 624/1358 done; 636 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 670/1358 done; 682 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/1358 clips done, about $1.67 so far
+  [81 min] 715/1358 done; 727 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 760/1358 done; 772 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1358 clips done, about $1.92 so far
+  [91 min] 806/1358 done; 818 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [96 min] 851/1358 done; 863 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  41:21 take 1 flagged: skipped "produce your"; re-recording
+  [101 min] 895/1358 done; 908 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1358 clips done, about $2.16 so far
+  [106 min] 940/1358 done; 953 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [111 min] 986/1358 done; 999 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1358 clips done, about $2.42 so far
+  48:6 take 1 flagged: repeated "thou hast heard see"; added "thou hast heard see all this and will not ye declare it"; re-recording
+  [116 min] 1031/1358 done; 1045 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [121 min] 1076/1358 done; 1090 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1100/1358 clips done, about $2.70 so far
+  [126 min] 1121/1358 done; 1135 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  54:1 take 1 flagged: repeated "thou that dits not"; re-recording
+  54:1 take 2 flagged: repeated "thou that dits not"; re-recording
+  [131 min] 1165/1358 done; 1181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  58:4 take 1 flagged: repeated "behold"; re-recording
+  1200/1358 clips done, about $2.96 so far
+  [136 min] 1210/1358 done; 1227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  59:21 take 1 flagged: repeated "nor out of the mouth of thy seed"; re-recording
+  60:20 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; re-recording
+  [142 min] 1254/1358 done; 1273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1300/1358 clips done, about $3.23 so far
+  [147 min] 1300/1358 done; 1319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  65:0 take 1 flagged: added "i have sought after those who know me not one has found me whom i have not followed after i have asked for those whom i desired not"; too long (11.8s, expected about 1.4s); re-recording
+  65:20 take 1 flagged: repeated "a hundred years old"; re-recording
+  65:20 take 2 flagged: repeated "a hundred years old"; re-recording
+  [152 min] 1343/1358 done; 1365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Isaiah: done. 231.9 min of audio, 21 re-recordings, 3 verses still flagged, about $3.40

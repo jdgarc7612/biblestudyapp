@@ -1,0 +1,17 @@
+{
+ "book": "nahum",
+ "name": "Nahum",
+ "chapters": 3,
+ "clips": 50,
+ "characters": 6917,
+ "retakes": 0,
+ "requests": 50,
+ "billed_audio_seconds": 467.8,
+ "audio_minutes": 8.3,
+ "estimated_cost_usd": 0.119,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

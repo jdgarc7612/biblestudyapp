@@ -1,0 +1,28 @@
+{
+ "book": "revelation",
+ "name": "Revelation",
+ "chapters": 22,
+ "clips": 426,
+ "characters": 62167,
+ "retakes": 5,
+ "requests": 431,
+ "billed_audio_seconds": 4161.9,
+ "audio_minutes": 72.3,
+ "estimated_cost_usd": 1.059,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 21,
+   "verse": 20,
+   "reasons": [
+    "wording differs (6 words)"
+   ],
+   "heard": "The fifth, Sardonyx. The sixth, Sardius. The seventh, Chrysolite. The eighth, Beryl. The ninth, Atopas. The tenth, Acrysoprasus. The eleventh, Agasanth. The twelfth, and Amethyst.",
+   "text": "The fifth, sardonyx; the sixth, sardius; the seventh, chrysolite; the eighth, beryl; the ninth, a topaz; the tenth, a chrysoprasus; the eleventh, a jacinth; the twelfth, an amethyst.",
+   "takes": 1
+  }
+ ]
+}

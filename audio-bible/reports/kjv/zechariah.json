@@ -1,0 +1,28 @@
+{
+ "book": "zechariah",
+ "name": "Zechariah",
+ "chapters": 14,
+ "clips": 225,
+ "characters": 33039,
+ "retakes": 3,
+ "requests": 228,
+ "billed_audio_seconds": 2219.6,
+ "audio_minutes": 38.5,
+ "estimated_cost_usd": 0.565,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 14,
+   "verse": 13,
+   "reasons": [
+    "repeated \"hand of his neighbor\""
+   ],
+   "heard": "And it shall come to pass in that day, that a great tumult from the Lord shall be among them, and they shall lay hold every one on the hand of his neighbor, and his hand shall rise up against the hand of his neighbor.",
+   "text": "And it shall come to pass in that day, that a great tumult from the Lord shall be among them; and they shall lay hold every one on the hand of his neighbour, and his hand shall rise up against the hand of his neighbour.",
+   "takes": 1
+  }
+ ]
+}

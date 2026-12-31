@@ -1,0 +1,31 @@
+Mark: 16 chapters, 694 clips, 78701 characters, cost cap $3.33
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/694 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:10 take 1 flagged: wording differs (3 words); re-recording
+  [10 min] 89/694 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:10 take 2 flagged: wording differs (3 words); re-recording
+  100/694 clips done, about $0.19 so far
+  [15 min] 133/694 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 179/694 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/694 clips done, about $0.38 so far
+  [25 min] 225/694 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:7 take 1 flagged: wording differs (3 words); re-recording
+  [31 min] 270/694 done; 274 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:7 take 2 flagged: wording differs (3 words); re-recording
+  300/694 clips done, about $0.57 so far
+  8:19 take 1 flagged: repeated "loaves of the three"; added "the last of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three loaves of the three"; re-recording
+  [36 min] 314/694 done; 320 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 360/694 done; 366 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/694 clips done, about $0.76 so far
+  [46 min] 405/694 done; 411 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 450/694 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 496/694 done; 502 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/694 clips done, about $0.97 so far
+  [61 min] 541/694 done; 547 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 587/694 done; 593 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/694 clips done, about $1.17 so far
+  [71 min] 632/694 done; 638 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  15:34 take 1 flagged: repeated "loi"; re-recording
+  15:34 take 2 flagged: repeated "loi"; re-recording
+  [76 min] 676/694 done; 684 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Mark: done. 93.1 min of audio, 7 re-recordings, 3 verses still flagged, about $1.34

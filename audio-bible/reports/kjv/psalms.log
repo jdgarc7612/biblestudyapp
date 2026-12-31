@@ -1,0 +1,149 @@
+Psalms: 150 chapters, 2611 clips, 228023 characters, cost cap $9.47
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/2611 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/2611 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/2611 clips done, about $0.17 so far
+  9:12 take 1 flagged: skipped "he remembereth them he forgetteth not the cry of the humble"; re-recording
+  [15 min] 134/2611 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 179/2611 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/2611 clips done, about $0.35 so far
+  18:25 take 1 flagged: repeated "thou wilt show thyself"; re-recording
+  18:26 take 1 flagged: repeated "thou wilt show thyself"; re-recording
+  [25 min] 223/2611 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  18:25 take 2 flagged: repeated "thou wilt show thyself"; re-recording
+  18:26 take 2 flagged: repeated "thou wilt show thyself"; re-recording
+  [30 min] 267/2611 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/2611 clips done, about $0.53 so far
+  [36 min] 313/2611 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  24:1 take 1 flagged: repeated "the world and they that dwell therein"; added "thereof the world and they that dwell"; re-recording
+  [41 min] 358/2611 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/2611 clips done, about $0.70 so far
+  [46 min] 403/2611 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  32:0 take 1 flagged: wording differs (3 words); re-recording
+  [51 min] 448/2611 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 494/2611 done; 502 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/2611 clips done, about $0.87 so far
+  35:2 take 1 flagged: added "s h i e l"; re-recording
+  35:2 take 2 flagged: added "s h i e l"; re-recording
+  [61 min] 538/2611 done; 548 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  37:0 take 1 flagged: added "fret not over the evildoers neither be envious against those who work wickedness for they shall soon be cut down like the grass and wither like the green herb trust in the lord and do good dwell in the land and trust in his faithfulness"; too long (21.2s, expected about 1.9s); re-recording
+  [66 min] 583/2611 done; 594 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/2611 clips done, about $1.04 so far
+  [71 min] 628/2611 done; 639 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  42:0 take 1 flagged: wording differs (3 words); re-recording
+  [76 min] 672/2611 done; 684 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/2611 clips done, about $1.24 so far
+  45:6 take 1 flagged: wording differs (4 words); re-recording
+  [81 min] 717/2611 done; 730 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 763/2611 done; 776 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/2611 clips done, about $1.40 so far
+  [91 min] 808/2611 done; 821 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  51:6 take 1 flagged: repeated "behold"; re-recording
+  [96 min] 853/2611 done; 867 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  58:0 take 1 flagged: wording differs (3 words); re-recording
+  [101 min] 897/2611 done; 912 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/2611 clips done, about $1.59 so far
+  60:8 take 1 flagged: wording differs (3 words); re-recording
+  [106 min] 941/2611 done; 957 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  60:8 take 2 flagged: wording differs (3 words); re-recording
+  [112 min] 986/2611 done; 1003 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/2611 clips done, about $1.78 so far
+  [117 min] 1031/2611 done; 1048 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  68:15 take 1 flagged: repeated "the hill of bishan"; re-recording
+  68:15 take 2 flagged: repeated "the hill of bishan"; re-recording
+  [122 min] 1075/2611 done; 1094 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  69:15 take 1 flagged: added "reverent warm and sincere"; re-recording
+  69:19 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (15.1s, expected about 7.0s); re-recording
+  1100/2611 clips done, about $1.96 so far
+  [127 min] 1119/2611 done; 1140 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  72:19 take 1 flagged: repeated "amen"; re-recording
+  [132 min] 1164/2611 done; 1186 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1200/2611 clips done, about $2.13 so far
+  [137 min] 1209/2611 done; 1231 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  77:8 take 1 flagged: wording differs (3 words); re-recording
+  77:8 take 2 flagged: wording differs (3 words); re-recording
+  [142 min] 1253/2611 done; 1277 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [147 min] 1298/2611 done; 1322 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1300/2611 clips done, about $2.30 so far
+  [152 min] 1343/2611 done; 1367 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  80:13 take 1 flagged: added "revererent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; too long (12.8s, expected about 6.2s); re-recording
+  [157 min] 1388/2611 done; 1413 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1400/2611 clips done, about $2.46 so far
+  [162 min] 1434/2611 done; 1459 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [167 min] 1479/2611 done; 1504 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  89:4 take 1 flagged: wording differs (4 words); re-recording
+  1500/2611 clips done, about $2.63 so far
+  [172 min] 1523/2611 done; 1549 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  89:50 take 1 flagged: repeated "god the lord is the son of"; added "the lord is the son of god the lord is the son of god the lord is the son of god the lord is the son of god the lord is the son of god the lord is the son of god the lord is the son of god the lord is the son of god the lord is the son of god the lord is the son of god the lord is the son of god the lord is the son of god the lord is the son of god the lord is the son of god the lord is the son of god the lord is the son of god the lord is the son of god the lord is the son of god the lord is the son of god"; re-recording
+  [177 min] 1568/2611 done; 1595 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  92:9 take 1 flagged: repeated "for low thine enemies"; re-recording
+  93:0 take 1 flagged: added "the lord reigns he is clothed with majesty the lord is gird strengthened is his clothing the world also is firmly established that it shall not be moved"; too long (13.8s, expected about 0.6s); re-recording
+  1600/2611 clips done, about $2.79 so far
+  [182 min] 1611/2611 done; 1640 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  96:0 take 1 flagged: repeated "o sing o lord"; added "o sing o lord the new song o sing a new song to the earth all long o sing o lord bless his name show his salvation day after day declare his glory among the nations his wonders among all peoples for the lord is great and greatly to be praised he is more to be feared than all gods all the gods of the people are idols but the lord makes the heavens honor and majesty are with him strength and glory in his sanctuary o give o lord all the families of the earth o give o lord the glory and honor of the lord o give o lord the glory do his name bring an offering and come into his court worship the lord in the beauty of holiness bow down before the lord all the earth tell the peoples among the nations the lord reigns let the earth be glad let it be moved he shall judge the peoples with equity"; too long (64.5s, expected about 0.6s); re-recording
+  [187 min] 1656/2611 done; 1686 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  101:0 take 1 flagged: repeated "a psalm of david"; added "a psalm of david"; too long (5.8s, expected about 2.0s); re-recording
+  1700/2611 clips done, about $2.97 so far
+  [192 min] 1700/2611 done; 1731 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [198 min] 1746/2611 done; 1777 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [203 min] 1791/2611 done; 1822 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1800/2611 clips done, about $3.12 so far
+  [208 min] 1837/2611 done; 1868 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  106:21 take 1 flagged: repeated "which had done great"; added "in egypt which had done great works"; re-recording
+  106:40 take 1 flagged: wording differs (3 words); re-recording
+  [213 min] 1881/2611 done; 1914 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1900/2611 clips done, about $3.27 so far
+  108:9 take 1 flagged: wording differs (3 words); re-recording
+  [218 min] 1925/2611 done; 1959 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  108:9 take 2 flagged: wording differs (3 words); re-recording
+  111:0 take 1 flagged: too long (3.0s, expected about 0.7s); re-recording
+  [223 min] 1969/2611 done; 2005 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  113:0 take 1 flagged: repeated "the name of the"; added "praise o the lord praise o the servants of the lord praise the name of the lord let the name of the lord be praised from this time forth and forevermore from the rising of the sun to its going down the name of the lord shall be praised the lord is exalted above all the nations and his glory is above heaven"; too long (26.0s, expected about 0.7s); re-recording
+  113:5 take 1 flagged: repeated "who dwelleth on high"; added "who dwelleth on high"; re-recording
+  2000/2611 clips done, about $3.43 so far
+  [228 min] 2012/2611 done; 2050 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  116:0 take 1 flagged: too long (3.1s, expected about 0.7s); re-recording
+  [233 min] 2057/2611 done; 2096 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  118:26 take 1 flagged: repeated "of the lord we"; added "of the lord we have blessed you out of the house"; re-recording
+  119:0 take 1 flagged: too long (3.1s, expected about 0.7s); re-recording
+  119:3 take 1 flagged: repeated "they walk in his ways"; added "they walk in his ways"; re-recording
+  2100/2611 clips done, about $3.58 so far
+  [238 min] 2100/2611 done; 2142 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [243 min] 2146/2611 done; 2188 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  119:108 take 1 flagged: wording differs (3 words); re-recording
+  [248 min] 2191/2611 done; 2234 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  119:119 take 1 flagged: skipped "thou puttest away all the wicked of"; re-recording
+  119:108 take 2 flagged: wording differs (3 words); re-recording
+  2200/2611 clips done, about $3.72 so far
+  119:142 take 1 flagged: added "reverent warm and sincere and"; re-recording
+  [253 min] 2234/2611 done; 2280 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [258 min] 2280/2611 done; 2326 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  124:2 take 1 flagged: repeated "when men rose up against us"; added "when men rose up against us"; re-recording
+  2300/2611 clips done, about $3.87 so far
+  [264 min] 2325/2611 done; 2372 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [269 min] 2370/2611 done; 2417 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  135:0 take 1 flagged: too long (25.7s, expected about 0.7s); re-recording
+  136:5 take 1 flagged: wording differs (3 words); re-recording
+  136:7 take 1 flagged: wording differs (3 words); re-recording
+  2400/2611 clips done, about $4.03 so far
+  136:18 take 1 flagged: wording differs (3 words); re-recording
+  136:20 take 1 flagged: wording differs (3 words); re-recording
+  [274 min] 2412/2611 done; 2464 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  136:22 take 1 flagged: wording differs (3 words); re-recording
+  137:0 take 1 flagged: repeated "if i do not"; added "by the rivers of babylon we wept when we remembered zion we hung our harps on the wooden trees there our perpetrators asked us for songs and our mockers for joy saying sing us of the song of zion how can we sing of the lords song in a foreign land if i forget you o jerusalem let my right hand become useless my tongue stick to the roof of my mouth if i do not remember you if i do not make jerusalem first of all"; too long (36.3s, expected about 0.7s); re-recording
+  136:20 take 2 flagged: wording differs (3 words); re-recording
+  136:22 take 2 flagged: wording differs (3 words); re-recording
+  137:7 take 1 flagged: repeated "race it"; re-recording
+  137:8 take 1 flagged: repeated "enjoyed this video i hope you"; added "the end of the video thank you for watching please subscribe and like the video thank you for watching i hope you enjoyed this video if you enjoyed this video please subscribe and like it thank you for watching i hope you enjoyed this video i hope you enjoyed this video i hope you enjoyed this video i hope you enjoyed this video i hope you enjoyed this video i hope you enjoyed this video i hope you enjoyed this video i hope you enjoyed this video i hope you enjoyed this video i hope you enjoyed this video i hope you enjoyed this video i hope you enjoyed this video i hope you enjoyed this video i hope you enjoyed this video"; re-recording
+  137:7 take 2 flagged: repeated "raise it"; re-recording
+  139:0 take 1 flagged: wording differs (3 words); re-recording
+  [279 min] 2449/2611 done; 2509 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [284 min] 2494/2611 done; 2554 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2500/2611 clips done, about $4.22 so far
+  [289 min] 2540/2611 done; 2600 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  146:0 take 1 flagged: too long (2.8s, expected about 0.7s); re-recording
+  147:0 take 1 flagged: too long (3.1s, expected about 0.7s); re-recording
+  [294 min] 2584/2611 done; 2646 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  149:0 take 1 flagged: too long (2.8s, expected about 0.7s); re-recording
+  2600/2611 clips done, about $4.38 so far
+Psalms: done. 303.0 min of audio, 62 re-recordings, 9 verses still flagged, about $4.39

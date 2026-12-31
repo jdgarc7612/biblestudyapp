@@ -1,0 +1,58 @@
+{
+ "book": "nehemiah",
+ "name": "Nehemiah",
+ "chapters": 13,
+ "clips": 419,
+ "characters": 56991,
+ "retakes": 13,
+ "requests": 432,
+ "billed_audio_seconds": 3853.8,
+ "audio_minutes": 66.1,
+ "estimated_cost_usd": 0.981,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 7,
+   "verse": 19,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "the Children of Big Vi, 2,307.",
+   "text": "The children of Bigvai, two thousand threescore and seven.",
+   "takes": 2
+  },
+  {
+   "chapter": 7,
+   "verse": 26,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "The men of Bethlehem and Netofah, 104 score and 8.",
+   "text": "The men of Bethlehem and Netophah, an hundred fourscore and eight.",
+   "takes": 1
+  },
+  {
+   "chapter": 10,
+   "verse": 35,
+   "reasons": [
+    "repeated \"the first fruits of\""
+   ],
+   "heard": "and to bring the first fruits of our ground, and the first fruits of all fruit of all trees, year by year unto the house of the Lord.",
+   "text": "And to bring the firstfruits of our ground, and the firstfruits of all fruit of all trees, year by year, unto the house of the Lord:",
+   "takes": 1
+  },
+  {
+   "chapter": 12,
+   "verse": 10,
+   "reasons": [
+    "repeated \"joachim\""
+   ],
+   "heard": "and Jeshua begat Joachim. Joachim also begat Elishab and Elishab begat Joiada.",
+   "text": "And Jeshua begat Joiakim, Joiakim also begat Eliashib, and Eliashib begat Joiada,",
+   "takes": 1
+  }
+ ]
+}

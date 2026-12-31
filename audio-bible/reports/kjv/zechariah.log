@@ -1,0 +1,13 @@
+Zechariah: 14 chapters, 225 clips, 33039 characters, cost cap $1.46
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:16 take 1 flagged: repeated "be the one who shall"; added "the lord of hosts is the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall be the one who shall"; re-recording
+  [5 min] 43/225 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/225 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/225 clips done, about $0.23 so far
+  [15 min] 135/225 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 180/225 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/225 clips done, about $0.49 so far
+  14:13 take 1 flagged: repeated "hand of his neighbor"; re-recording
+  14:13 take 2 flagged: repeated "hand of his neighbor"; re-recording
+  [25 min] 224/225 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Zechariah: done. 38.5 min of audio, 3 re-recordings, 1 verses still flagged, about $0.56

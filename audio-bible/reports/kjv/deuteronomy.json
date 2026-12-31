@@ -1,0 +1,17 @@
+{
+ "book": "deuteronomy",
+ "name": "Deuteronomy",
+ "chapters": 34,
+ "clips": 993,
+ "characters": 146294,
+ "retakes": 14,
+ "requests": 1007,
+ "billed_audio_seconds": 9555.2,
+ "audio_minutes": 165.2,
+ "estimated_cost_usd": 2.431,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

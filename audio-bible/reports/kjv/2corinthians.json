@@ -1,0 +1,17 @@
+{
+ "book": "2corinthians",
+ "name": "2 Corinthians",
+ "chapters": 13,
+ "clips": 270,
+ "characters": 32140,
+ "retakes": 3,
+ "requests": 273,
+ "billed_audio_seconds": 2239.5,
+ "audio_minutes": 39.3,
+ "estimated_cost_usd": 0.57,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

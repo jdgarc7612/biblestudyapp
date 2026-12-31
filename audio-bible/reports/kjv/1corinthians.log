@@ -1,0 +1,19 @@
+1 Corinthians: 16 chapters, 453 clips, 48961 characters, cost cap $2.11
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/453 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/453 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/453 clips done, about $0.19 so far
+  [15 min] 135/453 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:23 take 1 flagged: repeated "be not ye the servants of men"; added "be not ye the servants of men"; re-recording
+  [20 min] 180/453 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/453 clips done, about $0.40 so far
+  [25 min] 226/453 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [31 min] 272/453 done; 274 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/453 clips done, about $0.58 so far
+  [36 min] 318/453 done; 320 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:20 take 1 flagged: wording differs (3 words); re-recording
+  14:20 take 2 flagged: wording differs (3 words); re-recording
+  [41 min] 361/453 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/453 clips done, about $0.77 so far
+  [46 min] 407/453 done; 411 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+1 Corinthians: done. 60.4 min of audio, 3 re-recordings, 1 verses still flagged, about $0.87

@@ -1,0 +1,28 @@
+{
+ "book": "ecclesiastes",
+ "name": "Ecclesiastes",
+ "chapters": 12,
+ "clips": 234,
+ "characters": 28432,
+ "retakes": 6,
+ "requests": 240,
+ "billed_audio_seconds": 2018.0,
+ "audio_minutes": 34.8,
+ "estimated_cost_usd": 0.514,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 9,
+   "verse": 2,
+   "reasons": [
+    "repeated \"to him that sacrifices\""
+   ],
+   "heard": "All things come alike to all. There is one event to the righteous and to the wicked, to the good and to the clean and to the unclean, to him that sacrifices and to him that sacrifices not. As is the good, so is the sinner, and he that swareth, as he that fears an oath.",
+   "text": "All things come alike to all: there is one event to the righteous, and to the wicked; to the good and to the clean, and to the unclean; to him that sacrificeth, and to him that sacrificeth not: as is the good, so is the sinner; and he that sweareth, as he that feareth an oath.",
+   "takes": 1
+  }
+ ]
+}

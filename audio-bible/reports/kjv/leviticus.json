@@ -1,0 +1,48 @@
+{
+ "book": "leviticus",
+ "name": "Leviticus",
+ "chapters": 27,
+ "clips": 886,
+ "characters": 126590,
+ "retakes": 11,
+ "requests": 897,
+ "billed_audio_seconds": 8152.0,
+ "audio_minutes": 141.6,
+ "estimated_cost_usd": 2.075,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 11,
+   "verse": 40,
+   "reasons": [
+    "repeated \"the carcass of it\""
+   ],
+   "heard": "and he that eateth of the carcass of it shall wash his clothes and be unclean until the even. He also that beareth the carcass of it shall wash his clothes and be unclean until the even.",
+   "text": "And he that eateth of the carcase of it shall wash his clothes, and be unclean until the even: he also that beareth the carcase of it shall wash his clothes, and be unclean until the even.",
+   "takes": 1
+  },
+  {
+   "chapter": 13,
+   "verse": 31,
+   "reasons": [
+    "repeated \"plague of the skull\""
+   ],
+   "heard": "And if the priest look on the plague of the skull, and behold it be not in sight deeper than the skin, and that there is no black hair in it, then the priest shall shut up him that hath the plague of the skull seven days.",
+   "text": "And if the priest look on the plague of the scall, and, behold, it be not in sight deeper than the skin, and that there is no black hair in it; then the priest shall shut up him that hath the plague of the scall seven days:",
+   "takes": 1
+  },
+  {
+   "chapter": 20,
+   "verse": 10,
+   "reasons": [
+    "repeated \"that comitteth adultery with\""
+   ],
+   "heard": "and the man that comitteth adultery with another man's wife, even he that comitteth adultery with his neighbor's wife, the adulterer and the adulteress shall surely be put to death.",
+   "text": "And the man that committeth adultery with another man\u2019s wife, even he that committeth adultery with his neighbour\u2019s wife, the adulterer and the adulteress shall surely be put to death.",
+   "takes": 1
+  }
+ ]
+}

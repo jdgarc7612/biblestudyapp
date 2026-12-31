@@ -1,0 +1,27 @@
+Ezra: 10 chapters, 290 clips, 40279 characters, cost cap $1.75
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:3 take 1 flagged: wording differs (3 words); re-recording
+  2:14 take 1 flagged: wording differs (3 words); re-recording
+  [5 min] 42/290 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 87/290 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/290 clips done, about $0.19 so far
+  [15 min] 133/290 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  6:3 take 1 flagged: repeated "thereof three score cubits"; re-recording
+  6:3 take 2 flagged: repeated "thereof three score cubits"; re-recording
+  [20 min] 177/290 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/290 clips done, about $0.46 so far
+  8:10 take 1 flagged: wording differs (3 words); re-recording
+  8:13 take 1 flagged: wording differs (3 words); re-recording
+  8:16 take 1 flagged: repeated "and for elnothan and"; re-recording
+  8:17 take 1 flagged: repeated "at the place cassiphia"; re-recording
+  8:16 take 2 flagged: repeated "and for elnethan and"; re-recording
+  8:17 take 2 flagged: repeated "at the place cassiphia"; re-recording
+  [25 min] 217/290 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:5 take 1 flagged: repeated "and they swear"; added "and they swear"; re-recording
+  [30 min] 261/290 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:25 take 1 flagged: repeated "and malchiah"; re-recording
+  10:25 take 2 flagged: repeated "and malchiah"; re-recording
+  10:37 take 1 flagged: repeated "m t n ya"; added "m t n ya m t"; re-recording
+  10:40 take 1 flagged: wording differs (3 words); re-recording
+  10:37 take 2 flagged: wording differs (6 words); re-recording
+Ezra: done. 46.0 min of audio, 16 re-recordings, 3 verses still flagged, about $0.71

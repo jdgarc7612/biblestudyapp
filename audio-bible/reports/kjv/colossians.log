@@ -1,0 +1,8 @@
+Colossians: 4 chapters, 99 clips, 10714 characters, cost cap $0.54
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/99 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2:21 take 1 flagged: wording differs (3 words); re-recording
+  2:21 take 2 flagged: wording differs (3 words); re-recording
+  3:14 take 1 flagged: repeated "which is the bond of perfectness"; added "which is the bond of perfectness"; re-recording
+  [10 min] 87/99 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Colossians: done. 13.0 min of audio, 3 re-recordings, 1 verses still flagged, about $0.19

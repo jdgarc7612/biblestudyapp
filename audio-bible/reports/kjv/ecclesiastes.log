@@ -1,0 +1,16 @@
+Ecclesiastes: 12 chapters, 234 clips, 28432 characters, cost cap $1.27
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:0 take 1 flagged: added "the word of the preacher the son of david jerusalem"; too long (7.1s, expected about 1.7s); re-recording
+  [5 min] 43/234 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/234 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/234 clips done, about $0.21 so far
+  5:20 take 1 flagged: skipped "because god answereth him in the joy of his heart"; re-recording
+  [15 min] 134/234 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:2 take 1 flagged: repeated "to him that sacrifices"; re-recording
+  [20 min] 178/234 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:2 take 2 flagged: repeated "to him that sacrificesth"; re-recording
+  10:9 take 1 flagged: wording differs (3 words); re-recording
+  200/234 clips done, about $0.44 so far
+  10:9 take 2 flagged: wording differs (3 words); re-recording
+  [25 min] 221/234 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Ecclesiastes: done. 34.8 min of audio, 6 re-recordings, 1 verses still flagged, about $0.51

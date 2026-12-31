@@ -1,0 +1,49 @@
+Luke: 24 chapters, 1175 clips, 133919 characters, cost cap $5.60
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/1175 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/1175 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1175 clips done, about $0.17 so far
+  2:29 take 1 flagged: repeated "according to thy word"; added "according to thy word"; re-recording
+  [15 min] 135/1175 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 181/1175 done; 183 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/1175 clips done, about $0.37 so far
+  [26 min] 227/1175 done; 229 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [31 min] 272/1175 done; 274 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/1175 clips done, about $0.57 so far
+  6:42 take 1 flagged: repeated "pull out the moat"; re-recording
+  6:42 take 2 flagged: repeated "pull out the moat"; re-recording
+  [36 min] 315/1175 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 361/1175 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1175 clips done, about $0.80 so far
+  [46 min] 406/1175 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 452/1175 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:0 take 1 flagged: repeated "luke chapter ten"; added "luke chapter ten"; re-recording
+  10:13 take 1 flagged: repeated "had been done in"; re-recording
+  [56 min] 496/1175 done; 502 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1175 clips done, about $1.01 so far
+  10:13 take 2 flagged: repeated "had been done in"; re-recording
+  [61 min] 540/1175 done; 547 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 585/1175 done; 592 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/1175 clips done, about $1.22 so far
+  [71 min] 630/1175 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 676/1175 done; 683 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/1175 clips done, about $1.43 so far
+  [81 min] 721/1175 done; 728 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:0 take 1 flagged: too long (4.6s, expected about 1.2s); re-recording
+  [86 min] 766/1175 done; 774 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1175 clips done, about $1.63 so far
+  [91 min] 812/1175 done; 820 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  18:23 take 1 flagged: repeated "for he was very rich"; added "for he was very rich"; re-recording
+  [96 min] 856/1175 done; 865 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1175 clips done, about $1.81 so far
+  [101 min] 901/1175 done; 910 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [106 min] 947/1175 done; 956 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [111 min] 993/1175 done; 1002 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1175 clips done, about $1.99 so far
+  22:18 take 1 flagged: skipped "shall come"; re-recording
+  [116 min] 1037/1175 done; 1047 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [121 min] 1083/1175 done; 1093 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1100/1175 clips done, about $2.17 so far
+  [127 min] 1128/1175 done; 1138 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [132 min] 1174/1175 done; 1184 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Luke: done. 158.9 min of audio, 9 re-recordings, 1 verses still flagged, about $2.30

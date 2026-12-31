@@ -1,0 +1,87 @@
+Ezekiel: 48 chapters, 1321 clips, 205088 characters, cost cap $8.52
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:4 take 1 flagged: skipped "and a brightness was about it"; re-recording
+  1:6 take 1 flagged: repeated "and everyone had four"; re-recording
+  1:10 take 1 flagged: skipped "they four had the face of an ox on the left side"; re-recording
+  1:6 take 2 flagged: repeated "and everyone had four"; re-recording
+  1:10 take 2 flagged: repeated "they for also had"; re-recording
+  1:23 take 1 flagged: repeated "everyone had two which"; re-recording
+  2:0 take 1 flagged: added "and he said to me son of man stand up that i may speak to you"; too long (7.0s, expected about 1.4s); re-recording
+  1:23 take 2 flagged: repeated "everyone had two which"; re-recording
+  [5 min] 36/1321 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2:9 take 1 flagged: skipped "and lo a roll of a book was therein"; re-recording
+  [10 min] 81/1321 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:0 take 1 flagged: too long (4.6s, expected about 1.4s); re-recording
+  100/1321 clips done, about $0.28 so far
+  [15 min] 126/1321 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:0 take 1 flagged: repeated "ezekiel chapter nine"; added "ezekiel chapter nine"; too long (4.6s, expected about 1.4s); re-recording
+  [20 min] 171/1321 done; 183 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/1321 clips done, about $0.54 so far
+  11:14 take 1 flagged: repeated "again the word of"; added "again the word of the lord came unto me saying"; re-recording
+  [26 min] 216/1321 done; 229 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [31 min] 262/1321 done; 275 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/1321 clips done, about $0.79 so far
+  15:0 take 1 flagged: too long (5.2s, expected about 1.4s); re-recording
+  [36 min] 307/1321 done; 321 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 352/1321 done; 366 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  17:12 take 1 flagged: skipped "to babylon"; re-recording
+  [46 min] 397/1321 done; 412 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1321 clips done, about $1.05 so far
+  [51 min] 443/1321 done; 458 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  20:31 take 1 flagged: repeated "be inquired of by"; re-recording
+  [56 min] 487/1321 done; 503 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  20:31 take 2 flagged: repeated "be inquired of by"; re-recording
+  500/1321 clips done, about $1.32 so far
+  21:20 take 1 flagged: wording differs (3 words); re-recording
+  [61 min] 531/1321 done; 549 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  21:20 take 2 flagged: wording differs (3 words); re-recording
+  23:3 take 1 flagged: repeated "they committed hordums in"; re-recording
+  [66 min] 574/1321 done; 594 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:3 take 2 flagged: repeated "they committed hordums in"; re-recording
+  600/1321 clips done, about $1.57 so far
+  [71 min] 618/1321 done; 639 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  24:20 take 1 flagged: too long (9.8s, expected about 4.6s); re-recording
+  [76 min] 663/1321 done; 685 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  27:11 take 1 flagged: repeated "upon thy walls roundabout"; re-recording
+  700/1321 clips done, about $1.83 so far
+  27:11 take 2 flagged: repeated "upon thy walls roundabout"; re-recording
+  [81 min] 707/1321 done; 731 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  28:18 take 1 flagged: repeated "a man of the earth i am"; added "the end of the video is not only for you but for you i am not only a man of the earth but also a man of the earth i am a man of the earth i am a man of the earth i am a man of the earth i am a man of the earth i am a man of the earth i am a man of the earth i am a man of the earth i am a man of the earth i am a man of the earth i am a man of the earth"; re-recording
+  [86 min] 751/1321 done; 776 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [91 min] 797/1321 done; 822 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1321 clips done, about $2.08 so far
+  [96 min] 842/1321 done; 867 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  33:33 take 1 flagged: repeated "bible says the"; added "the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says"; re-recording
+  [102 min] 887/1321 done; 913 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1321 clips done, about $2.36 so far
+  [107 min] 933/1321 done; 959 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [112 min] 978/1321 done; 1004 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1321 clips done, about $2.62 so far
+  38:16 take 1 flagged: repeated "o"; re-recording
+  [117 min] 1023/1321 done; 1050 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  39:27 take 1 flagged: repeated "in them"; re-recording
+  40:12 take 1 flagged: repeated "was one qubit on"; re-recording
+  [122 min] 1067/1321 done; 1096 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  40:12 take 2 flagged: repeated "was one qubit on"; re-recording
+  40:42 take 1 flagged: repeated "a cubit and a"; re-recording
+  1100/1321 clips done, about $2.89 so far
+  40:42 take 2 flagged: repeated "a cubit and a"; re-recording
+  [127 min] 1110/1321 done; 1142 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  41:13 take 1 flagged: repeated "a hundred cubits long"; re-recording
+  41:13 take 2 flagged: repeated "a hundred cubits long"; re-recording
+  43:0 take 1 flagged: added "and he turned and brought me in by the inner gate that looked toward the east and the door opened then he went in before me by the altar and all the altars were before me and the seats of the altar"; too long (16.3s, expected about 1.4s); re-recording
+  [132 min] 1152/1321 done; 1187 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  43:11 take 1 flagged: skipped "thereof and the comings in"; re-recording
+  [137 min] 1197/1321 done; 1233 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1200/1321 clips done, about $3.17 so far
+  45:24 take 1 flagged: repeated "an efa for a"; re-recording
+  [142 min] 1242/1321 done; 1279 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  46:11 take 1 flagged: repeated "an ephah to a"; re-recording
+  46:11 take 2 flagged: repeated "an ephah to a"; re-recording
+  [147 min] 1286/1321 done; 1325 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1300/1321 clips done, about $3.44 so far
+  48:16 take 1 flagged: repeated "side four thousand five"; re-recording
+  48:17 take 1 flagged: repeated "two hundred fifty and"; re-recording
+  48:16 take 2 flagged: repeated "side four thousand five"; re-recording
+  48:17 take 2 flagged: repeated "two hundred fifty and"; re-recording
+Ezekiel: done. 234.3 min of audio, 42 re-recordings, 12 verses still flagged, about $3.50

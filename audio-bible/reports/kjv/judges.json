@@ -1,0 +1,68 @@
+{
+ "book": "judges",
+ "name": "Judges",
+ "chapters": 21,
+ "clips": 639,
+ "characters": 98498,
+ "retakes": 19,
+ "requests": 658,
+ "billed_audio_seconds": 6453.6,
+ "audio_minutes": 110.3,
+ "estimated_cost_usd": 1.642,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 2,
+   "verse": 15,
+   "reasons": [
+    "added \"with or so\""
+   ],
+   "heard": "With or so ever they went out, the hand of the Lord was against them for evil, as the Lord had said, and as the Lord had sworn unto them. And they were greatly distressed.",
+   "text": "Whithersoever they went out, the hand of the Lord was against them for evil, as the Lord had said, and as the Lord had sworn unto them: and they were greatly distressed.",
+   "takes": 1
+  },
+  {
+   "chapter": 5,
+   "verse": 30,
+   "reasons": [
+    "repeated \"a prey of diverse colors\""
+   ],
+   "heard": "Have they not sped? Have they not divided the prey? To every man a damsel or two? To Sisara a prey of diverse colors? A prey of diverse colors of needlework? Of diverse colors of needlework on both sides? Meet for the necks of them that take the spoil.",
+   "text": "Have they not sped? have they not divided the prey; to every man a damsel or two; to Sisera a prey of divers colours, a prey of divers colours of needlework, of divers colours of needlework on both sides, meet for the necks of them that take the spoil?",
+   "takes": 3
+  },
+  {
+   "chapter": 7,
+   "verse": 24,
+   "reasons": [
+    "repeated \"waters unto beth bara\""
+   ],
+   "heard": "And Gideon sent messengers throughout all Mount Ephraim, saying, Come down against the Midianites, and take before them the waters unto Beth-Bara and Jordan. Then all the men of Ephraim gathered themselves together, and took the waters unto Beth-Bara and Jordan.",
+   "text": "And Gideon sent messengers throughout all mount Ephraim, saying, Come down against the Midianites, and take before them the waters unto Beth-barah and Jordan. Then all the men of Ephraim gathered themselves together, and took the waters unto Beth-barah and Jordan.",
+   "takes": 1
+  },
+  {
+   "chapter": 14,
+   "verse": 8,
+   "reasons": [
+    "repeated \"the carcass of the\""
+   ],
+   "heard": "And after a time he returned to take her, and he turned aside to see the carcass of the lion. And behold, there was a swarm of bees and honey in the carcass of the lion.",
+   "text": "And after a time he returned to take her, and he turned aside to see the carcase of the lion: and, behold, there was a swarm of bees and honey in the carcase of the lion.",
+   "takes": 1
+  },
+  {
+   "chapter": 20,
+   "verse": 37,
+   "reasons": [
+    "repeated \"and the liars in\""
+   ],
+   "heard": "And the liars in wait hasted and rushed upon Gibeah. And the liars in wait drew themselves along, and smote all the city with the edge of the sword.",
+   "text": "And the liers in wait hasted, and rushed upon Gibeah; and the liers in wait drew themselves along, and smote all the city with the edge of the sword.",
+   "takes": 1
+  }
+ ]
+}

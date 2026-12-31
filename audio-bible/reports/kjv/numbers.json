@@ -1,0 +1,38 @@
+{
+ "book": "numbers",
+ "name": "Numbers",
+ "chapters": 36,
+ "clips": 1324,
+ "characters": 175070,
+ "retakes": 19,
+ "requests": 1343,
+ "billed_audio_seconds": 11210.2,
+ "audio_minutes": 195.6,
+ "estimated_cost_usd": 2.857,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 4,
+   "verse": 48,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "even those that were numbered of them were 8,504 score.",
+   "text": "Even those that were numbered of them, were eight thousand and five hundred and fourscore.",
+   "takes": 1
+  },
+  {
+   "chapter": 16,
+   "verse": 17,
+   "reasons": [
+    "repeated \"every man his censor\""
+   ],
+   "heard": "and take every man his censor, and put incense in them, and bring ye before the Lord every man his censor, two hundred and fifty censors, thou also and Aaron each of you his censor.",
+   "text": "And take every man his censer, and put incense in them, and bring ye before the Lord every man his censer, two hundred and fifty censers; thou also, and Aaron, each of you his censer.",
+   "takes": 1
+  }
+ ]
+}

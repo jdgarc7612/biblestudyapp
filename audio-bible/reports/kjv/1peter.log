@@ -1,0 +1,7 @@
+1 Peter: 5 chapters, 110 clips, 13474 characters, cost cap $0.65
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/110 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/110 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:15 take 1 flagged: wording differs (4 words); re-recording
+  100/110 clips done, about $0.22 so far
+1 Peter: done. 16.2 min of audio, 1 re-recordings, 0 verses still flagged, about $0.24

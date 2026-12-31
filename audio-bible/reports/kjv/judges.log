@@ -1,0 +1,42 @@
+Judges: 21 chapters, 639 clips, 98498 characters, cost cap $4.15
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/639 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2:15 take 1 flagged: added "with or so"; re-recording
+  2:15 take 2 flagged: added "with or so"; re-recording
+  [10 min] 88/639 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/639 clips done, about $0.23 so far
+  [15 min] 133/639 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:30 take 1 flagged: repeated "a prey of diverse colors"; re-recording
+  6:0 take 1 flagged: too long (4.3s, expected about 1.3s); re-recording
+  5:30 take 2 flagged: repeated "a prey of diverse colors"; re-recording
+  [20 min] 175/639 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/639 clips done, about $0.50 so far
+  7:24 take 1 flagged: repeated "waters unto beth bara"; re-recording
+  [25 min] 220/639 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:24 take 2 flagged: repeated "waters unto beth bara"; re-recording
+  [30 min] 264/639 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:16 take 1 flagged: repeated "and have done unto"; added "and have done unto him according to the deserving of his hands and have done unto him according to the deserving of his hands and have done unto him according to the deserving of his hands and have done unto him according to the deserving of his hands and have done unto him according to the deserving of his hands and have done unto him according to the deserving of his hands and have done unto him according to the deserving of his hands and have done unto him according to the deserving of his hands and have done unto him according to the deserving of his hands and have done unto him according to the deserving of his hands"; re-recording
+  300/639 clips done, about $0.76 so far
+  [35 min] 309/639 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [40 min] 354/639 done; 363 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/639 clips done, about $1.00 so far
+  [46 min] 400/639 done; 409 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:0 take 1 flagged: too long (4.5s, expected about 1.4s); re-recording
+  14:8 take 1 flagged: repeated "the carcass of the"; re-recording
+  14:8 take 2 flagged: repeated "the carcass of the"; re-recording
+  [51 min] 442/639 done; 454 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:22 take 1 flagged: wording differs (3 words); re-recording
+  [56 min] 487/639 done; 500 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/639 clips done, about $1.27 so far
+  [61 min] 532/639 done; 545 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  18:31 take 1 flagged: repeated "and they set them"; added "and they set them up micahs graven image which he made all the time that the house of god was in shiloh"; re-recording
+  19:22 take 1 flagged: added "the old man"; re-recording
+  20:0 take 1 flagged: too long (4.5s, expected about 1.4s); re-recording
+  20:10 take 1 flagged: repeated "bible says the"; added "the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says the bible says"; re-recording
+  [66 min] 574/639 done; 591 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  20:17 take 1 flagged: repeated "the men of israel"; added "the men of israel beside benjamin were numbered four hundred thousand men that drew sword all these were men of war"; re-recording
+  600/639 clips done, about $1.54 so far
+  20:37 take 1 flagged: repeated "and the liars in"; re-recording
+  20:37 take 2 flagged: repeated "and the liars in"; re-recording
+  [71 min] 616/639 done; 636 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Judges: done. 110.3 min of audio, 19 re-recordings, 5 verses still flagged, about $1.64

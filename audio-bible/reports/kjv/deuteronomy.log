@@ -1,0 +1,48 @@
+Deuteronomy: 34 chapters, 993 clips, 146294 characters, cost cap $6.11
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:28 take 1 flagged: repeated "are greater than we the cities"; added "than we the cities are great and walled up to heaven and moreover we have seen the sons of the anacyms there the people of the anacyms are greater than we the cities are greater than we the cities are greater"; re-recording
+  [5 min] 43/993 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:0 take 1 flagged: added "three and returned and turned our back to the kin bosan and went up toward the mountains of sier the lord spake to us from the mountain telling us do not go up against them or fight with them for you shall not have any inheritance from them in the land for my people for the lord did it for your sake but i bore them all"; too long (27.0s, expected about 1.6s); re-recording
+  [10 min] 87/993 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/993 clips done, about $0.24 so far
+  [15 min] 133/993 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:3 take 1 flagged: repeated "be the one who will"; added "the lord is the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one"; re-recording
+  [20 min] 178/993 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:19 take 1 flagged: too long (4.7s, expected about 1.8s); re-recording
+  200/993 clips done, about $0.49 so far
+  [25 min] 223/993 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:1 take 1 flagged: skipped "and the jebusites"; re-recording
+  [30 min] 267/993 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/993 clips done, about $0.74 so far
+  [36 min] 313/993 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 359/993 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/993 clips done, about $0.99 so far
+  [46 min] 404/993 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:10 take 1 flagged: repeated "it is unclean unto you"; added "it is unclean unto you"; re-recording
+  [51 min] 448/993 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:11 take 1 flagged: repeated "and the stranger"; skipped "and the fatherless"; re-recording
+  [56 min] 493/993 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/993 clips done, about $1.24 so far
+  [61 min] 538/993 done; 546 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 583/993 done; 591 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  21:15 take 1 flagged: repeated "hated and if the"; added "and the hated and if the first born son be hers that was hated and if the first born son be hers that was hated and if the first born son be hers that was hated and if the first born son be hers that was hated and if the first born son be hers that was hated and if the first born son be hers that was hated and if the first born son be hers that was hated and if the first born son be hers that was hated and if the first born son be hers that was hated and if the first born son be hers that was hated"; re-recording
+  600/993 clips done, about $1.48 so far
+  22:3 take 1 flagged: repeated "thou mayest not hide thyself"; added "thou mayest not hide thyself"; re-recording
+  22:10 take 1 flagged: too long (8.2s, expected about 3.6s); re-recording
+  [71 min] 626/993 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  22:28 take 1 flagged: repeated "and they are found"; added "found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are found and they are"; re-recording
+  23:0 take 1 flagged: too long (5.4s, expected about 1.7s); re-recording
+  [76 min] 669/993 done; 682 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  25:0 take 1 flagged: too long (5.4s, expected about 1.7s); re-recording
+  700/993 clips done, about $1.72 so far
+  [81 min] 713/993 done; 727 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 759/993 done; 773 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  28:18 take 1 flagged: skipped "of thy kine and the flocks"; re-recording
+  800/993 clips done, about $1.96 so far
+  [91 min] 804/993 done; 819 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [96 min] 850/993 done; 865 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [101 min] 895/993 done; 910 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/993 clips done, about $2.22 so far
+  [106 min] 941/993 done; 956 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [111 min] 986/993 done; 1001 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Deuteronomy: done. 165.2 min of audio, 14 re-recordings, 0 verses still flagged, about $2.43

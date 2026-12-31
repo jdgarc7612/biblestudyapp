@@ -1,0 +1,58 @@
+{
+ "book": "1samuel",
+ "name": "1 Samuel",
+ "chapters": 31,
+ "clips": 841,
+ "characters": 129247,
+ "retakes": 18,
+ "requests": 859,
+ "billed_audio_seconds": 8446.6,
+ "audio_minutes": 146.5,
+ "estimated_cost_usd": 2.149,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 14,
+   "verse": 13,
+   "reasons": [
+    "repeated \"and his armour bearer\""
+   ],
+   "heard": "and Jonathan climbed up upon his hands and upon his feet, and his armour-bearer after him. And they fell before Jonathan, and his armour-bearer slew after him.",
+   "text": "And Jonathan climbed up upon his hands and upon his feet, and his armourbearer after him: and they fell before Jonathan; and his armourbearer slew after him.",
+   "takes": 2
+  },
+  {
+   "chapter": 14,
+   "verse": 51,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "and Kish was the father of Saul, and N.E.R., the father of Abner, was the son of Abiel.",
+   "text": "And Kish was the father of Saul; and Ner the father of Abner was the son of Abiel.",
+   "takes": 1
+  },
+  {
+   "chapter": 19,
+   "verse": 23,
+   "reasons": [
+    "repeated \"to nayoth in rama\""
+   ],
+   "heard": "and he went fither to Nayoth in Rama, and the Spirit of God was upon him also, and he went on and prophesied until he came to Nayoth in Rama.",
+   "text": "And he went thither to Naioth in Ramah: and the Spirit of God was upon him also, and he went on, and prophesied, until he came to Naioth in Ramah.",
+   "takes": 1
+  },
+  {
+   "chapter": 25,
+   "verse": 10,
+   "reasons": [
+    "skipped \"now a\""
+   ],
+   "heard": "And Nabal answered David's servants, and said, Who is David? And who is the son of Jesse? There be many servants nowadays that break away every man from his master.",
+   "text": "And Nabal answered David\u2019s servants, and said, Who is David? and who is the son of Jesse? there be many servants now a days that break away every man from his master.",
+   "takes": 2
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "book": "jeremiah",
+ "name": "Jeremiah",
+ "chapters": 52,
+ "clips": 1416,
+ "characters": 223458,
+ "retakes": 20,
+ "requests": 1436,
+ "billed_audio_seconds": 14974.7,
+ "audio_minutes": 258.8,
+ "estimated_cost_usd": 3.806,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 10,
+   "verse": 6,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "For as much as there is none like unto thee, O Lord, thou art great, and thy name is great in might.",
+   "text": "Forasmuch as there is none like unto thee, O Lord; thou art great, and thy name is great in might.",
+   "takes": 1
+  }
+ ]
+}

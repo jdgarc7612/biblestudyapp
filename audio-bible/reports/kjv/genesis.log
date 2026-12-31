@@ -1,0 +1,83 @@
+Genesis: 50 chapters, 1583 clips, 196306 characters, cost cap $8.16
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/1583 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/1583 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1583 clips done, about $0.21 so far
+  4:23 take 1 flagged: added "for if a ra was slain then lamech shall be sevenfold"; re-recording
+  5:6 take 1 flagged: wording differs (3 words); re-recording
+  5:8 take 1 flagged: repeated "and he died"; added "and he died"; re-recording
+  5:17 take 1 flagged: repeated "and he died"; added "and he died"; re-recording
+  5:8 take 2 flagged: repeated "and he died"; re-recording
+  [15 min] 130/1583 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:27 take 1 flagged: repeated "and he died"; added "and he died"; re-recording
+  5:31 take 1 flagged: repeated "and he died"; added "and he died"; re-recording
+  [20 min] 174/1583 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/1583 clips done, about $0.41 so far
+  [25 min] 219/1583 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:16 take 1 flagged: added "and the gergesite"; re-recording
+  [30 min] 264/1583 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:24 take 1 flagged: wording differs (3 words); re-recording
+  10:26 take 1 flagged: wording differs (5 words); re-recording
+  10:24 take 2 flagged: wording differs (3 words); re-recording
+  11:10 take 1 flagged: wording differs (3 words); re-recording
+  11:10 take 2 flagged: wording differs (4 words); re-recording
+  300/1583 clips done, about $0.60 so far
+  11:27 take 1 flagged: repeated "terra"; re-recording
+  [36 min] 304/1583 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  11:27 take 2 flagged: repeated "terra"; re-recording
+  [41 min] 349/1583 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:4 take 1 flagged: wording differs (4 words); re-recording
+  [46 min] 393/1583 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1583 clips done, about $0.81 so far
+  [51 min] 439/1583 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 484/1583 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1583 clips done, about $1.04 so far
+  [61 min] 530/1583 done; 547 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 575/1583 done; 592 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  22:19 take 1 flagged: wording differs (4 words); re-recording
+  22:19 take 2 flagged: wording differs (4 words); re-recording
+  600/1583 clips done, about $1.25 so far
+  [71 min] 618/1583 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  24:27 take 1 flagged: skipped "blessed be the lord god of my master abraham who hath not left destitute my master of his mercy and his truth i being in the way the lord led me to the house of my masters brethren"; re-recording
+  [76 min] 663/1583 done; 683 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  25:4 take 1 flagged: repeated "ephr and"; re-recording
+  25:4 take 2 flagged: repeated "ephir and"; re-recording
+  700/1583 clips done, about $1.48 so far
+  [81 min] 707/1583 done; 729 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 752/1583 done; 774 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [91 min] 798/1583 done; 820 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1583 clips done, about $1.70 so far
+  [96 min] 843/1583 done; 865 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [101 min] 889/1583 done; 911 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1583 clips done, about $1.90 so far
+  [106 min] 934/1583 done; 956 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [111 min] 979/1583 done; 1001 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1583 clips done, about $2.12 so far
+  [116 min] 1024/1583 done; 1046 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [121 min] 1070/1583 done; 1092 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  35:28 take 1 flagged: wording differs (4 words); re-recording
+  35:28 take 2 flagged: wording differs (3 words); re-recording
+  1100/1583 clips done, about $2.33 so far
+  [126 min] 1113/1583 done; 1137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [131 min] 1158/1583 done; 1182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  38:7 take 1 flagged: too long (12.7s, expected about 6.1s); re-recording
+  1200/1583 clips done, about $2.54 so far
+  [136 min] 1202/1583 done; 1227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  41:4 take 1 flagged: added "the worlds most beloved and beloved the"; re-recording
+  [142 min] 1247/1583 done; 1273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  41:26 take 1 flagged: wording differs (4 words); re-recording
+  [147 min] 1292/1583 done; 1319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1300/1583 clips done, about $2.75 so far
+  42:12 take 1 flagged: skipped "ye are"; re-recording
+  [152 min] 1337/1583 done; 1365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  43:27 take 1 flagged: repeated "the old man of"; added "the old man of the old man"; re-recording
+  [157 min] 1381/1583 done; 1410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1400/1583 clips done, about $2.98 so far
+  44:33 take 1 flagged: repeated "and let the lad"; added "and let the lad go up with his brethren"; re-recording
+  [162 min] 1425/1583 done; 1455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  46:16 take 1 flagged: wording differs (3 words); re-recording
+  [167 min] 1470/1583 done; 1501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1500/1583 clips done, about $3.21 so far
+  [172 min] 1516/1583 done; 1547 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [177 min] 1562/1583 done; 1593 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Genesis: done. 232.7 min of audio, 30 re-recordings, 4 verses still flagged, about $3.39

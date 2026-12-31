@@ -1,0 +1,39 @@
+2 Kings: 25 chapters, 744 clips, 120661 characters, cost cap $5.06
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/744 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/744 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/744 clips done, about $0.26 so far
+  [15 min] 135/744 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:18 take 1 flagged: repeated "the house of remen"; re-recording
+  6:27 take 1 flagged: wording differs (4 words); re-recording
+  [20 min] 179/744 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  6:27 take 2 flagged: wording differs (4 words); re-recording
+  200/744 clips done, about $0.55 so far
+  [25 min] 223/744 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 268/744 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/744 clips done, about $0.82 so far
+  10:35 take 1 flagged: repeated "and jehoahaz his son reigned in his stead"; added "and jehoahaz his son reigned in his stead"; re-recording
+  11:3 take 1 flagged: repeated "and athaliah did reign over the land"; added "and athaliah did reign over the land"; re-recording
+  [35 min] 312/744 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  11:21 take 1 flagged: wording differs (3 words); re-recording
+  13:0 take 1 flagged: too long (5.4s, expected about 1.8s); re-recording
+  [41 min] 356/744 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  13:8 take 1 flagged: skipped "are they not written in the book of the chronicles of the kings of israel"; re-recording
+  400/744 clips done, about $1.08 so far
+  [46 min] 401/744 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 447/744 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 493/744 done; 502 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/744 clips done, about $1.32 so far
+  17:40 take 1 flagged: wording differs (3 words); re-recording
+  17:40 take 2 flagged: wording differs (3 words); re-recording
+  [61 min] 537/744 done; 548 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 583/744 done; 594 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/744 clips done, about $1.59 so far
+  21:0 take 1 flagged: too long (5.5s, expected about 1.8s); re-recording
+  [71 min] 628/744 done; 640 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  22:0 take 1 flagged: repeated "two"; added "two kings chapter twenty two two"; too long (5.2s, expected about 1.8s); re-recording
+  [76 min] 672/744 done; 685 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  24:2 take 1 flagged: skipped "and bands of the children of ammon"; re-recording
+  700/744 clips done, about $1.86 so far
+  [81 min] 717/744 done; 731 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+2 Kings: done. 135.1 min of audio, 13 re-recordings, 2 verses still flagged, about $1.98

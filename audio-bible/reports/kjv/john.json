@@ -1,0 +1,48 @@
+{
+ "book": "john",
+ "name": "John",
+ "chapters": 21,
+ "clips": 900,
+ "characters": 97502,
+ "retakes": 15,
+ "requests": 915,
+ "billed_audio_seconds": 6887.8,
+ "audio_minutes": 121.5,
+ "estimated_cost_usd": 1.756,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 7,
+   "verse": 13,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "How be it, no man spake openly of him for fear of the Jews.",
+   "text": "Howbeit no man spake openly of him for fear of the Jews.",
+   "takes": 1
+  },
+  {
+   "chapter": 9,
+   "verse": 13,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "they brought to the Pharisees him that a four-time was blind.",
+   "text": "They brought to the Pharisees him that aforetime was blind.",
+   "takes": 1
+  },
+  {
+   "chapter": 11,
+   "verse": 13,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "How be it, Jesus spake of his death, but they thought that he had spoken of taking of rest in sleep.",
+   "text": "Howbeit Jesus spake of his death: but they thought that he had spoken of taking of rest in sleep.",
+   "takes": 1
+  }
+ ]
+}

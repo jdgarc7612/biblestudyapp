@@ -1,0 +1,28 @@
+{
+ "book": "joel",
+ "name": "Joel",
+ "chapters": 3,
+ "clips": 76,
+ "characters": 10691,
+ "retakes": 3,
+ "requests": 79,
+ "billed_audio_seconds": 746.1,
+ "audio_minutes": 12.7,
+ "estimated_cost_usd": 0.19,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 1,
+   "verse": 4,
+   "reasons": [
+    "repeated \"worm hath left hath\""
+   ],
+   "heard": "that which the Palmer worm hath left hath the Locust eaten, and that which the Locust hath left hath the Canker worm eaten, and that which the Canker worm hath left hath the Caterpillar eaten.",
+   "text": "That which the palmerworm hath left hath the locust eaten; and that which the locust hath left hath the cankerworm eaten; and that which the cankerworm hath left hath the caterpiller eaten.",
+   "takes": 1
+  }
+ ]
+}

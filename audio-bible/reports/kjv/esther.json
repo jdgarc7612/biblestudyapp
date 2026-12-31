@@ -1,0 +1,38 @@
+{
+ "book": "esther",
+ "name": "Esther",
+ "chapters": 10,
+ "clips": 177,
+ "characters": 30244,
+ "retakes": 6,
+ "requests": 183,
+ "billed_audio_seconds": 1924.7,
+ "audio_minutes": 32.5,
+ "estimated_cost_usd": 0.489,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 1,
+   "verse": 1,
+   "reasons": [
+    "wording differs (6 words)"
+   ],
+   "heard": "Now it came to pass in the days of Ahazuares. This is Ahazuares, which reigned from India, even unto Ethiopia, over an hundred and twenty provinces. Smiley face.",
+   "text": "Now it came to pass in the days of Ahasuerus, (this is Ahasuerus which reigned, from India even unto Ethiopia, over an hundred and seven and twenty provinces:)",
+   "takes": 1
+  },
+  {
+   "chapter": 8,
+   "verse": 17,
+   "reasons": [
+    "added \"with or so\""
+   ],
+   "heard": "And in every province, and in every city, with or so ever the king's commandment and his decree came, The Jews had joy and gladness, a feast and a good day. And many of the people of the land became Jews, for the fear of the Jews fell upon them.",
+   "text": "And in every province, and in every city, whithersoever the king\u2019s commandment and his decree came, the Jews had joy and gladness, a feast and a good day. And many of the people of the land became Jews; for the fear of the Jews fell upon them.",
+   "takes": 1
+  }
+ ]
+}

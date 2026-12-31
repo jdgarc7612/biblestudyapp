@@ -1,0 +1,13 @@
+Hosea: 14 chapters, 211 clips, 27170 characters, cost cap $1.22
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:1 take 1 flagged: wording differs (3 words); re-recording
+  2:1 take 2 flagged: wording differs (3 words); re-recording
+  2:19 take 1 flagged: repeated "and in judgment"; added "and in judgment"; re-recording
+  [5 min] 41/211 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 87/211 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  6:10 take 1 flagged: repeated "the holy spirit of israel"; added "the holy spirit of israel is the holy spirit of israel the holy spirit of israel is the holy spirit of israel the holy spirit of israel is the holy spirit of israel the holy spirit of israel is the holy spirit of israel the holy spirit of israel is the holy spirit of israel the holy spirit of israel is the holy spirit of israel the holy spirit of israel is the holy spirit of israel the holy spirit of israel is the holy spirit of israel the holy spirit of israel is the holy spirit of israel the holy spirit of israel is the holy spirit of israel the holy spirit of israel is the holy spirit of israel the holy spirit of israel is the holy spirit of israel the holy spirit of israel is the holy spirit of israel"; re-recording
+  100/211 clips done, about $0.23 so far
+  [15 min] 131/211 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 177/211 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/211 clips done, about $0.46 so far
+Hosea: done. 33.3 min of audio, 4 re-recordings, 0 verses still flagged, about $0.48

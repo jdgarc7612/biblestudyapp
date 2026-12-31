@@ -1,0 +1,7 @@
+Joel: 3 chapters, 76 clips, 10691 characters, cost cap $0.54
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:0 take 1 flagged: too long (4.1s, expected about 1.1s); re-recording
+  1:4 take 1 flagged: repeated "worm hath left hath"; re-recording
+  1:4 take 2 flagged: repeated "worm hath left hath"; re-recording
+  [5 min] 41/76 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Joel: done. 12.7 min of audio, 3 re-recordings, 1 verses still flagged, about $0.19

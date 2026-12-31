@@ -1,0 +1,46 @@
+Proverbs: 31 chapters, 946 clips, 79691 characters, cost cap $3.37
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/946 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/946 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/946 clips done, about $0.14 so far
+  [15 min] 136/946 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 182/946 done; 183 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/946 clips done, about $0.28 so far
+  [25 min] 227/946 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [31 min] 273/946 done; 274 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/946 clips done, about $0.43 so far
+  [36 min] 318/946 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 364/946 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  13:23 take 1 flagged: repeated "that"; re-recording
+  14:0 take 1 flagged: repeated "proverbs chapter fourteen"; added "proverbs chapter fourteen"; too long (4.5s, expected about 1.5s); re-recording
+  14:10 take 1 flagged: skipped "the heart"; re-recording
+  400/946 clips done, about $0.59 so far
+  [46 min] 406/946 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  15:0 take 1 flagged: repeated "proverbs chapter fifteen"; added "proverbs chapter fifteen"; too long (4.5s, expected about 1.5s); re-recording
+  [51 min] 451/946 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  17:0 take 1 flagged: too long (5.3s, expected about 1.5s); re-recording
+  [56 min] 495/946 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/946 clips done, about $0.75 so far
+  17:24 take 1 flagged: repeated "but the eyes of"; added "but the eyes of a fool are in the ends of the earth"; re-recording
+  18:0 take 1 flagged: repeated "proverbs chapter eighteen"; added "proverbs chapter eighteen"; too long (5.1s, expected about 1.5s); re-recording
+  [61 min] 538/946 done; 546 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  20:0 take 1 flagged: too long (4.5s, expected about 1.5s); re-recording
+  [66 min] 583/946 done; 592 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  20:14 take 1 flagged: repeated "it is not"; re-recording
+  20:14 take 2 flagged: repeated "it is not"; re-recording
+  600/946 clips done, about $0.91 so far
+  21:0 take 1 flagged: added "the heart of a king is like a river in the hands of god which he turns wherever he pleases"; too long (8.6s, expected about 1.5s); re-recording
+  [71 min] 626/946 done; 638 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 671/946 done; 683 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:5 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace like a modern audiobook narrator"; re-recording
+  700/946 clips done, about $1.07 so far
+  [81 min] 716/946 done; 729 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 762/946 done; 775 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/946 clips done, about $1.22 so far
+  [91 min] 808/946 done; 821 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  28:0 take 1 flagged: too long (5.0s, expected about 1.5s); re-recording
+  [96 min] 853/946 done; 867 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [102 min] 899/946 done; 913 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/946 clips done, about $1.39 so far
+  [107 min] 945/946 done; 959 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Proverbs: done. 101.8 min of audio, 13 re-recordings, 1 verses still flagged, about $1.46

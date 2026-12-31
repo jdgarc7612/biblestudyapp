@@ -1,0 +1,108 @@
+{
+ "book": "psalms",
+ "name": "Psalms",
+ "chapters": 150,
+ "clips": 2611,
+ "characters": 228023,
+ "retakes": 62,
+ "requests": 2673,
+ "billed_audio_seconds": 17203.0,
+ "audio_minutes": 303.0,
+ "estimated_cost_usd": 4.393,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 18,
+   "verse": 25,
+   "reasons": [
+    "repeated \"thou wilt show thyself\""
+   ],
+   "heard": "With the merciful, Thou wilt show Thyself merciful. With an upright man, Thou wilt show Thyself upright.",
+   "text": "With the merciful thou wilt shew thyself merciful; with an upright man thou wilt shew thyself upright;",
+   "takes": 1
+  },
+  {
+   "chapter": 18,
+   "verse": 26,
+   "reasons": [
+    "repeated \"thou wilt show thyself\""
+   ],
+   "heard": "With the pure, Thou wilt show Thyself pure, and with the froward, Thou wilt show Thyself froward.",
+   "text": "With the pure thou wilt shew thyself pure; and with the froward thou wilt shew thyself froward.",
+   "takes": 1
+  },
+  {
+   "chapter": 35,
+   "verse": 2,
+   "reasons": [
+    "added \"s h i e l\""
+   ],
+   "heard": "Take hold of S.H.I.E.L.D. and Buckler and stand up for mine help.",
+   "text": "Take hold of shield and buckler, and stand up for mine help.",
+   "takes": 1
+  },
+  {
+   "chapter": 68,
+   "verse": 15,
+   "reasons": [
+    "repeated \"the hill of bishan\""
+   ],
+   "heard": "The hill of God is as the hill of Bishan, and high hill as the hill of Bishan.",
+   "text": "The hill of God is as the hill of Bashan; an high hill as the hill of Bashan.",
+   "takes": 1
+  },
+  {
+   "chapter": 77,
+   "verse": 8,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Is His mercy clean gone forever? Doth His promise fail forevermore?",
+   "text": "Is his mercy clean gone for ever? doth his promise fail for evermore?",
+   "takes": 1
+  },
+  {
+   "chapter": 108,
+   "verse": 9,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Moab is my wash pot. Over Edom will I cast out my shoe. Over Felistia will I triumph.",
+   "text": "Moab is my washpot; over Edom will I cast out my shoe; over Philistia will I triumph.",
+   "takes": 1
+  },
+  {
+   "chapter": 119,
+   "verse": 108,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Except, I beseech thee, the free-will offerings of my mouth, O Lord, and teach me thy judgments.",
+   "text": "Accept, I beseech thee, the freewill offerings of my mouth, O Lord, and teach me thy judgments.",
+   "takes": 1
+  },
+  {
+   "chapter": 136,
+   "verse": 20,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "and Ag the king of Bashan, for his mercy endureth forever.",
+   "text": "And Og the king of Bashan: for his mercy endureth for ever:",
+   "takes": 1
+  },
+  {
+   "chapter": 137,
+   "verse": 7,
+   "reasons": [
+    "repeated \"race it\""
+   ],
+   "heard": "Remember, O Lord, the children of Edom in the day of Jerusalem, who said, Race it, race it, even to the foundation thereof.",
+   "text": "Remember, O Lord, the children of Edom in the day of Jerusalem; who said, Rase it, rase it, even to the foundation thereof.",
+   "takes": 1
+  }
+ ]
+}
