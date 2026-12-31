@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Pressable, Switch, Text, View } from "react-native";
 
+import { nativeLineHeight } from "../../constants/fonts";
 import { loadFeed, setShareActivity, useSocial, type FeedItem } from "../../lib/friends";
 import { personShort, timeAgo } from "../../lib/together";
 import { highlightSwatch } from "../../lib/verse-marks";
@@ -110,7 +111,7 @@ export function FriendFeed() {
                 <View className="flex-1 ml-3">
                   <Text className="text-[15px] leading-5 text-gray-900 dark:text-white">
                     <Text className="font-semibold">{personShort(item)}</Text> {describe(item)}
-                    <Text className="text-xs text-gray-400 dark:text-gray-400">  {timeAgo(item.created_at)}</Text>
+                    <Text className="text-xs text-gray-400 dark:text-gray-400" style={nativeLineHeight(20)}>  {timeAgo(item.created_at)}</Text>
                   </Text>
                   {verse && (
                     <View className="flex-row mt-1">

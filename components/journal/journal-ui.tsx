@@ -1,7 +1,7 @@
 import { Pressable, ScrollView, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
-import { serifFont } from "../../constants/fonts";
+import { serifFont, nativeLineHeight } from "../../constants/fonts";
 import { formatReference, getBook, useChapter, type TranslationId } from "../../lib/bible";
 import { PRAYER_CATEGORIES, type PrayerCategory } from "../../lib/journal";
 import { type Passage } from "../../lib/study-journal";
@@ -133,7 +133,7 @@ export function QuotedVerse({
         {lead}
       </Text>
       <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-800 dark:text-gray-100">
-        {text} <Text className="text-xs text-gray-500 dark:text-gray-400">{formatReference(getBook(book)?.name ?? "", chapter, verse)}</Text>
+        {text} <Text className="text-xs text-gray-500 dark:text-gray-400" style={nativeLineHeight(24)}>{formatReference(getBook(book)?.name ?? "", chapter, verse)}</Text>
       </Text>
     </View>
   );
