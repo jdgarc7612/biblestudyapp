@@ -20,7 +20,7 @@ import { SettingCard } from "../../components/read/setting-card";
 import { PassagePicker } from "../../components/study/passage-picker";
 import { JournalNudge } from "../../components/journal/journal-card";
 import { loadPassageText, ReflectBox } from "../../components/study/reflect-box";
-import { serifFont } from "../../constants/fonts";
+import { serifFont, nativeLineHeight } from "../../constants/fonts";
 import { claimStudyBonus, getStudyHint } from "../../lib/ai-client";
 import { isLiveAiConfigured } from "../../lib/ai-config";
 import { useAccount } from "../../lib/auth/account";
@@ -715,7 +715,7 @@ function VerseLine({
         {lead}
       </Text>
       <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-800 dark:text-gray-100">
-        {text} <Text className="text-xs text-gray-500 dark:text-gray-400">{formatReference(getBook(book)?.name ?? "", chapter, verse)}</Text>
+        {text} <Text className="text-xs text-gray-500 dark:text-gray-400" style={nativeLineHeight(24)}>{formatReference(getBook(book)?.name ?? "", chapter, verse)}</Text>
       </Text>
     </View>
   );
@@ -837,7 +837,7 @@ function ConnectText({ reference, translation }: { reference: CrossReference; tr
       ) : (
         <Text style={{ fontFamily: serifFont }} className="text-[15px] leading-6 text-gray-800 dark:text-gray-100">
           {text || "Couldn't load this passage."}{" "}
-          <Text className="text-xs text-gray-500 dark:text-gray-400">{reference.label}</Text>
+          <Text className="text-xs text-gray-500 dark:text-gray-400" style={nativeLineHeight(24)}>{reference.label}</Text>
         </Text>
       )}
     </View>

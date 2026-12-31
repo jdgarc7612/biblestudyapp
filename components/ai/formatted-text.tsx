@@ -4,7 +4,7 @@ import type { TextStyle } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { Sheet } from "../memory/sheet";
-import { serifFont } from "../../constants/fonts";
+import { serifFont, nativeLineHeight } from "../../constants/fonts";
 import { localDateString } from "../../lib/date";
 import { useAppStore } from "../../store/useAppStore";
 import {
@@ -163,7 +163,7 @@ function VersePreview({
       >
         {shown.map((v) => (
           <Text key={v.n}>
-            <Text className="text-xs text-gray-400">{v.n} </Text>
+            <Text className="text-xs text-gray-400" style={nativeLineHeight(27)}>{v.n} </Text>
             {v.t}{" "}
           </Text>
         ))}

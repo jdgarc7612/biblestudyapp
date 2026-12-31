@@ -15,6 +15,7 @@ import { useSettled } from "../../hooks/use-nudge-tip";
 import { chapterTitle, getBook } from "../../lib/bible";
 import { localDateString } from "../../lib/date";
 import { useHomeCheckInCues } from "../../hooks/use-home-check-in-cues";
+import { useDuo } from "../../hooks/use-duo";
 import { useLocalDay } from "../../hooks/use-local-day";
 import { useMemoryReviewClock } from "../../hooks/use-memory-review-clock";
 import {
@@ -80,6 +81,7 @@ function HomeContent({ dateKey }: { dateKey: string }) {
   const [headerWidth, setHeaderWidth] = useState<number | null>(null);
   // Leave the full row to the greeting when the controls would squeeze its text.
   const stackGreeting = (headerWidth ?? width - 40) < 440 * Math.max(1, fontScale);
+  const duo = useDuo();
   const account = useAccount((state) => state.user?.id ?? "guest");
   const currentReadStreak = useAppStore((s) => s.currentReadStreak);
   const currentMemoryStreak = useAppStore((s) => s.currentMemoryStreak);
@@ -124,7 +126,11 @@ function HomeContent({ dateKey }: { dateKey: string }) {
     </Text>
   );
   const daily = getVerseOfTheDay(new Date(`${dateKey}T12:00:00`));
-  const today = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+  const now = new Date();
+  const today = now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+  // The Duo's narrow front screen: "Wednesday," over "December 30", so the date, nudge button and
+  // stats pill fit on one row (Josh, Dec 30). Every other phone keeps one line.
+  const todayTwoLines = `${now.toLocaleDateString(undefined, { weekday: "long" })},\n${now.toLocaleDateString(undefined, { month: "long", day: "numeric" })}`;
 
   const activePlan = getPlan(activePlanId);
   const memoryNow = useMemoryReviewClock(memoryDeck);
@@ -424,7 +430,7 @@ function HomeContent({ dateKey }: { dateKey: string }) {
           >
             <View className="flex-row items-start justify-between" style={{ gap: 12, zIndex: 10 }}>
               <View className="flex-1">
-                <Text className="text-sm font-medium text-gray-500 dark:text-gray-400">{today}</Text>
+                <Text className="text-sm font-medium text-gray-500 dark:text-gray-400">{duo && stackGreeting ? todayTwoLines : today}</Text>
                 {!stackGreeting ? greeting : null}
               </View>
               <View className="items-end" style={{ zIndex: 10 }}>

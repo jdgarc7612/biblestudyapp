@@ -18,10 +18,29 @@ create policy "avatars: see your own folder" on storage.objects
   for select to authenticated
   using (bucket_id = 'avatars' and (storage.foldername(name))[1] = (select auth.uid())::text);
 
+-- A deleted account's sign-in token works for up to an hour, so uploads also check the account
+-- still exists (same as supabase/migrations/20261231010000_account_deletion.sql).
+create or replace function public.account_still_exists()
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (select 1 from auth.users u where u.id = auth.uid())
+$$;
+
+revoke execute on function public.account_still_exists() from public, anon;
+grant execute on function public.account_still_exists() to authenticated;
+
 drop policy if exists "avatars: add to your own folder" on storage.objects;
 create policy "avatars: add to your own folder" on storage.objects
   for insert to authenticated
-  with check (bucket_id = 'avatars' and (storage.foldername(name))[1] = (select auth.uid())::text);
+  with check (
+    bucket_id = 'avatars'
+    and (storage.foldername(name))[1] = (select auth.uid())::text
+    and (select public.account_still_exists())
+  );
 
 drop policy if exists "avatars: remove from your own folder" on storage.objects;
 create policy "avatars: remove from your own folder" on storage.objects

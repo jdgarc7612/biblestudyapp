@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { ActivityIndicator, Platform, Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
-import { serifFont } from "../../constants/fonts";
+import { serifFont, nativeLineHeight } from "../../constants/fonts";
 import type { MemoryCard } from "../../lib/memory";
 import { useCardVerses } from "../../lib/memory-text";
 
@@ -96,7 +96,7 @@ export function StitchRecall({
           <Text style={{ fontFamily: serifFont }} className="text-xl leading-9 text-gray-900 dark:text-gray-100 mt-3" accessibilityLiveRegion="polite">
             {verses.map((v, i) => (
               <Text key={v.verse}>
-                <Text className="text-xs font-bold text-brand-earth">{v.verse} </Text>
+                <Text className="text-xs font-bold text-brand-earth" style={nativeLineHeight(36)}>{v.verse} </Text>
                 {v.text}
                 {i < verses.length - 1 ? " " : ""}
               </Text>
