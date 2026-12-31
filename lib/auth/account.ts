@@ -7,7 +7,7 @@ import { setSocialUser, startTogetherWatch } from "../friends";
 import { friendlySignInError } from "../beta";
 import { clearNudgeReminderQueue, flushNudgeReminders, forgetNudgeShowText } from "../nudge-push";
 import { forgetThisDevice } from "../push";
-import { removeAllMyPhotos } from "../avatar";
+import { deletionProblemMessage } from "../account-deletion";
 import { getSupabase } from "../supabase";
 import { flushSync, setSyncUser, startSync } from "../sync";
 import { scopeLiveItAccount } from "../nudges";
@@ -171,21 +171,28 @@ export async function signOut(options?: { force?: boolean }): Promise<"signed-ou
   return "signed-out";
 }
 
-/** Deletes the account and everything synced to it, then clears this device. */
+/** True when the server no longer knows this sign-in: a deletion went through but its answer was lost. */
+async function accountIsGone(supabase: NonNullable<ReturnType<typeof getSupabase>>): Promise<boolean> {
+  const { data, error } = await supabase.auth.getUser();
+  if (data?.user) return false;
+  const code = (error as { code?: string } | null)?.code;
+  return code === "user_not_found" || /sub claim in JWT does not exist/i.test(error?.message ?? "");
+}
+
+/**
+ * Deletes the account and everything synced to it, then clears this device. The server function
+ * removes profile photos first and stops, deleting nothing, if they can't all be removed.
+ */
 export async function deleteAccount(): Promise<string | null> {
   const supabase = getSupabase();
   if (!supabase) return "Sign-in isn't switched on yet.";
-  const userId = (await supabase.auth.getSession()).data.session?.user.id;
-  // Remove profile photos first. If that fails, stop, so no photo outlives the account.
-  if (userId) {
-    try {
-      await removeAllMyPhotos(userId);
-    } catch {
-      return "Your profile photo couldn't be removed just now, so your account wasn't deleted yet. Please try again.";
-    }
+  const { data, error } = await supabase.functions.invoke("delete-account", { body: { action: "self" } });
+  if ((error || data?.ok !== true) && !(await accountIsGone(supabase))) {
+    let stage: string | undefined = data?.stage;
+    const response = (error as { context?: unknown } | null)?.context;
+    if (!stage && response instanceof Response) stage = (await response.json().catch(() => null))?.stage;
+    return deletionProblemMessage(stage);
   }
-  const { error } = await supabase.rpc("delete_my_account");
-  if (error) return "Your account couldn't be deleted just now. Please try again.";
   await clearNudgeReminderQueue();
   forgetNudgeShowText();
   await setSyncUser(null);
