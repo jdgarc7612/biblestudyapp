@@ -33,9 +33,9 @@ export function DuoTabRail({
   const height = measured || windowHeight;
   const routes = state.routes.filter((r) => !hidden.includes(r.name));
   const pillWidth = Math.min(68, layout.railWidth - 12);
-  const room = height - layout.railTop - 28;
+  const room = height - layout.railTop - layout.railBottom - 12;
   const gap = 4;
-  const itemHeight = Math.max(48, Math.min(58, Math.floor((room - 12 - gap * (routes.length - 1)) / routes.length)));
+  const itemHeight = Math.max(46, Math.min(58, Math.floor((room - 12 - gap * (routes.length - 1)) / routes.length)));
   return (
     <View
       onLayout={(e) => {
@@ -46,7 +46,7 @@ export function DuoTabRail({
         width: layout.railWidth,
         backgroundColor: dark ? "#111827" : "#FFFFFF",
         paddingTop: layout.railTop,
-        paddingBottom: 16,
+        paddingBottom: layout.railBottom,
         justifyContent: "flex-end",
         alignItems: "center",
       }}

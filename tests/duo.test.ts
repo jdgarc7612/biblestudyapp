@@ -16,12 +16,13 @@ test("only the Duo's screen counts, in either orientation", () => {
 
 test("front screen upright puts the tabs in the strip on the right", () => {
   const l = duoLayout(DUO, { width: 466, height: 678 }, { top: 0, right: 84, bottom: 0, left: 0 });
-  assert.deepEqual(l, { screen: "cover", landscape: false, tabs: "right", railWidth: 84, railTop: 176, split: null });
+  assert.deepEqual(l, { screen: "cover", landscape: false, tabs: "right", railWidth: 84, railTop: 176, railBottom: 16, split: null });
 });
 
 test("front screen sideways follows the strip to whichever side it is on", () => {
   const l = duoLayout(DUO, { width: 678, height: 466 }, { top: 0, right: 0, bottom: 0, left: 84 });
   assert.equal(l?.tabs, "left");
+  assert.equal(l?.railBottom, 84);
   assert.equal(l?.landscape, true);
   assert.equal(l?.split, null);
 });
@@ -35,7 +36,7 @@ test("open sideways splits side by side with the rail in the strip", () => {
 
 test("open upright stacks at the fold with tabs along the bottom", () => {
   const l = duoLayout(DUO, { width: 669, height: 951 }, { top: 84, right: 0, bottom: 0, left: 0 });
-  assert.deepEqual(l, { screen: "open", landscape: false, tabs: "bottom", railWidth: 0, railTop: 0, split: "column" });
+  assert.deepEqual(l, { screen: "open", landscape: false, tabs: "bottom", railWidth: 0, railTop: 0, railBottom: 0, split: "column" });
 });
 
 test("front screen with no strip to draw in keeps the tabs at the bottom", () => {
