@@ -1,20 +1,16 @@
 /**
  * Privacy Policy and Terms of Use, in plain language.
  *
- * Written Nov 20, 2026 to match what the app actually does today. This is not legal advice. Before a public launch, have someone qualified look it over,
- * and update it whenever the app starts collecting something new (subscriptions, analytics,
- * sharing answers publicly).
- *
- * CONTACT_EMAIL is temporary (Cornerstone & Ink) until the app has its own name and address.
+ * Keep the published policy aligned with the app’s actual practices. Review whenever
+ * data collection, sharing, retention, or deletion changes.
  * Set LEGAL_DRAFT back to true to show the Draft badge while making big changes.
  */
 
 export const LEGAL_DRAFT = false;
-export const LEGAL_UPDATED = "December 17, 2026";
-/** Temporary until the app has its own address. */
+export const LEGAL_UPDATED = "December 31, 2026";
 export const CONTACT_EMAIL = "hello@omeora.com";
 /** Who runs Omeora. */
-export const OPERATOR = "Josh Garcia";
+export const OPERATOR = "Ziptrics Digital LLC (operated by Josh Garcia)";
 
 export interface LegalSection {
   heading: string;
@@ -37,13 +33,13 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "If you use Omeora without an account",
     body: [
-      "Your reading progress, notes, guided study answers, study journal entries, journal entries, prayers, nudges, Reflect answers and saved Live It steps, memory verses, streaks and Ask Ora conversations are saved only on your device (or in your browser). We can't see them. Clearing the app's data or your browser's site data erases them.",
+      "Your reading progress, notes, guided study answers, study journal entries, journal entries, prayers, nudges, Reflect answers and saved Live It steps, memory verses, streaks and Ask Ora conversations are saved only on your device (or in your browser). Those saved copies stay on your device. If you use Ask Ora or another AI feature, the request is processed as explained below. Clearing the app's data or your browser's site data erases your local copy.",
     ],
   },
   {
     heading: "If you make an account",
     body: [
-      "We keep your email address (or the account details Apple or Google share when you sign in with them) so you can sign in.",
+      "We keep your email address so you can sign in. If other sign-in methods become available and you choose one, we receive the account details that provider shares with us.",
       "We keep a copy of your study so it follows you to any device:",
       "• your notes, guided study answers, study journal entries, and your journal entries, prayers, nudges, Reflect answers and saved Live It steps",
       "• your memory verses and review schedule",
@@ -58,9 +54,10 @@ export const PRIVACY: LegalSection[] = [
     body: [
       "Friends are optional. If you choose a username, other people can find you by searching for that exact username. Nobody can find you by your email, and search shows only usernames.",
       "Your friends, people who send you a friend request, and people in a study group with you see your username and the name you chose for friends.",
+      "If you upload a profile photo, we store it so it can be displayed with your profile. Its image address is public; someone with that address can view the image. You can remove your photo in Omeora.",
       "When you do a guided study with a group, its members see which days you've finished, the answers you choose to share with the group, and the prayer requests you add. Your other answers, notes and journal stay private.",
-      "If you turn on Share my activity, your friends see your highlights, the guided study days you finish and the verses you add to memorize, for 30 days. Never your notes, answers, journal, prayers, nudges, Reflect answers or Live It steps. Turning it off removes what you shared.",
-      "If you block someone, they can't find you, send you requests or join a study with you, and they aren't told. If you report someone, we keep the report, including the words reported, so we can review it, even if either account is later deleted.",
+      "If you turn on Share my activity, your friends can see your highlights, the guided study days you finish and the verses you add to memorize from the last 30 days. Older activity may remain stored even when it is no longer shown. Never your notes, answers, journal, prayers, nudges, Reflect answers or Live It steps. Turning sharing off removes those shared activity records.",
+      "If you block someone, they can't find you, send you requests or join a study with you, and they aren't told. If you report someone, we keep the report, including the username at the time, the reason, the reported words and any note, for moderation and abuse prevention. Account references are removed if the associated account is deleted, but the report itself and copies sent to our moderation inbox may remain. Reports do not currently have a fixed automatic expiration.",
       "If you add an About line, your friends see it. If you add your birthday, nobody else ever sees it. We use it only to keep Circles in one age group and to ask a parent's OK for anyone under 18.",
     ],
   },
@@ -76,9 +73,9 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "Your church",
     body: [
-      "If you pick your church, we keep which church it is. If you choose to show yourself on its page, other members can see your username and name there and send you a friend request. You can hide yourself or leave the church anytime.",
+      "Choosing a church is optional. If you pick one, we keep the choice with your account to provide church features. It may reveal your religious affiliation. If you choose to show yourself on its page, other members can see your username and name there and send you a friend request. You can hide yourself or leave the church anytime.",
       "When you add a church, we keep its name, address, place on the map and website. Church places on the map come from OpenStreetMap, and looking up a city sends what you typed to OpenStreetMap's search.",
-      "If you claim a church page as staff, we keep the email you used and send it a code. Staff see the church's leaders and staff list and can add a logo.",
+      "If you claim a church page as staff, we keep the email you used and send it a code. Staff see the church's leaders and staff list and can add a logo. Church logos are intended for display on the church page and can be viewed by people who have the image address.",
     ],
   },
   {
@@ -89,9 +86,9 @@ export const PRIVACY: LegalSection[] = [
     ],
   },
   {
-    heading: "How you use Omeora (during the test)",
+    heading: "How you use Omeora",
     body: [
-      "While Omeora is in its private test, we record which screens and features you use when you're signed in, such as opening a chapter, a Setting card or Go Deeper, asking AI, or finishing a memory review, with the time, the book and chapter, and your device type. We use it only to see what's helpful and improve the app.",
+      "When you're signed in, we record which screens and features you use, such as opening a chapter, a Setting card or Go Deeper, asking AI, or finishing a memory review, with the time, the book and chapter, and your device type. We use it only to see what's helpful and improve the app.",
       "We never record the text of your notes, your Ask Ora questions or answers, your guided study answers, your study journal, or your journal entries, prayers, nudges, Reflect answers or saved Live It steps this way. A nudge reminder's words aren't recorded here either. Only Josh can see this activity, and it's deleted with your account.",
     ],
   },
@@ -99,7 +96,7 @@ export const PRIVACY: LegalSection[] = [
     heading: "Google Analytics",
     body: [
       "In the web app at app.omeora.com, we use Google Analytics to understand which screens and features people use. The app reports page paths and selected actions such as signing up, adding a memory verse, finishing a memory review or playing a verse aloud. Google sees your IP address and browser details, as it does for any site it measures.",
-      "Our app's analytics code does not include your email, name, account ID, notes, prayers, nudges, Reflect answers, Live It steps, journal entries or AI conversations in the events it sends. The app does not use Google Analytics for ads. The native iPhone and Android apps don't use Google Analytics.",
+      "Our app's analytics code does not include your email, name, account ID, notes, prayers, nudges, Reflect answers, Live It steps, journal entries or AI conversations in the events it sends. The app does not use Google Analytics for ads. The native iPhone and Android apps don't use Google Analytics. Analytics data is retained according to the settings and retention rules for Google Analytics; deleting your app account does not erase separately collected analytics.",
     ],
   },
   {
@@ -141,22 +138,30 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "Who helps us run Omeora",
     body: [
-      "• Supabase stores accounts, synced study, test activity and feedback.",
-      "• Resend sends the emails for church staff codes and parent OKs.",
+      "• Supabase stores accounts, synced study, usage activity, profile photos and feedback.",
+      "• Resend sends church staff codes, parent OKs, early-access emails and moderation alerts. Moderation alerts include the report content for review.",
       "• OpenStreetMap shows church places and maps, and finds the city you type.",
       "• Cloudflare runs our Ask Ora server. It sees your IP address, which we use only to slow down floods of requests.",
       "• Anthropic writes Ask Ora answers, study hints, reflections and verse suggestions.",
       "• For services used to host the public website or manage early access, see the separate website privacy notice.",
       "• Google Analytics measures activity in the web app.",
-      "• Apple and Google, only if you choose to sign in with them.",
+      "• Apple or Google may provide account details if we offer their sign-in methods and you choose to use one.",
       "• Expo, Apple and Google deliver reminder notifications on the phone apps. Web push delivers them in the browser.",
-      "Each of them handles data under its own privacy policy. We don't share your information with anyone else, and we never sell it.",
+      "These services handle information to provide their respective features. We also share information when you choose to share it in Omeora or when legally required. We never sell your information.",
     ],
   },
   {
     heading: "Deleting your data",
     body: [
-      "You can delete your account anytime in Profile → Account and privacy → Delete account. A successful deletion removes your account and associated data from the active app database, including linked Rooted Together records, and clears your study data from the device where you delete it. It can't be undone. Reports and material separately submitted in a report may be retained for review, as described above. If you cannot access Omeora, contact us using the address below to request account deletion.",
+      "You can delete your account in Profile → Account and privacy → Delete account. Successful deletion removes your account, email, profile, profile photos, tester invite-list email, synced study data, private notes, prayers, nudges, reading and memory progress, your own shared posts and answers, and other account-associated data from our active systems, including your account's linked Rooted Together records. It clears study data from the device where you delete it. It can't be undone.",
+      "Newer app versions remove your profile photos before deleting your account. If cleanup cannot finish, the app asks you to try again. Older versions may temporarily leave a photo accessible until our scheduled cleanup removes it.",
+      "Some information is retained separately:",
+      "• Moderation reports, including the reason, reported text and username at the time, are retained for review and abuse prevention without a fixed automatic expiry. The deleted account's link is removed. Copies sent to our moderation inbox may also remain.",
+      "• Groups, circles and churches you created can remain if other people use them, without your creator account reference. Church logos uploaded by church staff stay with the church page.",
+      "• Website early-access signups are separate from your app account and its tester invite-list entry. We remove these signups after 30 days from invitation or closure of early access, or after 12 months from signup, whichever comes first, through a daily cleanup. See the website privacy notice for details. Signed-out feedback and error reports may not be linked to your account; contact us if you want those records removed.",
+      "• Outside services may retain information separately: Anthropic may retain AI requests for a limited time for safety checks; Google Analytics data from the web app follows its retention settings and rules; Resend retains email delivery logs under its own retention practices. Support messages may also remain in our email systems.",
+      "Our current database hosting plan does not include automatic scheduled backups. Infrastructure logs are normally retained for about one day. We will update this notice if our retention practices change.",
+      "If you can't sign in, email hello@omeora.com from your account's email address. We may ask you to verify account ownership. We aim to complete verified deletion requests within 30 days. You can find the instructions on our account deletion page.",
     ],
   },
   {
@@ -204,7 +209,7 @@ export const TERMS: LegalSection[] = [
   {
     heading: "Friends, study groups and circles",
     body: [
-      "Be kind. Usernames, names, About lines, church pages, check-ins, shared answers, shared commitments and prayer requests must not be offensive, hateful, sexual, threatening or meant to impersonate someone. You can block or report anyone from their name, and we review every report within 24 hours.",
+      "Be kind. Usernames, names, About lines, church pages, check-ins, shared answers, shared commitments and prayer requests must not be offensive, hateful, sexual, threatening or meant to impersonate someone. You can block or report people using the app's Friends tools. We review reports to keep the community safe.",
       "We may remove content, change a username, or suspend accounts that break these rules.",
     ],
   },
@@ -228,7 +233,7 @@ export const TERMS: LegalSection[] = [
   {
     heading: "No guarantees",
     body: [
-      "We work hard to keep Omeora accurate and available, but it's provided as it is, without warranties. As far as the law allows, we aren't liable for losses that come from using it. Keeping an account means your study is backed up, but please keep your own copy of anything you can't lose.",
+      "We work hard to keep Omeora accurate and available, but it's provided as it is, without warranties. As far as the law allows, we aren't liable for losses that come from using it. Signing in lets your study sync across devices, but please keep your own copy of anything you can't lose.",
     ],
   },
   {

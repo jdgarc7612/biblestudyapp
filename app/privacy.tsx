@@ -9,6 +9,9 @@ export default function PrivacyScreen() {
       <Link href="https://omeora.com/privacy/" className="self-start text-base font-semibold underline mb-4">
         Website privacy and early-access signup
       </Link>
+      <Link href="https://omeora.com/delete-account/" className="self-start text-base font-semibold underline mb-4">
+        Request account deletion
+      </Link>
       <CookieSettingsButton />
     </LegalPage>
   );
