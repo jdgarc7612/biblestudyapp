@@ -5,8 +5,8 @@ import { View, useWindowDimensions } from "react-native";
 import type { DuoLayout } from "../lib/duo";
 import { TabButton } from "./tab-button";
 
-/** Points from the screen edge to the middle of the front screen's time, Control Center and camera. */
-const FRONT_STATUS_CENTER = 48;
+/** Points from the screen edge to the middle of the time, Control Center and camera, front or open. */
+const STATUS_CENTER = 48;
 
 /**
  * The tabs for the iPhone Duo's status strip (lib/duo.ts): a slim upright pill of icons at the foot
@@ -36,10 +36,10 @@ export function DuoTabRail({
   const routes = state.routes.filter((r) => !hidden.includes(r.name));
   const pillWidth = Math.min(50, layout.railWidth - 12);
   const item = pillWidth - 10;
-  // On the front screen, line the pill up under the time, Control Center and camera, which sit
-  // about 48 points in from the edge, a little wider than the strip iOS reports (Josh, Dec 31;
-  // YouVersion lines up the same way). The open screen keeps the pill centered in the strip.
-  const edgeGap = layout.screen === "cover" ? Math.max(0, Math.min(layout.railWidth - pillWidth, FRONT_STATUS_CENTER - pillWidth / 2)) : null;
+  // Line the pill up under the time, Control Center and camera, which sit about 48 points in from
+  // the edge on both the front screen and the open screen sideways, a little wider than the strip
+  // iOS reports (Josh's screenshots, Dec 31; YouVersion lines up the same way).
+  const edgeGap = Math.max(0, Math.min(layout.railWidth - pillWidth, STATUS_CENTER - pillWidth / 2));
   const room = height - layout.railTop - layout.railBottom - 12;
   // Roomy spacing like the apps it follows, tightening only where the strip is short.
   const gap = Math.max(4, Math.min(14, Math.floor((room - 10 - item * routes.length) / Math.max(1, routes.length - 1))));
@@ -55,14 +55,14 @@ export function DuoTabRail({
         paddingTop: layout.railTop,
         paddingBottom: layout.railBottom,
         justifyContent: "flex-end",
-        alignItems: edgeGap === null ? "center" : layout.tabs === "left" ? "flex-start" : "flex-end",
+        alignItems: layout.tabs === "left" ? "flex-start" : "flex-end",
       }}
     >
       <View
         accessibilityRole="tablist"
         style={{
           width: pillWidth,
-          ...(edgeGap === null ? {} : layout.tabs === "left" ? { marginLeft: edgeGap } : { marginRight: edgeGap }),
+          ...(layout.tabs === "left" ? { marginLeft: edgeGap } : { marginRight: edgeGap }),
           borderRadius: pillWidth / 2,
           padding: 5,
           gap,
