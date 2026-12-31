@@ -19,10 +19,9 @@ test("front screen upright puts the tabs in the strip on the right", () => {
   assert.deepEqual(l, { screen: "cover", landscape: false, tabs: "right", railWidth: 84, railTop: 176, railBottom: 16, split: null });
 });
 
-test("front screen sideways follows the strip to whichever side it is on", () => {
+test("front screen sideways floats the tabs along the bottom, clear of the camera", () => {
   const l = duoLayout(DUO, { width: 678, height: 466 }, { top: 0, right: 0, bottom: 0, left: 84 });
-  assert.equal(l?.tabs, "left");
-  assert.equal(l?.railBottom, 84);
+  assert.equal(l?.tabs, "bottom");
   assert.equal(l?.landscape, true);
   assert.equal(l?.split, null);
 });

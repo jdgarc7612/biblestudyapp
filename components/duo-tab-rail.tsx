@@ -1,15 +1,14 @@
 import type { BottomTabBarProps } from "expo-router/js-tabs";
 import { useState } from "react";
-import { Text, View, useWindowDimensions } from "react-native";
+import { View, useWindowDimensions } from "react-native";
 
 import type { DuoLayout } from "../lib/duo";
 import { TabButton } from "./tab-button";
 
 /**
- * The tabs for the iPhone Duo's status strip (lib/duo.ts): the same floating pill as the bottom
- * bar (components/pill-tab-bar.tsx), stood upright at the foot of the strip, below the time and
- * Wi-Fi. It looks the same on every screen: icons with their labels, a little tighter where the
- * strip is short.
+ * The tabs for the iPhone Duo's status strip (lib/duo.ts): a slim upright pill of icons at the foot
+ * of the strip, below the time and Wi-Fi, the way YouVersion and TikTok do it on the Duo (Josh,
+ * Dec 31). The selected tab sits in a filled circle. Labels stay for VoiceOver.
  */
 export function DuoTabRail({
   state,
@@ -32,10 +31,11 @@ export function DuoTabRail({
   const [measured, setMeasured] = useState(0);
   const height = measured || windowHeight;
   const routes = state.routes.filter((r) => !hidden.includes(r.name));
-  const pillWidth = Math.min(68, layout.railWidth - 12);
+  const pillWidth = Math.min(50, layout.railWidth - 12);
+  const item = pillWidth - 10;
   const room = height - layout.railTop - layout.railBottom - 12;
-  const gap = 4;
-  const itemHeight = Math.max(46, Math.min(58, Math.floor((room - 12 - gap * (routes.length - 1)) / routes.length)));
+  // Roomy spacing like the apps it follows, tightening only where the strip is short.
+  const gap = Math.max(4, Math.min(14, Math.floor((room - 10 - item * routes.length) / Math.max(1, routes.length - 1))));
   return (
     <View
       onLayout={(e) => {
@@ -86,17 +86,15 @@ export function DuoTabRail({
               selected={focused}
               label={options.tabBarAccessibilityLabel ?? label}
               style={{
-                height: itemHeight,
+                width: item,
+                height: item,
                 alignItems: "center",
                 justifyContent: "center",
-                borderRadius: (pillWidth - 10) / 2,
-                backgroundColor: focused ? (dark ? "#4A6FA533" : "#4A6FA51A") : "transparent",
+                borderRadius: item / 2,
+                backgroundColor: focused ? (dark ? "#4A6FA54D" : "#4A6FA526") : "transparent",
               }}
             >
               {options.tabBarIcon?.({ focused, color, size: 22 })}
-              <Text numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ color, fontSize: 10, fontWeight: "600", marginTop: 3 }}>
-                {label}
-              </Text>
             </TabButton>
           );
         })}

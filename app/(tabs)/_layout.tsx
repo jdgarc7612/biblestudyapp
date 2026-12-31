@@ -2,6 +2,7 @@ import { Label } from "expo-router/react-navigation";
 import { Tabs } from "expo-router";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Platform, type ColorValue } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { DuoTabRail } from "../../components/duo-tab-rail";
 import { PillTabBar } from "../../components/pill-tab-bar";
@@ -25,6 +26,12 @@ export default function TabLayout() {
   // the status strip can hold them, the same pill stands upright in the strip (lib/duo.ts).
   const duo = useDuo();
   const rail = duo && duo.tabs !== "bottom" ? duo : null;
+  // The front screen turned sideways keeps its tabs along the bottom, so the screens themselves
+  // stay out of the status strip at the side (time, battery and camera).
+  const insets = useSafeAreaInsets();
+  const sideStrip = duo?.screen === "cover" && duo.landscape
+    ? { paddingLeft: insets.left >= 40 ? insets.left : 0, paddingRight: insets.right >= 40 ? insets.right : 0 }
+    : null;
   // The tabs between Home and Profile are the ones you picked (app/tab-bar.tsx). A tab you turned
   // off still opens from a link; it just leaves the bar.
   const picked = useAppStore((s) => s.tabBar);
@@ -42,6 +49,7 @@ export default function TabLayout() {
       screenListeners={{ tabPress: markTabPress }}
       screenOptions={{
         headerShown: false,
+        ...(sideStrip ? { sceneStyle: { ...sideStrip, backgroundColor: isDark ? "#111827" : "#FFFFFF" } } : {}),
         tabBarPosition: rail ? rail.tabs : "bottom",
         tabBarActiveTintColor: COLORS.active,
         tabBarInactiveTintColor: COLORS.inactive,
