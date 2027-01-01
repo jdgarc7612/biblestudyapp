@@ -126,3 +126,22 @@ test("the app's messages say nothing was deleted", () => {
   assert.match(deletionProblemMessage("account"), /couldn't be deleted/);
   assert.match(deletionProblemMessage(undefined), /try again/);
 });
+
+test("Apple sign-in is revoked before the account goes, and a failed revoke keeps the account", async () => {
+  const files = new Set<string>();
+  const ok = setup(files);
+  ok.deps.revokeAppleSignIn = async (id) => {
+    ok.log.push(`revoke ${id}`);
+  };
+  assert.equal((await deleteAccountFully(ok.deps, A)).ok, true);
+  assert.deepEqual(ok.log, [`clear ${A}`, `revoke ${A}`, `delete ${A}`]);
+
+  const down = setup(files);
+  down.deps.revokeAppleSignIn = async () => {
+    throw new Error("apple down");
+  };
+  const r = await deleteAccountFully(down.deps, B);
+  assert.equal(r.ok === false && r.stage, "apple");
+  assert.equal(down.users.has(B), true, "the account stays so it can be tried again");
+  assert.match(deletionProblemMessage("apple"), /Apple sign-in/);
+});

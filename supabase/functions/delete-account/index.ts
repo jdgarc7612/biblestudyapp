@@ -1,7 +1,8 @@
 // Deletes Omeora accounts on the server (supabase/migrations/20261231010000_account_deletion.sql has the tables and the schedule).
 //
 //   {"action":"self"}  From the app, with the person's sign-in. Deletes the caller's own account:
-//                      profile photos first (Storage API, checked empty), then the sign-in, which
+//                      profile photos first (Storage API, checked empty), then its Sign in with Apple
+//                      tokens are revoked (Apple requires it), then the sign-in, which
 //                      removes every row tied to it and the account's beta invite. If photos can't
 //                      be removed, nothing is deleted and the app asks them to try again.
 //   {"action":"run"}   Every 10 minutes from pg_cron, with the x-cron-secret header. Carries out
@@ -13,6 +14,7 @@
 
 import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { deleteAccountFully, sweepOrphanMedia, type BucketApi, type DeletionDeps } from "../../../lib/account-deletion.ts";
+import { appleConfigFromEnv, revokeAppleToken } from "../../../lib/apple-sign-in-tokens.ts";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -24,7 +26,7 @@ const json = (b: unknown, status = 200) =>
   new Response(JSON.stringify(b), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
 const MAX_ATTEMPTS = 20;
-const FAULTS = new Set(["media-list", "media-remove", "account"]);
+const FAULTS = new Set(["media-list", "media-remove", "apple", "account"]);
 const STAGING_REF = "bjdxmduhvnmdvnewwhxt";
 
 function deps(db: SupabaseClient, fault: string | null): DeletionDeps {
@@ -43,6 +45,20 @@ function deps(db: SupabaseClient, fault: string | null): DeletionDeps {
     async clearProfilePhoto(userId) {
       const { error } = await db.from("profiles").update({ avatar_path: null }).eq("user_id", userId);
       if (error) throw error;
+    },
+    async revokeAppleSignIn(userId) {
+      if (fault === "apple") throw new Error("test fault: apple");
+      const { data, error } = await db.from("apple_sign_in_tokens").select("refresh_token").eq("user_id", userId).maybeSingle();
+      if (error) throw error;
+      if (!data?.refresh_token) return; // never signed in with Apple in this app, or before tokens were kept
+      const cfg = appleConfigFromEnv((n) => Deno.env.get(n));
+      if (!cfg) {
+        // The key can't have been removed without breaking sign-in too; log it rather than keep the account.
+        console.error("delete-account: Apple token kept but the Apple key secrets are missing; not revoked");
+        return;
+      }
+      await revokeAppleToken(cfg, data.refresh_token, (url, init) => fetch(url, init));
+      await db.from("apple_sign_in_tokens").delete().eq("user_id", userId);
     },
     async deleteUser(userId) {
       if (fault === "account") throw new Error("test fault: account");

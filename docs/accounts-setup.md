@@ -101,6 +101,20 @@ This needs the Apple Developer Program ($99/year), which you'll need for the App
 4. Add `apple` to `EXPO_PUBLIC_AUTH_PROVIDERS` and redeploy. That switches it on for iPhones only. Add
    `apple-web` too once step 3 is done, to show it on the website and Android.
 
+## 7. Revoking Sign in with Apple when an account is deleted
+
+Apple requires that deleting an account also revokes its Sign in with Apple. At sign-in the iPhone app
+sends Apple's one-time code to the `apple-sign-in` function, which swaps it for a refresh token and keeps
+it in `apple_sign_in_tokens` (server only). `delete-account` revokes it before deleting the account.
+
+1. In the Apple Developer site, **Keys** -> **+**. Name it "Omeora Sign in with Apple", tick **Sign in
+   with Apple**, click **Configure** and pick the Omeora App ID, then **Continue** -> **Register** ->
+   **Download**. The .p8 file downloads once only; keep it safe.
+2. In Supabase, **Edge Functions** -> **Secrets**, add `APPLE_TEAM_ID` (top right of the Apple Developer
+   site), `APPLE_KEY_ID` (shown with the key) and `APPLE_PRIVATE_KEY` (the whole text of the .p8 file,
+   BEGIN and END lines included).
+3. Deploy `apple-sign-in` with verify JWT off, and the updated `delete-account`.
+
 ## Invite-only test (family and friends)
 
 While the gate is on, only invited emails can make an account, the app shows a welcome screen
