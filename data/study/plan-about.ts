@@ -6,7 +6,8 @@
 export const PLAN_ABOUT: Record<string, string[]> = {
   "rooted-together": [
     "A 52-week journey for Christian married couples who want to grow closer to God and to each other.",
-    "Each week pairs Scripture, a devotional, conversation, prayer and practical application, with seven optional daily conversations. Start anytime, on one device or with an invitation to Study Together.",
+    "Each week pairs Scripture, a devotional, conversation, prayer and practical application, with six optional daily conversations. Start anytime, on one device or with an invitation to Study Together.",
+    "It's written for ordinary marriages and their ordinary struggles. If your marriage involves abuse, threats or fear, please skip the shared exercises and reach out to a pastor or counselor you trust, or to the National Domestic Violence Hotline.",
   ],
   "meet-jesus-john": [
     "John says he wrote his Gospel so that you may believe Jesus is the Christ and have life in his name (John 20:31). Over seven days you'll read seven scenes from it, from the Word becoming flesh to the empty tomb.",
