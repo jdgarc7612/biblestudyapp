@@ -61,16 +61,16 @@ export function groupJoinPath(code: string): string {
 }
 
 /** The text sent with a study link (by text message or any app). */
-export function groupInviteMessage(planTitle: string, link: string): string {
-  return `Want to do "${planTitle}" with me in Omeora? We'll read the same passage each day and can share what we learn. Join here: ${link}`;
+export function groupInviteMessage(planTitle: string, link: string, unit: "day" | "week" = "day"): string {
+  return `Want to do "${planTitle}" with me in Omeora? We'll read the same passage each ${unit} and can share what we learn. Join here: ${link}`;
 }
 
 /** "Day 3 of 7", or "Finished" when every day is done, or "Not started". */
-export function memberProgressLabel(doneDays: number[], total: number | null): string {
-  if (!total) return doneDays.length ? `${doneDays.length} days done` : "Not started";
+export function memberProgressLabel(doneDays: number[], total: number | null, unit: "day" | "week" = "day"): string {
+  if (!total) return doneDays.length ? `${doneDays.length} ${unit}s done` : "Not started";
   if (doneDays.length >= total) return "Finished";
   if (!doneDays.length) return "Not started";
-  return `${doneDays.length} of ${total} days done`;
+  return `${doneDays.length} of ${total} ${unit}s done`;
 }
 
 /**
@@ -130,10 +130,12 @@ export function planChanges(
   before: Record<string, PlanProgress>,
   after: Record<string, PlanProgress>,
   totals: (planId: string) => number | undefined,
-  today: string
+  today: string,
+  visible: (planId: string) => boolean = () => true,
 ): ActivityChange[] {
   const out: ActivityChange[] = [];
   for (const [planId, progress] of Object.entries(after)) {
+    if (!visible(planId)) continue;
     const prev = before[planId];
     if (prev === progress) continue;
     for (const [day, on] of Object.entries(progress.done)) {

@@ -8,7 +8,7 @@ import { create } from "zustand";
 import { useAppStore } from "../store/useAppStore";
 import { localDateString } from "./date";
 import { journeyCounts, sharedJourney, type SharedJourney } from "./journey";
-import { getPlan } from "./plans";
+import { getPlan, isWeeklyPlan } from "./plans";
 import { getSupabase } from "./supabase";
 import { blockedWordError } from "./word-filter";
 import {
@@ -381,7 +381,9 @@ export function startTogetherWatch() {
         if (state.planProgress[planId] !== prev.planProgress[planId]) void pushProgress(planId);
       }
       if (sharing) {
-        changes.push(...planChanges(prev.planProgress, state.planProgress, (id) => getPlan(id)?.days.length, today));
+        // Marriage/family weekly participation is not automatically published to the wider
+        // friends feed. Explicitly joined Study Together groups still receive progress.
+        changes.push(...planChanges(prev.planProgress, state.planProgress, (id) => getPlan(id)?.days.length, today, (id) => !isWeeklyPlan(getPlan(id))));
       }
     }
     if (sharing && state.verseHighlights !== prev.verseHighlights) {

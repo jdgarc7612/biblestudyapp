@@ -63,6 +63,7 @@ export function UpNextCard({
   onAction,
   link,
   onLink,
+  stackActions = false,
 }: {
   /** A few words on the right of the label, like the plan's name. */
   context?: string;
@@ -75,6 +76,8 @@ export function UpNextCard({
   /** One quiet text action beside the button. */
   link?: string;
   onLink?: () => void;
+  /** Long optional action labels on weekly studies need a full-width row on small phones. */
+  stackActions?: boolean;
 }) {
   return (
     <View className={`${CARD} px-4 pt-4 pb-4 mb-7`}>
@@ -90,16 +93,16 @@ export function UpNextCard({
           <View className="h-full rounded-full" style={{ width: `${Math.max(4, Math.min(100, progress * 100))}%`, backgroundColor: EARTH }} />
         </View>
       ) : null}
-      <View className="flex-row items-center mt-4" style={{ gap: 16 }}>
+      <View className={stackActions ? "mt-4" : "flex-row items-center mt-4"} style={{ gap: stackActions ? 6 : 16 }}>
         <Pressable
           onPress={onAction}
           accessibilityRole="button"
-          className="flex-1 items-center justify-center rounded-xl py-3 active:opacity-80"
+          className={`${stackActions ? "min-h-[44px]" : "flex-1"} items-center justify-center rounded-xl py-3 px-2 active:opacity-80`}
           style={{ backgroundColor: BLUE }}
         >
           <Text className="text-[15px] font-semibold text-white">{action}</Text>
         </Pressable>
-        {link && onLink ? <TextAction label={link} onPress={onLink} /> : null}
+        {link && onLink ? (stackActions ? <View className="min-h-[44px] items-center justify-center"><TextAction label={link} onPress={onLink} /></View> : <TextAction label={link} onPress={onLink} />) : null}
       </View>
     </View>
   );

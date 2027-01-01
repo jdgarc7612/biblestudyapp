@@ -12,7 +12,7 @@ import { localDateString } from "./date";
 import { listEntries, listPrayers, type JournalEntry, type PrayerRequest } from "./journal";
 import { isSecure, type MemoryCard } from "./memory";
 import { challengeProgress, type MemoryChallenge } from "./memory-challenge";
-import { doneDays, getPlan, nextDay, STUDY_PLANS } from "./plans";
+import { doneDays, getPlan, isWeeklyPlan, nextDay, planUnit, STUDY_PLANS } from "./plans";
 import { listStudies, STUDY_METHODS, type StudyEntry } from "./study-journal";
 
 export type BadgeArea = "reading" | "studies" | "memory" | "prayer" | "journal" | "ai" | "friends" | "seasons";
@@ -204,7 +204,7 @@ export const BADGES: BadgeDef[] = [
 export function studyBadge(planId: string): BadgeDef | null {
   const plan = getPlan(planId);
   if (!plan) return null;
-  return { id: `study-${planId}`, area: "studies", glyph: "book", name: plan.title, goals: [1], what: () => "Finish every day of this guided study", value: (f) => yes(f.finishedPlans.includes(planId)) };
+  return { id: `study-${planId}`, area: "studies", glyph: "book", name: plan.title, goals: [1], what: () => `Finish every ${planUnit(plan)} of this guided study`, value: (f) => yes(f.finishedPlans.includes(planId)) };
 }
 
 // ---- Tiers -------------------------------------------------------------------------------------
@@ -418,7 +418,7 @@ export function badgeFacts(s: BadgeSources, today: string = localDateString()): 
     longestRead: s.longestReadStreak ?? 0,
     longestMemory: s.longestMemoryStreak ?? 0,
     finishedPlans,
-    guidedDays: STUDY_PLANS.reduce((n, p) => n + p.days.filter((_, i) => !!s.planProgress?.[p.id]?.done[i + 1]).length, 0),
+    guidedDays: STUDY_PLANS.filter((p) => !isWeeklyPlan(p)).reduce((n, p) => n + p.days.filter((_, i) => !!s.planProgress?.[p.id]?.done[i + 1]).length, 0),
     secureMemory: deck.filter(isSecure).length,
     passageStudies: studies.length,
     methodsUsed: new Set(studies.map((e) => e.method ?? "soap")).size,

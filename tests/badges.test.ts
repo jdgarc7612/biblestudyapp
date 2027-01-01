@@ -17,6 +17,7 @@ import {
   type BadgeSources,
 } from "../lib/badges";
 import { BOOKS } from "../lib/bible";
+import { STUDY_PLANS, getPlan } from "../lib/plans";
 import { mergeReadLogs } from "../lib/sync-merge";
 
 const empty: BadgeSources = {
@@ -161,8 +162,20 @@ test("each badge has art of its own", () => {
 test("the gallery exposes all guided study awards before anything is earned", () => {
   const states = badgeStates(badgeFacts(empty));
   const studyAwards = states.filter((b) => b.def.id.startsWith("study-"));
-  assert.equal(studyAwards.length, 14);
+  assert.deepEqual(studyAwards.map((b) => b.def.id).sort(), STUDY_PLANS.filter((p) => !p.unlisted).map((p) => `study-${p.id}`).sort());
   assert.ok(studyAwards.every((b) => b.tier === 0));
+});
+
+test("Rooted Together earns its own badge on all 52 weeks, without inflating day-based awards", () => {
+  const plan = getPlan("rooted-together")!;
+  const date = "2026-12-28";
+  const done = Object.fromEntries(Array.from({ length: plan.days.length }, (_, i) => [i + 1, date]));
+  const facts = badgeFacts({ ...empty, planProgress: { [plan.id]: { done } } });
+  assert.equal(facts.guidedDays, 0);
+  assert.ok(facts.finishedPlans.includes(plan.id));
+  const badge = byId(badgeStates(facts), `study-${plan.id}`);
+  assert.equal(badge.tier, 1);
+  assert.equal(badge.def.what(1), "Finish every week of this guided study");
 });
 
 test("a local badge or tier fires once, not on initial history or when already saved", () => {

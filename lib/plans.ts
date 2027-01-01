@@ -1,9 +1,27 @@
 import { STUDY_PLANS, type PlanDay, type PlanReading, type StudyPlan } from "../data/study/plans";
 import type { PlanAnswer, PlanProgress } from "../store/useAppStore";
+import { isWeeklyPlan } from "../data/study/weekly-plan";
+import { daysBetweenLocalDates } from "./date";
 import { chapterTitle, formatReference, getBook } from "./bible";
 
 export type { PlanDay, PlanReading, StudyPlan };
-export { STUDY_PLANS };
+export { STUDY_PLANS, isWeeklyPlan };
+export type { WeeklyStudyPlan, WeeklyStudyWeek, DailyConnection } from "../data/study/weekly-plan";
+
+/** User-visible labels only; persisted progress keys remain unchanged. */
+export function planUnit(plan: StudyPlan | undefined): "day" | "week" {
+  return isWeeklyPlan(plan) ? "week" : "day";
+}
+
+export function planUnitTitle(plan: StudyPlan | undefined): "Day" | "Week" {
+  return isWeeklyPlan(plan) ? "Week" : "Day";
+}
+
+export function planLengthLabel(plan: StudyPlan) {
+  const total = plan.days.length;
+  const unit = planUnit(plan);
+  return `${total} ${unit}${total === 1 ? "" : "s"}`;
+}
 
 const PLANS_BY_ID = new Map(STUDY_PLANS.map((p) => [p.id, p]));
 
@@ -134,9 +152,36 @@ export function listPlanAnswers(answers: Record<string, PlanAnswer>): PlanAnswer
  * against anyone; the next day just waits. Dated plans open each day on its own date instead.
  */
 export function isDayOpen(plan: StudyPlan, progress: PlanProgress | undefined, day: number, today: string) {
+  // Weekly studies are entirely self-paced. A missed week never creates a backlog or lock.
+  if (isWeeklyPlan(plan)) return Number.isInteger(day) && day >= 1 && day <= plan.days.length;
   if (progress?.done[day]) return true;
   // A dated plan (a Bible in a year) opens each day on its date, and missed days stay open to catch up.
   const due = daysDue(plan, today);
   if (due !== null) return day <= due;
   return day === nextDay(plan, progress) && !finishedADayOn(progress, today);
+}
+
+/**
+ * Suggest a daily conversation without storing a separate schedule or scoring participation.
+ * After a weekly session is marked done, its conversations remain relevant for six following conversation days (the weekly study itself is the seventh day).
+ * On the study day the first conversation can be previewed, not completed or required. Thereafter the next unread week is suggested. Users can browse every session freely.
+ */
+export function weeklyConnectionSuggestion(
+  plan: StudyPlan,
+  progress: PlanProgress | undefined,
+  today: string,
+): { week: number; day: number } | null {
+  if (!isWeeklyPlan(plan) || !plan.days.length) return null;
+  const next = nextDay(plan, progress);
+  const mostRecent = Object.entries(progress?.done ?? {})
+    .map(([n, date]) => ({ week: Number(n), date }))
+    .filter(({ week, date }) => Number.isInteger(week) && week >= 1 && week <= plan.days.length && date <= today && Number.isFinite(daysBetweenLocalDates(date, today)))
+    .sort((a, b) => b.date.localeCompare(a.date) || b.week - a.week)[0];
+  if (mostRecent) {
+    const elapsed = daysBetweenLocalDates(mostRecent.date, today);
+    if (elapsed < 7 || next === null) return { week: mostRecent.week, day: Math.max(1, Math.min(6, elapsed)) };
+    return { week: next, day: 1 };
+  }
+  const elapsed = progress ? daysBetweenLocalDates(progress.startedOn, today) : 0;
+  return { week: next ?? 1, day: (Number.isFinite(elapsed) ? Math.max(0, elapsed) : 0) % 6 + 1 };
 }

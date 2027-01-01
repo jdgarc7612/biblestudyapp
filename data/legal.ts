@@ -62,6 +62,15 @@ export const PRIVACY: LegalSection[] = [
     ],
   },
   {
+    heading: "Rooted Together: private and linked studies",
+    body: [
+      "You can use Rooted Together without linking accounts. Your own study progress, private weekly commitments and answers are stored like other guided study data: on your device, and synced to your account if you sign in.",
+      "If linked study is available and you both choose to use it, we store the two accounts' identifiers, the invitation and link status and dates, shared weekly completion and its date, and any commitment either of you explicitly saves as shared. We also store revision numbers to prevent conflicting changes. Only the two linked accounts can see and change this shared study in the app. Either person can complete or reopen a week for both, or change or clear the shared commitment. We do not import or share your earlier private progress, notes, private commitments or personal nudges.",
+      "You can unlink at any time. Unlinking, blocking, removing each other as friends, or deleting either account removes the shared study and its commitments from the active database. Neither account can retrieve them afterward; a screen already open may show its last loaded copy until it refreshes or reconnects. Each person's separate private study data stays with their own account unless that account is deleted. A new link starts a fresh study and needs consent again. We cannot remove copies someone has independently made outside Omeora. Information separately submitted in a report may be retained for review, as described above.",
+      "Shared commitments are not sent to Ask Ora, included in activity analytics or added to the friends feed. Daily connection questions and date ideas do not record separate completion or require written responses.",
+    ],
+  },
+  {
     heading: "Your church",
     body: [
       "Choosing a church is optional. If you pick one, we keep the choice with your account to provide church features. It may reveal your religious affiliation. If you choose to show yourself on its page, other members can see your username and name there and send you a friend request. You can hide yourself or leave the church anytime.",
@@ -144,7 +153,7 @@ export const PRIVACY: LegalSection[] = [
   {
     heading: "Deleting your data",
     body: [
-      "You can delete your account in Profile → Account and privacy → Delete account. Successful deletion removes your account, email, profile, profile photos, tester invite-list email, synced study data, private notes, prayers, nudges, reading and memory progress, your own shared posts and answers, and other account-associated data from our active systems. It clears study data from the device where you delete it. It can't be undone.",
+      "You can delete your account in Profile → Account and privacy → Delete account. Successful deletion removes your account, email, profile, profile photos, tester invite-list email, synced study data, private notes, prayers, nudges, reading and memory progress, your own shared posts and answers, and other account-associated data from our active systems, including your account's linked Rooted Together records. It clears study data from the device where you delete it. It can't be undone.",
       "Newer app versions remove your profile photos before deleting your account. If cleanup cannot finish, the app asks you to try again. Older versions may temporarily leave a photo accessible until our scheduled cleanup removes it.",
       "Some information is retained separately:",
       "• Moderation reports, including the reason, reported text and username at the time, are retained for review and abuse prevention without a fixed automatic expiry. The deleted account's link is removed. Copies sent to our moderation inbox may also remain.",
@@ -194,13 +203,13 @@ export const TERMS: LegalSection[] = [
     heading: "Your account and your content",
     body: [
       "Keep your sign-in secure and use an email you control. You're responsible for what happens under your account.",
-      "Your notes and answers belong to you. You let us store and sync them only so Omeora can show them back to you. What you write stays private to you unless you choose to share an answer or prayer request with a study group.",
+      "Your notes and answers belong to you. You let us store and sync them only so Omeora can show them back to you. What you write stays private to you unless you choose to share an answer or prayer request with a study group, or explicitly save a shared commitment in a linked Rooted Together study. You let Omeora store and show that shared commitment to your linked spouse; either of you can edit or clear it or unlink.",
     ],
   },
   {
     heading: "Friends, study groups and circles",
     body: [
-      "Be kind. Usernames, names, About lines, church pages, check-ins, shared answers and prayer requests must not be offensive, hateful, sexual, threatening or meant to impersonate someone. You can block or report anyone from their name, and we review every report within 24 hours.",
+      "Be kind. Usernames, names, About lines, church pages, check-ins, shared answers, shared commitments and prayer requests must not be offensive, hateful, sexual, threatening or meant to impersonate someone. You can block or report people using the app's Friends tools. We review reports to keep the community safe.",
       "We may remove content, change a username, or suspend accounts that break these rules.",
     ],
   },
@@ -224,7 +233,7 @@ export const TERMS: LegalSection[] = [
   {
     heading: "No guarantees",
     body: [
-      "We work hard to keep Omeora accurate and available, but it's provided as it is, without warranties. As far as the law allows, we aren't liable for losses that come from using it. Keeping an account means your study is backed up, but please keep your own copy of anything you can't lose.",
+      "We work hard to keep Omeora accurate and available, but it's provided as it is, without warranties. As far as the law allows, we aren't liable for losses that come from using it. Signing in lets your study sync across devices, but please keep your own copy of anything you can't lose.",
     ],
   },
   {

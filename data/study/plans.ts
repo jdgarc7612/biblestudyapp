@@ -1,3 +1,4 @@
+import { ROOTED_TOGETHER_PLAN } from "./rooted-together";
 import { BIG_QUESTIONS_PLAN } from "./plan-big-questions";
 import { JESUS_THREAD_PLAN } from "./plan-jesus-thread";
 
@@ -34,7 +35,11 @@ export interface StudyPlan {
   /** Who it suits, shown as a small tag. */
   tag: string;
   summary: string;
+  /** Additional discovery terms (public editorial metadata only). */
+  searchTerms?: string[];
   icon: "heart" | "flame" | "leaf" | "footsteps" | "sunny";
+  /** Existing plans default to daily. Weekly plans reuse the persisted session ordinals. */
+  cadence?: "daily" | "weekly";
   days: PlanDay[];
   /**
    * "reading" is a plain reading plan (like a Bible in a year): each day is a few passages to
@@ -892,4 +897,5 @@ export const STUDY_PLANS: StudyPlan[] = [
       },
     ],
   },
+  ...(ROOTED_TOGETHER_PLAN ? [ROOTED_TOGETHER_PLAN] : []),
 ];
