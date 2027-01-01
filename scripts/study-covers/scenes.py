@@ -428,6 +428,50 @@ def big_questions():
 <path d="M400 225 V200 C360 194 320 198 290 210 C280 214 274 220 272 225Z" fill="#20253A"/>
 {grain()}"""
 
+def jesus_thread():
+    """A scarlet cord hanging from a window in Jericho's wall at dawn (Joshua 2), a thread of rescue."""
+    r = random.Random(121)
+    stones = []
+    for row in range(9):
+        y = 92 + row * 14
+        x = -r.uniform(0, 20)
+        while x < 400:
+            w = r.uniform(18, 34)
+            shade = r.choice(["#C9A37A", "#BF976D", "#D2AE86", "#B88F66"])
+            stones.append(f'<rect x="{x:.1f}" y="{y}" width="{w-1.6:.1f}" height="12.4" rx="1.6" fill="{shade}"/>')
+            x += w
+    palm = lambda x, y, s: (
+        f'<g fill="#3E4A3A"><path d="M{x} {y} q{2*s} {-18*s} {-1*s} {-34*s} l{2*s} 0 q{4*s} {16*s} {1.5*s} {34*s}Z"/>'
+        + "".join(
+            f'<path d="M{x:.1f} {y-34*s:.1f} q{dx*s*0.6:.1f} {dy*s*0.6 - 6*s:.1f} {dx*s:.1f} {dy*s:.1f} '
+            f'q{-dx*s*0.35:.1f} {-dy*s*0.2 - 3*s:.1f} {-dx*s:.1f} {-dy*s:.1f}Z"/>'
+            for dx, dy in [(-16, 4), (-11, -6), (0, -10), (11, -6), (16, 4), (-6, 8), (7, 8)]
+        )
+        + "</g>"
+    )
+    cord = "M258 124 C262 140 254 154 260 170 C265 184 256 198 261 214 C263 222 259 225 259 225"
+    return f"""<defs>{lin("sky", [(0,"#24304F"),(0.4,"#5D6A8E"),(0.7,"#D89A7A"),(0.9,"#F4C892")])}{rad("sun","#FFE6B0",0.95)}
+{GRAIN}</defs>
+<rect width="400" height="225" fill="url(#sky)"/>
+<circle cx="92" cy="82" r="70" fill="url(#sun)"/>
+<circle cx="92" cy="86" r="11" fill="#FFF1CF" opacity="0.9"/>
+{ridge(84, 7, 122, "#7C7488", 0.8, 0.8)}
+{ridge(92, 6, 123, "#5F6076", 1.2, 0.9)}
+{palm(34, 96, 1.5)}{palm(366, 94, 1.2)}
+<rect x="0" y="90" width="400" height="135" fill="#A97F57"/>
+{"".join(stones)}
+<g fill="#A97F57">{"".join(f'<rect x="{x}" y="80" width="18" height="12" rx="1"/>' for x in range(6, 400, 30))}</g>
+<rect x="0" y="90" width="400" height="135" fill="#2A1C14" opacity="0.18"/>
+<rect x="236" y="104" width="38" height="28" rx="3" fill="#3A2A22"/>
+<rect x="238" y="106" width="34" height="24" rx="2" fill="#F3C57E" opacity="0.85"/>
+<rect x="236" y="130" width="38" height="4" rx="1" fill="#8C6446"/>
+<path d="{cord}" stroke="#7A1620" stroke-width="4.6" fill="none" stroke-linecap="round" opacity="0.45" transform="translate(2 1)"/>
+<path d="{cord}" stroke="#C62B32" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+<path d="{cord}" stroke="#F06A62" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.6" transform="translate(-0.8 0)"/>
+<circle cx="258" cy="125" r="3.2" fill="#A3222A"/>
+{grain()}"""
+
+
 SCENES = {
     "meet-jesus-john": meet_jesus_john,
     "first-steps": first_steps,
@@ -443,6 +487,7 @@ SCENES = {
     "forgiven-forgiving": forgiven_forgiving,
     "who-god-says": who_god_says,
     "big-questions": big_questions,
+    "jesus-thread-2027": jesus_thread,
 }
 
 def to_jpg():

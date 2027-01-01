@@ -11,22 +11,64 @@ export function getPlan(id: string | null | undefined): StudyPlan | undefined {
   return id ? PLANS_BY_ID.get(id) : undefined;
 }
 
-/** "John 3:1-21", "Psalm 23" or "Romans 9–11". */
+/** A day's readings with whole chapters in a row joined up: Genesis 1 and 2 become "Genesis 1–2". */
+export interface ReadingGroup {
+  label: string;
+  /** Where "Read" opens: the group's first chapter (or its verses). */
+  first: PlanReading;
+}
+
+export function groupReadings(readings: PlanReading[]): ReadingGroup[] {
+  const groups: { first: PlanReading; last: PlanReading }[] = [];
+  for (const r of readings) {
+    const prev = groups[groups.length - 1];
+    if (prev && r.start == null && prev.last.start == null && prev.last.book === r.book && r.chapter === prev.last.chapter + 1) {
+      prev.last = r;
+    } else groups.push({ first: r, last: r });
+  }
+  return groups.map(({ first, last }) => {
+    const book = getBook(first.book);
+    const label =
+      book && first !== last ? `${book.name} ${first.chapter}–${last.chapter}` : readingLabel(first);
+    return { label, first };
+  });
+}
+
+/** "John 3:1-21", "Psalm 23", "Romans 9–11" or "Genesis 1–2; Matthew 1; Psalm 1". */
 export function readingsLabel(readings: PlanReading[]): string {
-  const first = readings[0];
-  const book = getBook(first.book);
-  if (!book) return "";
-  if (readings.length === 1) return readingLabel(first);
-  const last = readings[readings.length - 1];
-  const sameBook = readings.every((r) => r.book === first.book && r.start == null);
-  if (sameBook) return `${chapterTitle(book.name, first.chapter)}–${last.chapter}`;
-  return readings.map(readingLabel).join("; ");
+  if (!readings.length || !getBook(readings[0].book)) return "";
+  return groupReadings(readings)
+    .map((g) => g.label)
+    .join("; ");
 }
 
 export function readingLabel(r: PlanReading): string {
   const book = getBook(r.book);
   if (!book) return "";
   return r.start == null ? chapterTitle(book.name, r.chapter) : formatReference(book.name, r.chapter, r.start, r.end ?? r.start);
+}
+
+/** The date (YYYY-MM-DD) a dated plan's day falls on, or null for plans that aren't dated. */
+export function dayDate(plan: StudyPlan, day: number): string | null {
+  if (!plan.startDate) return null;
+  const [y, m, d] = plan.startDate.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + day - 1)).toISOString().slice(0, 10);
+}
+
+/** How many of a dated plan's days have come by `today` (0 before it starts), else null. */
+export function daysDue(plan: StudyPlan, today: string): number | null {
+  if (!plan.startDate) return null;
+  const [y, m, d] = plan.startDate.split("-").map(Number);
+  const [ty, tm, td] = today.split("-").map(Number);
+  const diff = Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(y, m - 1, d)) / 86_400_000) + 1;
+  return Math.max(0, Math.min(plan.days.length, diff));
+}
+
+/** The plan day that falls on `today` for a dated plan (1-based), or null. */
+export function todaysDay(plan: StudyPlan, today: string): number | null {
+  const due = daysDue(plan, today);
+  if (due === null || due === 0 || dayDate(plan, due) !== today) return null;
+  return due;
 }
 
 /** Days done, as day numbers from 1. */
@@ -79,9 +121,12 @@ export function listPlanAnswers(answers: Record<string, PlanAnswer>): PlanAnswer
 /**
  * One new day per calendar day: a day can be opened once it's done (to reread and edit answers),
  * and the next day opens unless a day was already finished today. Missed days don't count
- * against anyone; the next day just waits.
+ * against anyone; the next day just waits. Dated plans open each day on its own date instead.
  */
 export function isDayOpen(plan: StudyPlan, progress: PlanProgress | undefined, day: number, today: string) {
   if (progress?.done[day]) return true;
+  // A dated plan (a Bible in a year) opens each day on its date, and missed days stay open to catch up.
+  const due = daysDue(plan, today);
+  if (due !== null) return day <= due;
   return day === nextDay(plan, progress) && !finishedADayOn(progress, today);
 }
