@@ -162,7 +162,7 @@ test("each badge has art of its own", () => {
 test("the gallery exposes all guided study awards before anything is earned", () => {
   const states = badgeStates(badgeFacts(empty));
   const studyAwards = states.filter((b) => b.def.id.startsWith("study-"));
-  assert.deepEqual(studyAwards.map((b) => b.def.id).sort(), STUDY_PLANS.map((p) => `study-${p.id}`).sort());
+  assert.deepEqual(studyAwards.map((b) => b.def.id).sort(), STUDY_PLANS.filter((p) => !p.unlisted).map((p) => `study-${p.id}`).sort());
   assert.ok(studyAwards.every((b) => b.tier === 0));
 });
 
