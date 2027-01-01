@@ -412,9 +412,15 @@ export const JESUS_THREAD_PLAN: StudyPlan = {
   // Not in the study library or search yet: it opens from its link or a friend's invite.
   unlisted: true,
   credit: {
-    text: "Reading schedule from The Jesus Thread, hosted by Ryan Miller (Jesus People). Listen to each day's episode on their site.",
+    text: "Reading schedule from The Jesus Thread, hosted by Ryan Miller (Jesus People). Each day links to that day's episode on YouTube or your podcast app.",
     url: "https://www.thejesuspeoplemovement.org/jesus-thread-signup",
-    linkLabel: "Today's episode",
+    linkLabel: "The Jesus Thread site",
+  },
+  // Their official channel and show pages, as linked from the plan's site and episode notes.
+  podcast: {
+    youtube: "https://www.youtube.com/@TheJesusThread",
+    spotify: "https://open.spotify.com/show/1aaXuFWXY3CAPUeNOra7QR",
+    apple: "https://podcasts.apple.com/us/podcast/id6850637379",
   },
   days: SCHEDULE.map(
     (readings, i): PlanDay => ({ title: dateTitle(i), readings: readings.flatMap(parseScheduleReading), questions: [] }),

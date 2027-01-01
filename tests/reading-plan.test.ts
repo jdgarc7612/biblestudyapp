@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { parseScheduleReading } from "../data/study/plan-jesus-thread";
-import { dayDate, daysDue, getPlan, groupReadings, isDayOpen, nextDay, readingsLabel, todaysDay } from "../lib/plans";
+import { dayDate, daysDue, episodeLinks, getPlan, groupReadings, isDayOpen, nextDay, readingsLabel, todaysDay } from "../lib/plans";
 import { paceLabel } from "../lib/together";
 import type { PlanProgress } from "../store/useAppStore";
 
@@ -55,4 +55,12 @@ test("pace against the calendar: on track, caught up, or days behind", () => {
   assert.equal(paceLabel([1], 1), "Caught up");
   assert.equal(paceLabel([1, 2], 4), "1 day behind");
   assert.equal(paceLabel([5], 4), "3 days behind");
+});
+
+test("each day links to its episode, YouTube first", () => {
+  const links = episodeLinks(plan, 12);
+  assert.equal(links[0].label, "YouTube");
+  assert.equal(links[0].url, "https://www.youtube.com/@TheJesusThread/search?query=Day%2012");
+  assert.deepEqual(links.slice(1).map((l) => l.label), ["Spotify", "Apple Podcasts"]);
+  assert.deepEqual(episodeLinks(getPlan("romans-7-days")!, 1), []);
 });

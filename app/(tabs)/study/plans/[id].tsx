@@ -15,6 +15,7 @@ import { localDateString } from "../../../../lib/date";
 import {
   dayDate,
   doneDays,
+  episodeLinks,
   getPlan,
   groupReadings,
   isDayOpen,
@@ -203,6 +204,7 @@ export default function PlanScreen() {
           </Pressable>
         ))}
       </View>
+      {plan.podcast && <EpisodeLinks links={episodeLinks(plan, n)} day={n} />}
       <Pressable
         onPress={() => router.push({ pathname: "/ai", params: { draft: `About today's reading (${label}): ` } })}
         hitSlop={6}
@@ -400,6 +402,7 @@ export default function PlanScreen() {
                 <>
                   <EachDayRow icon="book-outline" text="Read an Old Testament passage, a New Testament passage and a Psalm or Proverb" />
                   <EachDayRow icon="open-outline" text="Tap a reading to open it in the Bible, with all your study tools" />
+                  {plan.podcast && <EachDayRow icon="headset-outline" text="Go straight to that day's episode on YouTube or your podcast app" />}
                   <EachDayRow icon="checkmark-circle-outline" text="Mark each day done. Missed days stay open, so you can catch up any time" />
                   <EachDayRow icon="people-outline" text="Invite a friend or your spouse to read along and see each other's progress" />
                   <EachDayRow icon="sparkles" ai text="Ask Ora about anything you read" />
@@ -650,6 +653,42 @@ function EachDayRow({ icon, text, ai }: { icon: keyof typeof Ionicons.glyphMap; 
         <Ionicons name={icon} size={18} color={ai ? AI_PURPLE : EARTH} />
       </View>
       <Text className="flex-1 text-[15px] leading-5 text-gray-800 dark:text-gray-100">{text}</Text>
+    </View>
+  );
+}
+
+/** After the readings: that day's podcast episode, YouTube first, opened in the browser or app. */
+function EpisodeLinks({ links, day }: { links: { label: string; url: string }[]; day: number }) {
+  const [first, ...rest] = links;
+  if (!first) return null;
+  return (
+    <View className="mb-4">
+      <DayLabel>{`Then listen to Day ${day}`}</DayLabel>
+      <ExternalLink href={first.url} asChild>
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={`Watch Day ${day} on ${first.label}`}
+          className="flex-row items-center rounded-2xl bg-white dark:bg-gray-900/60 px-4 py-3.5 active:opacity-70"
+        >
+          <Ionicons name="logo-youtube" size={18} color="#E62117" />
+          <Text className="flex-1 text-[15px] font-semibold text-gray-900 dark:text-white ml-3">
+            Watch Day {day} on {first.label}
+          </Text>
+          <Ionicons name="open-outline" size={14} color="#9CA3AF" />
+        </Pressable>
+      </ExternalLink>
+      {rest.length > 0 && (
+        <View className="flex-row flex-wrap items-center mt-2" style={{ gap: 8 }}>
+          <Text className="text-xs text-gray-500 dark:text-gray-400">Or listen on</Text>
+          {rest.map((l) => (
+            <ExternalLink key={l.label} href={l.url} asChild>
+              <Pressable accessibilityRole="link" className="rounded-full bg-gray-100 dark:bg-gray-800 px-3 py-1.5 active:opacity-70">
+                <Text className="text-xs font-semibold text-gray-700 dark:text-gray-200">{l.label}</Text>
+              </Pressable>
+            </ExternalLink>
+          ))}
+        </View>
+      )}
     </View>
   );
 }

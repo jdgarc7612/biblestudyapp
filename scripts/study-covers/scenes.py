@@ -431,17 +431,18 @@ def big_questions():
 def jesus_thread():
     """A scarlet cord hanging from a window in Jericho's wall at dawn (Joshua 2), a thread of rescue."""
     r = random.Random(121)
+    x0, top = 150, 104
     stones = []
     for row in range(9):
-        y = 92 + row * 14
-        x = -r.uniform(0, 20)
+        y = top + 4 + row * 13
+        x = x0 - r.uniform(0, 20)
         while x < 400:
-            w = r.uniform(18, 34)
-            shade = r.choice(["#C9A37A", "#BF976D", "#D2AE86", "#B88F66"])
-            stones.append(f'<rect x="{x:.1f}" y="{y}" width="{w-1.6:.1f}" height="12.4" rx="1.6" fill="{shade}"/>')
+            w = r.uniform(18, 32)
+            shade = r.choice(["#C29A70", "#B78E65", "#CBA67C", "#AE865E"])
+            stones.append(f'<rect x="{max(x, x0):.1f}" y="{y}" width="{max(0, w - 1.6 - max(0, x0 - x)):.1f}" height="11.4" rx="1.4" fill="{shade}"/>')
             x += w
-    palm = lambda x, y, s: (
-        f'<g fill="#3E4A3A"><path d="M{x} {y} q{2*s} {-18*s} {-1*s} {-34*s} l{2*s} 0 q{4*s} {16*s} {1.5*s} {34*s}Z"/>'
+    palm = lambda x, y, s, c: (
+        f'<g fill="{c}"><path d="M{x} {y} q{2*s} {-18*s} {-1*s} {-34*s} l{2*s} 0 q{4*s} {16*s} {1.5*s} {34*s}Z"/>'
         + "".join(
             f'<path d="M{x:.1f} {y-34*s:.1f} q{dx*s*0.6:.1f} {dy*s*0.6 - 6*s:.1f} {dx*s:.1f} {dy*s:.1f} '
             f'q{-dx*s*0.35:.1f} {-dy*s*0.2 - 3*s:.1f} {-dx*s:.1f} {-dy*s:.1f}Z"/>'
@@ -449,26 +450,34 @@ def jesus_thread():
         )
         + "</g>"
     )
-    cord = "M258 124 C262 140 254 154 260 170 C265 184 256 198 261 214 C263 222 259 225 259 225"
-    return f"""<defs>{lin("sky", [(0,"#24304F"),(0.4,"#5D6A8E"),(0.7,"#D89A7A"),(0.9,"#F4C892")])}{rad("sun","#FFE6B0",0.95)}
-{GRAIN}</defs>
+    cord = "M276 122 C281 138 271 152 278 168 C284 182 273 196 279 212 C281 220 277 225 277 225"
+    return f"""<defs>{lin("sky", [(0,"#2A3556"),(0.3,"#6A6F93"),(0.5,"#D9977A"),(0.62,"#F6C68C")])}{rad("sun","#FFE3A6",0.95)}
+{rad("glow","#FFD58A",0.75)}{lin("shade", [(0,"#2A1A10"),(1,"#2A1A10")])}{lin("fall", [(0,"#000000"),(1,"#000000")])}
+<linearGradient id="walldark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1A10" stop-opacity="0"/><stop offset="1" stop-color="#2A1A10" stop-opacity="0.38"/></linearGradient>
+{lin("road", [(0,"#D9B88C"),(1,"#A88762")])}{GRAIN}</defs>
 <rect width="400" height="225" fill="url(#sky)"/>
-<circle cx="92" cy="82" r="70" fill="url(#sun)"/>
-<circle cx="92" cy="86" r="11" fill="#FFF1CF" opacity="0.9"/>
-{ridge(84, 7, 122, "#7C7488", 0.8, 0.8)}
-{ridge(92, 6, 123, "#5F6076", 1.2, 0.9)}
-{palm(34, 96, 1.5)}{palm(366, 94, 1.2)}
-<rect x="0" y="90" width="400" height="135" fill="#A97F57"/>
+<circle cx="70" cy="128" r="78" fill="url(#sun)"/>
+<circle cx="70" cy="131" r="12" fill="#FFF3D4"/>
+{stars(121, 20, 40, "#F3EEDC")}
+{ridge(126, 6, 122, "#8A7684", 0.8, 0.85)}
+{ridge(138, 7, 123, "#6B6074", 1.2)}
+<path d="M0 225 V150 C50 146 110 150 150 154 V225Z" fill="#4E5044"/>
+<path d="M20 225 C50 200 100 178 150 168 L150 175 C110 184 72 204 58 225Z" fill="url(#road)" opacity="0.7"/>
+{palm(44, 158, 1.5, "#2F3830")}{palm(112, 160, 1.1, "#2F3830")}
+<rect x="{x0}" y="{top}" width="{400-x0}" height="{225-top}" fill="#9E7650"/>
 {"".join(stones)}
-<g fill="#A97F57">{"".join(f'<rect x="{x}" y="80" width="18" height="12" rx="1"/>' for x in range(6, 400, 30))}</g>
-<rect x="0" y="90" width="400" height="135" fill="#2A1C14" opacity="0.18"/>
-<rect x="236" y="104" width="38" height="28" rx="3" fill="#3A2A22"/>
-<rect x="238" y="106" width="34" height="24" rx="2" fill="#F3C57E" opacity="0.85"/>
-<rect x="236" y="130" width="38" height="4" rx="1" fill="#8C6446"/>
-<path d="{cord}" stroke="#7A1620" stroke-width="4.6" fill="none" stroke-linecap="round" opacity="0.45" transform="translate(2 1)"/>
-<path d="{cord}" stroke="#C62B32" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-<path d="{cord}" stroke="#F06A62" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.6" transform="translate(-0.8 0)"/>
-<circle cx="258" cy="125" r="3.2" fill="#A3222A"/>
+<g fill="#9E7650">{"".join(f'<rect x="{x}" y="{top-10}" width="16" height="11" rx="1"/>' for x in range(x0, 400, 28))}</g>
+<rect x="{x0}" y="{top}" width="{400-x0}" height="{225-top}" fill="url(#walldark)"/>
+<rect x="{x0}" y="{top-10}" width="6" height="{235-top}" fill="#6E5034" opacity="0.7"/>
+<g transform="translate(0 16)"><circle cx="276" cy="112" r="46" fill="url(#glow)" opacity="0.55"/>
+<rect x="254" y="94" width="44" height="30" rx="3" fill="#3A2A22"/>
+<rect x="256.5" y="96.5" width="39" height="25" rx="2" fill="#FFD58F"/>
+<path d="M256.5 121.5 L256.5 104 Q276 92 295.5 104 L295.5 121.5Z" fill="#F4B868" opacity="0.6"/>
+<rect x="252" y="122" width="48" height="4.5" rx="1" fill="#7C5A3E"/>
+<path d="{cord}" stroke="#5E1016" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.4" transform="translate(2.5 1)"/>
+<path d="{cord}" stroke="#C8262F" stroke-width="3.8" fill="none" stroke-linecap="round"/>
+<path d="{cord}" stroke="#F4726A" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.65" transform="translate(-0.9 0)"/>
+<circle cx="276" cy="123" r="3.4" fill="#A01E27"/></g>
 {grain()}"""
 
 

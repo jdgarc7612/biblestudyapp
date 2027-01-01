@@ -47,6 +47,11 @@ export interface StudyPlan {
   unlisted?: boolean;
   /** Where the plan comes from, shown on its page, with an optional link to the source. */
   credit?: { text: string; url?: string; linkLabel?: string };
+  /**
+   * The plan's own podcast, linked after each day's readings (never embedded). `youtube` is the
+   * channel; a day's link searches that channel for "Day N", since episodes come out daily.
+   */
+  podcast?: { youtube: string; spotify?: string; apple?: string };
 }
 
 const ch = (book: string, chapter: number): PlanReading => ({ book, chapter });

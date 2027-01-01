@@ -64,6 +64,16 @@ export function daysDue(plan: StudyPlan, today: string): number | null {
   return Math.max(0, Math.min(plan.days.length, diff));
 }
 
+/** Where to watch or listen to a plan day's podcast episode: YouTube first, then the show pages. */
+export function episodeLinks(plan: StudyPlan, day: number): { label: string; url: string }[] {
+  const p = plan.podcast;
+  if (!p) return [];
+  const out = [{ label: "YouTube", url: `${p.youtube}/search?query=${encodeURIComponent(`Day ${day}`)}` }];
+  if (p.spotify) out.push({ label: "Spotify", url: p.spotify });
+  if (p.apple) out.push({ label: "Apple Podcasts", url: p.apple });
+  return out;
+}
+
 /** The plan day that falls on `today` for a dated plan (1-based), or null. */
 export function todaysDay(plan: StudyPlan, today: string): number | null {
   const due = daysDue(plan, today);
