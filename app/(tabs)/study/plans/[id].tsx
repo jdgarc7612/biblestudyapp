@@ -28,6 +28,8 @@ import { BackButton } from "../../../../components/back-button";
 import { useDuo } from "../../../../hooks/use-duo";
 import { AI_PURPLE } from "../../../../constants/ai";
 import { PLAN_ABOUT } from "../../../../data/study/plan-about";
+import { ScriptureText } from "../../../../components/read/scripture-text";
+import type { ReferenceContext } from "../../../../lib/bible";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -115,7 +117,7 @@ export default function PlanScreen() {
     <View style={{ gap: 6 }} className="mb-4">
       {day.questions.map((q, qi) => (
         <View key={q} className="rounded-xl bg-white/80 dark:bg-gray-900/40 px-3 py-3">
-          <Text className="text-[15px] leading-6 text-gray-800 dark:text-gray-100">{q}</Text>
+          <ScriptureText text={q} here={dayContext(day)} className="text-[15px] leading-6 text-gray-800 dark:text-gray-100" />
           <AnswerBox id={planAnswerId(plan.id, n, qi + 1)} />
           <GroupAnswers planId={plan.id} day={n} question={qi + 1} answerId={planAnswerId(plan.id, n, qi + 1)} />
           <Pressable
@@ -292,9 +294,12 @@ export default function PlanScreen() {
             <Text className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-2">What to expect</Text>
             <View style={{ gap: 10 }}>
               {about.map((para) => (
-                <Text key={para} style={{ fontFamily: serifFont }} className="text-[16px] leading-7 text-gray-700 dark:text-gray-300">
-                  {para}
-                </Text>
+                <ScriptureText
+                  key={para}
+                  text={para}
+                  style={{ fontFamily: serifFont }}
+                  className="text-[16px] leading-7 text-gray-700 dark:text-gray-300"
+                />
               ))}
             </View>
 
@@ -374,13 +379,13 @@ export default function PlanScreen() {
                         <DayLabel>What the Bible says</DayLabel>
                         <View style={{ gap: 10 }}>
                           {day.answer.map((para) => (
-                            <Text
+                            <ScriptureText
                               key={para}
+                              text={para}
+                              here={dayContext(day)}
                               style={{ fontFamily: serifFont }}
                               className="text-[16px] leading-7 text-gray-800 dark:text-gray-100"
-                            >
-                              {para}
-                            </Text>
+                            />
                           ))}
                         </View>
                         <Pressable
@@ -430,6 +435,17 @@ export default function PlanScreen() {
       </View>
     </SafeAreaView>
   );
+}
+
+/**
+ * The chapter a day's questions are about, so "v. 35" links to it: the day's one chapter, or
+ * just its book ("12:9") when it reads several chapters of one book.
+ */
+function dayContext(day: PlanDay): ReferenceContext | undefined {
+  const [first] = day.readings;
+  if (!first || day.readings.some((r) => r.book !== first.book)) return undefined;
+  const oneChapter = day.readings.every((r) => r.chapter === first.chapter);
+  return { bookId: first.book, chapter: oneChapter ? first.chapter : 0 };
 }
 
 /** A private answer to one question. Saves as you type; it also shows in My notes. */

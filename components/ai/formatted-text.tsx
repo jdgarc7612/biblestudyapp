@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import type { TextStyle } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
-import { Sheet } from "../memory/sheet";
-import { serifFont, nativeLineHeight } from "../../constants/fonts";
+import { REFERENCE_LINK_STYLE, VersePopup } from "../read/verse-popup";
 import { localDateString } from "../../lib/date";
 import { useAppStore } from "../../store/useAppStore";
 import {
@@ -19,9 +18,7 @@ import {
   bookIdsIn,
   checkReferences,
   referenceExists,
-  referenceLabel,
   verseCheckNote,
-  verseSpan,
   type VerseCount,
 } from "../../lib/verse-check";
 
@@ -59,7 +56,7 @@ function renderWithReferences(
         onPress={() => onReferencePress(ref)}
         accessibilityRole="link"
         accessibilityHint={`Opens ${ref.book.name} ${ref.chapter}`}
-        style={[weight, { color: "#4A6FA5", textDecorationLine: "underline", textDecorationColor: "#4A6FA566" }]}
+        style={[weight, REFERENCE_LINK_STYLE]}
       >
         {ref.text}
       </Text>
@@ -123,70 +120,6 @@ function useVerseCheck(text: string, translation: TranslationId | undefined) {
   }, [needsOthers, books, booksKey, translation]);
 
   return { check, count };
-}
-
-/** The verse a tapped reference points at, in the reader's translation, with a way into the chapter. */
-function VersePreview({
-  target,
-  translation,
-  onClose,
-  onOpenChapter,
-}: {
-  target: FoundReference | null;
-  translation: TranslationId;
-  onClose: () => void;
-  onOpenChapter?: (ref: FoundReference) => void;
-}) {
-  const span = target ? verseSpan(target) : null;
-  // The reader's translation first; a verse only another one numbers this way comes from that one.
-  const has = (t: TranslationId) => {
-    const c = target ? getCachedBook(t, target.book.id)?.c[target.chapter - 1] : undefined;
-    return c && (!span || span.end <= c.length) ? c : undefined;
-  };
-  const from = has(translation) ? translation : (TRANSLATIONS.find((t) => has(t.id))?.id ?? translation);
-  const chapter = has(from);
-  const MAX = 12;
-  const verses = chapter
-    ? span
-      ? chapter.slice(span.start - 1, span.end).map((t, i) => ({ n: span.start + i, t }))
-      : chapter.slice(0, 3).map((t, i) => ({ n: i + 1, t }))
-    : [];
-  const shown = verses.slice(0, MAX);
-  const more = verses.length > shown.length || (!span && (chapter?.length ?? 0) > 3);
-
-  return (
-    <Sheet visible={!!target} title={target ? referenceLabel(target) : ""} subtitle={from} onClose={onClose}>
-      <Text
-        className="text-[17px] text-gray-800 dark:text-gray-100 mt-1"
-        style={{ fontFamily: serifFont, lineHeight: 27 }}
-        accessibilityRole="text"
-      >
-        {shown.map((v) => (
-          <Text key={v.n}>
-            <Text className="text-xs text-gray-400" style={nativeLineHeight(27)}>{v.n} </Text>
-            {v.t}{" "}
-          </Text>
-        ))}
-        {more ? <Text className="text-gray-400">…</Text> : null}
-      </Text>
-      {target && onOpenChapter ? (
-        <Pressable
-          onPress={() => {
-            onClose();
-            onOpenChapter(target);
-          }}
-          accessibilityRole="button"
-          className="flex-row items-center self-start mt-5 rounded-full px-4 py-2.5 active:opacity-70"
-          style={{ backgroundColor: "#4A6FA51A" }}
-        >
-          <Ionicons name="book-outline" size={15} color="#4A6FA5" />
-          <Text className="text-sm font-semibold ml-2" style={{ color: "#4A6FA5" }}>
-            Read it in context
-          </Text>
-        </Pressable>
-      ) : null}
-    </Sheet>
-  );
 }
 
 /**
@@ -258,7 +191,7 @@ export function FormattedText({
         </View>
       ) : null}
       {translation && onReferencePress ? (
-        <VersePreview
+        <VersePopup
           target={preview}
           translation={translation}
           onClose={() => setPreview(null)}

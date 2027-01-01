@@ -14,6 +14,7 @@ import { cardForPassage, passageId, passageReference, usePassageTexts } from "..
 import { useAppStore } from "../../../store/useAppStore";
 import { BackButton } from "../../../components/back-button";
 import { useMemoryReviewClock } from "../../../hooks/use-memory-review-clock";
+import { ScriptureText } from "../../../components/read/scripture-text";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -98,7 +99,7 @@ function PackView({ pack }: { pack: MemoryPack }) {
       <Text className="text-3xl font-bold text-gray-900 dark:text-white" accessibilityRole="header">
         {pack.title}
       </Text>
-      <Text className="text-[15px] leading-6 text-gray-600 dark:text-gray-300 mt-2">{pack.summary}</Text>
+      <ScriptureText text={pack.summary} className="text-[15px] leading-6 text-gray-600 dark:text-gray-300 mt-2" />
       <Text className="text-xs text-gray-500 dark:text-gray-400 mt-2">
         Words from the {getTranslation(translation).name}, the translation you read in.
       </Text>

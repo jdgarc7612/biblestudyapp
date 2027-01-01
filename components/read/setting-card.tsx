@@ -9,6 +9,7 @@ import { languageOf, strongsLabel, useLexiconEntry } from "../../lib/original-la
 import { hasPlaces } from "../../data/study/places/geo";
 import { PlacesRow } from "./places";
 import { CARD, KICKER, SquareIcon } from "../grow/ui";
+import { ScriptureText } from "./scripture-text";
 
 const BLUE = "#4A6FA5";
 
@@ -75,9 +76,12 @@ export function SettingCard({
       </Pressable>
       {open && (
         <View className="px-4 pb-4">
-          <Text style={{ fontFamily: serifFont }} className="text-[16px] leading-7 text-gray-700 dark:text-gray-300">
-            {note.setting}
-          </Text>
+          <ScriptureText
+            text={note.setting}
+            here={{ bookId, chapter: note.chapter }}
+            style={{ fontFamily: serifFont }}
+            className="text-[16px] leading-7 text-gray-700 dark:text-gray-300"
+          />
           {note.words.length > 0 && (
             <>
               <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mt-4 mb-2">
