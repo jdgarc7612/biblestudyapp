@@ -254,7 +254,8 @@ export interface BadgeState {
 export function badgeStates(facts: BadgeFacts, stored: Record<string, number> = {}): BadgeState[] {
   const defs = [...BADGES];
   // Every guided study badge is discoverable, not just those a reader already earned.
-  const studyDefs = STUDY_PLANS.map((p) => studyBadge(p.id)).filter((d): d is BadgeDef => !!d);
+  // Unlisted plans (like a Bible-in-a-year companion) don't have a badge of their own.
+  const studyDefs = STUDY_PLANS.filter((p) => !p.unlisted).map((p) => studyBadge(p.id)).filter((d): d is BadgeDef => !!d);
   const afterStudies = defs.findIndex((d) => d.id === "guided-days") + 1;
   defs.splice(afterStudies, 0, ...studyDefs);
   return defs.map((def) => {

@@ -10,6 +10,7 @@ import { SayAndCheck } from "./say-and-check";
 import { TypingRecall } from "./typing-recall";
 import { WordBankRecall } from "./word-bank-recall";
 import { AI_PURPLE } from "../../constants/ai";
+import { ScriptureText } from "../read/scripture-text";
 
 const STEPS = ["Read it", "Fill in the blanks", "First letters", "Say it yourself"] as const;
 
@@ -82,7 +83,11 @@ export function LearnFlow({
                 <Ionicons name={showNote ? "chevron-up" : "chevron-down"} size={16} color="#C19A6B" />
               </Pressable>
               {showNote && (
-                <Text className="text-sm leading-6 text-gray-700 dark:text-gray-300 mt-2">{note.setting}</Text>
+                <ScriptureText
+                  text={note.setting}
+                  here={{ bookId: note.book, chapter: note.chapter }}
+                  className="text-sm leading-6 text-gray-700 dark:text-gray-300 mt-2"
+                />
               )}
             </View>
           )}

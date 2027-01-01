@@ -20,6 +20,13 @@ export async function signInWithApple(): Promise<SignInResult> {
       token: credential.identityToken,
     });
     if (error) return { ok: false, message: error.message };
+    // Lets the server revoke this Apple sign-in if the account is ever deleted, as Apple requires.
+    // It doesn't block signing in: if it fails, the next Apple sign-in tries again.
+    if (credential.authorizationCode) {
+      await supabase.functions
+        .invoke("apple-sign-in", { body: { code: credential.authorizationCode } })
+        .catch(() => undefined);
+    }
     // Apple shares the name only the first time someone signs in.
     return { ok: true, givenName: credential.fullName?.givenName ?? undefined };
   } catch (err) {

@@ -32,7 +32,7 @@ import { liveStreak } from "../../lib/journey";
 import { listPrayers } from "../../lib/journal";
 import { PrayerCheckIn } from "../../components/home/prayer-check-in";
 import { buildReviewQueue, closestToForgetting, deckSummary } from "../../lib/memory";
-import { finishedADayOn, getPlan, isWeeklyPlan, nextDay, planLengthLabel, planUnitTitle, readingsLabel, weeklyConnectionSuggestion, type StudyPlan } from "../../lib/plans";
+import { finishedADayOn, getPlan, isDayOpen, isWeeklyPlan, nextDay, planLengthLabel, planUnitTitle, readingsLabel, weeklyConnectionSuggestion, type StudyPlan } from "../../lib/plans";
 import { getVerseOfTheDay } from "../../lib/verse-of-the-day";
 import { useAppStore } from "../../store/useAppStore";
 import { WhyNote } from "../../components/ui/why-note";
@@ -130,7 +130,9 @@ function HomeContent({ dateKey }: { dateKey: string }) {
   const today = now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
   // The Duo's narrow front screen, upright: the date and nudge button share the top row, the
   // greeting sits right under the date, and the stats pill gets its own row below (Josh, Dec 31).
-  const duoStackStats = duo?.screen === "cover" && !duo.landscape && stackGreeting;
+  // The same stacking when the phone's text size is turned up, so the date doesn't squeeze
+  // beside the stats pill and break mid-word (Android emulator, largest text, Dec 30).
+  const duoStackStats = (duo?.screen === "cover" && !duo.landscape && stackGreeting) || (stackGreeting && fontScale >= 1.3);
 
   const activePlan = getPlan(activePlanId);
   const memoryNow = useMemoryReviewClock(memoryDeck);
@@ -181,7 +183,8 @@ function HomeContent({ dateKey }: { dateKey: string }) {
     const progress = planProgress[plan.id];
     const done = progress ? Object.keys(progress.done).length : 0;
     const next = nextDay(plan, progress) ?? plan.days.length;
-    const doneToday = finishedADayOn(progress, dateKey);
+    // A dated plan (a Bible in a year) can still have a missed day open after one is done today.
+    const doneToday = finishedADayOn(progress, dateKey) && !isDayOpen(plan, progress, next, dateKey);
     const bar = done / plan.days.length;
     if (isWeeklyPlan(plan)) {
       const week = plan.days[next - 1];
@@ -255,7 +258,9 @@ function HomeContent({ dateKey }: { dateKey: string }) {
       const ref = readingsLabel(day.readings);
       const questions = plural(day.questions.length, "question");
       const what =
-        goal === "grow"
+        plan.kind === "reading"
+          ? `${day.title}'s readings in ${plan.title}. Tap one to read it, then mark the day done.`
+          : goal === "grow"
           ? `Read ${ref} slowly, then pray it back to God with ${questions} to reflect on.`
           : goal === "new"
             ? `A short reading, ${ref}, with ${questions} to think about.`
@@ -266,11 +271,11 @@ function HomeContent({ dateKey }: { dateKey: string }) {
           onChange={() => router.push("/goal")}
           goalSet={!!goal}
           studyId={plan.id}
-          title={`${ref}: ${day.title}`}
+          title={plan.kind === "reading" ? ref : `${ref}: ${day.title}`}
           what={what}
           progress={`Day ${next} of ${plan.days.length} · ${plan.title}`}
           bar={done ? bar : 0.04}
-          cta={done ? "Start today's study" : "Start Day 1"}
+          cta={plan.kind === "reading" ? "Open the readings" : done ? "Start today's study" : "Start Day 1"}
           onCta={() => openPlan(plan, next)}
           why={PLAN_WHY[plan.id] ?? plan.summary}
         />

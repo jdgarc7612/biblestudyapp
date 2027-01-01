@@ -9,6 +9,10 @@ export const PLAN_ABOUT: Record<string, string[]> = {
     "Each week pairs Scripture, a devotional, conversation, prayer and practical application, with six optional daily conversations. Start anytime, on one device or with an invitation to Study Together.",
     "It's written for ordinary marriages and their ordinary struggles. If your marriage involves abuse, threats or fear, please skip the shared exercises and reach out to a pastor or counselor you trust, or to the National Domestic Violence Hotline.",
   ],
+  "jesus-thread-2027": [
+    "A day-by-day companion to The Jesus Thread, Ryan Miller's plan to read the whole Bible in 2027. Each day has an Old Testament passage, a New Testament passage and a Psalm or Proverb, and asks how they point us to Jesus.",
+    "The readings follow the calendar, starting January 1. Listen to each day's episode on their site or podcast, then read and mark the day done here. If you fall behind, missed days stay open, so you can catch up at your own pace.",
+  ],
   "meet-jesus-john": [
     "John says he wrote his Gospel so that you may believe Jesus is the Christ and have life in his name (John 20:31). Over seven days you'll read seven scenes from it, from the Word becoming flesh to the empty tomb.",
     "Each scene shows a different side of who Jesus is. If you're new to the Bible, this is a good place to start.",

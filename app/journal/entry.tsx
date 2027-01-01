@@ -17,6 +17,7 @@ import { SafeAreaView } from "../../components/safe-area-view";
 import { FormattedText } from "../../components/ai/formatted-text";
 import { ReadingText } from "../../components/plans/reading-text";
 import { SettingCard } from "../../components/read/setting-card";
+import { openReferenceInRead } from "../../components/read/scripture-text";
 import { PassagePicker } from "../../components/study/passage-picker";
 import { JournalNudge } from "../../components/journal/journal-card";
 import { loadPassageText, ReflectBox } from "../../components/study/reflect-box";
@@ -528,7 +529,12 @@ function HintBox({ id, entry, step, draft }: { id: string; entry: StudyEntry; st
                 <Ionicons name="sparkles" size={12} color={AI_PURPLE} />
                 <Text className="text-xs font-semibold text-gray-500 dark:text-gray-400 ml-1.5">For {entry.reference}</Text>
               </View>
-              <FormattedText text={saved} className="text-sm leading-6 text-gray-800 dark:text-gray-100" />
+              <FormattedText
+                text={saved}
+                onReferencePress={openReferenceInRead}
+                translation={entry.translation}
+                className="text-sm leading-6 text-gray-800 dark:text-gray-100"
+              />
             </View>
           ) : !canAskAi ? (
             <Text className="text-xs text-gray-500 dark:text-gray-400">Sign in to get a hint written for this passage.</Text>

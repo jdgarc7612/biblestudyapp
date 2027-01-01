@@ -11,29 +11,38 @@ import { WeeklyPlanScreen } from "../../../../components/plans/weekly-plan-scree
 import { PlanHero } from "../../../../components/plans/plan-cover";
 import { PlanProgressBar } from "../../../../components/plans/progress-bar";
 import { ReadingText } from "../../../../components/plans/reading-text";
-import { StudyText } from "../../../../components/plans/study-text";
+import { StudyScriptureText, StudyText } from "../../../../components/plans/study-text";
 import { StudyReadingSettings } from "../../../../components/plans/study-reading-settings";
 import { studyLayout } from "../../../../lib/study-layout";
 import { loadPassageText, ReflectBox } from "../../../../components/study/reflect-box";
 import { serifFont } from "../../../../constants/fonts";
 import { localDateString } from "../../../../lib/date";
 import {
+  dayDate,
   doneDays,
+  episodeLinks,
   getPlan,
+  groupReadings,
   isDayOpen,
   isWeeklyPlan,
   nextDay,
   planAnswerId,
   readingsLabel,
+  todaysDay,
   type PlanDay,
+  type PlanReading,
+  type StudyPlan,
   STUDY_PLANS,
 } from "../../../../lib/plans";
+import { ExternalLink } from "../../../../components/external-link";
 import { planReflectionId } from "../../../../lib/reflect";
 import { useAppStore } from "../../../../store/useAppStore";
 import { BackButton } from "../../../../components/back-button";
 import { useDuo } from "../../../../hooks/use-duo";
 import { AI_PURPLE } from "../../../../constants/ai";
 import { PLAN_ABOUT } from "../../../../data/study/plan-about";
+import { ScriptureText } from "../../../../components/read/scripture-text";
+import type { ReferenceContext } from "../../../../lib/bible";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -82,14 +91,21 @@ function DailyPlanScreen() {
   const today = localDateString();
   const nextOpen = !!plan && next !== null && isDayOpen(plan, progress, next, today);
   const [openDay, setOpenDay] = useState<number | null>(dayParam ? Number(dayParam) : nextOpen ? next : null);
+  // Reading plans (a Bible in a year) list one month at a time: the month of the open day at first.
+  const [month, setMonth] = useState<number | null>(null);
   const together = useStudyingTogether(id ?? "");
 
   if (!plan) return <Redirect href="/study" />;
 
   const total = plan.days.length;
+  const reading = plan.kind === "reading";
   const doneCount = doneDays(progress).length;
   const finished = next === null;
   const following = activePlanId === plan.id;
+  const todayN = todaysDay(plan, today);
+  // The month a reading plan's list shows: the one picked, else the open day's, else today's.
+  const focusDay = openDay ?? next ?? todayN ?? 1;
+  const shownMonth = reading && plan.startDate ? (month ?? monthOf(plan, focusDay)) : null;
 
   const toggleDay = (day: number) => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
@@ -132,7 +148,7 @@ function DailyPlanScreen() {
     <View style={{ gap: 6 }} className="mb-4">
       {day.questions.map((q, qi) => (
         <View key={q} className="rounded-xl bg-white/80 dark:bg-gray-900/40 px-3 py-3">
-          <StudyText className="text-gray-800 dark:text-gray-100">{q}</StudyText>
+          <StudyScriptureText text={q} here={dayContext(day)} className="text-gray-800 dark:text-gray-100" />
           <AnswerBox id={planAnswerId(plan.id, n, qi + 1)} />
           <GroupAnswers planId={plan.id} day={n} question={qi + 1} answerId={planAnswerId(plan.id, n, qi + 1)} />
           <Pressable
@@ -176,6 +192,73 @@ function DailyPlanScreen() {
     </>
   );
 
+  const openRead = (r: PlanReading) =>
+    router.push({
+      pathname: "/read/[book]/[chapter]",
+      params: {
+        book: r.book,
+        chapter: String(r.chapter),
+        ...(r.start != null ? { v: String(r.start), e: String(r.end ?? r.start) } : {}),
+      },
+    });
+
+  // A reading plan's day: its passages (each opens in the Bible), Ask Ora, and Mark done.
+  const readingSection = (n: number, day: PlanDay, label: string, doneOn: string | undefined) => (
+    <>
+      <DayLabel>Today&apos;s readings</DayLabel>
+      <View style={{ gap: 8 }} className="mb-3">
+        {groupReadings(day.readings).map((g) => (
+          <Pressable
+            key={g.label}
+            onPress={() => openRead(g.first)}
+            accessibilityRole="link"
+            accessibilityLabel={`Read ${g.label}`}
+            className="flex-row items-center rounded-2xl bg-white dark:bg-gray-900/60 px-4 py-3.5 active:opacity-70"
+          >
+            <Ionicons name="book-outline" size={17} color={EARTH} />
+            <Text style={{ fontFamily: serifFont }} className="flex-1 text-[17px] text-gray-900 dark:text-white ml-3">
+              {g.label}
+            </Text>
+            <Text className="text-xs font-semibold text-brand-blue dark:text-blue-300 mr-0.5">Read</Text>
+            <Ionicons name="chevron-forward" size={14} color={BLUE} />
+          </Pressable>
+        ))}
+      </View>
+      {plan.podcast && <EpisodeLinks links={episodeLinks(plan, n)} day={n} />}
+      <Pressable
+        onPress={() => router.push({ pathname: "/ai", params: { draft: `About today's reading (${label}): ` } })}
+        hitSlop={6}
+        accessibilityRole="button"
+        className="flex-row items-center self-start mb-4 active:opacity-60"
+      >
+        <Ionicons name="sparkles" size={13} color={AI_PURPLE} />
+        <Text className="text-[13px] font-semibold ml-1" style={{ color: AI_PURPLE }}>
+          Ask Ora about today&apos;s reading
+        </Text>
+      </Pressable>
+      {doneOn ? (
+        <View className="flex-row items-center justify-between">
+          <Text className="text-sm text-gray-500 dark:text-gray-400">
+            {doneOn === today ? "Done today" : `Done ${formatDay(doneOn)}`}
+          </Text>
+          <Pressable onPress={() => markDone(n, false)} hitSlop={8} className="active:opacity-60">
+            <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">Mark not done</Text>
+          </Pressable>
+        </View>
+      ) : (
+        <Pressable
+          onPress={() => markDone(n, true)}
+          className="flex-row items-center justify-center rounded-2xl py-3 active:opacity-80"
+          style={{ backgroundColor: BLUE }}
+        >
+          <Ionicons name="checkmark-circle-outline" size={17} color="#FFFFFF" />
+          <Text className="text-[15px] font-semibold text-white ml-2">Mark {day.title} done</Text>
+        </Pressable>
+      )}
+    </>
+  );
+  const daySection = reading ? readingSection : reflectSection;
+
   const paneDay = openDay !== null && plan.days[openDay - 1] && isDayOpen(plan, progress, openDay, today) ? openDay : null;
   const pane = split ? (
     <View className="flex-1 bg-gray-50 dark:bg-gray-800/40 border-l border-gray-100 dark:border-gray-800">
@@ -185,7 +268,7 @@ function DailyPlanScreen() {
           <Text style={{ fontFamily: serifFont }} className="text-2xl text-gray-900 dark:text-white mb-4">
             {plan.days[paneDay - 1].title}
           </Text>
-          {reflectSection(
+          {daySection(
             paneDay,
             plan.days[paneDay - 1],
             readingsLabel(plan.days[paneDay - 1].readings),
@@ -196,7 +279,7 @@ function DailyPlanScreen() {
         <View className="flex-1 items-center justify-center px-8">
           <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="chatbubbles-outline" size={28} color="#C19A6B" />
           <Text className="text-[15px] text-center text-gray-500 dark:text-gray-400 mt-3">
-            Open a day to read on the left and reflect here.
+            {reading ? "Open a day to see its readings here." : "Open a day to read on the left and reflect here."}
           </Text>
         </View>
       )}
@@ -210,7 +293,7 @@ function DailyPlanScreen() {
       <View className="flex-row items-center px-5 py-3 border-b border-gray-100 dark:border-gray-800">
         <BackButton fallback="/study" pills={compact} className="p-1 mr-2" />
         <Text accessibilityRole="header" className="text-lg font-bold text-gray-900 dark:text-white flex-1 min-w-0 mr-2">
-          Guided study
+          {reading ? "Reading plan" : "Guided study"}
         </Text>
         <StudyReadingSettings />
       </View>
@@ -220,13 +303,25 @@ function DailyPlanScreen() {
         contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 20, paddingBottom: 48, maxWidth: 720, width: "100%", alignSelf: "center" }}
         keyboardShouldPersistTaps="handled"
       >
-        <PlanHero studyScreen plan={plan} eyebrow={`${total}-DAY STUDY`} />
+        <PlanHero studyScreen plan={plan} eyebrow={reading ? `${total}-DAY READING PLAN` : `${total}-DAY STUDY`} />
         <View className="flex-row flex-wrap items-center mt-3">
           <Text className="text-sm text-gray-500 dark:text-gray-400">{total} days</Text>
           <Text className="text-sm text-gray-400 dark:text-gray-400 mx-2">·</Text>
           <Text className="text-sm font-medium text-brand-earth">{plan.tag}</Text>
         </View>
         {!fresh && <StudyText className="text-gray-600 dark:text-gray-300 mt-3">{plan.summary}</StudyText>}
+        {plan.credit && (
+          <View className="rounded-2xl bg-gray-50 dark:bg-gray-800/50 px-4 py-3 mt-4">
+            <Text className="text-[13px] leading-5 text-gray-600 dark:text-gray-300">{plan.credit.text}</Text>
+            {plan.credit.url && (
+              <ExternalLink href={plan.credit.url} className="mt-1.5">
+                <Text className="text-[13px] font-semibold text-brand-blue dark:text-blue-300">
+                  {plan.credit.linkLabel ?? "Learn more"} ↗
+                </Text>
+              </ExternalLink>
+            )}
+          </View>
+        )}
 
         {doneCount > 0 && (
           <View className="mt-5">
@@ -278,7 +373,7 @@ function DailyPlanScreen() {
             >
               <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name="play" size={15} color="#FFFFFF" />
               <Text className="text-[15px] font-semibold text-white ml-2 shrink text-center">
-                {doneCount > 0 ? `Continue at day ${next}` : "Start this study"}
+                {doneCount > 0 ? `Continue at day ${next}` : reading ? "Start this plan" : "Start this study"}
               </Text>
             </Pressable>
           )
@@ -314,13 +409,22 @@ function DailyPlanScreen() {
             <Text className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-2">What to expect</Text>
             <View style={{ gap: 10 }}>
               {about.map((para) => (
-                <StudyText key={para} className="text-gray-700 dark:text-gray-300">{para}</StudyText>
+                <StudyScriptureText key={para} text={para} className="text-gray-700 dark:text-gray-300" />
               ))}
             </View>
 
             <Text className="text-lg font-semibold text-gray-900 dark:text-white mt-8 mb-3">Each day</Text>
             <View style={{ gap: 12 }}>
-              {answers ? (
+              {reading ? (
+                <>
+                  <EachDayRow icon="book-outline" text="Read an Old Testament passage, a New Testament passage and a Psalm or Proverb" />
+                  <EachDayRow icon="open-outline" text="Tap a reading to open it in the Bible, with all your study tools" />
+                  {plan.podcast && <EachDayRow icon="headset-outline" text="Go straight to that day's episode on YouTube or your podcast app" />}
+                  <EachDayRow icon="checkmark-circle-outline" text="Mark each day done. Missed days stay open, so you can catch up any time" />
+                  <EachDayRow icon="people-outline" text="Invite a friend or your spouse to read along and see each other's progress" />
+                  <EachDayRow icon="sparkles" ai text="Ask Ora about anything you read" />
+                </>
+              ) : answers ? (
                 <>
                   <EachDayRow icon="help-circle-outline" text="One real-life question, with a short answer from Scripture" />
                   <EachDayRow icon="book-outline" text="Read the few short passages the answer comes from" />
@@ -328,23 +432,45 @@ function DailyPlanScreen() {
               ) : (
                 <EachDayRow icon="book-outline" text={manyChapters ? "Read the day's passage, sometimes a few chapters" : "Read one passage"} />
               )}
-              <EachDayRow icon="chatbubble-ellipses-outline" text={`Think through ${questionCount === 2 ? "two" : questionCount} questions, and write your answers if you like`} />
-              <EachDayRow icon="sparkles" ai text="Reflect with Omeora when you want to go further" />
-              <EachDayRow icon="calendar-outline" text="A new day opens each day, so it fits into a daily habit" />
+              {!reading && (
+                <>
+                  <EachDayRow icon="chatbubble-ellipses-outline" text={`Think through ${questionCount === 2 ? "two" : questionCount} questions, and write your answers if you like`} />
+                  <EachDayRow icon="sparkles" ai text="Reflect with Omeora when you want to go further" />
+                  <EachDayRow icon="calendar-outline" text="A new day opens each day, so it fits into a daily habit" />
+                </>
+              )}
             </View>
 
-            <Text className="text-lg font-semibold text-gray-900 dark:text-white mt-8 -mb-3">The {total} days</Text>
+            <Text className="text-lg font-semibold text-gray-900 dark:text-white mt-8 -mb-3">
+              {reading ? "The readings" : `The ${total} days`}
+            </Text>
           </>
         )}
 
-        <View className="mt-7" style={{ gap: 10 }} onLayout={(e) => (daysY.current = e.nativeEvent.layout.y)}>
+        {reading && plan.startDate && (
+          <MonthChips plan={plan} month={shownMonth} onPick={setMonth} />
+        )}
+        <View className={reading ? "mt-4" : "mt-7"} style={{ gap: 10 }} onLayout={(e) => (daysY.current = e.nativeEvent.layout.y)}>
           {plan.days.map((day, i) => {
             const n = i + 1;
+            if (reading && shownMonth !== null && monthOf(plan, n) !== shownMonth) return null;
             const doneOn = progress?.done[n];
             const isNext = n === next;
             const locked = !isDayOpen(plan, progress, n, today);
             const isOpen = openDay === n && !locked;
             const label = readingsLabel(day.readings);
+            const date = dayDate(plan, n);
+            const hint = reading
+              ? n === todayN
+                ? " · Today"
+                : locked && date
+                  ? ` · Opens ${formatDay(date)}`
+                  : ""
+              : isNext && locked
+                ? " · Unlocks tomorrow"
+                : isNext && following
+                  ? " · Up next"
+                  : "";
             return (
               <View
                 key={n}
@@ -382,7 +508,7 @@ function DailyPlanScreen() {
                     <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">{day.title}</Text>
                     <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                       Day {n} · {label}
-                      {isNext && locked ? " · Unlocks tomorrow" : isNext && following ? " · Up next" : ""}
+                      {hint}
                     </Text>
                   </View>
                   {!locked && <Ionicons accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden={true} name={isOpen ? "chevron-up" : "chevron-down"} size={16} color="#9CA3AF" />}
@@ -390,12 +516,20 @@ function DailyPlanScreen() {
 
                 {isOpen && (
                   <View className="px-4 pb-4">
+                    {reading ? (
+                      split ? (
+                        <Text className="text-xs text-gray-500 dark:text-gray-400">Today&apos;s readings are on the right.</Text>
+                      ) : (
+                        readingSection(n, day, label, doneOn)
+                      )
+                    ) : (
+                    <>
                     {day.answer && (
                       <View className="mb-5">
                         <DayLabel>What the Bible says</DayLabel>
                         <View style={{ gap: 10 }}>
                           {day.answer.map((para) => (
-                            <StudyText key={para} className="text-gray-800 dark:text-gray-100">{para}</StudyText>
+                            <StudyScriptureText key={para} text={para} here={dayContext(day)} className="text-gray-800 dark:text-gray-100" />
                           ))}
                         </View>
                         <Pressable
@@ -427,6 +561,8 @@ function DailyPlanScreen() {
                     ) : (
                       reflectSection(n, day, label, doneOn)
                     )}
+                    </>
+                    )}
                   </View>
                 )}
               </View>
@@ -445,6 +581,17 @@ function DailyPlanScreen() {
       </View>
     </SafeAreaView>
   );
+}
+
+/**
+ * The chapter a day's questions are about, so "v. 35" links to it: the day's one chapter, or
+ * just its book ("12:9") when it reads several chapters of one book.
+ */
+function dayContext(day: PlanDay): ReferenceContext | undefined {
+  const [first] = day.readings;
+  if (!first || day.readings.some((r) => r.book !== first.book)) return undefined;
+  const oneChapter = day.readings.every((r) => r.chapter === first.chapter);
+  return { bookId: first.book, chapter: oneChapter ? first.chapter : 0 };
 }
 
 /** Reflect with AI on the day's answers, once they've written something. */
@@ -486,11 +633,92 @@ function EachDayRow({ icon, text, ai }: { icon: keyof typeof Ionicons.glyphMap; 
   );
 }
 
+/** After the readings: that day's podcast episode, YouTube first, opened in the browser or app. */
+function EpisodeLinks({ links, day }: { links: { label: string; url: string }[]; day: number }) {
+  const [first, ...rest] = links;
+  if (!first) return null;
+  return (
+    <View className="mb-4">
+      <DayLabel>{`Then listen to Day ${day}`}</DayLabel>
+      <ExternalLink href={first.url} asChild>
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={`Watch Day ${day} on ${first.label}`}
+          className="flex-row items-center rounded-2xl bg-white dark:bg-gray-900/60 px-4 py-3.5 active:opacity-70"
+        >
+          <Ionicons name="logo-youtube" size={18} color="#E62117" />
+          <Text className="flex-1 text-[15px] font-semibold text-gray-900 dark:text-white ml-3">
+            Watch Day {day} on {first.label}
+          </Text>
+          <Ionicons name="open-outline" size={14} color="#9CA3AF" />
+        </Pressable>
+      </ExternalLink>
+      {rest.length > 0 && (
+        <View className="flex-row flex-wrap items-center mt-2" style={{ gap: 8 }}>
+          <Text className="text-xs text-gray-500 dark:text-gray-400">Or listen on</Text>
+          {rest.map((l) => (
+            <ExternalLink key={l.label} href={l.url} asChild>
+              <Pressable accessibilityRole="link" className="rounded-full bg-gray-100 dark:bg-gray-800 px-3 py-1.5 active:opacity-70">
+                <Text className="text-xs font-semibold text-gray-700 dark:text-gray-200">{l.label}</Text>
+              </Pressable>
+            </ExternalLink>
+          ))}
+        </View>
+      )}
+    </View>
+  );
+}
+
 function DayLabel({ children }: { children: string }) {
   return (
     <Text className="text-[11px] font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2">
       {children}
     </Text>
+  );
+}
+
+const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** A dated plan day's month as a number (year * 12 + month), so plans that cross a new year sort right. */
+function monthOf(plan: StudyPlan, day: number): number {
+  const date = dayDate(plan, day) ?? "2000-01-01";
+  const [y, m] = date.split("-").map(Number);
+  return y * 12 + (m - 1);
+}
+
+/** The months a reading plan covers, one chip each, so a year of days is easy to move through. */
+function MonthChips({ plan, month, onPick }: { plan: StudyPlan; month: number | null; onPick: (m: number) => void }) {
+  const progress = useAppStore((s) => s.planProgress[plan.id]);
+  const months: { key: number; days: number[] }[] = [];
+  plan.days.forEach((_, i) => {
+    const key = monthOf(plan, i + 1);
+    const last = months[months.length - 1];
+    if (last?.key === key) last.days.push(i + 1);
+    else months.push({ key, days: [i + 1] });
+  });
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} className="mt-7 -mx-5" contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}>
+      {months.map(({ key, days }) => {
+        const selected = key === month;
+        const allDone = days.every((d) => progress?.done[d]);
+        return (
+          <Pressable
+            key={key}
+            onPress={() => onPick(key)}
+            accessibilityRole="button"
+            accessibilityState={{ selected }}
+            accessibilityLabel={`${MONTH_SHORT[key % 12]}${allDone ? ", every day done" : ""}`}
+            className={`flex-row items-center rounded-full px-3.5 py-2 ${selected ? "" : "bg-gray-100 dark:bg-gray-800"} active:opacity-70`}
+            style={selected ? { backgroundColor: BLUE } : undefined}
+          >
+            {allDone && <Ionicons name="checkmark" size={13} color={selected ? "#FFFFFF" : BLUE} style={{ marginRight: 3 }} />}
+            <Text className={`text-sm font-semibold ${selected ? "text-white" : "text-gray-700 dark:text-gray-200"}`}>
+              {MONTH_SHORT[key % 12]}
+            </Text>
+          </Pressable>
+        );
+      })}
+    </ScrollView>
   );
 }
 

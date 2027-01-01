@@ -25,10 +25,11 @@ import {
   type GroupDetail,
   type GroupMember,
 } from "../../lib/friends";
-import { planUnit, isWeeklyPlan, type StudyPlan } from "../../lib/plans";
+import { daysDue, planUnit, isWeeklyPlan, type StudyPlan } from "../../lib/plans";
+import { localDateString } from "../../lib/date";
 import { shareText, webAppUrl } from "../../lib/share";
 import { isAccountsConfigured } from "../../lib/supabase";
-import { groupInviteMessage, groupJoinPath, memberProgressLabel, NUDGE_KINDS, NUDGES, personShort, timeAgo, type NudgeKind, type Person } from "../../lib/together";
+import { groupInviteMessage, groupJoinPath, memberProgressLabel, paceLabel, NUDGE_KINDS, NUDGES, personShort, timeAgo, type NudgeKind, type Person } from "../../lib/together";
 import { useAppStore } from "../../store/useAppStore";
 import { Avatar, BLUE, EARTH, Notice, PersonSheet, PillButton, Sheet } from "./ui";
 
@@ -76,7 +77,9 @@ export function TogetherCard({ plan }: { plan: StudyPlan }) {
     <View className="rounded-3xl border border-gray-100 dark:border-gray-800 px-4 pt-4 pb-3 mt-5">
       <View className="flex-row items-center mb-1">
         <Ionicons name="people" size={16} color={EARTH} />
-        <Text className="text-[15px] font-bold text-gray-900 dark:text-white ml-2 flex-1">Studying together</Text>
+        <Text className="text-[15px] font-bold text-gray-900 dark:text-white ml-2 flex-1">
+          {plan.kind === "reading" ? "Reading together" : "Studying together"}
+        </Text>
         <Pressable onPress={() => setInviting(true)} hitSlop={8} accessibilityRole="button" className="active:opacity-60">
           <Text className="text-sm font-semibold text-brand-blue dark:text-blue-300">Invite</Text>
         </Pressable>
@@ -85,7 +88,7 @@ export function TogetherCard({ plan }: { plan: StudyPlan }) {
         <ActivityIndicator color={BLUE} style={{ paddingVertical: 16 }} />
       ) : (
         <>
-          <Members detail={detail} total={plan.days.length} unit={planUnit(plan)} />
+          <Members detail={detail} total={plan.days.length} unit={planUnit(plan)} due={daysDue(plan, localDateString())} />
           <Prayers detail={detail} />
           <LeaveGroup groupId={detail.id} />
         </>
@@ -95,7 +98,7 @@ export function TogetherCard({ plan }: { plan: StudyPlan }) {
   );
 }
 
-function Members({ detail, total, unit }: { detail: GroupDetail; total: number; unit: "day" | "week" }) {
+function Members({ detail, total, unit, due }: { detail: GroupDetail; total: number; unit: "day" | "week"; due: number | null }) {
   const [nudgeFor, setNudgeFor] = useState<GroupMember | null>(null);
   const [menuFor, setMenuFor] = useState<GroupMember | null>(null);
   const ordered = [...detail.members].sort((a, b) => Number(b.is_me) - Number(a.is_me) || b.done_days.length - a.done_days.length);
@@ -112,7 +115,11 @@ function Members({ detail, total, unit }: { detail: GroupDetail; total: number; 
                 {m.is_me ? "You" : personShort(m)}
               </Text>
               <Text className="text-xs text-gray-500 dark:text-gray-400">
-                {m.status === "invited" ? "Invited" : memberProgressLabel(m.done_days, m.total_days ?? total, unit)}
+                {m.status === "invited"
+                  ? "Invited"
+                  : [memberProgressLabel(m.done_days, m.total_days ?? total, unit), due !== null ? paceLabel(m.done_days, due) : null]
+                      .filter(Boolean)
+                      .join(" · ")}
               </Text>
               {m.status === "joined" && (
                 <View className="h-1 rounded-full bg-gray-100 dark:bg-gray-800 mt-1.5 overflow-hidden">

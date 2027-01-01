@@ -8,6 +8,7 @@ import { serifFont } from "../../constants/fonts";
 import { useDeepDive, type DeepDiveChapter, type DeepDiveContextItem } from "../../data/study/deep-dive";
 import { languageOf, useLexiconEntry } from "../../lib/original-language";
 import { AI_PURPLE } from "../../constants/ai";
+import { ScriptureText } from "./scripture-text";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -181,11 +182,13 @@ function StudyBody({
   onVerse: (verse: number) => void;
   onPersonalize: () => void;
 }) {
+  // The chapter the study is about, so "v. 6" and "(7:50)" in it link to the right verses.
+  const here = { bookId, chapter: study.chapter };
   if (tab === "context") {
     return (
       <View style={{ gap: 22 }}>
         {study.context.map((item, i) => (
-          <ContextItem key={i} item={item} bookId={bookId} onWord={onWord} onVerse={onVerse} />
+          <ContextItem key={i} item={item} bookId={bookId} chapter={study.chapter} onWord={onWord} onVerse={onVerse} />
         ))}
       </View>
     );
@@ -202,9 +205,12 @@ function StudyBody({
               </Text>
               <Text className="flex-1 text-base font-semibold text-gray-900 dark:text-white">{item.title}</Text>
             </View>
-            <Text style={{ fontFamily: serifFont }} className="text-[16px] leading-7 text-gray-700 dark:text-gray-300">
-              {item.body}
-            </Text>
+            <ScriptureText
+              text={item.body}
+              here={here}
+              style={{ fontFamily: serifFont }}
+              className="text-[16px] leading-7 text-gray-700 dark:text-gray-300"
+            />
           </View>
         ))}
       </View>
@@ -217,20 +223,23 @@ function StudyBody({
         {study.application.map((item, i) => (
           <View key={i}>
             <Text className="text-base font-semibold text-gray-900 dark:text-white mb-1.5">{item.title}</Text>
-            <Text style={{ fontFamily: serifFont }} className="text-[16px] leading-7 text-gray-700 dark:text-gray-300 mb-3">
-              {item.body}
-            </Text>
+            <ScriptureText
+              text={item.body}
+              here={here}
+              style={{ fontFamily: serifFont }}
+              className="text-[16px] leading-7 text-gray-700 dark:text-gray-300 mb-3"
+            />
             <View
               className="flex-row rounded-2xl px-4 py-3"
               style={{ backgroundColor: `${EARTH}14`, borderLeftWidth: 3, borderLeftColor: EARTH }}
             >
               <Ionicons name="help-circle-outline" size={16} color={EARTH_TEXT} style={{ marginTop: 3, marginRight: 8 }} />
-              <Text
+              <ScriptureText
+                text={item.question}
+                here={here}
                 style={{ fontFamily: serifFont }}
                 className="flex-1 text-[16px] leading-6 italic text-gray-800 dark:text-gray-100"
-              >
-                {item.question}
-              </Text>
+              />
             </View>
           </View>
         ))}
@@ -258,20 +267,25 @@ function StudyBody({
 function ContextItem({
   item,
   bookId,
+  chapter,
   onWord,
   onVerse,
 }: {
   item: DeepDiveContextItem;
   bookId: string;
+  chapter: number;
   onWord: (verse: number, strongs: number) => void;
   onVerse: (verse: number) => void;
 }) {
   return (
     <View>
       <Text className="text-base font-semibold text-gray-900 dark:text-white mb-1.5">{item.heading}</Text>
-      <Text style={{ fontFamily: serifFont }} className="text-[16px] leading-7 text-gray-700 dark:text-gray-300">
-        {item.body}
-      </Text>
+      <ScriptureText
+        text={item.body}
+        here={{ bookId, chapter }}
+        style={{ fontFamily: serifFont }}
+        className="text-[16px] leading-7 text-gray-700 dark:text-gray-300"
+      />
       {item.v ? (
         item.s ? (
           <WordChip bookId={bookId} verse={item.v} strongs={item.s} onPress={() => onWord(item.v!, item.s!)} />

@@ -3,7 +3,8 @@
 //
 // Order matters. Media goes first, through the Storage API, and is checked again afterwards. If
 // any file is still there, the account is NOT deleted and the caller can try again, so a public
-// file never outlives the account it belonged to. Only then is the sign-in deleted, which removes
+// file never outlives the account it belonged to. Next its Sign in with Apple tokens are revoked,
+// as Apple requires (stopping, account kept, if Apple can't be reached). Only then is the sign-in deleted, which removes
 // every table row tied to it (see supabase/migrations/20261231010000_account_deletion.sql for what is kept and why).
 
 /** One entry from Storage's list(): a file has an id, a folder has id null. */
@@ -70,13 +71,18 @@ export interface DeletionDeps {
   bucket(name: string): BucketApi;
   /** Stops the profile pointing at a photo, so nobody sees a broken image while files go. */
   clearProfilePhoto(userId: string): Promise<void>;
+  /**
+   * Revokes the account's Sign in with Apple tokens, as Apple requires (lib/apple-sign-in-tokens.ts).
+   * Resolves when there is nothing to revoke; throws if Apple couldn't be reached, so the account stays.
+   */
+  revokeAppleSignIn?(userId: string): Promise<void>;
   /** Deletes the sign-in; the database removes the rows tied to it. */
   deleteUser(userId: string): Promise<void>;
 }
 
 export type DeletionResult =
   | { ok: true; filesRemoved: number; afterSweepFailed: boolean }
-  | { ok: false; stage: "media" | "account"; message: string };
+  | { ok: false; stage: "media" | "apple" | "account"; message: string };
 
 /**
  * Deletes one account. On { ok: false } the account still exists, nothing that matters is half
@@ -90,6 +96,11 @@ export async function deleteAccountFully(deps: DeletionDeps, userId: string): Pr
     for (const name of ACCOUNT_MEDIA_BUCKETS) filesRemoved += await emptyFolder(deps.bucket(name), userId);
   } catch (e) {
     return { ok: false, stage: "media", message: describe(e) };
+  }
+  try {
+    await deps.revokeAppleSignIn?.(userId);
+  } catch (e) {
+    return { ok: false, stage: "apple", message: describe(e) };
   }
   try {
     await deps.deleteUser(userId);
@@ -152,6 +163,9 @@ export async function sweepOrphanMedia(deps: SweepDeps): Promise<{ checked: numb
 export function deletionProblemMessage(stage: string | undefined): string {
   if (stage === "media") {
     return "Your profile photo couldn't be removed just now, so your account wasn't deleted yet. Please try again.";
+  }
+  if (stage === "apple") {
+    return "Your Apple sign-in couldn't be disconnected just now, so your account wasn't deleted yet. Please try again.";
   }
   return "Your account couldn't be deleted just now. Please try again.";
 }

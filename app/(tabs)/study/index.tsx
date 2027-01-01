@@ -121,6 +121,11 @@ export default function GrowScreen() {
                 <Text
                   className={`text-[13px] font-semibold ${on ? "text-gray-900 dark:text-white" : "text-gray-500 dark:text-[#C9CED6]"}`}
                   numberOfLines={1}
+                  // Four tabs share one row: with the largest text they'd cut to "Studi…", so they
+                  // grow a little with the text size and then shrink to fit.
+                  maxFontSizeMultiplier={1.3}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.8}
                 >
                   {label}
                 </Text>

@@ -73,6 +73,20 @@ export function memberProgressLabel(doneDays: number[], total: number | null, un
   return `${doneDays.length} of ${total} ${unit}s done`;
 }
 
+/**
+ * For a dated plan (a Bible in a year), where someone stands against the calendar: "Caught up"
+ * once today's day is done, "On track" while only today's is left, else "3 days behind" (past days
+ * not done). `due` is how many days have come, today included. Reading ahead never counts against anyone.
+ */
+export function paceLabel(doneDays: number[], due: number): string | null {
+  if (due <= 0) return null;
+  const done = new Set(doneDays);
+  let missed = 0;
+  for (let d = 1; d < due; d++) if (!done.has(d)) missed++;
+  if (missed) return `${missed} ${missed === 1 ? "day" : "days"} behind`;
+  return done.has(due) ? "Caught up" : "On track";
+}
+
 /** Days marked done, from the app's own progress record. */
 export function progressDays(progress: PlanProgress | undefined): number[] {
   return progress ? Object.keys(progress.done).map(Number).filter((n) => n > 0).sort((a, b) => a - b) : [];

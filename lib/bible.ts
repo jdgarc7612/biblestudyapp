@@ -224,3 +224,84 @@ export function findReferences(text: string): FoundReference[] {
   }
   return found;
 }
+
+/** The chapter a piece of study text is about, so "v. 6" and "(7:50)" can be read. */
+export interface ReferenceContext {
+  bookId: string;
+  /** 0 when the text spans several chapters of the book: "12:9" still links, "v. 6" doesn't. */
+  chapter: number;
+}
+
+// "v. 6", "vv. 3-5", "verse 12", "verses 3 to 5": a verse in the chapter the text is about.
+const SHORT_VERSE_RE = /\b(?:vv?\.|verses?)\s*(\d{1,3})(?:\s*(?:[-–]|to)\s*(\d{1,3}))?\b/gi;
+// "12:9" or "7:50-52" with no book: the book last named in the text, or the one the text is about.
+// Words that can start a sentence before a bare reference ("In 5:26 God..."), unlike a book name.
+const LEAD_WORDS = new Set(["In", "See", "Compare", "Cf", "Also", "And", "Then", "As", "At", "From", "By", "Like", "Later", "Earlier"]);
+const BARE_REFERENCE_RE = /(^|[^\w:.])(\d{1,3}):(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?(?![\d:])/g;
+
+/**
+ * findReferences, plus the short forms curated study text uses: "v. 6" and "(vv. 3 to 5)" for
+ * the chapter it's about, and "12:9" or "Romans 8:28; 12:1" for the book last named (or the
+ * chapter's book). Without a context it finds only full references and their continuations.
+ */
+export function findReferencesIn(text: string, context?: ReferenceContext): FoundReference[] {
+  const full = findReferences(text);
+  const here = context ? getBook(context.bookId) : undefined;
+  const found = [...full];
+  const taken = (start: number, end: number) => found.some((r) => start < r.index + r.length && end > r.index);
+
+  let skippedEnd = -1;
+  for (const m of text.matchAll(BARE_REFERENCE_RE)) {
+    const index = (m.index ?? 0) + m[1].length;
+    const length = m[0].length - m[1].length;
+    if (taken(index, index + length)) continue;
+    // "Romans 8:28; 12:1" continues Romans. A bare one anywhere else is in the chapter's book,
+    // so "(Isaiah 53:5). Jesus said ... (10:11)" in John reads John 10:11.
+    const before = found.filter((r) => r.index < index).sort((a, b) => a.index - b.index).pop();
+    const between = before ? text.slice(before.index + before.length, index) : "";
+    const continues = before && /^\s*(?:[;,]\s*)?(?:(?:and|or)\s+)?$/.test(between) && between.trim() !== "";
+    // "1 Maccabees 1:54": a book the app doesn't have. Its verse isn't this chapter's.
+    const lead = /([A-Z][a-z]+)\.?\s+$/.exec(text.slice(0, index))?.[1];
+    const afterSkipped = skippedEnd >= 0 && /^\s*[;,]\s*(?:(?:and|or)\s+)?$/.test(text.slice(skippedEnd, index));
+    if ((!continues && lead && !LEAD_WORDS.has(lead)) || afterSkipped) {
+      skippedEnd = index + length;
+      continue;
+    }
+    // "from Daniel (9:27; 11:31)": the book named just before the bracket.
+    const named = /((?:[1-3]\s)?[A-Z][a-z]+(?:\s(?:of\s)?[A-Z][a-z]+)?)\s*\($/.exec(text.slice(0, index))?.[1];
+    const bracketBook = named ? NAME_LOOKUP.find(([n]) => n === named || named.endsWith(` ${n}`))?.[1] : undefined;
+    const book = continues ? before.book : (bracketBook ?? here);
+    const chapter = Number(m[2]);
+    const verse = Number(m[3]);
+    if (!book || chapter < 1 || chapter > book.chapters || verse < 1) continue;
+    found.push({
+      index,
+      length,
+      text: text.slice(index, index + length),
+      book,
+      chapter,
+      verse,
+      endVerse: m[4] ? Number(m[4]) : undefined,
+    });
+  }
+
+  if (here && context && context.chapter >= 1 && context.chapter <= here.chapters) {
+    for (const m of text.matchAll(SHORT_VERSE_RE)) {
+      const index = m.index ?? 0;
+      if (taken(index, index + m[0].length)) continue;
+      const verse = Number(m[1]);
+      if (verse < 1) continue;
+      found.push({
+        index,
+        length: m[0].length,
+        text: m[0],
+        book: here,
+        chapter: context.chapter,
+        verse,
+        endVerse: m[2] ? Number(m[2]) : undefined,
+      });
+    }
+  }
+
+  return found.sort((a, b) => a.index - b.index);
+}

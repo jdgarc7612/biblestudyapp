@@ -1,4 +1,6 @@
+import type { ComponentProps } from "react";
 import { Text, type TextProps } from "react-native";
+import { ScriptureText } from "../read/scripture-text";
 import { useReadingFont } from "../../lib/reading-font";
 import { studyTextSize } from "../../lib/study-layout";
 import { useAppStore } from "../../store/useAppStore";
@@ -14,4 +16,10 @@ export function useStudyTextStyle() {
 export function StudyText({ style, ...props }: TextProps) {
   const readingStyle = useStudyTextStyle();
   return <Text {...props} style={[readingStyle, style]} />;
+}
+
+/** Study reading text whose verse references ("John 3:16", "v. 35") open a verse popup. */
+export function StudyScriptureText({ style, ...props }: ComponentProps<typeof ScriptureText>) {
+  const readingStyle = useStudyTextStyle();
+  return <ScriptureText {...props} style={[readingStyle, style]} />;
 }

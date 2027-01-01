@@ -7,7 +7,7 @@
  */
 
 export const LEGAL_DRAFT = false;
-export const LEGAL_UPDATED = "December 31, 2026";
+export const LEGAL_UPDATED = "January 1, 2027";
 export const CONTACT_EMAIL = "hello@omeora.com";
 /** Who runs Omeora. */
 export const OPERATOR = "Ziptrics Digital LLC (operated by Josh Garcia)";
