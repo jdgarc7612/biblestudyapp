@@ -37,6 +37,8 @@ jobs:
       EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
       EXPO_PUBLIC_SUPABASE_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_KEY }}
       EXPO_PUBLIC_AUTH_PROVIDERS: ${{ vars.EXPO_PUBLIC_AUTH_PROVIDERS }}
+      # Rooted Together's linked-couple mode (its live database tables were added Jan 1, 2027).
+      EXPO_PUBLIC_ROOTED_COUPLE_ENABLED: "true"
       # Apple: an App Store Connect API key lets EAS make and keep the signing certificates.
       EXPO_ASC_KEY_ID: ${{ secrets.EXPO_ASC_KEY_ID }}
       EXPO_ASC_ISSUER_ID: ${{ secrets.EXPO_ASC_ISSUER_ID }}
@@ -68,8 +70,10 @@ jobs:
         run: |
           jq --arg ai "$EXPO_PUBLIC_AI_ENDPOINT" --arg url "$EXPO_PUBLIC_SUPABASE_URL" \
              --arg key "$EXPO_PUBLIC_SUPABASE_KEY" --arg auth "$EXPO_PUBLIC_AUTH_PROVIDERS" \
+             --arg couple "$EXPO_PUBLIC_ROOTED_COUPLE_ENABLED" \
             '({ EXPO_PUBLIC_AI_ENDPOINT: $ai, EXPO_PUBLIC_SUPABASE_URL: $url,
-               EXPO_PUBLIC_SUPABASE_KEY: $key, EXPO_PUBLIC_AUTH_PROVIDERS: $auth }
+               EXPO_PUBLIC_SUPABASE_KEY: $key, EXPO_PUBLIC_AUTH_PROVIDERS: $auth,
+               EXPO_PUBLIC_ROOTED_COUPLE_ENABLED: $couple }
               | with_entries(select(.value != ""))) as $env
              | .build |= with_entries(.value.env = ((.value.env // {}) + $env))' \
             eas.json > "$RUNNER_TEMP/eas.json"
