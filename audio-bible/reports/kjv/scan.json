@@ -1,0 +1,542 @@
+[
+ {
+  "book": "genesis",
+  "chapter": 11,
+  "verse": 27,
+  "reasons": [
+   "repeated \"terra\""
+  ],
+  "heard": "Now these are the generations of Terra. Terra begat Abram, Nahor, and Harin, and Harin begat Lot.",
+  "text": "Now these are the generations of Terah: Terah begat Abram, Nahor, and Haran; and Haran begat Lot."
+ },
+ {
+  "book": "genesis",
+  "chapter": 22,
+  "verse": 19,
+  "reasons": [
+   "wording differs (4 words)"
+  ],
+  "heard": "So Abraham returned unto his young men, and they rose up and went together to Beersheba. And Abraham dwelt at Beersheba.",
+  "text": "So Abraham returned unto his young men, and they rose up and went together to Beer-sheba; and Abraham dwelt at Beer-sheba."
+ },
+ {
+  "book": "genesis",
+  "chapter": 25,
+  "verse": 4,
+  "reasons": [
+   "repeated \"ephr and\""
+  ],
+  "heard": "and the sons of Midian, Ephr and Ephr, and Hanok and Abidah and Eldah. All these were the children of Keturah.",
+  "text": "And the sons of Midian; Ephah, and Epher, and Hanoch, and Abidah, and Eldaah. All these were the children of Keturah."
+ },
+ {
+  "book": "genesis",
+  "chapter": 31,
+  "verse": 43,
+  "reasons": [
+   "repeated \"which\""
+  ],
+  "heard": "And Laban answered and said unto Jacob, These daughters are my daughters, and these children are my children, and these cattle are my cattle, and all that thou seest is mine. And what can I do this day unto these my daughters, or unto their children which which they have borne. 1",
+  "text": "And Laban answered and said unto Jacob, These daughters are my daughters, and these children are my children, and these cattle are my cattle, and all that thou seest is mine: and what can I do this day unto these my daughters, or unto their children which they have born?"
+ },
+ {
+  "book": "genesis",
+  "chapter": 35,
+  "verse": 28,
+  "reasons": [
+   "wording differs (3 words)"
+  ],
+  "heard": "and the days of Isaac were a hundred and four score years.",
+  "text": "And the days of Isaac were an hundred and fourscore years."
+ },
+ {
+  "book": "genesis",
+  "chapter": 36,
+  "verse": 5,
+  "reasons": [
+   "wording differs (4 words)"
+  ],
+  "heard": "and a holy Bama, Bear-Jehush, and Jhelum, and Korah. These are the sons of Esau, which were born unto him in the land of Canaan.",
+  "text": "And Aholibamah bare Jeush, and Jaalam, and Korah: these are the sons of Esau, which were born unto him in the land of Canaan."
+ },
+ {
+  "book": "exodus",
+  "chapter": 11,
+  "verse": 5,
+  "reasons": [
+   "repeated \"and all the first\""
+  ],
+  "heard": "And all the first-born in the land of Egypt shall die, from the first-born of Pharaoh that sitteth upon his throne, even unto the first-born of the maidservant that is behind the mill, and all the first-born of beasts.",
+  "text": "And all the firstborn in the land of Egypt shall die, from the firstborn of Pharaoh that sitteth upon his throne, even unto the firstborn of the maidservant that is behind the mill; and all the firstborn of beasts."
+ },
+ {
+  "book": "exodus",
+  "chapter": 12,
+  "verse": 22,
+  "reasons": [
+   "repeated \"is in the basin\""
+  ],
+  "heard": "And ye shall take a bunch of hyssop and dip it in the blood that is in the basin, and strike the lintel and the two sideposts with the blood that is in the basin. And none of you shall go out at the door of his house until the morning.",
+  "text": "And ye shall take a bunch of hyssop, and dip it in the blood that is in the bason, and strike the lintel and the two side posts with the blood that is in the bason; and none of you shall go out at the door of his house until the morning."
+ },
+ {
+  "book": "exodus",
+  "chapter": 16,
+  "verse": 25,
+  "reasons": [
+   "wording differs (6 words)"
+  ],
+  "heard": "And Moses said, Eat that today, for today is a sabbath unto the Lord. Today ye shall not find it in the field.",
+  "text": "And Moses said, Eat that to day; for to day is a sabbath unto the Lord: to day ye shall not find it in the field."
+ },
+ {
+  "book": "exodus",
+  "chapter": 20,
+  "verse": 17,
+  "reasons": [
+   "repeated \"not covet thy neighbors\""
+  ],
+  "heard": "Thou shalt not covet thy neighbor's house, Thou shalt not covet thy neighbor's wife, Nor his manservant, nor his maidservant, Nor his ox, nor his ass, nor anything that is thy neighbor's.",
+  "text": "Thou shalt not covet thy neighbour\u2019s house, thou shalt not covet thy neighbour\u2019s wife, nor his manservant, nor his maidservant, nor his ox, nor his ass, nor any thing that is thy neighbour\u2019s."
+ },
+ {
+  "book": "exodus",
+  "chapter": 25,
+  "verse": 33,
+  "reasons": [
+   "repeated \"with a nop and\""
+  ],
+  "heard": "three bowls made like unto almonds with a nop and a flower in one branch, and three bowls made like almonds in the other branch with a nop and a flower. So in the six branches that come out of the candlestick.",
+  "text": "Three bowls made like unto almonds, with a knop and a flower in one branch; and three bowls made like almonds in the other branch, with a knop and a flower: so in the six branches that come out of the candlestick."
+ },
+ {
+  "book": "exodus",
+  "chapter": 29,
+  "verse": 40,
+  "reasons": [
+   "repeated \"part of an hen\""
+  ],
+  "heard": "and with the one lamb a tenth deal of flour mingled with the fourth part of an hen of beaten oil, and the fourth part of an hen of wine for a drink offering.",
+  "text": "And with the one lamb a tenth deal of flour mingled with the fourth part of an hin of beaten oil; and the fourth part of an hin of wine for a drink offering."
+ },
+ {
+  "book": "exodus",
+  "chapter": 37,
+  "verse": 21,
+  "reasons": [
+   "repeated \"and a knopp under\""
+  ],
+  "heard": "and a Knopp under two branches of the same, and a Knopp under two branches of the same, and a Knopp under two branches of the same, according to the six branches going out of it.",
+  "text": "And a knop under two branches of the same, and a knop under two branches of the same, and a knop under two branches of the same, according to the six branches going out of it."
+ },
+ {
+  "book": "leviticus",
+  "chapter": 1,
+  "verse": 1,
+  "reasons": [
+   "repeated \"the lord called unto\""
+  ],
+  "heard": "and the Lord called unto Moses and spake unto him out of the tabernacle of the congregation, saying, The Lord called unto Moses and spake unto him out of the tabernacle of the congregation, saying, The Lord called unto Moses and spake unto him out of the tabernacle of the congregation, saying, The Lord called unto Moses and spake unto him out of the tabernacle of the congregation, saying, The Lord called unto Moses and spake unto him out of the tabernacle of the congregation, saying, The Lord called unto Moses and spake unto him out of the tabernacle of the congregation, saying, The Lord called unto Moses and spake unto him out of the tabernacle of the congregation, saying, The Lord called unto Moses and spake unto him out of the tabernacle of the congregation, saying,",
+  "text": "And the Lord called unto Moses, and spake unto him out of the tabernacle of the congregation, saying,"
+ },
+ {
+  "book": "leviticus",
+  "chapter": 6,
+  "verse": 25,
+  "reasons": [
+   "repeated \"of the son\""
+  ],
+  "heard": "Speak unto Aaron and to his sons, saying, This is the law of the sin offering. In the place where the burnt offering is killed, shall the sin offering be killed before the Lord? It is most holy. The Lord is the Son of the Son of the Son of the Son of the Son of the Son of the Son. The Lord is the Son of the Son of the Son of the Son of the Son of the Son of the Son",
+  "text": "Speak unto Aaron and to his sons, saying, This is the law of the sin offering: In the place where the burnt offering is killed shall the sin offering be killed before the Lord: it is most holy."
+ },
+ {
+  "book": "leviticus",
+  "chapter": 11,
+  "verse": 40,
+  "reasons": [
+   "repeated \"the carcass of it\""
+  ],
+  "heard": "And he that eateth of the carcass of it shall wash his clothes and be unclean until the even. He also that beareth the carcass of it shall wash his clothes and be unclean until the even.",
+  "text": "And he that eateth of the carcase of it shall wash his clothes, and be unclean until the even: he also that beareth the carcase of it shall wash his clothes, and be unclean until the even."
+ },
+ {
+  "book": "leviticus",
+  "chapter": 13,
+  "verse": 31,
+  "reasons": [
+   "repeated \"plague of the skell\""
+  ],
+  "heard": "And if the priest look on the plague of the skell, and behold it be not in sight deeper than the skin, and that there is no black hair in it, then the priest shall shut up him that hath the plague of the skell seven days.",
+  "text": "And if the priest look on the plague of the scall, and, behold, it be not in sight deeper than the skin, and that there is no black hair in it; then the priest shall shut up him that hath the plague of the scall seven days:"
+ },
+ {
+  "book": "leviticus",
+  "chapter": 18,
+  "verse": 5,
+  "reasons": [
+   "repeated \"the lord\""
+  ],
+  "heard": "ye shall therefore keep my statutes and my judgments, which if a man do, he shall live in them. I am the Lord. The Lord is the Lord of all the great. The Lord is the Lord of all the great. The Lord is the Lord of all the great. The Lord is the Lord of all the great. The Lord is the Lord of all the great. The Lord is the Lord of all the great. The Lord is the Lord of all the great. The Lord is the Lord of all the great. The Lord is the Lord of all the great. The Lord is the Lord of all the great. The Lord is the Lord of all the great. The Lord is the Lord of all the great. The Lord is the Lord of all the great. The Lord is the Lord of all the great. The Lord is the Lord of all the great.",
+  "text": "Ye shall therefore keep my statutes, and my judgments: which if a man do, he shall live in them: I am the Lord."
+ },
+ {
+  "book": "leviticus",
+  "chapter": 20,
+  "verse": 10,
+  "reasons": [
+   "repeated \"that comitteth adultery with\""
+  ],
+  "heard": "and the man that comitteth adultery with another man's wife, even he that comitteth adultery with his neighbor's wife, the adulterer and the adulteress shall surely be put to death.",
+  "text": "And the man that committeth adultery with another man\u2019s wife, even he that committeth adultery with his neighbour\u2019s wife, the adulterer and the adulteress shall surely be put to death."
+ },
+ {
+  "book": "leviticus",
+  "chapter": 27,
+  "verse": 22,
+  "reasons": [
+   "repeated \"he shall be brought\""
+  ],
+  "heard": "And if a man sanctify unto the Lord a field which he hath bought, which is not of the fields of his possession, and if he shall be brought to the field of his possession, he shall be brought to the field of his possession.",
+  "text": "And if a man sanctify unto the Lord a field which he hath bought, which is not of the fields of his possession;"
+ },
+ {
+  "book": "numbers",
+  "chapter": 4,
+  "verse": 48,
+  "reasons": [
+   "wording differs (3 words)"
+  ],
+  "heard": "Even those that were numbered of them were 8,504 score.",
+  "text": "Even those that were numbered of them, were eight thousand and five hundred and fourscore."
+ },
+ {
+  "book": "numbers",
+  "chapter": 16,
+  "verse": 17,
+  "reasons": [
+   "repeated \"every man his censor\""
+  ],
+  "heard": "and take every man his censor, and put incense in them, and bring ye before the Lord every man his censor, two hundred and fifty censors, thou also, and Aaron, each of you his censor.",
+  "text": "And take every man his censer, and put incense in them, and bring ye before the Lord every man his censer, two hundred and fifty censers; thou also, and Aaron, each of you his censer."
+ },
+ {
+  "book": "numbers",
+  "chapter": 18,
+  "verse": 7,
+  "reasons": [
+   "repeated \"your priest s office\""
+  ],
+  "heard": "Therefore, thou and thy sons with thee shall keep your priest\u00eds office for every thing of the altar, and within the veil, and ye shall serve. I have given your priest\u00eds office unto you as a service of gift, and the stranger that cometh nigh shall be put to death.",
+  "text": "Therefore thou and thy sons with thee shall keep your priest\u2019s office for every thing of the altar, and within the vail; and ye shall serve: I have given your priest\u2019s office unto you as a service of gift: and the stranger that cometh nigh shall be put to death."
+ },
+ {
+  "book": "numbers",
+  "chapter": 24,
+  "verse": 12,
+  "reasons": [
+   "repeated \"and i am not\""
+  ],
+  "heard": "And Balaam said unto Balak, Spake I not also to thy messengers which thou sentest unto me, saying, And I am not a man of the Lord, and I am not a man of the Lord. And I am not a man of the Lord. And I am not a man of the Lord. And I am not a man of the Lord. And I am not a man of the Lord. And I am not a man of the Lord. And I am not a man of the Lord. And I am not a man of the Lord. And I am not a man of the Lord. And I am not a man of the Lord. And I am not a man of the Lord. And I am not a man of the Lord. And I am not a man of the Lord. And I am not a man of the Lord. And I am not a man of the Lord.",
+  "text": "And Balaam said unto Balak, Spake I not also to thy messengers which thou sentest unto me, saying,"
+ },
+ {
+  "book": "numbers",
+  "chapter": 28,
+  "verse": 14,
+  "reasons": [
+   "repeated \"part of an hen\""
+  ],
+  "heard": "and their drink offerings shall be half an hen of wine unto a bullock, and the third part of an hen unto a ram, and a fourth part of an hen unto a lamb. This is the burnt offering of every month throughout the months of the year.",
+  "text": "And their drink offerings shall be half an hin of wine unto a bullock, and the third part of an hin unto a ram, and a fourth part of an hin unto a lamb: this is the burnt offering of every month throughout the months of the year."
+ },
+ {
+  "book": "deuteronomy",
+  "chapter": 15,
+  "verse": 19,
+  "reasons": [
+   "repeated \"the first ling of\""
+  ],
+  "heard": "All the first-ling males that come of thy herd and of thy flock, thou shalt sanctify unto the Lord thy God. Thou shalt do no work with the first-ling of thy bullock, nor shear the first-ling of thy sheep.",
+  "text": "All the firstling males that come of thy herd and of thy flock thou shalt sanctify unto the Lord thy God: thou shalt do no work with the firstling of thy bullock, nor shear the firstling of thy sheep."
+ },
+ {
+  "book": "joshua",
+  "chapter": 3,
+  "verse": 15,
+  "reasons": [
+   "repeated \"that bear the ark\""
+  ],
+  "heard": "And as they that bear the ark were come unto Jordan, and the feet of the priests that bear the ark were dipped in the brim of the water, for Jordan overfloweth all his banks all the time of harvest.",
+  "text": "And as they that bare the ark were come unto Jordan, and the feet of the priests that bare the ark were dipped in the brim of the water, (for Jordan overfloweth all his banks all the time of harvest,)"
+ },
+ {
+  "book": "joshua",
+  "chapter": 7,
+  "verse": 17,
+  "reasons": [
+   "repeated \"family of the zarheits\""
+  ],
+  "heard": "and he brought the family of Judah, and he took the family of the Zarheits, and he brought the family of the Zarheits man by man, and Zabdi was taken.",
+  "text": "And he brought the family of Judah; and he took the family of the Zarhites: and he brought the family of the Zarhites man by man; and Zabdi was taken:"
+ },
+ {
+  "book": "joshua",
+  "chapter": 19,
+  "verse": 32,
+  "reasons": [
+   "repeated \"the children of naftali\""
+  ],
+  "heard": "The sixth lot came out to the children of Naftali, even for the children of Naftali, according to their families.",
+  "text": "The sixth lot came out to the children of Naphtali, even for the children of Naphtali according to their families."
+ },
+ {
+  "book": "judges",
+  "chapter": 1,
+  "verse": 20,
+  "reasons": [
+   "repeated \"thence\""
+  ],
+  "heard": "And they gave Hebron unto Caleb, as Moses said, and he expelled thence, thence the three sons of Anak.",
+  "text": "And they gave Hebron unto Caleb, as Moses said: and he expelled thence the three sons of Anak."
+ },
+ {
+  "book": "judges",
+  "chapter": 2,
+  "verse": 18,
+  "reasons": [
+   "repeated \"a man who was\""
+  ],
+  "heard": "And when the Lord raised them up judges, then the Lord was with the judge, and delivered them out of the hand of their enemies all the days of the judge. For it repented the Lord, because of their groanings by reason of them that oppressed them and vexed them. The Lord was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who was a man who",
+  "text": "And when the Lord raised them up judges, then the Lord was with the judge, and delivered them out of the hand of their enemies all the days of the judge: for it repented the Lord because of their groanings by reason of them that oppressed them and vexed them."
+ },
+ {
+  "book": "judges",
+  "chapter": 5,
+  "verse": 22,
+  "reasons": [
+   "repeated \"the prancings\""
+  ],
+  "heard": "Then were the horse-hoofs broken by the means of the prancings, the prancings of their mighty ones.",
+  "text": "Then were the horsehoofs broken by the means of the pransings, the pransings of their mighty ones."
+ },
+ {
+  "book": "judges",
+  "chapter": 5,
+  "verse": 30,
+  "reasons": [
+   "repeated \"a prey of diverse colors\""
+  ],
+  "heard": "Have they not sped? Have they not divided the prey? To every man a damsel or two? To Sisera a prey of diverse colors? A prey of diverse colors of needlework? Of diverse colors of needlework on both sides? Meet for the necks of them that take the spoil.",
+  "text": "Have they not sped? have they not divided the prey; to every man a damsel or two; to Sisera a prey of divers colours, a prey of divers colours of needlework, of divers colours of needlework on both sides, meet for the necks of them that take the spoil?"
+ },
+ {
+  "book": "judges",
+  "chapter": 7,
+  "verse": 24,
+  "reasons": [
+   "repeated \"waters unto beth bara\""
+  ],
+  "heard": "And Gideon sent messengers throughout all Mount Ephraim, saying, Come down against the Midianites, and take before them the waters unto Beth-Bara and Jordan. Then all the men of Ephraim gathered themselves together, and took the waters unto Beth-Bara and Jordan.",
+  "text": "And Gideon sent messengers throughout all mount Ephraim, saying, Come down against the Midianites, and take before them the waters unto Beth-barah and Jordan. Then all the men of Ephraim gathered themselves together, and took the waters unto Beth-barah and Jordan."
+ },
+ {
+  "book": "judges",
+  "chapter": 14,
+  "verse": 8,
+  "reasons": [
+   "repeated \"the carcass of the\""
+  ],
+  "heard": "And after a time he returned to take her, and he turned aside to see the carcass of the lion. And behold, there was a swarm of bees and honey in the carcass of the lion.",
+  "text": "And after a time he returned to take her, and he turned aside to see the carcase of the lion: and, behold, there was a swarm of bees and honey in the carcase of the lion."
+ },
+ {
+  "book": "judges",
+  "chapter": 20,
+  "verse": 10,
+  "reasons": [
+   "repeated \"bible says the\""
+  ],
+  "heard": "And we will take ten men of a hundred throughout all the tribes of Israel, and a hundred of a thousand, and a thousand out of ten thousand to fetch victual for the people, that they may do when they come to Gibeah of Benjamin according to all the folly that they have wrought in Israel. The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says, The Bible says,",
+  "text": "And we will take ten men of an hundred throughout all the tribes of Israel, and an hundred of a thousand, and a thousand out of ten thousand, to fetch victual for the people, that they may do, when they come to Gibeah of Benjamin, according to all the folly that they have wrought in Israel."
+ },
+ {
+  "book": "judges",
+  "chapter": 20,
+  "verse": 37,
+  "reasons": [
+   "repeated \"and the liars in\""
+  ],
+  "heard": "and the liars in wait hasted and rushed upon Gibeah, and the liars in wait drew themselves along and smote all the city with the edge of the sword.",
+  "text": "And the liers in wait hasted, and rushed upon Gibeah; and the liers in wait drew themselves along, and smote all the city with the edge of the sword."
+ },
+ {
+  "book": "ruth",
+  "chapter": 1,
+  "verse": 19,
+  "reasons": [
+   "repeated \"and they said is this naomi\""
+  ],
+  "heard": "So they too went, until they came to Bethlehem. And it came to pass, when they were come to Bethlehem, that all the city was moved about them. And they said, Is this Naomi? And they said, Is this Naomi?",
+  "text": "So they two went until they came to Bethlehem. And it came to pass, when they were come to Bethlehem, that all the city was moved about them, and they said, Is this Naomi?"
+ },
+ {
+  "book": "ruth",
+  "chapter": 4,
+  "verse": 18,
+  "reasons": [
+   "repeated \"feres\""
+  ],
+  "heard": "Now these are the generations of Feres. Feres begat Hezron.",
+  "text": "Now these are the generations of Pharez: Pharez begat Hezron,"
+ },
+ {
+  "book": "1samuel",
+  "chapter": 14,
+  "verse": 13,
+  "reasons": [
+   "repeated \"and his armour bearer\""
+  ],
+  "heard": "and Jonathan climbed up upon his hands and upon his feet, and his armour-bearer after him. And they fell before Jonathan, and his armour-bearer slew after him.",
+  "text": "And Jonathan climbed up upon his hands and upon his feet, and his armourbearer after him: and they fell before Jonathan; and his armourbearer slew after him."
+ },
+ {
+  "book": "1samuel",
+  "chapter": 19,
+  "verse": 23,
+  "reasons": [
+   "repeated \"to nayoth in rama\""
+  ],
+  "heard": "and he went fither to Nayoth in Rama, and the Spirit of God was upon him also, and he went on, and prophesied, until he came to Nayoth in Rama.",
+  "text": "And he went thither to Naioth in Ramah: and the Spirit of God was upon him also, and he went on, and prophesied, until he came to Naioth in Ramah."
+ },
+ {
+  "book": "1samuel",
+  "chapter": 23,
+  "verse": 25,
+  "reasons": [
+   "repeated \"the wilderness of mahon\""
+  ],
+  "heard": "Saul also and his men went to seek him, and they told David, Wherefore he came down into a rock, and abode in the wilderness of Mahon. And when Saul heard that, he pursued after David in the wilderness of Mahon.",
+  "text": "Saul also and his men went to seek him. And they told David: wherefore he came down into a rock, and abode in the wilderness of Maon. And when Saul heard that, he pursued after David in the wilderness of Maon."
+ },
+ {
+  "book": "1samuel",
+  "chapter": 25,
+  "verse": 10,
+  "reasons": [
+   "skipped \"now a\""
+  ],
+  "heard": "And Nabal answered David's servants and said, Who is David? And who is the son of Jesse? There be many servants nowadays that break away every man from his master.",
+  "text": "And Nabal answered David\u2019s servants, and said, Who is David? and who is the son of Jesse? there be many servants now a days that break away every man from his master."
+ },
+ {
+  "book": "2samuel",
+  "chapter": 7,
+  "verse": 16,
+  "reasons": [
+   "repeated \"shall be established forever\""
+  ],
+  "heard": "and thine house and thy kingdom shall be established forever before thee. Thy throne shall be established forever.",
+  "text": "And thine house and thy kingdom shall be established for ever before thee: thy throne shall be established for ever."
+ },
+ {
+  "book": "2samuel",
+  "chapter": 14,
+  "verse": 12,
+  "reasons": [
+   "repeated \"king of\""
+  ],
+  "heard": "Then the woman said, Let thine handmaid I pray thee speak one word unto my Lord the king. And he said, Sayon. The Lord is the King of the King of the King. The Lord is the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of the King of",
+  "text": "Then the woman said, Let thine handmaid, I pray thee, speak one word unto my lord the king. And he said, Say on."
+ },
+ {
+  "book": "2samuel",
+  "chapter": 20,
+  "verse": 16,
+  "reasons": [
+   "repeated \"here\""
+  ],
+  "heard": "Then cried a wise woman out of the city, Here, here, say I pray you unto Joab, Come near hither that I may speak with thee.",
+  "text": "Then cried a wise woman out of the city, Hear, hear; say, I pray you, unto Joab, Come near hither, that I may speak with thee."
+ },
+ {
+  "book": "2samuel",
+  "chapter": 22,
+  "verse": 26,
+  "reasons": [
+   "repeated \"thou wilt show thyself\""
+  ],
+  "heard": "With the merciful, Thou wilt show Thyself merciful, and with the upright man, Thou wilt show Thyself upright.",
+  "text": "With the merciful thou wilt shew thyself merciful, and with the upright man thou wilt shew thyself upright."
+ },
+ {
+  "book": "2samuel",
+  "chapter": 22,
+  "verse": 27,
+  "reasons": [
+   "repeated \"thou wilt show thyself\""
+  ],
+  "heard": "With the pure, Thou wilt show Thyself pure, and with the fraward, Thou wilt show Thyself unsavory.",
+  "text": "With the pure thou wilt shew thyself pure; and with the froward thou wilt shew thyself unsavoury."
+ },
+ {
+  "book": "2samuel",
+  "chapter": 23,
+  "verse": 31,
+  "reasons": [
+   "wording differs (3 words)"
+  ],
+  "heard": "Abhi al-Bun, the Arbathite, Asmaveth, the Barhumite.",
+  "text": "Abi-albon the Arbathite, Azmaveth the Barhumite,"
+ },
+ {
+  "book": "1kings",
+  "chapter": 5,
+  "verse": 15,
+  "reasons": [
+   "wording differs (3 words)"
+  ],
+  "heard": "and Solomon had 3-score and 10,000 that bear burdens, and 4-score thousand hewers in the mountains.",
+  "text": "And Solomon had threescore and ten thousand that bare burdens, and fourscore thousand hewers in the mountains;"
+ },
+ {
+  "book": "1kings",
+  "chapter": 7,
+  "verse": 16,
+  "reasons": [
+   "repeated \"chapator was five cubits\""
+  ],
+  "heard": "and he made two chapators of molten brass to set upon the tops of the pillars. The height of the one chapator was five cubits, and the height of the other chapator was five cubits.",
+  "text": "And he made two chapiters of molten brass, to set upon the tops of the pillars: the height of the one chapiter was five cubits, and the height of the other chapiter was five cubits:"
+ },
+ {
+  "book": "1kings",
+  "chapter": 7,
+  "verse": 34,
+  "reasons": [
+   "wording differs (4 words)"
+  ],
+  "heard": "and there were four under-setters to the four corners of one base, and the under-setters were of the very base itself.",
+  "text": "And there were four undersetters to the four corners of one base: and the undersetters were of the very base itself."
+ },
+ {
+  "book": "1kings",
+  "chapter": 7,
+  "verse": 41,
+  "reasons": [
+   "repeated \"bowls of the chapaters\""
+  ],
+  "heard": "the two pillars, and the two bowls of the chapaters that were on the top of the two pillars, and the two networks to cover the two bowls of the chapaters which were upon the top of the pillars.",
+  "text": "The two pillars, and the two bowls of the chapiters that were on the top of the two pillars; and the two networks, to cover the two bowls of the chapiters which were upon the top of the pillars;"
+ },
+ {
+  "book": "1kings",
+  "chapter": 16,
+  "verse": 29,
+  "reasons": [
+   "repeated \"the son of amri\""
+  ],
+  "heard": "And in the thirty-and-eighth year of Asa king of Judah, began Ahab the son of Amri to reign over Israel. And Ahab the son of Amri reigned over Israel in Samaria twenty and two years.",
+  "text": "And in the thirty and eighth year of Asa king of Judah began Ahab the son of Omri to reign over Israel: and Ahab the son of Omri reigned over Israel in Samaria twenty and two years."
+ }
+]
