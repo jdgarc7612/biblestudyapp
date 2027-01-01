@@ -9,6 +9,7 @@ import { loadQuickCheck, type QuickCheckChapter } from "../../data/study/quick-c
 import { buildQuickCheck } from "../../lib/quick-check";
 import type { ThemeColors } from "../../lib/reading-prefs";
 import { useAppStore } from "../../store/useAppStore";
+import { ScriptureText } from "./scripture-text";
 
 const BLUE = "#4A6FA5";
 const GREEN = "#3F8F5A";
@@ -287,9 +288,12 @@ export function ChapterQuickCheck({
           <Text className="text-xs font-semibold" style={{ color: picked === q.answer ? GREEN : RED }}>
             {picked === q.answer ? "Right" : "Not quite"}
           </Text>
-          <Text style={[{ fontFamily: serifFont, fontSize: 16, lineHeight: 24 }, text]} className={`mt-0.5 ${textClass}`}>
-            {q.why}
-          </Text>
+          <ScriptureText
+            text={q.why}
+            here={{ bookId, chapter }}
+            style={[{ fontFamily: serifFont, fontSize: 16, lineHeight: 24 }, text]}
+            className={`mt-0.5 ${textClass}`}
+          />
         </View>
       ) : null}
 
