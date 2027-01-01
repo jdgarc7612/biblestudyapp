@@ -59,18 +59,8 @@ export function ScriptureText({
   const translation = useAppStore((s) => s.translation);
   const openOnScreen = useContext(OpenPassageContext);
   const [target, setTarget] = useState<FoundReference | null>(null);
-  const [, setLoaded] = useState(0);
-  const [failed, setFailed] = useState(false);
   const refs = findReferencesIn(text, here);
-
-  const show = (ref: FoundReference) => {
-    setFailed(false);
-    setTarget(ref);
-    loadBook(translation, ref.book.id).then(
-      () => setLoaded((n) => n + 1),
-      () => setFailed(true),
-    );
-  };
+  const show = setTarget;
 
   const pieces: ReactNode[] = [];
   let cursor = 0;
@@ -79,6 +69,10 @@ export function ScriptureText({
     pieces.push(
       <Text
         key={`r${i}`}
+        onPressIn={() => {
+          // Start fetching the book on touch, so the verse is usually there when the popup opens.
+          loadBook(translation, ref.book.id).catch(() => {});
+        }}
         onPress={() => show(ref)}
         accessibilityRole="link"
         accessibilityHint={`Shows ${referenceLabel(ref)}`}
@@ -100,7 +94,6 @@ export function ScriptureText({
         <VersePopup
           target={target}
           translation={translation}
-          failed={failed}
           onClose={() => setTarget(null)}
           onOpenChapter={(ref) => {
             if (!openOnScreen?.(ref)) openReferenceInRead(ref);
