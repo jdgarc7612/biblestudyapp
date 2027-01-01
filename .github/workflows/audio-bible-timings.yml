@@ -20,7 +20,7 @@ jobs:
     env:
       BUCKET: omeora-audio
       TR: ${{ inputs.translation || 'bsb' }}
-      PUBLIC: https://pub-3949372ba9834f148e30c24d3d6079ab.r2.dev
+      PUBLIC: https://audio.omeora.com
       AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
