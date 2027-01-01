@@ -1,9 +1,8 @@
 /**
- * Where the audio Bible MP3s are served from (Cloudflare R2 bucket omeora-audio, files at
- * <bsb|web>/<book>/<book>-<chapter, 3 digits>.mp3). This is R2's development address, which Cloudflare
- * rate-limits: move it to audio.omeora.com before the store release.
+ * Where the audio Bible MP3s are served from: Cloudflare R2 bucket omeora-audio at its own domain,
+ * files at <bsb|web>/<book>/<book>-<chapter, 3 digits>.mp3.
  */
-export const AUDIO_BASE = "https://pub-3949372ba9834f148e30c24d3d6079ab.r2.dev";
+export const AUDIO_BASE = "https://audio.omeora.com";
 
 /** The recordings: the BSB and the WEB. Any other translation plays the BSB. */
 export type AudioVersion = "bsb" | "web";
