@@ -127,7 +127,9 @@ function HomeContent({ dateKey }: { dateKey: string }) {
   const today = now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
   // The Duo's narrow front screen, upright: the date and nudge button share the top row, the
   // greeting sits right under the date, and the stats pill gets its own row below (Josh, Dec 31).
-  const duoStackStats = duo?.screen === "cover" && !duo.landscape && stackGreeting;
+  // The same stacking when the phone's text size is turned up, so the date doesn't squeeze
+  // beside the stats pill and break mid-word (Android emulator, largest text, Dec 30).
+  const duoStackStats = (duo?.screen === "cover" && !duo.landscape && stackGreeting) || (stackGreeting && fontScale >= 1.3);
 
   const activePlan = getPlan(activePlanId);
   const memoryNow = useMemoryReviewClock(memoryDeck);
