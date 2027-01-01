@@ -76,6 +76,7 @@ export const GOAL_PLANS: Partial<Record<HomeGoal, string[]>> = {
 
 /** Why a study is on the main card, one line under it. */
 export const PLAN_WHY: Record<string, string> = {
+  "jesus-thread-2027": "The whole Bible in 2027, a little from the Old Testament, the New and the Psalms or Proverbs each day, with the episode one tap away.",
   "meet-jesus-john": "Seven key scenes from John, so you see who Jesus is and how the Gospel fits together.",
   "first-steps": "Made for new believers: the basics of following Jesus in one week. Any question you have, Ask Ora is right below.",
   "psalms-of-comfort": "Each psalm comes with questions to pray through, so reading turns into time with God, not a task to check off.",

@@ -21,6 +21,7 @@ const COVERS: Record<string, number> = {
   "forgiven-forgiving": require("../assets/study-covers/forgiven-forgiving.jpg"),
   "who-god-says": require("../assets/study-covers/who-god-says.jpg"),
   "big-questions": require("../assets/study-covers/big-questions.jpg"),
+  "jesus-thread-2027": require("../assets/study-covers/jesus-thread-2027.jpg"),
 };
 
 /** What each cover shows, for screen readers. */
@@ -39,6 +40,7 @@ const COVER_LABELS: Record<string, string> = {
   "forgiven-forgiving": "A house with a lit window at dusk",
   "who-god-says": "Stars over desert dunes",
   "big-questions": "A traveler with a lamp where a path divides at dusk",
+  "jesus-thread-2027": "A scarlet cord hanging from a window in an old city wall at dawn",
 };
 
 export function planCover(id: string): number | null {
