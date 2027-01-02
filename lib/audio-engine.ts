@@ -6,6 +6,8 @@
  * build uses audio-engine.native.ts (expo-audio).
  */
 
+import { AUDIO_BASE, AUDIO_FALLBACK_BASE } from "../constants/audio";
+
 export interface EngineHandlers {
   /** Current position in seconds, a few times a second while playing. */
   onTime: (seconds: number) => void;
@@ -26,6 +28,32 @@ let handlers: EngineHandlers | null = null;
 let audio: HTMLAudioElement | null = null;
 let pendingSeek: number | null = null;
 let rate = 1;
+/** The chapter asked for, so a failed load can be tried once more from the fallback address. */
+let current: { url: string; startAt: number; triedFallback: boolean } | null = null;
+/** Set for the rest of the visit once audio.omeora.com fails, so later chapters go straight there. */
+let useFallback = false;
+
+function resolve(url: string): string {
+  return useFallback && url.startsWith(AUDIO_BASE) ? AUDIO_FALLBACK_BASE + url.slice(AUDIO_BASE.length) : url;
+}
+
+/** A load failed: try the fallback address once, then tell the player. */
+function failed(a: HTMLAudioElement) {
+  const c = current;
+  if (c && !c.triedFallback && c.url.startsWith(AUDIO_BASE)) {
+    c.triedFallback = true;
+    useFallback = true;
+    const at = a.currentTime > 0 ? a.currentTime : c.startAt;
+    pendingSeek = at > 0 ? at : null;
+    a.src = resolve(c.url);
+    a.playbackRate = rate;
+    play();
+    return;
+  }
+  handlers?.onLoading(false);
+  handlers?.onPlaying(false);
+  handlers?.onError();
+}
 
 function element(): HTMLAudioElement | null {
   if (audio) return audio;
@@ -50,10 +78,7 @@ function element(): HTMLAudioElement | null {
     }
   });
   a.addEventListener("ended", () => handlers?.onEnded());
-  a.addEventListener("error", () => {
-    handlers?.onLoading(false);
-    handlers?.onError();
-  });
+  a.addEventListener("error", () => failed(a));
   audio = a;
   setUpMediaSession();
   return a;
@@ -85,7 +110,8 @@ export function load(url: string, startAt: number, info: TrackInfo) {
   if (!a) return;
   handlers?.onLoading(true);
   pendingSeek = startAt > 0 ? startAt : null;
-  a.src = url;
+  current = { url, startAt, triedFallback: useFallback };
+  a.src = resolve(url);
   a.defaultPlaybackRate = rate;
   a.playbackRate = rate;
   const session = typeof navigator !== "undefined" ? navigator.mediaSession : undefined;
@@ -106,9 +132,13 @@ export function play() {
   a.play().catch((err: { name?: string }) => {
     // A pause or a new chapter cuts a pending play short; that isn't a failure.
     if (err?.name === "AbortError") return;
-    handlers?.onLoading(false);
-    handlers?.onPlaying(false);
-    if (err?.name !== "NotAllowedError") handlers?.onError();
+    if (err?.name === "NotAllowedError") {
+      handlers?.onLoading(false);
+      handlers?.onPlaying(false);
+      return;
+    }
+    // A load error also fires the element's "error" event; handle it once, there, if it has one.
+    if (!a.error) failed(a);
   });
 }
 
@@ -143,6 +173,7 @@ export function stop() {
   if (!a) return;
   a.pause();
   pendingSeek = null;
+  current = null;
   a.removeAttribute("src");
   a.load();
   const session = typeof navigator !== "undefined" ? navigator.mediaSession : undefined;
