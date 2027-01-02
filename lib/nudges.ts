@@ -14,6 +14,9 @@ import { isLiveItStepId } from "./nudge-reminders";
  * open: saved, not looked back on yet. not_yet: looked back on, still to do.
  * acted: they did it. let_go: they let it go (it stays, quietly, in the look back).
  */
+/** What a nudge is for, in one line. Home's Save a nudge card and Grow's Nudges card share it so they read as one feature. */
+export const NUDGE_PURPOSE = "Save what you feel prompted to do (or not do), and come back to it when you’re ready.";
+
 export type StepStatus = "open" | "not_yet" | "acted" | "let_go";
 
 export interface WalkStep {

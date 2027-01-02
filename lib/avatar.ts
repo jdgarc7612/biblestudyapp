@@ -93,11 +93,3 @@ export async function removeAvatar(oldPath: string): Promise<string> {
   await refreshSocial();
   return "ok";
 }
-
-/** Deletes every photo in your folder, before your account goes. Best effort. */
-export async function removeAllMyPhotos(userId: string): Promise<void> {
-  const supabase = getSupabase();
-  if (!supabase) return;
-  const { data } = await supabase.storage.from(BUCKET).list(userId);
-  if (data?.length) await supabase.storage.from(BUCKET).remove(data.map((f) => `${userId}/${f.name}`));
-}

@@ -27,3 +27,11 @@ export const serifTitle = Platform.select({
   android: { fontFamily: "Literata_600SemiBold" },
   default: { fontFamily: "Literata, Georgia, serif", fontWeight: "600" as const },
 });
+
+/**
+ * iPhone app only: a smaller run inside a paragraph (a verse number, a reference, a time) keeps the
+ * paragraph's line height. A text-xs class brings its own 16pt line height, and iOS takes a whole
+ * paragraph's line spacing from its first run, so a verse number at the start squeezed every line
+ * of the passage. The web lays out inline text by itself, so it gets nothing.
+ */
+export const nativeLineHeight = (lineHeight: number) => (Platform.OS === "web" ? undefined : { lineHeight });

@@ -11,6 +11,7 @@ import { MemoryPanel } from "../../../components/study/memory-panel";
 import { nextCheckIn } from "../../../lib/journal";
 import { dueStep } from "../../../lib/nudges";
 import { reviewNudgeCount } from "../../../lib/memory";
+import { useEffectiveStudyProgress } from "../../../lib/couple-study";
 import { useAppStore } from "../../../store/useAppStore";
 import { BackButton } from "../../../components/back-button";
 import { serifTitle } from "../../../constants/fonts";
@@ -48,8 +49,7 @@ export default function GrowScreen() {
     router.setParams({ section: next });
   };
 
-  const activePlanId = useAppStore((s) => s.activePlanId);
-  const planProgress = useAppStore((s) => s.planProgress);
+  const { activePlanId, progress: planProgress } = useEffectiveStudyProgress();
   const prayers = useAppStore((s) => s.prayerRequests);
   const walkSteps = useAppStore((s) => s.walkSteps);
   const liveItSteps = useAppStore((s) => s.liveItSteps);
@@ -121,6 +121,11 @@ export default function GrowScreen() {
                 <Text
                   className={`text-[13px] font-semibold ${on ? "text-gray-900 dark:text-white" : "text-gray-500 dark:text-[#C9CED6]"}`}
                   numberOfLines={1}
+                  // Four tabs share one row: with the largest text they'd cut to "Studi…", so they
+                  // grow a little with the text size and then shrink to fit.
+                  maxFontSizeMultiplier={1.3}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.8}
                 >
                   {label}
                 </Text>

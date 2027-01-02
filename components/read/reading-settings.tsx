@@ -1,4 +1,4 @@
-import { ActivityIndicator, Pressable, ScrollView, Switch, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, Switch, Text, useWindowDimensions, View } from "react-native";
 import { Modal } from "../duo-modal";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
@@ -19,12 +19,17 @@ export function ReadingSettingsSheet({
   visible,
   onClose,
   dark,
+  scope = "reader",
 }: {
   visible: boolean;
   onClose: () => void;
   dark: boolean;
+  scope?: "reader" | "study";
 }) {
   const router = useRouter();
+  const { width, fontScale } = useWindowDimensions();
+  const study = scope === "study";
+  const stackFonts = width < 360 || fontScale >= 1.25;
   const textSize = useAppStore((state) => state.readerTextSize);
   const setTextSize = useAppStore((state) => state.setReaderTextSize);
   const readingTheme = useAppStore((state) => state.readingTheme);
@@ -41,17 +46,23 @@ export function ReadingSettingsSheet({
   const setQuickCheck = useAppStore((state) => state.setChapterQuickCheck);
 
   const size = TEXT_SIZES[textSize] ?? TEXT_SIZES[2];
-  const colors = readingThemeColors(readingTheme, owned, dark);
+  const colors = study ? null : readingThemeColors(readingTheme, owned, dark);
   const smaller = textSize > 0;
   const larger = textSize < TEXT_SIZES.length - 1;
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable className="flex-1 justify-end" style={{ backgroundColor: "#00000066" }} onPress={onClose}>
-        <Pressable className="bg-white dark:bg-gray-900 rounded-t-3xl pt-5" style={{ maxHeight: "92%" }}>
+      <Pressable accessible={false} className="flex-1 justify-end" style={{ backgroundColor: "#00000066" }} onPress={onClose}>
+        <Pressable className="bg-white dark:bg-gray-900 rounded-t-3xl pt-5" style={{ maxHeight: "92%" }} accessible={false} accessibilityViewIsModal>
           <View className="self-center w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700 mb-5" />
           <ScrollView contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 36 }} showsVerticalScrollIndicator={false}>
-          <Text className="text-lg font-bold text-gray-900 dark:text-white mb-4">Reader settings</Text>
+          <View className="flex-row items-center mb-4" style={{ gap: 8 }}>
+            <Text accessibilityRole="header" className="flex-1 text-lg font-bold text-gray-900 dark:text-white">{study ? "Study reading settings" : "Reader settings"}</Text>
+            <Pressable onPress={onClose} accessibilityRole="button" accessibilityLabel="Close reading settings" className="min-w-[44px] min-h-[44px] items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800 active:opacity-70">
+              <Ionicons name="close" size={22} color={BLUE} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />
+            </Pressable>
+          </View>
+          {study && <Text className="text-sm leading-5 text-gray-600 dark:text-gray-300 mb-4">Your text size and font are shared with the Bible reader and guided studies. Your device’s accessibility text size still applies.</Text>}
 
           {/* Live preview in the chosen size and theme. */}
           <View
@@ -59,11 +70,11 @@ export function ReadingSettingsSheet({
             style={colors ? { backgroundColor: colors.background } : undefined}
           >
             <Text
-              numberOfLines={3}
+              numberOfLines={study || fontScale >= 1.25 ? undefined : 3}
               style={{ fontFamily: readingFont.fontFamily, fontSize: size.fontSize, lineHeight: size.lineHeight, ...(colors ? { color: colors.text } : null) }}
               className={colors ? "" : "text-gray-900 dark:text-gray-100"}
             >
-              <Text style={{ fontSize: Math.round(size.fontSize * 0.67), fontWeight: "700", color: colors?.accent ?? EARTH }}>
+              <Text style={{ fontSize: Math.round(size.fontSize * 0.67), lineHeight: size.lineHeight, fontWeight: "700", color: colors?.accent ?? EARTH }}>
                 1{" "}
               </Text>
               {boldStart
@@ -93,20 +104,22 @@ export function ReadingSettingsSheet({
               hitSlop={6}
               accessibilityRole="button"
               accessibilityLabel="Smaller text"
-              className="w-11 h-11 items-center justify-center active:opacity-60"
+              accessibilityState={{ disabled: !smaller }}
+              className="min-w-[44px] min-h-[44px] items-center justify-center active:opacity-60"
               style={{ opacity: smaller ? 1 : 0.3 }}
             >
-              <Text style={{ fontFamily: serifFont, fontSize: 15 }} className="text-gray-700 dark:text-gray-200">A</Text>
+              <Text allowFontScaling={false} style={{ fontFamily: serifFont, fontSize: 15 }} className="text-gray-700 dark:text-gray-200">A</Text>
             </Pressable>
-            <View className="flex-1 flex-row items-center justify-between px-2">
+            <View accessibilityRole="radiogroup" accessibilityLabel="Text size" className="flex-1 flex-row items-center justify-between px-2" style={{ minWidth: 0 }}>
               {TEXT_SIZES.map((s, i) => (
                 <Pressable
                   key={s.label}
                   onPress={() => setTextSize(i)}
                   hitSlop={8}
-                  accessibilityRole="button"
+                  accessibilityRole="radio"
                   accessibilityLabel={`${s.label} text`}
-                  accessibilityState={{ selected: i === textSize }}
+                  accessibilityState={{ checked: i === textSize }}
+                  aria-checked={i === textSize}
                   className="items-center justify-center"
                   style={{ width: 28, height: 28 }}
                 >
@@ -127,28 +140,30 @@ export function ReadingSettingsSheet({
               hitSlop={6}
               accessibilityRole="button"
               accessibilityLabel="Larger text"
-              className="w-11 h-11 items-center justify-center active:opacity-60"
+              accessibilityState={{ disabled: !larger }}
+              className="min-w-[44px] min-h-[44px] items-center justify-center active:opacity-60"
               style={{ opacity: larger ? 1 : 0.3 }}
             >
-              <Text style={{ fontFamily: serifFont, fontSize: 24 }} className="text-gray-700 dark:text-gray-200">A</Text>
+              <Text allowFontScaling={false} style={{ fontFamily: serifFont, fontSize: 24 }} className="text-gray-700 dark:text-gray-200">A</Text>
             </Pressable>
           </View>
 
           <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mb-2">
             Font
           </Text>
-          <View className="flex-row flex-wrap mb-5" style={{ gap: 8 }}>
+          <View accessibilityRole="radiogroup" accessibilityLabel="Font" className="flex-row flex-wrap mb-5" style={{ gap: 8 }}>
             {READING_FONTS.map((font) => {
               const active = font.id === readerFont;
               return (
                 <Pressable
                   key={font.id}
                   onPress={() => setReaderFont(font.id)}
-                  accessibilityRole="button"
+                  accessibilityRole="radio"
                   accessibilityLabel={`${font.name} font, ${font.note}`}
-                  accessibilityState={{ selected: active }}
-                  className="rounded-2xl bg-gray-50 dark:bg-gray-800 px-3.5 py-2.5 active:opacity-70"
-                  style={{ flexBasis: "47%", flexGrow: 1, borderWidth: 1.5, borderColor: active ? BLUE : "transparent" }}
+                  accessibilityState={{ checked: active }}
+                  aria-checked={active}
+                  className="min-h-[44px] rounded-2xl bg-gray-50 dark:bg-gray-800 px-3.5 py-2.5 active:opacity-70"
+                  style={{ flexBasis: stackFonts ? "100%" : "47%", flexGrow: 1, minWidth: 0, borderWidth: 1.5, borderColor: active ? BLUE : "transparent" }}
                 >
                   <Text className="text-[15px] font-semibold text-gray-900 dark:text-gray-100">{font.name}</Text>
                   <Text className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">{font.note}</Text>
@@ -157,6 +172,7 @@ export function ReadingSettingsSheet({
             })}
           </View>
 
+          {!study && <>
           <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mb-2">
             Appearance
           </Text>
@@ -212,16 +228,18 @@ export function ReadingSettingsSheet({
             })}
           </View>
 
+          </>}
           <Text className="text-xs font-semibold uppercase tracking-wide text-gray-400 dark:text-gray-400 mt-5 mb-1">
             Reading aids
           </Text>
           <AidRow
             title="Bold start"
-            detail="Bolds the first letters of each word to guide your eyes"
+            detail={study ? "Bolds the first letters of Scripture words to guide your eyes" : "Bolds the first letters of each word to guide your eyes"}
             value={boldStart}
             onChange={setBoldStart}
             dark={dark}
           />
+          {!study && <>
           <AidRow
             title="Quick check"
             detail="A few simple questions at the end of each chapter"
@@ -236,6 +254,7 @@ export function ReadingSettingsSheet({
             onChange={setLiveIt}
             dark={dark}
           />
+          </>}
           </ScrollView>
         </Pressable>
       </Pressable>

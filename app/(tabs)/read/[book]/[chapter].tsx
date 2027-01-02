@@ -27,6 +27,7 @@ import { ParallelChapter, otherTranslation } from "../../../../components/read/p
 import { useDuo } from "../../../../hooks/use-duo";
 import { useStableWindow } from "../../../../hooks/use-stable-window";
 import { SettingCard } from "../../../../components/read/setting-card";
+import { OpenPassageProvider } from "../../../../components/read/scripture-text";
 import { DeepDiveSheet, type DeepDiveTab } from "../../../../components/read/deep-dive-sheet";
 import { AskAIChat, type AskAIParams } from "../../../../components/ai/ask-ai-chat";
 import { hasDeepDive } from "../../../../data/study/deep-dive";
@@ -57,6 +58,7 @@ import {
   verseRangeId,
   type BookMeta,
   type TranslationId,
+  type FoundReference,
 } from "../../../../lib/bible";
 import { chapterAnswerMarks } from "../../../../lib/ai-answers";
 import { activitySummary, verseActivity, type VerseActivityItem } from "../../../../lib/verse-activity";
@@ -850,6 +852,22 @@ function ChapterReader({
     });
   };
 
+  // "Read it in context" from a verse named in Go Deeper, the Setting card or Reflect: a verse in
+  // this chapter is selected here; anything else closes the sheets and opens its chapter.
+  const openFromStudyText = (ref: FoundReference) => {
+    if (ref.book.id === bookId && ref.chapter === chapterNum && ref.verse) {
+      if (!inRow) {
+        setDeepDiveOpen(false);
+        setSheetOpen(false);
+      }
+      setSelection({ anchor: ref.verse, focus: ref.endVerse ?? ref.verse });
+      return true;
+    }
+    setDeepDiveOpen(false);
+    setSheetOpen(false);
+    return false;
+  };
+
   const toggleMemoryDeck = (keepSelection = false) => {
     if (!cardId) return;
     if (isInDeck) {
@@ -1440,6 +1458,7 @@ function ChapterReader({
     : "Listen to this chapter";
 
   return (
+    <OpenPassageProvider onOpen={openFromStudyText}>
     <SafeAreaView
       className="flex-1 bg-white dark:bg-gray-900"
       style={themeColors ? { backgroundColor: themeColors.background } : undefined}
@@ -1784,6 +1803,7 @@ function ChapterReader({
 
       {split ? null : renderStudyPanel(false)}
     </SafeAreaView>
+    </OpenPassageProvider>
   );
 }
 

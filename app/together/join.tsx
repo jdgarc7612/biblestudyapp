@@ -61,7 +61,7 @@ export default function JoinStudyScreen() {
           Study together
         </Text>
         <Text className="text-[15px] leading-6 text-gray-600 dark:text-gray-300 mt-2">
-          A friend invited you to a guided study. You&apos;ll read the same passage each day, see each other&apos;s
+          A friend invited you to a guided study. You&apos;ll read the same passages, see each other&apos;s
           progress, and can share answers and prayer requests if you want to. Your notes stay yours.
         </Text>
 

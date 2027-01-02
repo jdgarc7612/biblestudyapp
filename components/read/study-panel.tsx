@@ -20,6 +20,7 @@ import { useAppStore } from "../../store/useAppStore";
 import { WordStudy } from "./word-study";
 import { AI_PURPLE } from "../../constants/ai";
 import { WhyNote } from "../ui/why-note";
+import { ScriptureText } from "./scripture-text";
 
 const BLUE = "#4A6FA5";
 const EARTH = "#C19A6B";
@@ -513,7 +514,11 @@ function ContextNoteView({
       <Text style={{ fontFamily: serifFont }} className="text-xl leading-8 text-gray-900 dark:text-white mb-2">
         {note.title}
       </Text>
-      <Text className="text-[15px] leading-6 text-gray-600 dark:text-gray-300 mb-4">{note.setting}</Text>
+      <ScriptureText
+        text={note.setting}
+        here={{ bookId: note.book, chapter: note.chapter }}
+        className="text-[15px] leading-6 text-gray-600 dark:text-gray-300 mb-4"
+      />
       {note.words.length > 0 && (
         <View className="flex-row flex-wrap mb-4" style={{ gap: 6 }}>
           {note.words.map((w) => (

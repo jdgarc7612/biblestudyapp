@@ -9,7 +9,7 @@ import { serifFont } from "../constants/fonts";
 import { listAnswers, searchAnswers } from "../lib/ai-answers";
 import { BOOKS } from "../lib/bible";
 import { byPassage, listNotes, type NoteEntry } from "../lib/notes";
-import { listPlanAnswers, readingsLabel } from "../lib/plans";
+import { listPlanAnswers, planUnitTitle, readingsLabel } from "../lib/plans";
 import { listSaved } from "../lib/verse-marks";
 import { useAppStore } from "../store/useAppStore";
 import { BackButton } from "../components/back-button";
@@ -56,7 +56,7 @@ export default function NotesScreen() {
       start: a.reading.start ?? 1,
       end: a.reading.end ?? a.reading.start ?? 1,
       bookIndex: BOOK_INDEX.get(a.reading.book) ?? 0,
-      answer: { planId: a.plan.id, day: a.day, label: `${a.plan.title} · Day ${a.day}`, question: a.question },
+      answer: { planId: a.plan.id, day: a.day, label: `${a.plan.title} · ${planUnitTitle(a.plan)} ${a.day}`, question: a.question },
     }));
     return [...listNotes(verseNotes), ...answers].sort((x, y) => y.updatedAt - x.updatedAt);
   }, [verseNotes, planAnswers]);

@@ -52,11 +52,21 @@ test("a new reader can find every study exactly once across three categories", (
   assert.ok(library.start.some((plan) => plan.id === "first-steps"));
   assert.ok(library.scripture.some((plan) => plan.id === "romans-7-days"));
   assert.ok(library.practice.some((plan) => plan.id === "learning-to-pray"));
-  assert.deepEqual(Object.values(library).flat().map((plan) => plan.id).sort(), STUDY_PLANS.map((plan) => plan.id).sort());
+  const listed = STUDY_PLANS.filter((plan) => !plan.unlisted);
+  assert.deepEqual(Object.values(library).flat().map((plan) => plan.id).sort(), listed.map((plan) => plan.id).sort());
 });
 
-test("the full catalog contains every study regardless of discovery shelf", () => {
-  assert.deepEqual(findStudies("   ").map((plan) => plan.id), STUDY_PLANS.map((plan) => plan.id));
+test("an unlisted plan stays out of the library and search until someone has it", () => {
+  const id = "jesus-thread-2027";
+  assert.ok(getPlan(id)?.unlisted);
+  assert.ok(!Object.values(studyShelves(null, {}, {}).library).flat().some((plan) => plan.id === id));
+  assert.ok(!findStudies("jesus thread").some((plan) => plan.id === id));
+  const started = studyShelves(id, { [id]: progress(1) }, {});
+  assert.equal(started.active?.id, id);
+});
+
+test("the full catalog contains every listed study regardless of discovery shelf", () => {
+  assert.deepEqual(findStudies("   ").map((plan) => plan.id), STUDY_PLANS.filter((plan) => !plan.unlisted).map((plan) => plan.id));
 });
 
 test("catalog search matches case-insensitive title and topic words, and ignores punctuation", () => {

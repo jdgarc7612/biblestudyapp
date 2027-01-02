@@ -3,7 +3,7 @@ import { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 
 import { PrayerCategoryFilter } from "../journal/journal-ui";
-import { serifFont, serifTitle } from "../../constants/fonts";
+import { serifFont, serifTitle, nativeLineHeight } from "../../constants/fonts";
 import { formatReference, getBook, useChapter } from "../../lib/bible";
 import { listenReference, todaysListenPassage } from "../../lib/listen";
 import {
@@ -15,7 +15,7 @@ import {
   type PrayerCategory,
   type PrayerItem,
 } from "../../lib/journal";
-import { dueStep, listSteps, whenLabel, type WalkStepItem } from "../../lib/nudges";
+import { dueStep, listSteps, NUDGE_PURPOSE, whenLabel, type WalkStepItem } from "../../lib/nudges";
 import { useAppStore } from "../../store/useAppStore";
 import { PrivateNote } from "./private-note";
 import { GrowList, GrowRow, RowPill, SEPARATOR, SquareIcon, UpNextCard } from "./ui";
@@ -146,7 +146,7 @@ function FollowThroughCard({ fromReading = false }: { fromReading?: boolean }) {
           </Text>
         </View>
         <Text className="mt-2 text-[14px] leading-5 text-gray-700 dark:text-gray-300">
-          {fromReading ? "Private steps you saved while reading Scripture." : "Save what you feel prompted to do (or not do), and come back to it when you’re ready."}
+          {fromReading ? "Private steps you saved while reading Scripture." : NUDGE_PURPOSE}
         </Text>
         {fromReading ? null : <Pressable
           accessibilityRole="button"
@@ -233,7 +233,7 @@ function Ebenezer() {
   return (
     <Text style={{ fontFamily: serifFont }} className="text-[16px] leading-6 text-gray-700 dark:text-gray-200 mb-3 px-0.5">
       “{line}.”{" "}
-      <Text className="text-xs text-gray-500 dark:text-gray-400">{formatReference(getBook("1samuel")?.name ?? "", 7, 12)}</Text>
+      <Text className="text-xs text-gray-500 dark:text-gray-400" style={nativeLineHeight(24)}>{formatReference(getBook("1samuel")?.name ?? "", 7, 12)}</Text>
     </Text>
   );
 }

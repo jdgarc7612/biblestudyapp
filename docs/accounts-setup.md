@@ -98,7 +98,22 @@ This needs the Apple Developer Program ($99/year), which you'll need for the App
    **Services ID** and a **Sign in with Apple key**. Supabase's Apple page walks through
    these and makes the secret from them. That secret expires every 6 months, so put a
    reminder in your calendar.
-4. Add `apple` to `EXPO_PUBLIC_AUTH_PROVIDERS` and redeploy.
+4. Add `apple` to `EXPO_PUBLIC_AUTH_PROVIDERS` and redeploy. That switches it on for iPhones only. Add
+   `apple-web` too once step 3 is done, to show it on the website and Android.
+
+## 7. Revoking Sign in with Apple when an account is deleted
+
+Apple requires that deleting an account also revokes its Sign in with Apple. At sign-in the iPhone app
+sends Apple's one-time code to the `apple-sign-in` function, which swaps it for a refresh token and keeps
+it in `apple_sign_in_tokens` (server only). `delete-account` revokes it before deleting the account.
+
+1. In the Apple Developer site, **Keys** -> **+**. Name it "Omeora Sign in with Apple", tick **Sign in
+   with Apple**, click **Configure** and pick the Omeora App ID, then **Continue** -> **Register** ->
+   **Download**. The .p8 file downloads once only; keep it safe.
+2. In Supabase, **Edge Functions** -> **Secrets**, add `APPLE_TEAM_ID` (top right of the Apple Developer
+   site), `APPLE_KEY_ID` (shown with the key) and `APPLE_PRIVATE_KEY` (the whole text of the .p8 file,
+   BEGIN and END lines included).
+3. Deploy `apple-sign-in` with verify JWT off, and the updated `delete-account`.
 
 ## Invite-only test (family and friends)
 
@@ -140,3 +155,29 @@ Supabase project yet, so test each once you finish steps 1 to 4:
 One more before the App Store: when someone who used Sign in with Apple deletes their
 account, Apple asks apps to also revoke the Apple sign-in. That needs a small server step
 not built yet; it's a launch item, not needed for testing.
+
+## Account deletion (server)
+
+Deleting an account runs in the `delete-account` server function, not in the app, so a profile
+photo can never outlive its account. Order: clear the profile photo, empty the person's
+`avatars/<user id>/` folder through the Storage API and check it is empty, then delete the sign-in
+(which removes every row tied to it and, by trigger, their beta invite). If photos can't be
+removed, nothing is deleted and the app says to try again.
+
+Setup, once per project (staging first, production only with Josh's OK):
+
+1. Apply `supabase/migrations/20261231010000_account_deletion.sql`.
+2. Deploy `supabase/functions/delete-account` with **verify JWT off** (it checks the sign-in or the
+   cron secret itself). Include `lib/account-deletion.ts`.
+3. `select vault.create_secret('https://<ref>.supabase.co/functions/v1/delete-account', 'account_cleanup_url');`
+
+Every 10 minutes pg_cron runs the function to carry out verified manual requests and to empty
+photo folders whose account is gone (for example, one deleted by an older app build).
+
+**Manual deletion request** (someone who can't sign in): check the request came from the
+account's own email address, then
+`insert into public.account_deletion_requests (user_id, verified_how) select id, 'Replied from account email, <date>' from auth.users where email = '<their email>';`
+The next run deletes the account; the request row goes with it.
+
+What is kept is listed at the top of the migration (moderation reports without the account link,
+other people's groups and churches, the website launch list).

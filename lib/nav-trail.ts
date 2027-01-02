@@ -1,5 +1,5 @@
 import { chapterTitle, getBook } from "./bible";
-import { getPlan } from "./plans";
+import { getPlan, planUnitTitle } from "./plans";
 
 /**
  * The way back. Omeora's links jump between tabs and screens (a Home card opens a chapter, a
@@ -96,7 +96,7 @@ export function placeLabel(path: string[], params: Record<string, string>): stri
   if (parent === "study") {
     if (name === "plans/[id]") {
       const plan = getPlan(params.id);
-      if (plan) return params.day ? `Day ${params.day}` : plan.title;
+      if (plan) return params.day ? `${planUnitTitle(plan)} ${params.day}` : plan.title;
     }
     return "Study";
   }

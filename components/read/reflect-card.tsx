@@ -10,6 +10,7 @@ import type { ThemeColors } from "../../lib/reading-prefs";
 import { REFLECTION_TEXT_LIMIT, reflectPlan } from "../../lib/reflections";
 import { passageReference, WHOLE_CHAPTER } from "../../lib/study-journal";
 import { useAppStore } from "../../store/useAppStore";
+import { ScriptureText } from "./scripture-text";
 
 type Stage = "ask" | "pause" | "nudge" | "nudged" | "done";
 
@@ -133,7 +134,12 @@ export function ReflectCard({
   const question = (title: string, text: string, size: number) => (
     <>
       <Text accessibilityRole="header" className="mt-2 text-[19px] leading-7" style={[serif, { color: ink, fontWeight: "600" }]}>{title}</Text>
-      <Text className="mt-2 italic" style={[serif, { color: ink, fontSize: size, lineHeight: Math.round(size * 1.5) }]}>{text}</Text>
+      <ScriptureText
+        text={text}
+        here={{ bookId: book, chapter }}
+        className="mt-2 italic"
+        style={[serif, { color: ink, fontSize: size, lineHeight: Math.round(size * 1.5) }]}
+      />
     </>
   );
 

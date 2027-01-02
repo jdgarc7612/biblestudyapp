@@ -14,12 +14,16 @@ export const SUPABASE_KEY = (process.env.EXPO_PUBLIC_SUPABASE_KEY ?? "").trim();
 
 export const isAccountsConfigured = SUPABASE_URL.length > 0 && SUPABASE_KEY.length > 0;
 
-/** Sign-in providers switched on in Supabase, e.g. "apple,google". Email codes are always on. */
+/** Sign-in providers switched on in Supabase, e.g. "apple,google" (add "apple-web" for Apple off iPhone). Email codes are always on. */
 const PROVIDERS = (process.env.EXPO_PUBLIC_AUTH_PROVIDERS ?? "")
   .split(",")
   .map((p: string) => p.trim().toLowerCase());
 
-export const appleSignInEnabled = PROVIDERS.includes("apple");
+// iPhones use Apple's own sign-in sheet, which needs only the App ID in Supabase ("apple"). The website and
+// Android go through Apple's web page, which also needs a Services ID and key, so they have their own
+// switch ("apple-web") and stay off until that is set up.
+export const appleSignInEnabled =
+  Platform.OS === "ios" ? PROVIDERS.includes("apple") : PROVIDERS.includes("apple-web");
 // Apple's rules: an iPhone app that offers Google sign-in must offer Sign in with Apple too.
 export const googleSignInEnabled =
   PROVIDERS.includes("google") && (Platform.OS !== "ios" || appleSignInEnabled);

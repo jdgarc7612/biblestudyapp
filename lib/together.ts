@@ -61,16 +61,30 @@ export function groupJoinPath(code: string): string {
 }
 
 /** The text sent with a study link (by text message or any app). */
-export function groupInviteMessage(planTitle: string, link: string): string {
-  return `Want to do "${planTitle}" with me in Omeora? We'll read the same passage each day and can share what we learn. Join here: ${link}`;
+export function groupInviteMessage(planTitle: string, link: string, unit: "day" | "week" = "day"): string {
+  return `Want to do "${planTitle}" with me in Omeora? We'll read the same passage each ${unit} and can share what we learn. Join here: ${link}`;
 }
 
 /** "Day 3 of 7", or "Finished" when every day is done, or "Not started". */
-export function memberProgressLabel(doneDays: number[], total: number | null): string {
-  if (!total) return doneDays.length ? `${doneDays.length} days done` : "Not started";
+export function memberProgressLabel(doneDays: number[], total: number | null, unit: "day" | "week" = "day"): string {
+  if (!total) return doneDays.length ? `${doneDays.length} ${unit}s done` : "Not started";
   if (doneDays.length >= total) return "Finished";
   if (!doneDays.length) return "Not started";
-  return `${doneDays.length} of ${total} days done`;
+  return `${doneDays.length} of ${total} ${unit}s done`;
+}
+
+/**
+ * For a dated plan (a Bible in a year), where someone stands against the calendar: "Caught up"
+ * once today's day is done, "On track" while only today's is left, else "3 days behind" (past days
+ * not done). `due` is how many days have come, today included. Reading ahead never counts against anyone.
+ */
+export function paceLabel(doneDays: number[], due: number): string | null {
+  if (due <= 0) return null;
+  const done = new Set(doneDays);
+  let missed = 0;
+  for (let d = 1; d < due; d++) if (!done.has(d)) missed++;
+  if (missed) return `${missed} ${missed === 1 ? "day" : "days"} behind`;
+  return done.has(due) ? "Caught up" : "On track";
 }
 
 /** Days marked done, from the app's own progress record. */
@@ -116,10 +130,12 @@ export function planChanges(
   before: Record<string, PlanProgress>,
   after: Record<string, PlanProgress>,
   totals: (planId: string) => number | undefined,
-  today: string
+  today: string,
+  visible: (planId: string) => boolean = () => true,
 ): ActivityChange[] {
   const out: ActivityChange[] = [];
   for (const [planId, progress] of Object.entries(after)) {
+    if (!visible(planId)) continue;
     const prev = before[planId];
     if (prev === progress) continue;
     for (const [day, on] of Object.entries(progress.done)) {

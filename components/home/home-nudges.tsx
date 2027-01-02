@@ -4,17 +4,19 @@ import { useRouter } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { AccessibilityInfo, AppState, Platform, Pressable, Text, View } from "react-native";
 
-import { serifFont } from "../../constants/fonts";
+import { serifFont, serifTitle } from "../../constants/fonts";
 import { growHref } from "../../constants/nav";
 import { useAccount } from "../../lib/auth/account";
 import { checkInCueKey, type CheckInKind } from "../../lib/home-check-in-cues";
 import { takeHomeNudgeCompletion } from "../../lib/home-nudge-completion";
 import { setNudgeReminder } from "../../lib/nudge-lock-screen";
 import { snoozeAt } from "../../lib/nudge-reminders";
-import { homeNudgeCard, isFinished, type WalkStep, type WalkStepItem } from "../../lib/nudges";
+import { homeNudgeCard, isFinished, NUDGE_PURPOSE, type WalkStep, type WalkStepItem } from "../../lib/nudges";
 import { deviceTimeZone } from "../../lib/reminder-facts";
 import { useAppStore } from "../../store/useAppStore";
 import { CARD, KICKER } from "../grow/ui";
+import { WhyNote } from "../ui/why-note";
+import { NUDGE_FILL } from "../nudge-button";
 import { NudgeCheckInIcon } from "./check-in-icons";
 
 const WARM_CARD = "rounded-2xl border border-[#E6CCAA] dark:border-[#76563B] bg-[#FFF7EB] dark:bg-[#2B231F]";
@@ -137,20 +139,41 @@ function HomeNudgeCards({ account, reportCue, playingKey }: CueProps & { account
             </Text>
           </View>
         ) : (
-          <Pressable
-            onPress={() => router.push("/nudge")}
-            accessibilityRole="button"
-            className={`${CARD} mt-4 min-h-[52px] flex-row items-center gap-2.5 px-3 py-2 active:opacity-65`}
-          >
-            <NudgeCheckInIcon />
-            <Text className="flex-1 text-[14px] font-semibold text-gray-800 dark:text-gray-100">Save a nudge</Text>
-            <View aria-hidden className="text-gray-500 dark:text-gray-400">
-              <Ionicons name="chevron-forward" size={16} color="#8993A4" />
-            </View>
-          </Pressable>
+          <SaveNudgeCard onSave={() => router.push("/nudge")} />
         )
       ) : null}
     </>
+  );
+}
+
+const NUDGE_WHY =
+  "When you sense God prompting you to do something, or to stop doing something, it’s easy to lose it by tomorrow. Save it in your own words and it comes back here, so you can act on it or let it go. Nudges are private and separate from the steps in your reading.";
+
+/** Home's invitation to save a nudge when none is open: the warm nudge card, one action, and its reason folded away. */
+function SaveNudgeCard({ onSave }: { onSave: () => void }) {
+  return (
+    <View testID="home-save-nudge" className={`${WARM_CARD} px-5 pt-4 pb-4 mt-4`}>
+      <View className="flex-row items-center" style={{ gap: 12 }}>
+        <View className="w-10 h-10 rounded-full items-center justify-center bg-[#F5E3CA] dark:bg-[#493426]">
+          <Ionicons name="footsteps" size={19} color={NUDGE_FILL} />
+        </View>
+        <View className="flex-1">
+          <Text className={`text-[13px] font-bold tracking-wide ${WARM_TEXT}`}>Nudges</Text>
+          <Text accessibilityRole="header" style={serifTitle} className="text-[19px] leading-6 text-gray-900 dark:text-white mt-0.5">
+            Felt a nudge?
+          </Text>
+        </View>
+      </View>
+      <Text className="text-sm leading-5 text-gray-700 dark:text-gray-300 mt-2.5">{NUDGE_PURPOSE}</Text>
+      <Pressable
+        onPress={onSave}
+        accessibilityRole="button"
+        className="mt-3.5 h-11 rounded-xl items-center justify-center bg-[#895626] dark:bg-[#F1C28B] active:opacity-80"
+      >
+        <Text className="text-[15px] font-semibold text-white dark:text-[#382317]">Save a nudge</Text>
+      </Pressable>
+      <WhyNote className="mt-3 pt-2.5 border-t border-[#E6CCAA] dark:border-[#5A4230]">{NUDGE_WHY}</WhyNote>
+    </View>
   );
 }
 
