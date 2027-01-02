@@ -262,7 +262,11 @@ export default function RemindersScreen() {
                     <Ionicons name="chatbubble-ellipses-outline" size={19} color={settings.nudge_show_text ? BLUE : "#9CA3AF"} />
                     <View className="flex-1 ml-3 pr-2">
                       <Text className="text-[15px] font-semibold text-gray-900 dark:text-white">Show what I wrote in the notification</Text>
-                      <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Off, what you wrote isn&apos;t stored, and it only says to open your nudge</Text>
+                      <Text className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                        {settings.nudge_show_text
+                          ? "On: the notification shows your words, so they're kept with the reminder to send them."
+                          : "Off: the notification only says to open your nudge, and your words aren't kept with it."}
+                      </Text>
                     </View>
                     <Switch
                       value={settings.nudge_show_text}
