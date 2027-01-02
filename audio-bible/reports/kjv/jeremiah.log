@@ -1,0 +1,68 @@
+Jeremiah: 52 chapters, 1416 clips, 223458 characters, cost cap $9.28
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:0 take 1 flagged: too long (4.5s, expected about 1.4s); re-recording
+  [5 min] 43/1416 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:7 take 1 flagged: repeated "and her treacherous sister judah saw it"; added "and her treacherous sister judah saw it"; re-recording
+  [10 min] 88/1416 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1416 clips done, about $0.26 so far
+  [15 min] 133/1416 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:22 take 1 flagged: skipped "can they"; re-recording
+  5:31 take 1 flagged: skipped "and my people love to have it so"; re-recording
+  [20 min] 177/1416 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/1416 clips done, about $0.51 so far
+  [25 min] 222/1416 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:0 take 1 flagged: added "nine just as the daughter of motha shut her eyes from sin so shall ye shut your eyes from crime let everyone go after his brother and do evil every day for they have tobacco so full of"; too long (19.0s, expected about 1.4s); re-recording
+  [30 min] 266/1416 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:6 take 1 flagged: wording differs (3 words); re-recording
+  10:6 take 2 flagged: wording differs (3 words); re-recording
+  300/1416 clips done, about $0.77 so far
+  [35 min] 309/1416 done; 317 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:0 take 1 flagged: too long (5.1s, expected about 1.5s); re-recording
+  [40 min] 354/1416 done; 363 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [45 min] 399/1416 done; 408 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1416 clips done, about $1.04 so far
+  [51 min] 445/1416 done; 454 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 491/1416 done; 500 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1416 clips done, about $1.30 so far
+  [61 min] 536/1416 done; 545 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 582/1416 done; 591 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/1416 clips done, about $1.57 so far
+  [71 min] 628/1416 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  25:22 take 1 flagged: skipped "are beyond the sea"; re-recording
+  [76 min] 672/1416 done; 682 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  27:9 take 1 flagged: repeated "diviners nor to your"; added "nor to your diviners"; re-recording
+  700/1416 clips done, about $1.83 so far
+  [81 min] 717/1416 done; 728 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 762/1416 done; 773 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1416 clips done, about $2.10 so far
+  31:27 take 1 flagged: repeated "behold"; re-recording
+  [91 min] 806/1416 done; 818 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  32:26 take 1 flagged: repeated "then came the word"; added "then came the word of the lord unto jeremiah saying"; re-recording
+  [96 min] 850/1416 done; 863 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [101 min] 896/1416 done; 909 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1416 clips done, about $2.38 so far
+  [106 min] 941/1416 done; 954 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [111 min] 987/1416 done; 1000 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1416 clips done, about $2.66 so far
+  39:13 take 1 flagged: wording differs (5 words); re-recording
+  [116 min] 1032/1416 done; 1046 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [121 min] 1078/1416 done; 1092 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  42:18 take 1 flagged: skipped "and a reproach"; re-recording
+  1100/1416 clips done, about $2.95 so far
+  44:4 take 1 flagged: wording differs (4 words); re-recording
+  [126 min] 1121/1416 done; 1137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  44:4 take 2 flagged: wording differs (4 words); re-recording
+  [131 min] 1165/1416 done; 1182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  47:2 take 1 flagged: skipped "and shall be an overflowing flood"; re-recording
+  1200/1416 clips done, about $3.24 so far
+  [137 min] 1210/1416 done; 1228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  49:22 take 1 flagged: repeated "that"; re-recording
+  [142 min] 1255/1416 done; 1274 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1300/1416 clips done, about $3.50 so far
+  [147 min] 1300/1416 done; 1319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [152 min] 1345/1416 done; 1364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [157 min] 1391/1416 done; 1410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  52:18 take 1 flagged: added "and the bulls"; re-recording
+  52:19 take 1 flagged: skipped "and the cups"; re-recording
+  1400/1416 clips done, about $3.76 so far
+Jeremiah: done. 258.8 min of audio, 20 re-recordings, 1 verses still flagged, about $3.81

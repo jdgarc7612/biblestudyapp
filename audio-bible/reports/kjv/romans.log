@@ -1,0 +1,20 @@
+Romans: 16 chapters, 449 clips, 50086 characters, cost cap $2.16
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:0 take 1 flagged: too long (4.0s, expected about 1.3s); re-recording
+  [5 min] 43/449 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 88/449 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/449 clips done, about $0.19 so far
+  [15 min] 133/449 done; 135 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 179/449 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/449 clips done, about $0.39 so far
+  [25 min] 224/449 done; 226 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:0 take 1 flagged: too long (4.3s, expected about 1.4s); re-recording
+  [30 min] 269/449 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/449 clips done, about $0.60 so far
+  [35 min] 315/449 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  13:8 take 1 flagged: wording differs (3 words); re-recording
+  [41 min] 360/449 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/449 clips done, about $0.80 so far
+  [46 min] 406/449 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:21 take 1 flagged: wording differs (3 words); re-recording
+Romans: done. 62.1 min of audio, 4 re-recordings, 0 verses still flagged, about $0.89

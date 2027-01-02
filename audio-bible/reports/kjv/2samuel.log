@@ -1,0 +1,43 @@
+2 Samuel: 24 chapters, 719 clips, 106350 characters, cost cap $4.47
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/719 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:28 take 1 flagged: wording differs (5 words); re-recording
+  [10 min] 89/719 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/719 clips done, about $0.24 so far
+  [15 min] 134/719 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  6:12 take 1 flagged: repeated "house of obed edim"; re-recording
+  [20 min] 179/719 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/719 clips done, about $0.48 so far
+  [25 min] 224/719 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 270/719 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/719 clips done, about $0.73 so far
+  12:31 take 1 flagged: skipped "of iron and under axes"; re-recording
+  [36 min] 315/719 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:31 take 2 flagged: skipped "of iron and under axes"; re-recording
+  13:14 take 1 flagged: wording differs (3 words); re-recording
+  13:14 take 2 flagged: wording differs (3 words); re-recording
+  [41 min] 358/719 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/719 clips done, about $1.00 so far
+  [46 min] 404/719 done; 411 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 449/719 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 495/719 done; 502 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/719 clips done, about $1.26 so far
+  19:22 take 1 flagged: skipped "what have i to do with you ye sons of zeruiah that ye should this day be adversaries unto me shall there any man be put to death this day in israel for do not i know that i am this day king over israel"; re-recording
+  [61 min] 540/719 done; 548 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 586/719 done; 594 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/719 clips done, about $1.54 so far
+  22:26 take 1 flagged: repeated "thou wilt show thyself"; re-recording
+  22:27 take 1 flagged: repeated "thou wilt show thyself"; re-recording
+  [71 min] 630/719 done; 640 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  22:26 take 2 flagged: repeated "thou wilt show thyself"; re-recording
+  22:27 take 2 flagged: repeated "thou wilt show thyself"; re-recording
+  23:0 take 1 flagged: too long (6.1s, expected about 1.9s); re-recording
+  [76 min] 672/719 done; 685 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:19 take 1 flagged: wording differs (3 words); re-recording
+  23:19 take 2 flagged: wording differs (3 words); re-recording
+  23:35 take 1 flagged: wording differs (3 words); re-recording
+  700/719 clips done, about $1.75 so far
+  24:11 take 1 flagged: repeated "the lord came unto"; added "the lord came unto the prophet gad david cyr saying"; re-recording
+  [81 min] 713/719 done; 730 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  24:11 take 2 flagged: repeated "the lord came unto"; added "the lord came unto the prophet gad david cyr saying"; re-recording
+2 Samuel: done. 122.5 min of audio, 17 re-recordings, 3 verses still flagged, about $1.80

@@ -1,0 +1,117 @@
+1 Chronicles: 29 chapters, 971 clips, 110956 characters, cost cap $4.66
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:18 take 1 flagged: wording differs (3 words); re-recording
+  1:20 take 1 flagged: wording differs (3 words); re-recording
+  1:25 take 1 flagged: added "ru nahu sharu"; too long (5.3s, expected about 1.2s); re-recording
+  1:18 take 2 flagged: wording differs (3 words); re-recording
+  1:33 take 1 flagged: repeated "ephr and"; re-recording
+  [5 min] 39/971 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1:40 take 1 flagged: wording differs (4 words); re-recording
+  1:33 take 2 flagged: repeated "ephir and"; re-recording
+  2:14 take 1 flagged: skipped "the fourth"; re-recording
+  2:15 take 1 flagged: wording differs (4 words); re-recording
+  2:20 take 1 flagged: wording differs (3 words); re-recording
+  2:25 take 1 flagged: wording differs (4 words); re-recording
+  2:14 take 2 flagged: skipped "the fourth"; re-recording
+  [10 min] 78/971 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  2:25 take 2 flagged: wording differs (4 words); re-recording
+  100/971 clips done, about $0.17 so far
+  [15 min] 123/971 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:12 take 1 flagged: wording differs (4 words); re-recording
+  4:15 take 1 flagged: wording differs (4 words); re-recording
+  4:12 take 2 flagged: wording differs (3 words); re-recording
+  [20 min] 165/971 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:6 take 1 flagged: skipped "king of assyria"; re-recording
+  5:12 take 1 flagged: skipped "and jaanai"; re-recording
+  200/971 clips done, about $0.37 so far
+  [25 min] 209/971 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  6:4 take 1 flagged: repeated "finhas"; re-recording
+  6:4 take 2 flagged: repeated "finias"; re-recording
+  6:30 take 1 flagged: wording differs (3 words); re-recording
+  [30 min] 251/971 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  6:69 take 1 flagged: wording differs (3 words); re-recording
+  6:69 take 2 flagged: wording differs (4 words); re-recording
+  [36 min] 295/971 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:8 take 1 flagged: repeated "the sons of becker"; re-recording
+  300/971 clips done, about $0.56 so far
+  7:8 take 2 flagged: repeated "the sons of becker"; re-recording
+  7:20 take 1 flagged: repeated "his son and tahoth"; re-recording
+  7:20 take 2 flagged: repeated "his son and tahoth"; re-recording
+  8:1 take 1 flagged: wording differs (4 words); re-recording
+  [41 min] 336/971 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:11 take 1 flagged: wording differs (3 words); re-recording
+  8:11 take 2 flagged: wording differs (3 words); re-recording
+  8:33 take 1 flagged: wording differs (4 words); re-recording
+  8:38 take 1 flagged: wording differs (5 words); re-recording
+  8:33 take 2 flagged: wording differs (4 words); re-recording
+  [46 min] 377/971 done; 411 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:11 take 1 flagged: skipped "the son of ahitub"; re-recording
+  9:19 take 1 flagged: repeated "the son of korah"; re-recording
+  400/971 clips done, about $0.76 so far
+  9:19 take 2 flagged: repeated "the son of korah"; re-recording
+  9:39 take 1 flagged: wording differs (4 words); re-recording
+  10:1 take 1 flagged: skipped "and fell down slain in mount gilboa"; re-recording
+  [51 min] 418/971 done; 457 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:39 take 2 flagged: wording differs (4 words); re-recording
+  [56 min] 463/971 done; 503 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:8 take 1 flagged: added "s h i e l"; re-recording
+  12:9 take 1 flagged: wording differs (6 words); re-recording
+  12:12 take 1 flagged: wording differs (4 words); re-recording
+  12:13 take 1 flagged: wording differs (4 words); re-recording
+  12:9 take 2 flagged: wording differs (6 words); re-recording
+  12:20 take 1 flagged: skipped "and zilthai"; re-recording
+  12:12 take 2 flagged: wording differs (4 words); re-recording
+  12:13 take 2 flagged: wording differs (3 words); re-recording
+  500/971 clips done, about $0.99 so far
+  [61 min] 500/971 done; 548 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:7 take 1 flagged: wording differs (3 words); re-recording
+  [66 min] 544/971 done; 593 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [71 min] 590/971 done; 639 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/971 clips done, about $1.19 so far
+  [76 min] 635/971 done; 684 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  17:8 take 1 flagged: added "with or so"; re-recording
+  18:3 take 1 flagged: wording differs (3 words); re-recording
+  18:6 take 1 flagged: added "with or so"; re-recording
+  18:13 take 1 flagged: added "with or so"; re-recording
+  [81 min] 677/971 done; 730 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/971 clips done, about $1.43 so far
+  21:11 take 1 flagged: repeated "the lord"; added "the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the lord the lord is the"; re-recording
+  [86 min] 722/971 done; 776 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [91 min] 768/971 done; 822 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:19 take 1 flagged: wording differs (9 words); re-recording
+  23:20 take 1 flagged: wording differs (4 words); re-recording
+  23:25 take 1 flagged: skipped "the lord god of israel hath given rest unto his people that they may dwell in jerusalem for ever"; re-recording
+  23:19 take 2 flagged: wording differs (9 words); re-recording
+  23:20 take 2 flagged: wording differs (4 words); re-recording
+  24:1 take 1 flagged: repeated "the sons of aron"; re-recording
+  24:11 take 1 flagged: wording differs (4 words); re-recording
+  24:12 take 1 flagged: wording differs (4 words); re-recording
+  24:13 take 1 flagged: wording differs (5 words); re-recording
+  24:14 take 1 flagged: wording differs (3 words); re-recording
+  24:15 take 1 flagged: wording differs (5 words); re-recording
+  24:17 take 1 flagged: wording differs (4 words); re-recording
+  24:18 take 1 flagged: wording differs (4 words); re-recording
+  800/971 clips done, about $1.68 so far
+  [96 min] 800/971 done; 867 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  24:11 take 2 flagged: wording differs (4 words); re-recording
+  24:12 take 2 flagged: wording differs (5 words); re-recording
+  24:15 take 2 flagged: wording differs (5 words); re-recording
+  24:17 take 2 flagged: wording differs (4 words); re-recording
+  24:18 take 2 flagged: wording differs (4 words); re-recording
+  [101 min] 840/971 done; 912 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  25:24 take 1 flagged: wording differs (3 words); re-recording
+  25:31 take 1 flagged: wording differs (3 words); re-recording
+  25:24 take 2 flagged: wording differs (3 words); re-recording
+  26:5 take 1 flagged: wording differs (6 words); re-recording
+  26:11 take 1 flagged: wording differs (6 words); re-recording
+  26:5 take 2 flagged: skipped "the seventh peulthai the eighth for god"; re-recording
+  26:11 take 2 flagged: wording differs (6 words); re-recording
+  [106 min] 878/971 done; 957 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/971 clips done, about $1.89 so far
+  [111 min] 923/971 done; 1002 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  28:17 take 1 flagged: repeated "weight for every basin"; re-recording
+  28:18 take 1 flagged: skipped "of the chariot"; re-recording
+  28:17 take 2 flagged: repeated "weight for every basin"; re-recording
+  28:18 take 2 flagged: skipped "of the chariot"; re-recording
+  [117 min] 965/971 done; 1048 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+1 Chronicles: done. 134.5 min of audio, 82 re-recordings, 18 verses still flagged, about $2.09

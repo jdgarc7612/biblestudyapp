@@ -1,0 +1,48 @@
+{
+ "book": "daniel",
+ "name": "Daniel",
+ "chapters": 12,
+ "clips": 369,
+ "characters": 61742,
+ "retakes": 9,
+ "requests": 378,
+ "billed_audio_seconds": 4041.8,
+ "audio_minutes": 69.6,
+ "estimated_cost_usd": 1.027,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 3,
+   "verse": 26,
+   "reasons": [
+    "repeated \"shadrach meshach and abednego\""
+   ],
+   "heard": "Then Nebuchadnezzar came near to the mouth of the burning fiery furnace, and spake, and said, Shadrach, Meshach, and Abednego, ye servants of the Most High God, come forth and come hither. Then Shadrach, Meshach, and Abednego came forth of the midst of the fire.",
+   "text": "Then Nebuchadnezzar came near to the mouth of the burning fiery furnace, and spake, and said, Shadrach, Meshach, and Abed-nego, ye servants of the most high God, come forth, and come hither. Then Shadrach, Meshach, and Abed-nego, came forth of the midst of the fire.",
+   "takes": 1
+  },
+  {
+   "chapter": 5,
+   "verse": 25,
+   "reasons": [
+    "repeated \"men\""
+   ],
+   "heard": "And this is the writing that was written. Men\u00e9, men\u00e9. Tekel, Ufarsin.",
+   "text": "And this is the writing that was written, Mene, Mene, Tekel, Upharsin.",
+   "takes": 1
+  },
+  {
+   "chapter": 7,
+   "verse": 18,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "But the saints of the Most High shall take the kingdom, and possess the kingdom forever, even forever and ever.",
+   "text": "But the saints of the most High shall take the kingdom, and possess the kingdom for ever, even for ever and ever.",
+   "takes": 1
+  }
+ ]
+}

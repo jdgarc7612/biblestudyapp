@@ -458,7 +458,7 @@ function ChapterReader({
   useEffect(() => {
     void prefetchTimings(bookId);
     const audio = useAudioBible.getState();
-    // Paging chapters, or switching between the BSB and the WEB, moves the player along.
+    // Paging chapters, or switching translations, moves the player along.
     const same = audio.book === bookId && audio.chapter === chapterNum && audio.version === audioVersionFor(translation);
     if (!audio.open || same) return;
     const sameChapter = audio.book === bookId && audio.chapter === chapterNum;

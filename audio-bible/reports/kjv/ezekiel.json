@@ -1,0 +1,138 @@
+{
+ "book": "ezekiel",
+ "name": "Ezekiel",
+ "chapters": 48,
+ "clips": 1321,
+ "characters": 205088,
+ "retakes": 42,
+ "requests": 1363,
+ "billed_audio_seconds": 13785.8,
+ "audio_minutes": 234.3,
+ "estimated_cost_usd": 3.505,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 1,
+   "verse": 6,
+   "reasons": [
+    "repeated \"and everyone had four\""
+   ],
+   "heard": "and everyone had four faces and everyone had four wings.",
+   "text": "And every one had four faces, and every one had four wings.",
+   "takes": 1
+  },
+  {
+   "chapter": 1,
+   "verse": 10,
+   "reasons": [
+    "repeated \"they four also had\""
+   ],
+   "heard": "As for the likeness of their faces, they four had the face of a man and the face of a lion on the right side, and they four also had the face of an ox on the left side. They four also had the face of an eagle.",
+   "text": "As for the likeness of their faces, they four had the face of a man, and the face of a lion, on the right side: and they four had the face of an ox on the left side; they four also had the face of an eagle.",
+   "takes": 3
+  },
+  {
+   "chapter": 1,
+   "verse": 23,
+   "reasons": [
+    "repeated \"everyone had two which\""
+   ],
+   "heard": "And under the firmament were their wings straight, the one toward the other. Everyone had two which covered on this side, and everyone had two which covered on that side their bodies.",
+   "text": "And under the firmament were their wings straight, the one toward the other: every one had two, which covered on this side, and every one had two, which covered on that side, their bodies.",
+   "takes": 1
+  },
+  {
+   "chapter": 20,
+   "verse": 31,
+   "reasons": [
+    "repeated \"be inquired of by\""
+   ],
+   "heard": "For when ye offer your gifts, when ye make your sons to pass through the fire, ye pollute yourselves with all your idols, even unto this day. And shall I be inquired of by you, O house of Israel? As I live, saith the Lord God, I will not be inquired of by you.",
+   "text": "For when ye offer your gifts, when ye make your sons to pass through the fire, ye pollute yourselves with all your idols, even unto this day: and shall I be enquired of by you, O house of Israel? As I live, saith the Lord God, I will not be enquired of by you.",
+   "takes": 1
+  },
+  {
+   "chapter": 21,
+   "verse": 20,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "a point away that the sword may come to Raboth of the Ammonites and to Judah in Jerusalem the defensed.",
+   "text": "Appoint a way, that the sword may come to Rabbath of the Ammonites, and to Judah in Jerusalem the defenced.",
+   "takes": 1
+  },
+  {
+   "chapter": 23,
+   "verse": 3,
+   "reasons": [
+    "repeated \"they committed hordums in\""
+   ],
+   "heard": "and they committed hordums in Egypt. They committed hordums in their youth. There were their breasts pressed, and there they bruised the teats of their virginity.",
+   "text": "And they committed whoredoms in Egypt; they committed whoredoms in their youth: there were their breasts pressed, and there they bruised the teats of their virginity.",
+   "takes": 1
+  },
+  {
+   "chapter": 40,
+   "verse": 12,
+   "reasons": [
+    "repeated \"was one qubit on\""
+   ],
+   "heard": "The space also before the little chambers was one qubit on this side, and the space was one qubit on that side. And the little chambers were six qubits on this side and six qubits on that side.",
+   "text": "The space also before the little chambers was one cubit on this side, and the space was one cubit on that side: and the little chambers were six cubits on this side, and six cubits on that side.",
+   "takes": 1
+  },
+  {
+   "chapter": 40,
+   "verse": 42,
+   "reasons": [
+    "repeated \"a cubit and a\""
+   ],
+   "heard": "And the four tables were of hewn stone for the burnt offering, of a cubit and a half long, and a cubit and a half broad, and one cubit high. Whereupon also they laid the instruments wherewith they slew the burnt offering and the sacrifice.",
+   "text": "And the four tables were of hewn stone for the burnt offering, of a cubit and an half long, and a cubit and an half broad, and one cubit high: whereupon also they laid the instruments wherewith they slew the burnt offering and the sacrifice.",
+   "takes": 1
+  },
+  {
+   "chapter": 41,
+   "verse": 13,
+   "reasons": [
+    "repeated \"a hundred cubits long\""
+   ],
+   "heard": "So he measured the house a hundred cubits long, and the separate place and the building with the walls thereof a hundred cubits long.",
+   "text": "So he measured the house, an hundred cubits long; and the separate place, and the building, with the walls thereof, an hundred cubits long;",
+   "takes": 1
+  },
+  {
+   "chapter": 46,
+   "verse": 11,
+   "reasons": [
+    "repeated \"an ephah to a\""
+   ],
+   "heard": "And in the feasts and in the solemnities, the meat offering shall be an ephah to a bullock, an ephah to a ram, and to the lambs as he is able to give, and an hin of oil to an ephah.",
+   "text": "And in the feasts and in the solemnities the meat offering shall be an ephah to a bullock, and ephah to a ram, and to the lambs as he is able to give, and an hin of oil to an ephah.",
+   "takes": 2
+  },
+  {
+   "chapter": 48,
+   "verse": 16,
+   "reasons": [
+    "repeated \"side four thousand five\""
+   ],
+   "heard": "and these shall be the measures thereof, the north side 4500, and the south side 4500, and on the east side 4500, and the west side 4500.",
+   "text": "And these shall be the measures thereof; the north side four thousand and five hundred, and the south side four thousand and five hundred, and on the east side four thousand and five hundred, and the west side four thousand and five hundred.",
+   "takes": 1
+  },
+  {
+   "chapter": 48,
+   "verse": 17,
+   "reasons": [
+    "repeated \"two hundred fifty and\""
+   ],
+   "heard": "And the suburbs of the city shall be toward the north 250, and toward the south 250, and toward the east 250, and toward the west 250.",
+   "text": "And the suburbs of the city shall be toward the north two hundred and fifty, and toward the south two hundred and fifty, and toward the east two hundred and fifty, and toward the west two hundred and fifty.",
+   "takes": 1
+  }
+ ]
+}

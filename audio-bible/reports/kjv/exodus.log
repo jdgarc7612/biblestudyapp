@@ -1,0 +1,65 @@
+Exodus: 40 chapters, 1253 clips, 168922 characters, cost cap $7.04
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/1253 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:0 take 1 flagged: too long (4.0s, expected about 1.3s); re-recording
+  [10 min] 88/1253 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1253 clips done, about $0.23 so far
+  [15 min] 134/1253 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:7 take 1 flagged: wording differs (4 words); re-recording
+  7:7 take 2 flagged: wording differs (4 words); re-recording
+  [20 min] 177/1253 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/1253 clips done, about $0.45 so far
+  [25 min] 224/1253 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 269/1253 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:28 take 1 flagged: repeated "take heed to thyself"; added "take heed to thyself"; re-recording
+  300/1253 clips done, about $0.70 so far
+  [36 min] 314/1253 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:22 take 1 flagged: repeated "is in the basin"; re-recording
+  12:22 take 2 flagged: repeated "is in the basin"; re-recording
+  [41 min] 358/1253 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1253 clips done, about $0.94 so far
+  [46 min] 403/1253 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 449/1253 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:25 take 1 flagged: wording differs (6 words); re-recording
+  16:25 take 2 flagged: wording differs (6 words); re-recording
+  [56 min] 492/1253 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1253 clips done, about $1.18 so far
+  [61 min] 538/1253 done; 547 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  20:12 take 1 flagged: repeated "be the one who will"; added "the lord is the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will"; re-recording
+  20:17 take 1 flagged: repeated "not covet thy neighbors"; re-recording
+  20:17 take 2 flagged: repeated "not covet thy neighbors"; re-recording
+  [66 min] 580/1253 done; 592 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/1253 clips done, about $1.40 so far
+  [71 min] 625/1253 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 671/1253 done; 683 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/1253 clips done, about $1.60 so far
+  [81 min] 717/1253 done; 729 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 763/1253 done; 775 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1253 clips done, about $1.81 so far
+  [91 min] 809/1253 done; 821 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  28:34 take 1 flagged: skipped "a golden bell and a pomegranate"; re-recording
+  28:37 take 1 flagged: repeated "front"; re-recording
+  28:34 take 2 flagged: skipped "a golden bell and a pomegranate"; re-recording
+  [96 min] 852/1253 done; 867 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [101 min] 898/1253 done; 913 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1253 clips done, about $2.04 so far
+  [107 min] 943/1253 done; 958 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [112 min] 989/1253 done; 1004 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1253 clips done, about $2.28 so far
+  34:11 take 1 flagged: repeated "and the canaanite"; added "and the canaanite"; re-recording
+  34:11 take 2 flagged: repeated "and the canaanite"; re-recording
+  [117 min] 1034/1253 done; 1051 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  35:31 take 1 flagged: skipped "and in knowledge"; re-recording
+  [122 min] 1079/1253 done; 1097 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1100/1253 clips done, about $2.50 so far
+  [127 min] 1124/1253 done; 1142 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  37:21 take 1 flagged: skipped "and a knop under two branches of the same and a knop under two branches of the same"; re-recording
+  38:23 take 1 flagged: wording differs (5 words); re-recording
+  [132 min] 1167/1253 done; 1187 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  38:31 take 1 flagged: repeated "of the court roundabout"; re-recording
+  39:5 take 1 flagged: skipped "and fine twined linen"; re-recording
+  38:31 take 2 flagged: repeated "of the court roundabout"; re-recording
+  39:29 take 1 flagged: skipped "and scarlet"; re-recording
+  1200/1253 clips done, about $2.71 so far
+  [137 min] 1209/1253 done; 1233 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Exodus: done. 191.8 min of audio, 23 re-recordings, 4 verses still flagged, about $2.81

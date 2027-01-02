@@ -1,0 +1,17 @@
+{
+ "book": "james",
+ "name": "James",
+ "chapters": 5,
+ "clips": 113,
+ "characters": 12114,
+ "retakes": 0,
+ "requests": 113,
+ "billed_audio_seconds": 854.5,
+ "audio_minutes": 15.3,
+ "estimated_cost_usd": 0.218,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

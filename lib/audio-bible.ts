@@ -1,7 +1,7 @@
 /**
- * The audio Bible in Read: the Berean Standard Bible and the World English Bible read aloud, one MP3
- * per chapter (Cloudflare R2, constants/audio.ts) with each verse's start and end time
- * (data/audio/<bsb|web>/<book>.json). The WEB plays when the reader is on the WEB, the BSB otherwise. The player
+ * The audio Bible in Read: the BSB, WEB and KJV read aloud in one voice, one MP3 per chapter
+ * (Cloudflare R2, constants/audio.ts) with each verse's start and end time
+ * (data/audio/<bsb|web|kjv>/<book>.json). Each translation plays its own recording. The player
  * state lives here so it outlasts the chapter screen: when a chapter ends, the next one starts and
  * the screen follows it.
  */
@@ -16,6 +16,7 @@ import {
 } from "../constants/audio";
 import { audioTimingLoaders as bsbLoaders } from "../data/audio/bsb";
 import { audioTimingLoaders as webLoaders } from "../data/audio/web";
+import { audioTimingLoaders as kjvLoaders } from "../data/audio/kjv";
 import { useAppStore } from "../store/useAppStore";
 import type { BookAudioTimings, ChapterAudioTimings } from "./audio-bible-types";
 import { rangeBounds, verseAt, verseStart } from "./audio-timings";
@@ -87,7 +88,7 @@ function endOfRange(r: RangePlay) {
   r.onEnd();
 }
 
-const loaders = { bsb: bsbLoaders, web: webLoaders };
+const loaders = { bsb: bsbLoaders, web: webLoaders, kjv: kjvLoaders };
 const bookTimings = new Map<string, BookAudioTimings>();
 const loadingTimings = new Map<string, Promise<BookAudioTimings | null>>();
 
@@ -127,7 +128,7 @@ function audioUrl(version: AudioVersion, bookId: string, chapter: number): strin
   return chapterAudioUrl(version, bookId, chapter, chapterTimings(version, bookId, chapter)?.[0]);
 }
 
-/** Whether this book has audio in this recording (every book of the BSB and WEB does). */
+/** Whether this book has audio in this recording (every book of the BSB, WEB and KJV does). */
 export function hasAudio(bookId: string, version: AudioVersion = "bsb"): boolean {
   return bookId in loaders[version];
 }
@@ -236,7 +237,7 @@ export function playChapter(bookId: string, chapter: number, fromVerse?: number)
 
 /**
  * Shows the player on a chapter without playing it: after paging to another chapter while paused,
- * or at the same verse after switching between the BSB and the WEB while paused.
+ * or at the same verse after switching between translations while paused.
  */
 export function cueChapter(bookId: string, chapter: number, atVerse?: number) {
   const version = readingVersion();

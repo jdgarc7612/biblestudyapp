@@ -1,0 +1,17 @@
+{
+ "book": "1timothy",
+ "name": "1 Timothy",
+ "chapters": 6,
+ "clips": 119,
+ "characters": 12735,
+ "retakes": 0,
+ "requests": 119,
+ "billed_audio_seconds": 892.4,
+ "audio_minutes": 15.9,
+ "estimated_cost_usd": 0.228,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": []
+}

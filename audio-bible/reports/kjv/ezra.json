@@ -1,0 +1,48 @@
+{
+ "book": "ezra",
+ "name": "Ezra",
+ "chapters": 10,
+ "clips": 290,
+ "characters": 40279,
+ "retakes": 16,
+ "requests": 306,
+ "billed_audio_seconds": 2792.9,
+ "audio_minutes": 46.0,
+ "estimated_cost_usd": 0.711,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 6,
+   "verse": 3,
+   "reasons": [
+    "repeated \"thereof three score cubits\""
+   ],
+   "heard": "In the first year of Cyrus the King, the same Cyrus the King made a decree concerning the house of God at Jerusalem. Let the house be builded, the place where they offered sacrifices, and let the foundations thereof be strongly laid. The height thereof, three score cubits, and the breadth thereof, three score cubits.",
+   "text": "In the first year of Cyrus the king the same Cyrus the king made a decree concerning the house of God at Jerusalem, Let the house be builded, the place where they offered sacrifices, and let the foundations thereof be strongly laid; the height thereof threescore cubits, and the breadth thereof threescore cubits;",
+   "takes": 1
+  },
+  {
+   "chapter": 8,
+   "verse": 17,
+   "reasons": [
+    "repeated \"at the place cassiphia\""
+   ],
+   "heard": "And I sent them with commandment unto Ido, the chief at the place Cassiphia. And I told them what they should say unto Ido, and to his brethren the Nethanums, at the place Cassiphia, that they should bring unto us ministers for the house of our God.",
+   "text": "And I sent them with commandment unto Iddo the chief at the place Casiphia, and I told them what they should say unto Iddo, and to his brethren the Nethinims, at the place Casiphia, that they should bring unto us ministers for the house of our God.",
+   "takes": 1
+  },
+  {
+   "chapter": 10,
+   "verse": 37,
+   "reasons": [
+    "wording differs (6 words)"
+   ],
+   "heard": "Mata Nair, Mata Nai, and Jiaa Sow.",
+   "text": "Mattaniah, Mattenai, and Jaasau,",
+   "takes": 2
+  }
+ ]
+}

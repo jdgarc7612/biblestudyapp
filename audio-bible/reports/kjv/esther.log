@@ -1,0 +1,14 @@
+Esther: 10 chapters, 177 clips, 30244 characters, cost cap $1.34
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:1 take 1 flagged: wording differs (6 words); re-recording
+  1:1 take 2 flagged: skipped "and twenty"; re-recording
+  2:8 take 1 flagged: repeated "the custody of hedi"; re-recording
+  [5 min] 41/177 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 86/177 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/177 clips done, about $0.27 so far
+  [15 min] 131/177 done; 135 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:17 take 1 flagged: added "with or so"; re-recording
+  8:17 take 2 flagged: added "with or so"; re-recording
+  9:21 take 1 flagged: repeated "th day of the"; re-recording
+  [20 min] 175/177 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Esther: done. 32.5 min of audio, 6 re-recordings, 2 verses still flagged, about $0.49

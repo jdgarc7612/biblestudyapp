@@ -1,0 +1,47 @@
+1 Samuel: 31 chapters, 841 clips, 129247 characters, cost cap $5.41
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:24 take 1 flagged: repeated "the child was young"; added "the child was young"; re-recording
+  [5 min] 43/841 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/841 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/841 clips done, about $0.24 so far
+  [15 min] 135/841 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  6:13 take 1 flagged: skipped "and saw the ark"; re-recording
+  [20 min] 180/841 done; 183 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/841 clips done, about $0.49 so far
+  [25 min] 225/841 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [31 min] 271/841 done; 274 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/841 clips done, about $0.75 so far
+  [36 min] 317/841 done; 320 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:13 take 1 flagged: repeated "and his armor bearer"; re-recording
+  14:13 take 2 flagged: repeated "and his armour bearer"; re-recording
+  14:51 take 1 flagged: wording differs (3 words); re-recording
+  [41 min] 360/841 done; 366 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  15:0 take 1 flagged: too long (5.0s, expected about 1.8s); re-recording
+  14:51 take 2 flagged: wording differs (3 words); re-recording
+  400/841 clips done, about $1.01 so far
+  [46 min] 403/841 done; 411 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 448/841 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 494/841 done; 502 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/841 clips done, about $1.25 so far
+  19:12 take 1 flagged: repeated "so michael let david"; added "so michael let david down through a window and he went and fled and escaped"; too long (11.5s, expected about 5.6s); re-recording
+  19:23 take 1 flagged: repeated "to nayoth in rama"; re-recording
+  [61 min] 537/841 done; 547 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  19:23 take 2 flagged: repeated "to nyoth in rama"; re-recording
+  20:19 take 1 flagged: added "the end one"; re-recording
+  [66 min] 581/841 done; 593 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/841 clips done, about $1.51 so far
+  22:20 take 1 flagged: skipped "named abiathar"; re-recording
+  [71 min] 626/841 done; 639 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 672/841 done; 685 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  25:10 take 1 flagged: skipped "now a"; re-recording
+  25:10 take 2 flagged: skipped "now a"; re-recording
+  700/841 clips done, about $1.77 so far
+  25:34 take 1 flagged: repeated "hast"; re-recording
+  [81 min] 714/841 done; 730 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  27:9 take 1 flagged: repeated "and the oxen"; re-recording
+  [86 min] 759/841 done; 776 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  27:9 take 2 flagged: skipped "and the camels"; re-recording
+  30:4 take 1 flagged: skipped "and wept"; re-recording
+  800/841 clips done, about $2.05 so far
+  [91 min] 802/841 done; 821 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+1 Samuel: done. 146.5 min of audio, 18 re-recordings, 4 verses still flagged, about $2.15

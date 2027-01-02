@@ -1,0 +1,51 @@
+2 Chronicles: 36 chapters, 858 clips, 139331 characters, cost cap $5.82
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:6 take 1 flagged: repeated "build him in house"; re-recording
+  2:6 take 2 flagged: repeated "build him in house"; re-recording
+  [5 min] 42/858 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:12 take 1 flagged: repeated "the chapators which were"; re-recording
+  4:12 take 2 flagged: repeated "the chapators which were"; re-recording
+  [10 min] 85/858 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:13 take 1 flagged: skipped "for ever"; re-recording
+  100/858 clips done, about $0.25 so far
+  5:13 take 2 flagged: skipped "for ever"; re-recording
+  [15 min] 129/858 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:5 take 1 flagged: wording differs (4 words); re-recording
+  [20 min] 174/858 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:5 take 2 flagged: wording differs (4 words); re-recording
+  200/858 clips done, about $0.53 so far
+  [25 min] 219/858 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 264/858 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/858 clips done, about $0.76 so far
+  14:10 take 1 flagged: wording differs (3 words); re-recording
+  [35 min] 309/858 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  17:8 take 1 flagged: skipped "and tob adonijah"; re-recording
+  [41 min] 353/858 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  17:11 take 1 flagged: repeated "seven thousand seven hundred"; re-recording
+  17:15 take 1 flagged: wording differs (4 words); re-recording
+  17:18 take 1 flagged: wording differs (3 words); re-recording
+  17:11 take 2 flagged: repeated "seven thousand seven hundred"; re-recording
+  17:18 take 2 flagged: added "one hundred four"; re-recording
+  [46 min] 394/858 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/858 clips done, about $1.02 so far
+  19:0 take 1 flagged: too long (6.2s, expected about 2.1s); re-recording
+  20:26 take 1 flagged: repeated "the valley of barakatha"; re-recording
+  [51 min] 438/858 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  20:26 take 2 flagged: repeated "the valley of baracha"; re-recording
+  [56 min] 482/858 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  22:11 take 1 flagged: repeated "jehoshaphat the daughter of"; re-recording
+  23:0 take 1 flagged: too long (5.8s, expected about 2.1s); re-recording
+  22:11 take 2 flagged: repeated "jehoshaphat the daughter of"; re-recording
+  500/858 clips done, about $1.31 so far
+  [61 min] 525/858 done; 547 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 571/858 done; 593 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/858 clips done, about $1.57 so far
+  [71 min] 617/858 done; 639 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 663/858 done; 685 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/858 clips done, about $1.84 so far
+  [81 min] 708/858 done; 730 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 753/858 done; 775 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [91 min] 799/858 done; 821 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/858 clips done, about $2.11 so far
+  [96 min] 845/858 done; 867 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+2 Chronicles: done. 153.0 min of audio, 21 re-recordings, 8 verses still flagged, about $2.27

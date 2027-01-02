@@ -1,0 +1,23 @@
+Daniel: 12 chapters, 369 clips, 61742 characters, cost cap $2.64
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/369 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/369 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:26 take 1 flagged: repeated "shadrach meshach and abednego"; re-recording
+  100/369 clips done, about $0.27 so far
+  3:26 take 2 flagged: repeated "shadrach meshach and abednego"; re-recording
+  [15 min] 133/369 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:25 take 1 flagged: repeated "men"; re-recording
+  6:0 take 1 flagged: too long (4.2s, expected about 1.3s); re-recording
+  5:25 take 2 flagged: repeated "menet"; re-recording
+  [20 min] 176/369 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/369 clips done, about $0.56 so far
+  7:18 take 1 flagged: wording differs (4 words); re-recording
+  [25 min] 220/369 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:18 take 2 flagged: wording differs (4 words); re-recording
+  [30 min] 265/369 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:0 take 1 flagged: too long (4.4s, expected about 1.4s); re-recording
+  300/369 clips done, about $0.84 so far
+  [36 min] 310/369 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:0 take 1 flagged: added "twelve reverend warm"; too long (5.7s, expected about 1.4s); re-recording
+  [41 min] 355/369 done; 365 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Daniel: done. 69.6 min of audio, 9 re-recordings, 3 verses still flagged, about $1.03

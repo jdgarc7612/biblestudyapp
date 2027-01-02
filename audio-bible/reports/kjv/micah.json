@@ -1,0 +1,28 @@
+{
+ "book": "micah",
+ "name": "Micah",
+ "chapters": 7,
+ "clips": 112,
+ "characters": 16345,
+ "retakes": 2,
+ "requests": 114,
+ "billed_audio_seconds": 1121.2,
+ "audio_minutes": 19.4,
+ "estimated_cost_usd": 0.285,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 1,
+   "verse": 7,
+   "reasons": [
+    "repeated \"the hire of a\""
+   ],
+   "heard": "And all the graven images thereof shall be beaten to pieces, And all the hires thereof shall be burned with the fire, And all the idols thereof will I lay desolate, For she gathered it of the hire of a harlot, And they shall return to the hire of a harlot.",
+   "text": "And all the graven images thereof shall be beaten to pieces, and all the hires thereof shall be burned with the fire, and all the idols thereof will I lay desolate: for she gathered it of the hire of an harlot, and they shall return to the hire of an harlot.",
+   "takes": 1
+  }
+ ]
+}

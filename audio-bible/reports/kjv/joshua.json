@@ -1,0 +1,68 @@
+{
+ "book": "joshua",
+ "name": "Joshua",
+ "chapters": 24,
+ "clips": 682,
+ "characters": 100028,
+ "retakes": 21,
+ "requests": 703,
+ "billed_audio_seconds": 6521.7,
+ "audio_minutes": 111.6,
+ "estimated_cost_usd": 1.66,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 1,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 1,
+   "verse": 7,
+   "reasons": [
+    "added \"with or so\""
+   ],
+   "heard": "only be thou strong and very courageous, that thou mayest observe to do according to all the law, which Moses my servant commanded thee. Turn not from it to the right hand or to the left, that thou mayest prosper with or so ever thou goest.",
+   "text": "Only be thou strong and very courageous, that thou mayest observe to do according to all the law, which Moses my servant commanded thee: turn not from it to the right hand or to the left, that thou mayest prosper whithersoever thou goest.",
+   "takes": 1
+  },
+  {
+   "chapter": 3,
+   "verse": 15,
+   "reasons": [
+    "repeated \"that bear the ark\""
+   ],
+   "heard": "And as they that bear the ark were come unto Jordan, and the feet of the priests that bear the ark were dipped in the brim of the water, for Jordan overfloweth all his banks all the time of harvest.",
+   "text": "And as they that bare the ark were come unto Jordan, and the feet of the priests that bare the ark were dipped in the brim of the water, (for Jordan overfloweth all his banks all the time of harvest,)",
+   "takes": 1
+  },
+  {
+   "chapter": 7,
+   "verse": 17,
+   "reasons": [
+    "repeated \"family of the zarheits\""
+   ],
+   "heard": "and he brought the family of Judah, and he took the family of the Zarheits, and he brought the family of the Zarheits man by man, and Zabdi was taken.",
+   "text": "And he brought the family of Judah; and he took the family of the Zarhites: and he brought the family of the Zarhites man by man; and Zabdi was taken:",
+   "takes": 1
+  },
+  {
+   "chapter": 8,
+   "verse": 28,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "and Joshua burnt I and made it a heap forever, even a desolation unto this day.",
+   "text": "And Joshua burnt Ai, and made it an heap for ever, even a desolation unto this day.",
+   "takes": 1
+  },
+  {
+   "chapter": 19,
+   "verse": 32,
+   "reasons": [
+    "repeated \"the children of naftali\""
+   ],
+   "heard": "The sixth lot came out to the children of Naftali, even for the children of Naftali according to their families.",
+   "text": "The sixth lot came out to the children of Naphtali, even for the children of Naphtali according to their families.",
+   "takes": 1
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+Acts: 28 chapters, 1035 clips, 129294 characters, cost cap $5.41
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:0 take 1 flagged: repeated "they were all with"; added "two and when the day of pentecost had come they were all with one accord in one place and suddenly there came a sound from heaven like a rushing mighty wind and it filled the whole house where they were sitting and there appeared to them divine tongues like as a flame and it rested on each of them they were all with"; too long (22.8s, expected about 1.1s); re-recording
+  [5 min] 43/1035 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 88/1035 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1035 clips done, about $0.21 so far
+  [15 min] 134/1035 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 180/1035 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/1035 clips done, about $0.41 so far
+  [25 min] 225/1035 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:48 take 1 flagged: wording differs (3 words); re-recording
+  7:48 take 2 flagged: wording differs (3 words); re-recording
+  [30 min] 268/1035 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/1035 clips done, about $0.61 so far
+  9:10 take 1 flagged: repeated "named ananias"; re-recording
+  [35 min] 313/1035 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 359/1035 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1035 clips done, about $0.82 so far
+  [46 min] 405/1035 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 451/1035 done; 456 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  13:0 take 1 flagged: too long (4.6s, expected about 1.2s); re-recording
+  [56 min] 495/1035 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1035 clips done, about $1.03 so far
+  [61 min] 540/1035 done; 546 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 586/1035 done; 592 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/1035 clips done, about $1.22 so far
+  16:35 take 1 flagged: repeated "let those men go"; added "let those men go"; re-recording
+  17:0 take 1 flagged: too long (4.5s, expected about 1.2s); re-recording
+  [71 min] 629/1035 done; 637 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 675/1035 done; 683 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  19:0 take 1 flagged: repeated "acts chapter nineteen"; added "acts chapter nineteen"; too long (4.2s, expected about 1.2s); re-recording
+  700/1035 clips done, about $1.43 so far
+  [81 min] 720/1035 done; 729 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  20:34 take 1 flagged: repeated "ye"; re-recording
+  [86 min] 765/1035 done; 775 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1035 clips done, about $1.65 so far
+  [91 min] 811/1035 done; 821 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [96 min] 856/1035 done; 866 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  24:12 take 1 flagged: skipped "neither in the synagogues nor in the city"; re-recording
+  25:0 take 1 flagged: too long (4.7s, expected about 1.2s); re-recording
+  900/1035 clips done, about $1.86 so far
+  [101 min] 900/1035 done; 912 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  25:11 take 1 flagged: added "the end one"; re-recording
+  [107 min] 945/1035 done; 958 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  27:26 take 1 flagged: wording differs (3 words); re-recording
+  [112 min] 990/1035 done; 1004 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  27:26 take 2 flagged: wording differs (3 words); re-recording
+  1000/1035 clips done, about $2.08 so far
+  [117 min] 1034/1035 done; 1049 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+Acts: done. 147.9 min of audio, 14 re-recordings, 2 verses still flagged, about $2.15

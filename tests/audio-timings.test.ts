@@ -30,7 +30,7 @@ test("rangeBounds covers a run of verses, ending just after the last one", () =>
   assert.equal(rangeBounds(null, 1, 1), null);
 });
 
-for (const version of ["bsb", "web"]) test(`every book's ${version.toUpperCase()} audio timings match its text, verse for verse`, () => {
+for (const version of ["bsb", "web", "kjv"]) test(`every book's ${version.toUpperCase()} audio timings match its text, verse for verse`, () => {
   for (const book of books) {
     const timings = load<BookAudioTimings>(`data/audio/${version}/${book.id}.json`);
     const text = load<{ c: string[][] }>(`data/bible/${version}/${book.id}.json`);

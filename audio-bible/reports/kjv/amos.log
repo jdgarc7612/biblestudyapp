@@ -1,0 +1,8 @@
+Amos: 9 chapters, 155 clips, 21860 characters, cost cap $1.00
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/155 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:12 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace"; re-recording
+  [10 min] 89/155 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/155 clips done, about $0.24 so far
+  [15 min] 134/155 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Amos: done. 25.9 min of audio, 1 re-recordings, 0 verses still flagged, about $0.38

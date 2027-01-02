@@ -1,0 +1,28 @@
+{
+ "book": "1corinthians",
+ "name": "1 Corinthians",
+ "chapters": 16,
+ "clips": 453,
+ "characters": 48961,
+ "retakes": 3,
+ "requests": 456,
+ "billed_audio_seconds": 3400.9,
+ "audio_minutes": 60.4,
+ "estimated_cost_usd": 0.867,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 14,
+   "verse": 20,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Brethren, be not children in understanding. How be it in malice be ye children, but in understanding be men.",
+   "text": "Brethren, be not children in understanding: howbeit in malice be ye children, but in understanding be men.",
+   "takes": 1
+  }
+ ]
+}

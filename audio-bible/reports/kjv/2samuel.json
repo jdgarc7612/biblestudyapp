@@ -1,0 +1,48 @@
+{
+ "book": "2samuel",
+ "name": "2 Samuel",
+ "chapters": 24,
+ "clips": 719,
+ "characters": 106350,
+ "retakes": 17,
+ "requests": 736,
+ "billed_audio_seconds": 7091.5,
+ "audio_minutes": 122.5,
+ "estimated_cost_usd": 1.804,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 13,
+   "verse": 14,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "How be it, he would not hearken unto her voice, but being stronger than she, forced her and lay with her.",
+   "text": "Howbeit he would not hearken unto her voice: but, being stronger than she, forced her, and lay with her.",
+   "takes": 1
+  },
+  {
+   "chapter": 22,
+   "verse": 26,
+   "reasons": [
+    "repeated \"thou wilt show thyself\""
+   ],
+   "heard": "With the merciful, Thou wilt show Thyself merciful, and with the upright man, Thou wilt show Thyself upright.",
+   "text": "With the merciful thou wilt shew thyself merciful, and with the upright man thou wilt shew thyself upright.",
+   "takes": 1
+  },
+  {
+   "chapter": 22,
+   "verse": 27,
+   "reasons": [
+    "repeated \"thou wilt show thyself\""
+   ],
+   "heard": "With the pure, Thou wilt show Thyself pure, and with the froward, Thou wilt show Thyself unsavory.",
+   "text": "With the pure thou wilt shew thyself pure; and with the froward thou wilt shew thyself unsavoury.",
+   "takes": 1
+  }
+ ]
+}

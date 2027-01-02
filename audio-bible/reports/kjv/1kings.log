@@ -1,0 +1,50 @@
+1 Kings: 22 chapters, 838 clips, 126726 characters, cost cap $5.30
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:4 take 1 flagged: repeated "but the king knew her not"; added "but the king knew her not"; re-recording
+  1:16 take 1 flagged: wording differs (3 words); re-recording
+  1:31 take 1 flagged: wording differs (4 words); re-recording
+  [5 min] 41/838 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1:31 take 2 flagged: wording differs (4 words); re-recording
+  2:1 take 1 flagged: repeated "now the days of"; added "now the days of david drew nigh that he should die and he charged solomon his son saying"; re-recording
+  [10 min] 84/838 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/838 clips done, about $0.27 so far
+  [15 min] 129/838 done; 135 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 174/838 done; 180 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:15 take 1 flagged: wording differs (3 words); re-recording
+  5:15 take 2 flagged: wording differs (3 words); re-recording
+  200/838 clips done, about $0.50 so far
+  [25 min] 218/838 done; 226 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:16 take 1 flagged: repeated "chapator was five cubits"; re-recording
+  7:16 take 2 flagged: repeated "chapter was five cubits"; re-recording
+  7:34 take 1 flagged: wording differs (4 words); re-recording
+  [30 min] 260/838 done; 271 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:41 take 1 flagged: repeated "bowls of the chapaters"; re-recording
+  7:34 take 2 flagged: wording differs (4 words); re-recording
+  7:41 take 2 flagged: repeated "bowls of the chapaters"; re-recording
+  300/838 clips done, about $0.74 so far
+  [35 min] 302/838 done; 316 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:31 take 1 flagged: skipped "him to cause"; re-recording
+  8:44 take 1 flagged: added "with or so"; re-recording
+  [40 min] 345/838 done; 361 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [45 min] 391/838 done; 407 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/838 clips done, about $1.00 so far
+  11:21 take 1 flagged: skipped "let me depart that i may go to mine own country"; re-recording
+  [50 min] 435/838 done; 452 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 481/838 done; 498 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/838 clips done, about $1.25 so far
+  [61 min] 527/838 done; 544 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 573/838 done; 590 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:8 take 1 flagged: wording differs (4 words); re-recording
+  600/838 clips done, about $1.50 so far
+  16:29 take 1 flagged: repeated "the son of amri"; re-recording
+  [71 min] 616/838 done; 635 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:29 take 2 flagged: repeated "the son of amri"; re-recording
+  [76 min] 661/838 done; 681 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  19:10 take 1 flagged: skipped "i have been very jealous for the lord god of hosts for the children of israel have forsaken thy covenant thrown down thine altars and slain thy prophets with the sword and i even i only am left and they seek my life to take it away"; re-recording
+  700/838 clips done, about $1.76 so far
+  [81 min] 705/838 done; 726 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  20:5 take 1 flagged: repeated "and thy gold"; added "and thy gold"; re-recording
+  [86 min] 749/838 done; 771 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [91 min] 795/838 done; 817 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/838 clips done, about $2.04 so far
+1 Kings: done. 143.4 min of audio, 21 re-recordings, 6 verses still flagged, about $2.12

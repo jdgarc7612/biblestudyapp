@@ -1,0 +1,78 @@
+{
+ "book": "1kings",
+ "name": "1 Kings",
+ "chapters": 22,
+ "clips": 838,
+ "characters": 126726,
+ "retakes": 21,
+ "requests": 859,
+ "billed_audio_seconds": 8354.4,
+ "audio_minutes": 143.4,
+ "estimated_cost_usd": 2.125,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 1,
+   "verse": 31,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "Then Bathsheba bowed with her face to the earth and did reverence to the king and said, Let my lord King David live forever.",
+   "text": "Then Bath-sheba bowed with her face to the earth, and did reverence to the king, and said, Let my lord king David live for ever.",
+   "takes": 1
+  },
+  {
+   "chapter": 5,
+   "verse": 15,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "and Solomon had three score and ten thousand that bear burdens, and four score thousand hewers in the mountains.",
+   "text": "And Solomon had threescore and ten thousand that bare burdens, and fourscore thousand hewers in the mountains;",
+   "takes": 1
+  },
+  {
+   "chapter": 7,
+   "verse": 16,
+   "reasons": [
+    "repeated \"chapator was five cubits\""
+   ],
+   "heard": "and he made two chapators of molten brass to set upon the tops of the pillars. The height of the one chapator was five cubits, and the height of the other chapator was five cubits.",
+   "text": "And he made two chapiters of molten brass, to set upon the tops of the pillars: the height of the one chapiter was five cubits, and the height of the other chapiter was five cubits:",
+   "takes": 1
+  },
+  {
+   "chapter": 7,
+   "verse": 34,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "and there were four under-setters to the four corners of one base, and the under-setters were of the very base itself.",
+   "text": "And there were four undersetters to the four corners of one base: and the undersetters were of the very base itself.",
+   "takes": 1
+  },
+  {
+   "chapter": 7,
+   "verse": 41,
+   "reasons": [
+    "repeated \"bowls of the chapaters\""
+   ],
+   "heard": "the two pillars, and the two bowls of the chapaters that were on the top of the two pillars, and the two networks to cover the two bowls of the chapaters which were upon the top of the pillars.",
+   "text": "The two pillars, and the two bowls of the chapiters that were on the top of the two pillars; and the two networks, to cover the two bowls of the chapiters which were upon the top of the pillars;",
+   "takes": 1
+  },
+  {
+   "chapter": 16,
+   "verse": 29,
+   "reasons": [
+    "repeated \"the son of amri\""
+   ],
+   "heard": "And in the thirty-and-eighth year of Asa king of Judah, began Ahab the son of Amri to reign over Israel. And Ahab the son of Amri reigned over Israel in Samaria twenty and two years.",
+   "text": "And in the thirty and eighth year of Asa king of Judah began Ahab the son of Omri to reign over Israel: and Ahab the son of Omri reigned over Israel in Samaria twenty and two years.",
+   "takes": 2
+  }
+ ]
+}

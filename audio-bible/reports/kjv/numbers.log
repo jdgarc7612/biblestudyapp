@@ -1,0 +1,64 @@
+Numbers: 36 chapters, 1324 clips, 175070 characters, cost cap $7.29
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/1324 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/1324 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/1324 clips done, about $0.20 so far
+  [15 min] 135/1324 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 181/1324 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  4:48 take 1 flagged: wording differs (3 words); re-recording
+  200/1324 clips done, about $0.42 so far
+  4:48 take 2 flagged: wording differs (3 words); re-recording
+  [25 min] 225/1324 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  6:15 take 1 flagged: skipped "with oil and wafers of unleavened bread anointed"; re-recording
+  [30 min] 269/1324 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/1324 clips done, about $0.64 so far
+  7:58 take 1 flagged: added "reverent warm and sincere at a brisk natural speaking pace"; too long (8.0s, expected about 2.9s); re-recording
+  [36 min] 314/1324 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 359/1324 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1324 clips done, about $0.85 so far
+  [46 min] 405/1324 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 450/1324 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  11:32 take 1 flagged: repeated "gathered least"; re-recording
+  13:0 take 1 flagged: repeated "numbers chapter thirteen"; added "numbers chapter thirteen"; too long (4.3s, expected about 1.4s); re-recording
+  [56 min] 494/1324 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1324 clips done, about $1.06 so far
+  14:0 take 1 flagged: repeated "numbers chapter fourteen"; added "numbers chapter fourteen"; too long (5.5s, expected about 1.4s); re-recording
+  [61 min] 538/1324 done; 546 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 583/1324 done; 591 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  15:28 take 1 flagged: repeated "and it shall be forgiven him"; added "him and it shall be forgiven"; re-recording
+  600/1324 clips done, about $1.29 so far
+  16:17 take 1 flagged: repeated "every man his censor"; re-recording
+  [71 min] 626/1324 done; 636 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  16:17 take 2 flagged: repeated "every man his censor"; re-recording
+  [76 min] 671/1324 done; 682 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/1324 clips done, about $1.54 so far
+  [81 min] 716/1324 done; 727 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 762/1324 done; 773 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1324 clips done, about $1.77 so far
+  [91 min] 808/1324 done; 819 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:0 take 1 flagged: too long (4.9s, expected about 1.4s); re-recording
+  [96 min] 853/1324 done; 865 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  23:26 take 1 flagged: repeated "the lord speaketh that i must do"; added "that the lord speaketh"; re-recording
+  [101 min] 897/1324 done; 910 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1324 clips done, about $1.99 so far
+  [106 min] 943/1324 done; 956 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  26:50 take 1 flagged: added "thousand five hundred"; re-recording
+  [111 min] 987/1324 done; 1001 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1324 clips done, about $2.20 so far
+  [116 min] 1033/1324 done; 1047 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  29:29 take 1 flagged: skipped "without blemish"; re-recording
+  30:0 take 1 flagged: repeated "numbers chapter thirty"; added "numbers chapter thirty"; too long (4.7s, expected about 1.4s); re-recording
+  [121 min] 1076/1324 done; 1092 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1100/1324 clips done, about $2.42 so far
+  [127 min] 1122/1324 done; 1138 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  31:36 take 1 flagged: skipped "and five hundred"; re-recording
+  [132 min] 1167/1324 done; 1184 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  32:27 take 1 flagged: repeated "be the one who will"; added "the lord is the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who will be the one who"; re-recording
+  1200/1324 clips done, about $2.62 so far
+  [137 min] 1212/1324 done; 1230 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  33:33 take 1 flagged: wording differs (4 words); re-recording
+  [142 min] 1256/1324 done; 1275 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  35:0 take 1 flagged: too long (5.0s, expected about 1.4s); re-recording
+  1300/1324 clips done, about $2.79 so far
+  [147 min] 1300/1324 done; 1320 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Numbers: done. 195.6 min of audio, 19 re-recordings, 2 verses still flagged, about $2.86

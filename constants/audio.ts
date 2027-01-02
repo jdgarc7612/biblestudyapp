@@ -1,6 +1,6 @@
 /**
  * Where the audio Bible MP3s are served from: Cloudflare R2 bucket omeora-audio at its own domain,
- * files at <bsb|web>/<book>/<book>-<chapter, 3 digits>.mp3.
+ * files at <bsb|web|kjv>/<book>/<book>-<chapter, 3 digits>.mp3.
  */
 export const AUDIO_BASE = "https://audio.omeora.com";
 
@@ -11,22 +11,24 @@ export const AUDIO_BASE = "https://audio.omeora.com";
  */
 export const AUDIO_FALLBACK_BASE = "https://pub-3949372ba9834f148e30c24d3d6079ab.r2.dev";
 
-/** The recordings: the BSB and the WEB. Any other translation plays the BSB. */
-export type AudioVersion = "bsb" | "web";
+/** The recordings: the BSB, the WEB and the KJV. Any other translation plays the BSB. */
+export type AudioVersion = "bsb" | "web" | "kjv";
 
 export function audioVersionFor(translation: string): AudioVersion {
-  return translation === "WEB" ? "web" : "bsb";
+  return translation === "WEB" ? "web" : translation === "KJV" ? "kjv" : "bsb";
 }
 
 /** Credit for Omeora’s pre-generated recording, not device text-to-speech. */
 export const AUDIO_CREDIT: Record<AudioVersion, string> = {
   bsb: "AI narration by Omeora, based on the Berean Standard Bible",
   web: "AI narration by Omeora, based on the World English Bible",
+  kjv: "AI narration by Omeora, based on the King James Version",
 };
 
 export const AUDIO_TRANSLATION_NAME: Record<AudioVersion, string> = {
   bsb: "Berean Standard Bible",
   web: "World English Bible",
+  kjv: "King James Version",
 };
 
 /** Playback speeds offered in the player, slowest first. */

@@ -1,0 +1,19 @@
+Hebrews: 13 chapters, 316 clips, 37156 characters, cost cap $1.63
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/316 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:16 take 1 flagged: wording differs (3 words); re-recording
+  [10 min] 89/316 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/316 clips done, about $0.20 so far
+  [15 min] 134/316 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:12 take 1 flagged: repeated "for i will be"; added "for i will be merciful to their unrighteousness and their sins and their iniquities will i remember no more"; re-recording
+  [20 min] 178/316 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/316 clips done, about $0.40 so far
+  10:24 take 1 flagged: repeated "one another to provoke"; added "one another to provoke"; re-recording
+  [25 min] 222/316 done; 226 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:0 take 1 flagged: repeated "hebrews chapter twelve"; added "hebrews chapter twelve"; too long (4.5s, expected about 1.4s); re-recording
+  [30 min] 267/316 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  13:8 take 1 flagged: wording differs (4 words); re-recording
+  300/316 clips done, about $0.62 so far
+  13:8 take 2 flagged: wording differs (4 words); re-recording
+  [35 min] 310/316 done; 317 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Hebrews: done. 44.3 min of audio, 6 re-recordings, 1 verses still flagged, about $0.65

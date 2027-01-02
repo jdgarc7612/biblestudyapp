@@ -63,7 +63,7 @@ jobs:
           path: ~/.cache/huggingface
           key: whisper-small-en-v1
       - run: |
-          pip install -q faster-whisper num2words google-auth requests numpy
+          pip install -q faster-whisper "av>=11,<13" num2words google-auth requests numpy
           command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
       - name: Restore progress from an earlier stopped run
         if: matrix.book != 'diagnose'

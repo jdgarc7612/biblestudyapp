@@ -1,0 +1,98 @@
+{
+ "book": "2chronicles",
+ "name": "2 Chronicles",
+ "chapters": 36,
+ "clips": 858,
+ "characters": 139331,
+ "retakes": 21,
+ "requests": 879,
+ "billed_audio_seconds": 8937.3,
+ "audio_minutes": 153.0,
+ "estimated_cost_usd": 2.273,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 2,
+   "verse": 6,
+   "reasons": [
+    "repeated \"build him in house\""
+   ],
+   "heard": "But who is able to build him in house, seeing the heaven and heaven of heavens cannot contain him? Who am I then, that I should build him in house, save only to burn sacrifice before him?",
+   "text": "But who is able to build him an house, seeing the heaven and heaven of heavens cannot contain him? who am I then, that I should build him an house, save only to burn sacrifice before him?",
+   "takes": 1
+  },
+  {
+   "chapter": 4,
+   "verse": 12,
+   "reasons": [
+    "repeated \"the chapators which were\""
+   ],
+   "heard": "to wit, the two pillars, and the pomels, and the chapators which were on the top of the two pillars, and the two wreaths to cover the two pomels of the chapators which were on the top of the pillars.",
+   "text": "To wit, the two pillars, and the pommels, and the chapiters which were on the top of the two pillars, and the two wreaths to cover the two pommels of the chapiters which were on the top of the pillars;",
+   "takes": 1
+  },
+  {
+   "chapter": 5,
+   "verse": 13,
+   "reasons": [
+    "skipped \"for ever\""
+   ],
+   "heard": "It came even to pass, as the trumpeters and singers were as one, to make one sound to be heard in praising and thanking the Lord. And when they lifted up their voice with the trumpets and cymbals and instruments of music, and praised the Lord, saying, For he is good, for his mercy endureth forever, Then the house was filled with a cloud, even the house of the Lord.",
+   "text": "It came even to pass, as the trumpeters and singers were as one, to make one sound to be heard in praising and thanking the Lord; and when they lifted up their voice with the trumpets and cymbals and instruments of musick, and praised the Lord, saying, For he is good; for his mercy endureth for ever: that then the house was filled with a cloud, even the house of the Lord;",
+   "takes": 1
+  },
+  {
+   "chapter": 8,
+   "verse": 5,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "Also, he built Bethhoron the Upper and Bethhoron the Nether, fenced cities with walls, gates, and bars.",
+   "text": "Also he built Beth-horon the upper, and Beth-horon the nether, fenced cities, with walls, gates, and bars;",
+   "takes": 1
+  },
+  {
+   "chapter": 17,
+   "verse": 11,
+   "reasons": [
+    "repeated \"seven thousand seven hundred\""
+   ],
+   "heard": "Also, some of the Philistines brought Jehoshaphat presence and tribute silver. And the Arabians brought him flocks, 7,700 rams, and 7,700 he-goats.",
+   "text": "Also some of the Philistines brought Jehoshaphat presents, and tribute silver; and the Arabians brought him flocks, seven thousand and seven hundred rams, and seven thousand and seven hundred he goats.",
+   "takes": 2
+  },
+  {
+   "chapter": 17,
+   "verse": 18,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "and next him was Jehozabad, and with him a hundred and four score thousand ready prepared for the war.",
+   "text": "And next him was Jehozabad, and with him an hundred and fourscore thousand ready prepared for the war.",
+   "takes": 1
+  },
+  {
+   "chapter": 20,
+   "verse": 26,
+   "reasons": [
+    "repeated \"the valley of baracha\""
+   ],
+   "heard": "And on the fourth day they assembled themselves in the Valley of Baracha, for there they blessed the Lord. Therefore, the name of the same place was called the Valley of Baracha unto this day.",
+   "text": "And on the fourth day they assembled themselves in the valley of Berachah; for there they blessed the Lord: therefore the name of the same place was called, The valley of Berachah, unto this day.",
+   "takes": 2
+  },
+  {
+   "chapter": 22,
+   "verse": 11,
+   "reasons": [
+    "repeated \"jehoshaphat the daughter of\""
+   ],
+   "heard": "But Jehoshaphat, the daughter of the king, took Joash, the son of Ahaziah, and stole him from among the king's sons that were slain, and put him and his nurse in a bedchamber. So Jehoshaphat, the daughter of King Jehoram, the wife of Jehoadiah the priest, for she was the sister of Ahaziah, hid him from Ahthaliah, so that she slew him not.",
+   "text": "But Jehoshabeath, the daughter of the king, took Joash the son of Ahaziah, and stole him from among the king\u2019s sons that were slain, and put him and his nurse in a bedchamber. So Jehoshabeath, the daughter of king Jehoram, the wife of Jehoiada the priest, (for she was the sister of Ahaziah,) hid him from Athaliah, so that she slew him not.",
+   "takes": 1
+  }
+ ]
+}

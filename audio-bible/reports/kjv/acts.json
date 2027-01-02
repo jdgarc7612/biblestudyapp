@@ -1,0 +1,38 @@
+{
+ "book": "acts",
+ "name": "Acts",
+ "chapters": 28,
+ "clips": 1035,
+ "characters": 129294,
+ "retakes": 14,
+ "requests": 1049,
+ "billed_audio_seconds": 8437.9,
+ "audio_minutes": 147.9,
+ "estimated_cost_usd": 2.151,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 1,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 7,
+   "verse": 48,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "How be it, the Most High, dwelleth not in temples made with hands, as saith the prophet.",
+   "text": "Howbeit the most High dwelleth not in temples made with hands; as saith the prophet,",
+   "takes": 1
+  },
+  {
+   "chapter": 27,
+   "verse": 26,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "How be it, we must be cast upon a certain island.",
+   "text": "Howbeit we must be cast upon a certain island.",
+   "takes": 1
+  }
+ ]
+}

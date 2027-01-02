@@ -1,0 +1,48 @@
+Matthew: 28 chapters, 1099 clips, 123900 characters, cost cap $5.19
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/1099 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 90/1099 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  5:0 take 1 flagged: too long (4.2s, expected about 1.4s); re-recording
+  100/1099 clips done, about $0.20 so far
+  [15 min] 134/1099 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 180/1099 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/1099 clips done, about $0.40 so far
+  [25 min] 225/1099 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:19 take 1 flagged: added "with or so"; re-recording
+  8:19 take 2 flagged: added "with or so"; re-recording
+  9:0 take 1 flagged: added "and when he had finished crossing the jordan he entered capernaum and his own people came to him"; too long (8.1s, expected about 1.4s); re-recording
+  9:4 take 1 flagged: repeated "wherefore think ye evil in your hearts"; added "wherefore think ye evil in your hearts"; re-recording
+  [30 min] 267/1099 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/1099 clips done, about $0.60 so far
+  10:29 take 1 flagged: skipped "without your father"; re-recording
+  [36 min] 312/1099 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [41 min] 357/1099 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/1099 clips done, about $0.80 so far
+  [46 min] 403/1099 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [51 min] 448/1099 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [56 min] 494/1099 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/1099 clips done, about $1.00 so far
+  [61 min] 539/1099 done; 546 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 584/1099 done; 591 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  17:21 take 1 flagged: wording differs (3 words); re-recording
+  600/1099 clips done, about $1.19 so far
+  [71 min] 628/1099 done; 636 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [76 min] 674/1099 done; 682 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/1099 clips done, about $1.40 so far
+  [81 min] 720/1099 done; 728 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 765/1099 done; 773 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  800/1099 clips done, about $1.58 so far
+  [91 min] 811/1099 done; 819 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [96 min] 857/1099 done; 865 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/1099 clips done, about $1.77 so far
+  [101 min] 903/1099 done; 911 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  25:35 take 1 flagged: repeated "and he gave me"; re-recording
+  25:42 take 1 flagged: repeated "and he gave me"; re-recording
+  [106 min] 947/1099 done; 957 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [111 min] 992/1099 done; 1002 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  1000/1099 clips done, about $1.97 so far
+  27:14 take 1 flagged: wording differs (3 words); re-recording
+  27:14 take 2 flagged: wording differs (3 words); re-recording
+  [117 min] 1036/1099 done; 1048 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [122 min] 1081/1099 done; 1093 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+Matthew: done. 149.3 min of audio, 11 re-recordings, 1 verses still flagged, about $2.15

@@ -1,0 +1,28 @@
+{
+ "book": "proverbs",
+ "name": "Proverbs",
+ "chapters": 31,
+ "clips": 946,
+ "characters": 79691,
+ "retakes": 13,
+ "requests": 959,
+ "billed_audio_seconds": 5698.7,
+ "audio_minutes": 101.8,
+ "estimated_cost_usd": 1.458,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 20,
+   "verse": 14,
+   "reasons": [
+    "repeated \"it is not\""
+   ],
+   "heard": "It is not, it is not, saith the buyer, but when he is gone his way, then he boesteth.",
+   "text": "It is naught, it is naught, saith the buyer: but when he is gone his way, then he boasteth.",
+   "takes": 1
+  }
+ ]
+}

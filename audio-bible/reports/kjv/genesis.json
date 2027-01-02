@@ -1,0 +1,58 @@
+{
+ "book": "genesis",
+ "name": "Genesis",
+ "chapters": 50,
+ "clips": 1583,
+ "characters": 196306,
+ "retakes": 30,
+ "requests": 1613,
+ "billed_audio_seconds": 13315.1,
+ "audio_minutes": 232.7,
+ "estimated_cost_usd": 3.392,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 10,
+   "verse": 24,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "And our facts add begat Sullah, and Sullah begat ever.",
+   "text": "And Arphaxad begat Salah; and Salah begat Eber.",
+   "takes": 1
+  },
+  {
+   "chapter": 11,
+   "verse": 27,
+   "reasons": [
+    "repeated \"terra\""
+   ],
+   "heard": "Now these are the generations of Terra. Terra begat Abram, Nahor, and Harin, and Harin begat Lot.",
+   "text": "Now these are the generations of Terah: Terah begat Abram, Nahor, and Haran; and Haran begat Lot.",
+   "takes": 1
+  },
+  {
+   "chapter": 22,
+   "verse": 19,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "So Abraham returned unto his young men, and they rose up and went together to Beersheba. And Abraham dwelt at Beersheba.",
+   "text": "So Abraham returned unto his young men, and they rose up and went together to Beer-sheba; and Abraham dwelt at Beer-sheba.",
+   "takes": 1
+  },
+  {
+   "chapter": 35,
+   "verse": 28,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "and the days of Isaac were 104 score years.",
+   "text": "And the days of Isaac were an hundred and fourscore years.",
+   "takes": 2
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "book": "colossians",
+ "name": "Colossians",
+ "chapters": 4,
+ "clips": 99,
+ "characters": 10714,
+ "retakes": 3,
+ "requests": 102,
+ "billed_audio_seconds": 746.4,
+ "audio_minutes": 13.0,
+ "estimated_cost_usd": 0.19,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 2,
+   "verse": 21,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "Touch knot, taste knot, handle knot.",
+   "text": "(Touch not; taste not; handle not;",
+   "takes": 1
+  }
+ ]
+}

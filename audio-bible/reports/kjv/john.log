@@ -1,0 +1,47 @@
+John: 21 chapters, 900 clips, 97502 characters, cost cap $4.10
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/900 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/900 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/900 clips done, about $0.18 so far
+  [15 min] 135/900 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 181/900 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/900 clips done, about $0.37 so far
+  [25 min] 227/900 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  6:29 take 1 flagged: repeated "the one who has"; added "the lord is the one who has given us the power to be the one who has given us the power to be the one who has given us the power to be the one who has given us the power to be the one who has given us the power to be the one who has given us the power to be the one who has given us the power to be the one who has given us the power to be the one who has given us the power to be the one who has given us the power to be the one who has given us the power to be the one who has given us the power to be the one who has given us the power to be the one who has given us the power to be the one who has given us the power to be the one who has given us the power to be the one who has given us the power to be the one who has given"; re-recording
+  [30 min] 271/900 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  300/900 clips done, about $0.55 so far
+  7:13 take 1 flagged: wording differs (3 words); re-recording
+  7:13 take 2 flagged: wording differs (3 words); re-recording
+  [36 min] 315/900 done; 319 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:27 take 1 flagged: wording differs (3 words); re-recording
+  7:27 take 2 flagged: wording differs (3 words); re-recording
+  [41 min] 358/900 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/900 clips done, about $0.75 so far
+  [46 min] 404/900 done; 410 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  9:13 take 1 flagged: wording differs (3 words); re-recording
+  9:13 take 2 flagged: wording differs (3 words); re-recording
+  [51 min] 447/900 done; 455 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:21 take 1 flagged: skipped "open the eyes of the blind"; re-recording
+  [56 min] 492/900 done; 501 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  500/900 clips done, about $0.93 so far
+  11:13 take 1 flagged: wording differs (3 words); re-recording
+  11:13 take 2 flagged: wording differs (3 words); re-recording
+  [61 min] 536/900 done; 547 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [66 min] 581/900 done; 592 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  600/900 clips done, about $1.12 so far
+  [71 min] 627/900 done; 638 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  14:0 take 1 flagged: too long (4.1s, expected about 1.2s); re-recording
+  [76 min] 671/900 done; 683 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  700/900 clips done, about $1.32 so far
+  [81 min] 716/900 done; 728 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [86 min] 762/900 done; 774 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  18:6 take 1 flagged: repeated "then"; re-recording
+  18:17 take 1 flagged: repeated "the man who has"; added "the man who has been a man of the same age and the man who has been a man of the same age and the man who has been a man of the same age and the man who has been a man of the same age and the man who has been a man of the same age and the man who has been a man of the same age and the man who has been a man of the same age and the man who has been a man of the same age and the man who has been a man of the same age and the man who has been a man of the same age and the man who has been a man of the same age and the man who has been a man of the same age"; re-recording
+  18:37 take 1 flagged: skipped "every one"; re-recording
+  800/900 clips done, about $1.53 so far
+  [91 min] 804/900 done; 819 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [96 min] 850/900 done; 865 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  21:8 take 1 flagged: repeated "in"; re-recording
+  [101 min] 894/900 done; 910 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  900/900 clips done, about $1.76 so far
+John: done. 121.5 min of audio, 15 re-recordings, 3 verses still flagged, about $1.76

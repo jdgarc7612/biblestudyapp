@@ -1,0 +1,45 @@
+Joshua: 24 chapters, 682 clips, 100028 characters, cost cap $4.21
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  1:7 take 1 flagged: added "with or so"; re-recording
+  1:7 take 2 flagged: added "with or so"; re-recording
+  2:19 take 1 flagged: skipped "and we will be guiltless"; re-recording
+  [5 min] 41/682 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  3:15 take 1 flagged: repeated "that bear the ark"; re-recording
+  3:15 take 2 flagged: repeated "that bear the ark"; re-recording
+  [10 min] 85/682 done; 91 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/682 clips done, about $0.27 so far
+  [15 min] 131/682 done; 137 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:17 take 1 flagged: repeated "family of the zarheits"; re-recording
+  7:17 take 2 flagged: repeated "family of the zaraheits"; re-recording
+  [20 min] 174/682 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  8:28 take 1 flagged: wording differs (4 words); re-recording
+  8:28 take 2 flagged: wording differs (4 words); re-recording
+  200/682 clips done, about $0.55 so far
+  [26 min] 218/682 done; 228 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:0 take 1 flagged: too long (4.0s, expected about 1.4s); re-recording
+  [31 min] 261/682 done; 272 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  300/682 clips done, about $0.81 so far
+  [36 min] 308/682 done; 319 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  13:17 take 1 flagged: wording differs (3 words); re-recording
+  [41 min] 352/682 done; 364 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  15:15 take 1 flagged: wording differs (4 words); re-recording
+  [46 min] 397/682 done; 410 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  15:34 take 1 flagged: wording differs (3 words); re-recording
+  400/682 clips done, about $1.02 so far
+  15:34 take 2 flagged: wording differs (3 words); re-recording
+  [51 min] 441/682 done; 456 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  18:27 take 1 flagged: wording differs (4 words); re-recording
+  [56 min] 486/682 done; 502 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  500/682 clips done, about $1.22 so far
+  19:25 take 1 flagged: wording differs (3 words); re-recording
+  19:26 take 1 flagged: wording differs (4 words); re-recording
+  19:28 take 1 flagged: repeated "and haman"; re-recording
+  19:32 take 1 flagged: repeated "the children of naftali"; re-recording
+  [61 min] 528/682 done; 548 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  19:32 take 2 flagged: repeated "the children of naftali"; re-recording
+  [66 min] 573/682 done; 594 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  600/682 clips done, about $1.42 so far
+  [71 min] 618/682 done; 639 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+  23:1 take 1 flagged: repeated "that"; re-recording
+  [76 min] 662/682 done; 684 ok, 0 throttled, 1 timeouts, 0 errors; pace 9.0/min
+Joshua: done. 111.6 min of audio, 21 re-recordings, 5 verses still flagged, about $1.66

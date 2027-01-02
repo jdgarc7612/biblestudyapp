@@ -1,0 +1,14 @@
+2 Corinthians: 13 chapters, 270 clips, 32140 characters, cost cap $1.42
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  2:6 take 1 flagged: repeated "which was inflicted of many"; added "which was inflicted of many"; re-recording
+  [5 min] 43/270 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 88/270 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/270 clips done, about $0.20 so far
+  [15 min] 133/270 done; 135 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [20 min] 179/270 done; 181 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  200/270 clips done, about $0.42 so far
+  11:4 take 1 flagged: repeated "which he have not"; re-recording
+  11:11 take 1 flagged: repeated "god knoweth"; re-recording
+  [25 min] 222/270 done; 226 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 268/270 done; 272 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+2 Corinthians: done. 39.3 min of audio, 3 re-recordings, 0 verses still flagged, about $0.57

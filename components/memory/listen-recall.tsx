@@ -34,16 +34,16 @@ export interface CardAudio {
   translation: string;
 }
 
-/** The Audio Bible reads the BSB and the WEB, so only those cards use it; others use the device's voice. */
+/** The Audio Bible reads the BSB, WEB and KJV, so only those cards use it; others use the device's voice. */
 export const canUseRecording = (audio?: CardAudio) =>
-  !!audio && (audio.translation === "BSB" || audio.translation === "WEB") && hasAudio(audio.book, recordingOf(audio));
+  !!audio && ["BSB", "WEB", "KJV"].includes(audio.translation) && hasAudio(audio.book, recordingOf(audio));
 
 /** The recording a card plays. */
 export const recordingOf = (audio: CardAudio) => audioVersionFor(audio.translation);
 
 /**
  * Hear the passage read aloud (never on its own: the person presses Play), as often as they
- * like, saying it along. A BSB or WEB verse plays the Audio Bible's recording of just its verses; other
+ * like, saying it along. A BSB, WEB or KJV verse plays the Audio Bible's recording of just its verses; other
  * translations use the device's voice. Then check the words, or say it back from memory.
  */
 export function ListenRecall({

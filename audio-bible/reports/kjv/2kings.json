@@ -1,0 +1,38 @@
+{
+ "book": "2kings",
+ "name": "2 Kings",
+ "chapters": 25,
+ "clips": 744,
+ "characters": 120661,
+ "retakes": 13,
+ "requests": 757,
+ "billed_audio_seconds": 7770.2,
+ "audio_minutes": 135.1,
+ "estimated_cost_usd": 1.976,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 6,
+   "verse": 27,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "And he said, If the Lord do not help thee, whence shall I help thee, out of the barn floor or out of the wine-press?",
+   "text": "And he said, If the Lord do not help thee, whence shall I help thee? out of the barnfloor, or out of the winepress?",
+   "takes": 1
+  },
+  {
+   "chapter": 17,
+   "verse": 40,
+   "reasons": [
+    "wording differs (3 words)"
+   ],
+   "heard": "How be it, they did not harken, but they did after their former manner.",
+   "text": "Howbeit they did not hearken, but they did after their former manner.",
+   "takes": 1
+  }
+ ]
+}

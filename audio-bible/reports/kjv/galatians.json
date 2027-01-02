@@ -1,0 +1,28 @@
+{
+ "book": "galatians",
+ "name": "Galatians",
+ "chapters": 6,
+ "clips": 155,
+ "characters": 16211,
+ "retakes": 3,
+ "requests": 158,
+ "billed_audio_seconds": 1144.6,
+ "audio_minutes": 20.2,
+ "estimated_cost_usd": 0.292,
+ "speaking_rate": 1.15,
+ "tts_timeouts": 0,
+ "tts_throttled": 0,
+ "tts_errors": 0,
+ "flagged": [
+  {
+   "chapter": 4,
+   "verse": 23,
+   "reasons": [
+    "wording differs (4 words)"
+   ],
+   "heard": "But he who was of the bond woman was born after the flesh, but he of the free woman was by promise.",
+   "text": "But he who was of the bondwoman was born after the flesh; but he of the freewoman was by promise.",
+   "takes": 1
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+Nehemiah: 13 chapters, 419 clips, 56991 characters, cost cap $2.44
+model gemini-2.5-flash-tts, voice Algenib, speaking rate 1.15
+  [5 min] 44/419 done; 45 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [10 min] 89/419 done; 90 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  100/419 clips done, about $0.26 so far
+  [15 min] 135/419 done; 136 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:19 take 1 flagged: wording differs (3 words); re-recording
+  7:26 take 1 flagged: wording differs (3 words); re-recording
+  7:19 take 2 flagged: wording differs (3 words); re-recording
+  7:26 take 2 flagged: wording differs (3 words); re-recording
+  [20 min] 177/419 done; 182 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  7:53 take 1 flagged: wording differs (3 words); re-recording
+  200/419 clips done, about $0.46 so far
+  8:0 take 1 flagged: too long (4.1s, expected about 1.4s); re-recording
+  [25 min] 220/419 done; 227 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  [30 min] 266/419 done; 273 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  10:35 take 1 flagged: repeated "the first fruits of"; re-recording
+  300/419 clips done, about $0.71 so far
+  10:35 take 2 flagged: repeated "the first fruits of"; re-recording
+  [35 min] 309/419 done; 318 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:10 take 1 flagged: repeated "joachim"; re-recording
+  [40 min] 354/419 done; 364 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  12:10 take 2 flagged: repeated "joachim"; re-recording
+  12:25 take 1 flagged: repeated "obadiah"; re-recording
+  12:35 take 1 flagged: repeated "zechariah the son of"; re-recording
+  12:35 take 2 flagged: repeated "zechariah the son of"; re-recording
+  [46 min] 395/419 done; 409 ok, 0 throttled, 0 timeouts, 0 errors; pace 9.0/min
+  400/419 clips done, about $0.93 so far
+Nehemiah: done. 66.1 min of audio, 13 re-recordings, 4 verses still flagged, about $0.98

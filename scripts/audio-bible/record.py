@@ -307,7 +307,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--book', required=True)
     ap.add_argument('--out', default='out')
-    ap.add_argument('--translation', default='bsb', choices=['bsb', 'web'])
+    ap.add_argument('--translation', default='bsb', choices=['bsb', 'web', 'kjv'])
     ap.add_argument('--workers', type=int, default=4)
     ap.add_argument('--whisper', default='small.en')
     ap.add_argument('--rpm', type=float, default=30, help='max TTS requests per minute for this job')
