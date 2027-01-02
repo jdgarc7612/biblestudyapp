@@ -4,6 +4,13 @@
  */
 export const AUDIO_BASE = "https://audio.omeora.com";
 
+/**
+ * The same bucket at R2's own development address. The web player falls back to it when
+ * audio.omeora.com can't be reached, as on networks that haven't picked up the domain's move to
+ * Cloudflare yet.
+ */
+export const AUDIO_FALLBACK_BASE = "https://pub-3949372ba9834f148e30c24d3d6079ab.r2.dev";
+
 /** The recordings: the BSB and the WEB. Any other translation plays the BSB. */
 export type AudioVersion = "bsb" | "web";
 
