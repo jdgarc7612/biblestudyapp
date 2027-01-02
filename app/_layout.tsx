@@ -11,6 +11,8 @@ import { NudgeLockScreenSheet } from "../components/nudge-lock-screen";
 import { SafeAreaView } from "../components/safe-area-view";
 import { DuoSafeArea } from "../components/duo-safe-area";
 import { useDuoRotation } from "../hooks/use-duo-rotation";
+import { useDuo } from "../hooks/use-duo";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ConsentBanner } from "../components/consent-banner";
 import { WhatsNewPopup } from "../components/whats-new/whats-new-popup";
 import { useAppearanceSync } from "../hooks/use-appearance-sync";
@@ -167,12 +169,13 @@ export default function RootLayout() {
       {/* redirectTo matters on a cold start: without it, Expo Router falls back to the first
           screen outside every guard (privacy, terms) and a signed-out phone opens on a page
           with no way to sign in. */}
-      <Stack screenOptions={{ headerShown: false }}>
+      <AppStack>
         <Stack.Protected guard={!open} redirectTo="/">
           <Stack.Screen name="welcome" />
         </Stack.Protected>
         <Stack.Protected guard={open} redirectTo="/welcome">
-          <Stack.Screen name="(tabs)" />
+          {/* The tabs keep the Duo's status strip for their rail (app/(tabs)/_layout.tsx). */}
+          <Stack.Screen name="(tabs)" options={{ contentStyle: NO_SIDE_PADDING }} />
           <Stack.Screen name="goal" />
           <Stack.Screen name="feedback" options={{ presentation: "modal" }} />
           <Stack.Screen name="invite-testers" />
@@ -218,7 +221,7 @@ export default function RootLayout() {
         <Stack.Screen name="auth-callback" />
         {/* A parent's OK for a circle opens from an email, with no sign-in. */}
         <Stack.Screen name="parent-ok" />
-      </Stack>
+      </AppStack>
       <ConsentBanner />
       <AiConsentSheet />
       <NudgeLockScreenSheet />
@@ -226,4 +229,25 @@ export default function RootLayout() {
       {open ? <BadgeCelebrations /> : null}
     </DuoSafeArea>
   );
+}
+
+const NO_SIDE_PADDING = { paddingLeft: 0, paddingRight: 0 };
+
+/**
+ * iPhone Duo: the status strip (time, signal, camera) runs down one side of the screen. The tabs
+ * put their rail there, but every other full page (a prayer, a journal entry, a friend, a circle)
+ * drew under it, so text ran beneath the time (Josh, Jan 2). Those pages now stay out of the strip.
+ * Lives inside DuoSafeArea so it reads the same insets the tabs do, on the web too.
+ */
+function AppStack({ children }: { children: React.ReactNode }) {
+  const duo = useDuo();
+  const insets = useSafeAreaInsets();
+  const isDark = useColorScheme() === "dark";
+  const left = duo && insets.left >= 40 ? insets.left : 0;
+  const right = duo && insets.right >= 40 ? insets.right : 0;
+  const side =
+    left || right
+      ? { paddingLeft: left, paddingRight: right, backgroundColor: isDark ? "#111827" : "#FFFFFF" }
+      : undefined;
+  return <Stack screenOptions={{ headerShown: false, ...(side ? { contentStyle: side } : null) }}>{children}</Stack>;
 }
