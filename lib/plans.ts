@@ -34,6 +34,8 @@ export interface ReadingGroup {
   label: string;
   /** Where "Read" opens: the group's first chapter (or its verses). */
   first: PlanReading;
+  /** The group's last reading (the same as `first` for one chapter or a verse range). */
+  last: PlanReading;
 }
 
 export function groupReadings(readings: PlanReading[]): ReadingGroup[] {
@@ -48,8 +50,49 @@ export function groupReadings(readings: PlanReading[]): ReadingGroup[] {
     const book = getBook(first.book);
     const label =
       book && first !== last ? `${book.name} ${first.chapter}–${last.chapter}` : readingLabel(first);
-    return { label, first };
+    return { label, first, last };
   });
+}
+
+/** Where you are in a plan day's readings while reading chapter `chapter` of `book` in the Bible. */
+export interface PlanDayFlow {
+  plan: StudyPlan;
+  day: number;
+  /** 0-based index of the reading you're in, and how many the day has. */
+  index: number;
+  count: number;
+  /** True while the reading goes on into the next chapter (Genesis 3 of "Genesis 3–4"). */
+  continues: boolean;
+  /** The day's next reading, or null after the last one. */
+  next: ReadingGroup | null;
+}
+
+export function planDayFlow(planId: string | undefined, day: number, book: string, chapter: number): PlanDayFlow | null {
+  const plan = getPlan(planId);
+  const info = plan?.days[day - 1];
+  if (!plan || !info) return null;
+  const groups = groupReadings(info.readings);
+  const index = groups.findIndex((g) => g.first.book === book && chapter >= g.first.chapter && chapter <= g.last.chapter);
+  if (index < 0) return null;
+  return {
+    plan,
+    day,
+    index,
+    count: groups.length,
+    continues: chapter < groups[index].last.chapter,
+    next: groups[index + 1] ?? null,
+  };
+}
+
+/** Route params that open a plan reading in the Bible, keeping the plan day so it can move on to the next reading. */
+export function planReadingParams(r: PlanReading, planId: string, day: number) {
+  return {
+    book: r.book,
+    chapter: String(r.chapter),
+    ...(r.start != null && r.start > 1 ? { at: String(r.start) } : {}),
+    plan: planId,
+    pd: String(day),
+  };
 }
 
 /** "John 3:1-21", "Psalm 23", "Romans 9–11" or "Genesis 1–2; Matthew 1; Psalm 1". */

@@ -15,7 +15,7 @@ import { useAppStore } from "../../store/useAppStore";
 const BLUE = "#4A6FA5";
 
 /** A plan day's passage, printed right in the plan so the reading and questions sit together. */
-export function ReadingText({ reading }: { reading: PlanReading }) {
+export function ReadingText({ reading, planDay }: { reading: PlanReading; planDay?: { planId: string; day: number } }) {
   const router = useRouter();
   const translation = useAppStore((s) => s.translation);
   const chapter = useChapter(translation, reading.book, reading.chapter);
@@ -47,6 +47,8 @@ export function ReadingText({ reading }: { reading: PlanReading }) {
         book: reading.book,
         chapter: String(reading.chapter),
         ...(reading.start != null ? { v: String(reading.start), e: String(reading.end ?? reading.start) } : {}),
+        // From a plan day, the end of the reading leads on to the day's next one.
+        ...(planDay ? { plan: planDay.planId, pd: String(planDay.day) } : {}),
       },
     });
 
