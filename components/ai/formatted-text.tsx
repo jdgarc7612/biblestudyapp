@@ -6,6 +6,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { REFERENCE_LINK_STYLE, VersePopup } from "../read/verse-popup";
 import { localDateString } from "../../lib/date";
 import { useAppStore } from "../../store/useAppStore";
+import { BOLD, EMPHASIS, ITALIC } from "../../lib/emphasis";
 import {
   findReferences,
   getCachedBook,
@@ -27,10 +28,15 @@ function renderWithReferences(
   text: string,
   keyPrefix: string,
   onReferencePress?: (ref: FoundReference) => void,
-  bold = false,
+  emphasis?: "bold" | "italic",
   isMissing?: (ref: FoundReference) => boolean
 ) {
-  const weight = bold ? ({ fontWeight: "700" } as const) : undefined;
+  const weight =
+    emphasis === "bold"
+      ? ({ fontWeight: "700" } as const)
+      : emphasis === "italic"
+        ? ({ fontStyle: "italic" } as const)
+        : undefined;
   if (!onReferencePress) {
     return [
       <Text key={keyPrefix} style={weight}>
@@ -123,7 +129,7 @@ function useVerseCheck(text: string, translation: TranslationId | undefined) {
 }
 
 /**
- * Renders **bold** segments and blank-line-separated paragraphs from plain text.
+ * Renders **bold** and *italic* segments and blank-line-separated paragraphs from plain text.
  * When `onReferencePress` is given, Bible references (e.g. "Romans 8:28") become links.
  * When `translation` is given too, every reference is checked against the Bible: one that
  * doesn't exist stays unlinked and is named in a line under the text, and tapping a real one
@@ -161,7 +167,7 @@ export function FormattedText({
   return (
     <View>
       {paragraphs.map((paragraph, pIndex) => {
-        const parts = paragraph.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
+        const parts = paragraph.split(EMPHASIS).filter(Boolean);
         return (
           <Text
             key={pIndex}
@@ -169,10 +175,11 @@ export function FormattedText({
             className={className}
           >
             {parts.flatMap((part, i) => {
-              const boldMatch = part.match(/^\*\*([^*]+)\*\*$/);
-              return boldMatch
-                ? renderWithReferences(boldMatch[1], `${i}`, onPress, true, isMissing)
-                : renderWithReferences(part, `${i}`, onPress, false, isMissing);
+              const boldMatch = part.match(BOLD);
+              if (boldMatch) return renderWithReferences(boldMatch[1], `${i}`, onPress, "bold", isMissing);
+              const italicMatch = part.match(ITALIC);
+              if (italicMatch) return renderWithReferences(italicMatch[1], `${i}`, onPress, "italic", isMissing);
+              return renderWithReferences(part, `${i}`, onPress, undefined, isMissing);
             })}
           </Text>
         );
