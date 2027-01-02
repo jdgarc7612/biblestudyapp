@@ -91,6 +91,8 @@ import { BookPickerSheet } from "../../../../components/read/book-picker-sheet";
 import { ReadingSettingsSheet } from "../../../../components/read/reading-settings";
 import { ReflectCard } from "../../../../components/read/reflect-card";
 import { ChapterQuickCheck } from "../../../../components/read/quick-check";
+import { PlanNextCard } from "../../../../components/read/plan-next-card";
+import { planDayFlow, planReadingParams } from "../../../../lib/plans";
 import { quickCheckScrollTarget } from "../../../../lib/quick-check";
 import { useColorScheme } from "../../../../hooks/use-color-scheme";
 import {
@@ -142,7 +144,7 @@ function neighbour(bookId: string, chapter: number, step: 1 | -1) {
 }
 
 export default function ChapterScreen() {
-  const { book: bookParam, chapter, v, e, study, w, at } = useLocalSearchParams<{
+  const { book: bookParam, chapter, v, e, study, w, at, plan, pd } = useLocalSearchParams<{
     book: string;
     chapter: string;
     /** Verse (and optional end verse) to select when the chapter opens. */
@@ -154,6 +156,9 @@ export default function ChapterScreen() {
     w?: string;
     /** Verse to scroll to without selecting it (picking up where you left off). */
     at?: string;
+    /** Opened from a plan day (plan id and day number): the end of the reading leads to the day's next one. */
+    plan?: string;
+    pd?: string;
   }>();
   const book = getBook(bookParam);
   const chapterNum = Number(chapter);
@@ -176,6 +181,8 @@ export default function ChapterScreen() {
       studyTab={study === "book" ? "book" : study === "note" ? "note" : study === "1" ? "connections" : "words"}
       initialWord={Number(w) > 0 ? Number(w) : undefined}
       resumeVerse={Number.isInteger(Number(at)) && Number(at) > 1 ? Number(at) : undefined}
+      planId={plan}
+      planDay={Number(pd) || undefined}
     />
   );
 }
@@ -188,6 +195,8 @@ function ChapterReader({
   studyTab: routeTab,
   initialWord: routeWord,
   resumeVerse,
+  planId,
+  planDay,
 }: {
   bookId: string;
   chapterNum: number;
@@ -196,6 +205,8 @@ function ChapterReader({
   studyTab: StudyTab;
   initialWord?: number;
   resumeVerse?: number;
+  planId?: string;
+  planDay?: number;
 }) {
   const router = useRouter();
   const nudgeTip = useNudgeTip("read");
@@ -623,6 +634,10 @@ function ChapterReader({
 
   const prev = neighbour(bookId, chapterNum, -1);
   const next = neighbour(bookId, chapterNum, 1);
+  // Opened from a plan day: at the end of a reading, "next" is the day's next reading (Genesis 4,
+  // then Matthew 2, then Psalm 2), not the next chapter of the Bible.
+  const flow = planDay ? planDayFlow(planId, planDay, bookId, chapterNum) : null;
+  const planNext = flow && !flow.continues ? flow.next : null;
 
   // Swipe left for the next chapter, right for the previous one. The page follows the finger a
   // little, then the new chapter slides in from that side. Paging replaces this screen, so the
@@ -641,11 +656,16 @@ function ChapterReader({
 
   const goToChapter = (direction: "next" | "prev") => {
     const target = direction === "next" ? next : prev;
-    if (!target) return;
+    const toPlanNext = direction === "next" && flow && planNext;
+    if (!toPlanNext && !target) return;
+    // Within a reading of several chapters, keep the plan day so the last chapter can lead on.
+    const keepPlan = flow && direction === "next" && flow.continues ? { plan: flow.plan.id, pd: String(flow.day) } : {};
     pagedFrom = direction;
     router.replace({
       pathname: "/read/[book]/[chapter]",
-      params: { book: target.book.id, chapter: String(target.chapter) },
+      params: toPlanNext
+        ? planReadingParams(planNext.first, flow.plan.id, flow.day)
+        : { book: target!.book.id, chapter: String(target!.chapter), ...keepPlan },
     });
   };
   /** From the book picker: the chosen chapter takes this one's place, so back still goes where it did. */
@@ -657,7 +677,7 @@ function ChapterReader({
   const swipeRef = useRef({ enabled: true, canNext: false, canPrev: false, width: 400, go: (_d: "next" | "prev") => {} });
   swipeRef.current = {
     enabled: !sheetOpen && !actionsOpen && !(deepDiveOpen && !inRow) && !readingOpen && !pickerOpen,
-    canNext: !!next,
+    canNext: !!next || !!planNext,
     canPrev: !!prev,
     width: windowWidth,
     go: goToChapter,
@@ -971,11 +991,15 @@ function ChapterReader({
           background={themeColors ? `${themeColors.background}EB` : dark ? "rgba(28,36,51,0.9)" : "rgba(255,255,255,0.92)"}
         />
       ) : null}
-      {next ? (
+      {next || planNext ? (
         <FloatArrow
           side="right"
           onPress={() => goToChapter("next")}
-          label={`Next chapter, ${chapterTitle(next.book.name, next.chapter)}. Or swipe left.`}
+          label={
+            planNext
+              ? `Next in today's reading, ${planNext.label}. Or swipe left.`
+              : `Next chapter, ${chapterTitle(next!.book.name, next!.chapter)}. Or swipe left.`
+          }
           color={themeColors?.accent ?? BLUE}
           background={themeColors ? `${themeColors.background}EB` : dark ? "rgba(28,36,51,0.9)" : "rgba(255,255,255,0.92)"}
         />
@@ -1727,6 +1751,7 @@ function ChapterReader({
         )}
         {!chapterData.loading && !chapterData.error && (
           <>
+            {flow && !flow.continues && <PlanNextCard flow={flow} dark={dark} themeColors={themeColors} />}
             <ChapterQuickCheck
               key={`${bookId}-${chapterNum}`}
               bookId={bookId}

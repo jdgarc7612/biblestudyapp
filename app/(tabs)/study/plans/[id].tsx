@@ -27,6 +27,7 @@ import {
   isWeeklyPlan,
   nextDay,
   planAnswerId,
+  planReadingParams,
   readingsLabel,
   todaysDay,
   type PlanDay,
@@ -192,15 +193,8 @@ function DailyPlanScreen() {
     </>
   );
 
-  const openRead = (r: PlanReading) =>
-    router.push({
-      pathname: "/read/[book]/[chapter]",
-      params: {
-        book: r.book,
-        chapter: String(r.chapter),
-        ...(r.start != null ? { v: String(r.start), e: String(r.end ?? r.start) } : {}),
-      },
-    });
+  const openRead = (r: PlanReading, day: number) =>
+    router.push({ pathname: "/read/[book]/[chapter]", params: planReadingParams(r, plan.id, day) });
 
   // A reading plan's day: its passages (each opens in the Bible), Ask Ora, and Mark done.
   const readingSection = (n: number, day: PlanDay, label: string, doneOn: string | undefined) => (
@@ -210,7 +204,7 @@ function DailyPlanScreen() {
         {groupReadings(day.readings).map((g) => (
           <Pressable
             key={g.label}
-            onPress={() => openRead(g.first)}
+            onPress={() => openRead(g.first, n)}
             accessibilityRole="link"
             accessibilityLabel={`Read ${g.label}`}
             className="flex-row items-center rounded-2xl bg-white dark:bg-gray-900/60 px-4 py-3.5 active:opacity-70"
@@ -552,7 +546,7 @@ function DailyPlanScreen() {
                     <DayLabel>{day.answer ? "Read the passages" : "Read"}</DayLabel>
                     <View style={{ gap: 8 }} className="mb-5">
                       {day.readings.map((r) => (
-                        <ReadingText key={`${r.book}-${r.chapter}-${r.start ?? ""}`} reading={r} />
+                        <ReadingText key={`${r.book}-${r.chapter}-${r.start ?? ""}`} reading={r} planDay={{ planId: plan.id, day: n }} />
                       ))}
                     </View>
 

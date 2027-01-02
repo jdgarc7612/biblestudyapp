@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { parseScheduleReading } from "../data/study/plan-jesus-thread";
-import { dayDate, daysDue, episodeLinks, getPlan, groupReadings, isDayOpen, nextDay, readingsLabel, todaysDay } from "../lib/plans";
+import { dayDate, daysDue, episodeLinks, getPlan, planDayFlow, planReadingParams, groupReadings, isDayOpen, nextDay, readingsLabel, todaysDay } from "../lib/plans";
 import { paceLabel } from "../lib/together";
 import type { PlanProgress } from "../store/useAppStore";
 
@@ -63,4 +63,31 @@ test("each day links to its episode, YouTube first", () => {
   assert.equal(links[0].url, "https://www.youtube.com/@TheJesusThread/search?query=Day%2012");
   assert.deepEqual(links.slice(1).map((l) => l.label), ["Spotify", "Apple Podcasts"]);
   assert.deepEqual(episodeLinks(getPlan("romans-7-days")!, 1), []);
+});
+
+test("inside a plan day, the end of a reading leads to the day's next one", () => {
+  // January 2: Genesis 3–4, Matthew 2, Psalm 2.
+  const g3 = planDayFlow(plan.id, 2, "genesis", 3)!;
+  assert.equal(g3.continues, true);
+  assert.equal(g3.index, 0);
+  assert.equal(g3.count, 3);
+  const g4 = planDayFlow(plan.id, 2, "genesis", 4)!;
+  assert.equal(g4.continues, false);
+  assert.equal(g4.next?.label, "Matthew 2");
+  assert.equal(planDayFlow(plan.id, 2, "matthew", 2)!.next?.label, "Psalm 2");
+  assert.equal(planDayFlow(plan.id, 2, "psalms", 2)!.next, null);
+  // A chapter that isn't one of the day's readings, or an unknown plan, has no flow.
+  assert.equal(planDayFlow(plan.id, 2, "genesis", 5), null);
+  assert.equal(planDayFlow("nope", 2, "genesis", 3), null);
+});
+
+test("plan reading links scroll to a verse range without selecting it, and carry the plan day", () => {
+  assert.deepEqual(planReadingParams({ book: "matthew", chapter: 5, start: 27, end: 48 }, plan.id, 6), {
+    book: "matthew",
+    chapter: "5",
+    at: "27",
+    plan: plan.id,
+    pd: "6",
+  });
+  assert.deepEqual(planReadingParams({ book: "genesis", chapter: 3 }, plan.id, 2), { book: "genesis", chapter: "3", plan: plan.id, pd: "2" });
 });
